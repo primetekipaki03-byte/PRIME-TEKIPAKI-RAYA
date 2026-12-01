@@ -1946,7 +1946,7 @@ document.getElementById("tbody").innerHTML = WORDS.map((it,i)=>{
 }).join("");
 
 function ruby(t){ return esc(t).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-const plain = t => t.replace(/\[[^\]]*\]/g,"");
+function plain(t){ return t.replace(/\[[^\]]*\]/g,""); }
 
 function toggleSent(){
   const hidden = document.body.classList.toggle("hide-sent");
