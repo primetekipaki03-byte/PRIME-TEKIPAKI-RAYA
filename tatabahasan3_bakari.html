@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>〜ばかり（baru saja／melulu／terus semakin) | Tata Bahasa N3</title>
+<style>
+:root{--navy:#001f3f;--navy2:#002a54;--navy3:#022655;--gold:#facc15;--gold2:#ffd700;--text:#001f3f}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{background:#fff;color:var(--text)}
+#navbar{position:sticky;top:0;z-index:999;background:#001530;border-bottom:2px solid rgba(224,181,42,.3);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
+.nav-left{display:flex;align-items:center}
+.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.home-btn{display:flex;align-items:center;gap:8px;background:#e0b52a;color:#001530;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold}
+.home-btn:hover{opacity:.85}
+.home-icon{width:24px;height:24px;border-radius:4px}
+.dropdown{position:relative}
+.dropdown-btn{background:none;border:2px solid #e0b52a;color:#e0b52a;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-family:inherit;font-size:.9rem}
+.dropdown-btn:hover{background:#e0b52a;color:#001530}
+.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:#1f4577;border-radius:10px;overflow:hidden;min-width:220px;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none}
+.dropdown-menu a:hover{background:#e0b52a;color:#001530}
+.show{display:block}
+.burger-btn{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;background:none;border:2px solid #e0b52a;border-radius:8px;cursor:pointer}
+.burger-btn span{display:block;width:20px;height:2px;background:#e0b52a;border-radius:2px;transition:.25s}
+.burger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger-btn.open span:nth-child(2){opacity:0}
+.burger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.breadcrumb{margin:20px 0 0;padding:0 0 0 20px;font-size:14px;color:#8892a3}
+.breadcrumb a{color:var(--navy);text-decoration:none;font-weight:600}
+.breadcrumb a:hover{text-decoration:underline}
+.pattern-hero{max-width:900px;margin:20px auto 0;padding:40px 30px;background:linear-gradient(135deg,var(--navy) 0%,#062a52 100%);border-radius:22px;position:relative;overflow:hidden;text-align:center}
+.pattern-hero::before{content:"許";position:absolute;font-size:260px;font-weight:900;color:rgba(250,204,21,.06);top:-60px;right:-30px;pointer-events:none;user-select:none}
+.no-badge{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:1px;padding:6px 16px;border-radius:999px;margin-bottom:18px;position:relative}
+.pattern-hero h1{font-size:44px;color:#fff;position:relative;margin-bottom:8px}
+.romaji{font-size:20px;color:var(--gold2);font-weight:600;position:relative;margin-bottom:14px}
+.mean{font-size:18px;color:#c9d6e8;position:relative}
+.content{max-width:900px;margin:30px auto;padding:0 30px 60px}
+.section-block{margin-bottom:36px}
+.section-block h2{display:flex;align-items:center;gap:12px;font-size:22px;color:var(--navy);margin-bottom:14px;flex-wrap:wrap}
+.tag,.qno{background:var(--navy);color:var(--gold);font-size:13px;font-weight:bold;padding:5px 12px;border-radius:8px;white-space:nowrap}
+.qno{display:inline-block;margin-bottom:14px}
+.section-block p{font-size:16px;line-height:1.9;color:#333}
+.formula-box{background:#f5f8fc;border:2px dashed var(--navy);border-radius:16px;padding:22px 26px;font-size:19px;text-align:center;color:var(--navy);font-weight:600;line-height:1.8}
+.formula-box small{display:block;font-size:13px;font-weight:400;color:#8892a3;margin-top:6px}
+.table-wrap,.compare-wrap{overflow-x:auto;border-radius:16px;border:2px solid var(--navy)}
+table{width:100%;border-collapse:collapse}
+.konjugasi-table{min-width:620px;font-size:15px}
+.konjugasi-table thead th{background:var(--navy);color:var(--gold);text-align:left;padding:14px 16px;font-size:14px;white-space:nowrap}
+.konjugasi-table tbody td,.compare-table tbody td{padding:13px 16px;border-bottom:1px solid #e3e9f2;color:#333;vertical-align:middle}
+tbody tr:nth-child(even){background:#f5f8fc}
+tbody tr:hover{background:#fffbe6}
+.kamus{font-weight:bold;font-size:17px;color:var(--navy)}
+.yomi-small{display:block;font-size:12px;color:#8892a3;font-weight:400}
+.arrow{color:var(--gold2);font-weight:900;font-size:18px}
+.ukemi{font-weight:bold;font-size:17px;color:#5b8bb0}
+.konjugasi-table .group-row td{background:var(--navy2);color:var(--gold);font-weight:bold;font-size:13px;letter-spacing:.5px;padding:10px 16px}
+.compare-table{min-width:700px;font-size:14px}
+.compare-table thead th{padding:14px;text-align:left;color:#fff;font-size:13px;white-space:nowrap}
+.th-kamus{background:var(--navy)!important;color:var(--gold)!important}
+.th-shieki{background:#c98a4d}.th-ukemi{background:#5b8bb0}.th-shiekiukemi{background:#c17b7b}
+.compare-table thead th small{display:block;font-weight:400;font-size:11px;opacity:.85;margin-top:2px}
+.compare-table .kamus{font-size:16px}
+.val-shieki,.val-ukemi,.val-shiekiukemi{font-weight:bold;font-size:16px}
+.val-shieki{color:#c98a4d}.val-ukemi{color:#5b8bb0}.val-shiekiukemi{color:#c17b7b}
+.compare-legend{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.chip{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:#f5f8fc;border:1px solid #e3e9f2;color:#333}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.shieki{background:#c98a4d}.dot.ukemi{background:#5b8bb0}.dot.shiekiukemi{background:#c17b7b}
+.example{border:2px solid var(--navy);border-radius:16px;padding:20px 24px;margin-bottom:16px;transition:.25s}
+.example:hover{background:var(--navy3);color:#fff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,31,63,.2)}
+.example .jp{font-size:20px;font-weight:bold;margin-bottom:6px}
+.example .yomi{font-size:14px;color:#8892a3;margin-bottom:8px}
+.example:hover .yomi{color:#c9d6e8}
+.example .id{font-size:15px;color:#333;font-style:italic}
+.example:hover .id{color:#e6edf7}
+.note-box{background:#fffbe6;border-left:5px solid var(--gold);border-radius:10px;padding:18px 22px;font-size:15px;line-height:1.8;color:#4a4020}
+.note-box b{color:var(--navy)}
+.nav-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:50px;flex-wrap:wrap}
+.nav-bottom a{flex:1;min-width:200px;text-decoration:none;border:2px solid var(--navy);border-radius:14px;padding:16px 20px;color:var(--navy);font-weight:600;transition:.25s}
+.nav-bottom a:hover{background:var(--navy);color:var(--gold)}
+.dir{display:block;font-size:12px;color:#8892a3;margin-bottom:4px}
+.nav-bottom a:hover .dir{color:#c9d6e8}
+.nav-bottom .next{text-align:right}
+.quiz-box{border:2px solid var(--navy);border-radius:18px;padding:24px 26px;margin-bottom:22px;background:#fafcff}
+.qtext{font-size:16px;color:#333;margin-bottom:16px;line-height:1.8}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.word-tile{background:#fff;border:2px solid var(--navy);color:var(--navy);padding:10px 16px;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:.2s;user-select:none}
+.word-tile:hover{background:var(--navy);color:var(--gold);transform:translateY(-2px)}
+.word-tile.used{opacity:.3;pointer-events:none}
+.answer-slot{min-height:52px;border:2px dashed var(--gold2);border-radius:10px;background:#fffbe6;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;margin-bottom:16px}
+.placed{background:var(--gold);color:#001530;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap}
+.quiz-btn{border:2px solid var(--navy);background:var(--navy);color:var(--gold);padding:10px 18px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;transition:.2s}
+.quiz-btn:hover{opacity:.85}
+.quiz-btn.secondary{background:#fff;color:var(--navy)}
+.quiz-result{margin-top:14px;font-size:15px;font-weight:600;display:none;padding:12px 16px;border-radius:10px}
+.quiz-result.correct{display:block;background:#e6f7ec;color:#166534;border:1px solid #86efac}
+.quiz-result.wrong{display:block;background:#fdeaea;color:#991b1b;border:1px solid #fca5a5}
+footer{text-align:center;padding:30px;color:#666;font-size:14px}
+@media(max-width:600px){
+.navbar-inner{gap:8px;flex-wrap:wrap}.burger-btn{display:flex}
+.nav-right{display:none;width:100%;flex-direction:column;align-items:stretch;order:3}
+.nav-right.mobile-open{display:flex}
+.dropdown{width:100%}.dropdown-btn{width:100%;text-align:left;font-size:.85rem;padding:10px 14px}
+.dropdown-menu{position:static;width:100%;min-width:0;max-width:none;margin-top:4px;box-shadow:none}
+.breadcrumb{margin-top:16px}
+.pattern-hero h1{font-size:30px}.pattern-hero::before{font-size:160px}
+.nav-bottom .next{text-align:left}.konjugasi-table{font-size:13px}}
+</style>
+</head>
+<body>
+<nav id="navbar"><div class="navbar-inner">
+<div class="nav-left"><a href="index.html" class="home-btn"><svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME</a></div>
+<button class="burger-btn" id="burgerBtn" onclick="toggleBurger()" aria-label="Buka menu"><span></span><span></span><span></span></button>
+<div class="nav-right" id="navRight">
+<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button><div class="dropdown-menu" id="materi"><a href="daftarkosakata.html">Kosakata JFT</a><a href="materitatabahasa.html">Tata Bahasa</a><a href="kanjidasar.html">Kanji Flash Card</a></div></div>
+<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button><div class="dropdown-menu" id="quiz"><a href="ujianjfta3test1.html">SOAL JFT A — TEST 1</a><a href="ujianjfta3test2.html">SOAL JFT A — TEST 2</a><a href="ujianjfta3test3.html">SOAL JFT A — TEST 3</a><a href="ujianjfta3test4.html">SOAL JFT A — TEST 4</a><a href="ujianjfta3test5.html">SOAL JFT A — TEST 5</a></div></div>
+<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button><div class="dropdown-menu" id="kanjiquiz"><a href="quizkanji1.html">QUIZ KANJI 1</a><a href="quizkanji2.html">QUIZ KANJI 2</a><a href="quizkanji3.html">QUIZ KANJI 3</a><a href="quizkanji4.html">QUIZ KANJI 4</a><a href="quizkanji5.html">QUIZ KANJI 5</a></div></div>
+</div></div></nav>
+
+<div class="breadcrumb"><a href="tatabahasajlptn3.html">← Kembali ke Daftar Tata Bahasa N3</a></div>
+
+<div class="pattern-hero">
+<span class="no-badge">POLA 54</span>
+<h1>〜ばかり</h1>
+<div class="romaji">~bakari</div>
+<div class="mean">baru saja ~ ／ melulu ~ ／ terus semakin ~</div>
+</div>
+
+<div class="content">
+
+<div class="section-block">
+<h2><span class="tag">ARTI</span> Penjelasan</h2>
+<p><b>〜ばかり</b> punya tiga pemakaian utama. <b>(1) 〜たばかり = "baru saja ~"</b>: tindakan baru selesai menurut <b>perasaan pembicara</b> (jaraknya bisa beberapa jam sampai beberapa bulan). <b>(2) 〜てばかりいる／Nばかり = "hanya ~ melulu"</b>: hampir selalu melakukan atau berisi hal yang sama, sering bernuansa <b>kritik</b>. <b>(3) 〜るばかりだ = "terus semakin ~"</b>: keadaan yang terus berkembang ke arah yang sama, biasanya <b>buruk</b>.</p>
+</div>
+
+<div class="section-block">
+<h2><span class="tag">POLA</span> Rumus</h2>
+<div class="formula-box">
+[Kata Kerja bentuk た]＋ばかり（だ／の＋kata benda） ＝ baru saja ~<br>
+[Kata Kerja bentuk て]＋ばかりいる ＝ hanya ~ melulu<br>
+[Kata Benda]＋ばかり ＝ hanya／melulu ~<br>
+[Kata Kerja kamus]＋ばかりだ ＝ terus semakin ~<br>
+<small>Partikel を／が dihilangkan di depan ばかり; に／で tetap dipakai</small>
+<br>
+Contoh: 買った→買ったばかり／肉→肉ばかり／増える→増えるばかりだ
+</div>
+</div>
+
+<div class="section-block">
+<h2><span class="tag">TABEL</span> Perubahan: Kata Dasar → ＋ばかり</h2>
+<p style="margin-bottom:16px">Pilih bentuk sesuai arti: <b>た形</b> untuk "baru saja", <b>て形＋いる</b> atau <b>kata benda</b> untuk "melulu", dan <b>bentuk kamus</b> untuk "terus semakin".</p>
+<div class="table-wrap"><table class="konjugasi-table">
+<thead><tr><th>Kata Dasar</th><th></th><th>Bentuk ＋ばかり</th><th>Artinya</th></tr></thead>
+<tbody>
+<tr class="group-row"><td colspan="4">BARU SAJA（〜たばかり）</td></tr>
+<tr><td><span class="kamus">買う</span><span class="yomi-small">かう (kau)</span></td><td class="arrow">→</td><td><span class="ukemi">買ったばかり</span><span class="yomi-small">かったばかり</span></td><td>baru saja membeli</td></tr>
+<tr><td><span class="kamus">日本に来る</span><span class="yomi-small">にほんにくる</span></td><td class="arrow">→</td><td><span class="ukemi">日本に来たばかり</span><span class="yomi-small">にほんにきたばかり</span></td><td>baru datang ke Jepang</td></tr>
+<tr class="group-row"><td colspan="4">MELULU（〜てばかりいる／Nばかり）</td></tr>
+<tr><td><span class="kamus">寝る</span><span class="yomi-small">ねる (neru)</span></td><td class="arrow">→</td><td><span class="ukemi">寝てばかりいる</span><span class="yomi-small">ねてばかりいる</span></td><td>tidur melulu</td></tr>
+<tr><td><span class="kamus">肉</span><span class="yomi-small">にく (niku)</span></td><td class="arrow">→</td><td><span class="ukemi">肉ばかり</span><span class="yomi-small">にくばかり</span></td><td>daging melulu</td></tr>
+<tr class="group-row"><td colspan="4">TERUS SEMAKIN（〜るばかりだ）</td></tr>
+<tr><td><span class="kamus">増える</span><span class="yomi-small">ふえる (fueru)</span></td><td class="arrow">→</td><td><span class="ukemi">増えるばかりだ</span><span class="yomi-small">ふえるばかりだ</span></td><td>terus bertambah</td></tr>
+<tr><td><span class="kamus">悪くなる</span><span class="yomi-small">わるくなる</span></td><td class="arrow">→</td><td><span class="ukemi">悪くなるばかりだ</span><span class="yomi-small">わるくなるばかりだ</span></td><td>terus semakin buruk</td></tr>
+</tbody></table></div>
+<div class="note-box" style="margin-top:16px"><b>Cara cepat mengingat:</b> ばかり = <b>"hampir semuanya ke satu arah"</b>. Dengan <b>た</b> → baru saja, dengan <b>て〜いる／kata benda</b> → melulu, dengan <b>kamus＋だ</b> → terus ke satu arah.</div>
+</div>
+
+<div class="section-block">
+<h2><span class="tag">CONTOH</span> Contoh Kalimat</h2>
+<div class="example"><div class="jp">先月買ったばかりの車が故障した。</div><div class="yomi">せんげつかったばかりのくるまがこしょうした。</div><div class="id">Mobil yang baru dibeli bulan lalu rusak.</div></div>
+<div class="example"><div class="jp">弟はゲームばかりしていて、勉強しない。</div><div class="yomi">おとうとはゲームばかりしていて、べんきょうしない。</div><div class="id">Adik main game melulu dan tidak belajar.</div></div>
+<div class="example"><div class="jp">彼は肉ばかり食べている。</div><div class="yomi">かれはにくばかりたべている。</div><div class="id">Dia makan daging melulu.</div></div>
+<div class="example"><div class="jp">景気は悪くなるばかりだ。</div><div class="yomi">けいきはわるくなるばかりだ。</div><div class="id">Perekonomian terus semakin memburuk.</div></div>
+</div>
+
+<div class="section-block">
+<h2><span class="tag">PERBANDINGAN</span> たばかり vs たところだ vs てばかり</h2>
+<p style="margin-bottom:16px"><b>〜たばかり</b> = <u>baru saja</u> menurut perasaan (jarak waktu longgar). <b>〜たところだ</b> = <u>baru saja</u>, tepat sebelum saat bicara. <b>〜てばかり</b> = <u>melulu</u> (bukan soal waktu).</p>
+<div class="compare-legend">
+<span class="chip"><span class="dot shieki"></span> たばかり — baru saja (subjektif)</span>
+<span class="chip"><span class="dot ukemi"></span> たところだ — baru saja (tepat)</span>
+<span class="chip"><span class="dot shiekiukemi"></span> てばかり — melulu</span>
+</div>
+<div class="compare-wrap"><table class="compare-table">
+<thead><tr><th class="th-kamus">Contoh<small>arti dasar</small></th><th class="th-shieki">〜たばかり<small>baru saja</small></th><th class="th-ukemi">〜たところだ<small>baru saja (tepat)</small></th><th class="th-shiekiukemi">〜てばかり<small>melulu</small></th></tr></thead>
+<tbody>
+<tr><td><span class="kamus">買う</span><span class="yomi-small">membeli</span></td><td><span class="val-shieki">先週買ったばかりだ</span><span class="yomi-small">baru beli minggu lalu</span></td><td><span class="val-ukemi">今買ったところだ</span><span class="yomi-small">baru saja membeli (sekarang)</span></td><td><span class="val-shiekiukemi">買ってばかりいる</span><span class="yomi-small">beli melulu</span></td></tr>
+<tr><td><span class="kamus">食べる</span><span class="yomi-small">makan</span></td><td><span class="val-shieki">さっき食べたばかりだ</span><span class="yomi-small">baru makan tadi (bisa 1 jam lalu)</span></td><td><span class="val-ukemi">食べたところだ</span><span class="yomi-small">baru saja selesai makan</span></td><td><span class="val-shiekiukemi">食べてばかりいる</span><span class="yomi-small">makan melulu</span></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="section-block">
+<h2><span class="tag">CATATAN</span> Tips & Perbedaan</h2>
+<div class="note-box"><b>Hal yang perlu diperhatikan:</b> (1) 〜たばかり bisa <b>menerangkan kata benda</b>: 買ったばかりの車, sedangkan 〜たところ tidak bisa. (2) 〜てばかりいる sering bernada <b>kritik</b>. (3) <b>ばかり</b> = hampir semuanya, sedangkan <b>だけ</b> = hanya itu saja (netral). (4) Ingat: ✕ 肉をばかり食べる → ○ 肉ばかり食べる, tetapi 家でばかり tetap memakai で. (5) ばかり setelah angka juga berarti <b>"kira-kira"</b> (1時間ばかり = sekitar 1 jam).</div>
+</div>
+
+<div class="section-block">
+<h2><span class="tag">LATIHAN</span> Soal Susun Kalimat</h2>
+<p style="margin-bottom:18px">Susun kata-kata acak di bawah ini menjadi kalimat yang benar dengan mengklik kata secara berurutan. Klik kata yang sudah dipasang untuk membatalkannya.</p>
+<div class="quiz-box" id="quiz1"><span class="qno">SOAL 1</span><div class="qtext">＿＿＿＿＿　＿★＿　＿＿＿＿＿。</div>
+<div class="answer-slot" id="slot1"></div>
+<div class="word-bank" id="bank1"><div class="word-tile" data-word="先月買った">先月買った</div><div class="word-tile" data-word="ばかりの">ばかりの</div><div class="word-tile" data-word="車が故障した">車が故障した</div></div>
+<div class="quiz-actions"><button class="quiz-btn" onclick="checkAnswer(1)">Cek Jawaban</button><button class="quiz-btn secondary" onclick="resetQuiz(1)">Ulangi</button></div>
+<div class="quiz-result" id="result1"></div></div>
+<div class="quiz-box" id="quiz2"><span class="qno">SOAL 2</span><div class="qtext">＿＿＿＿＿　＿★＿　＿＿＿＿＿。</div>
+<div class="answer-slot" id="slot2"></div>
+<div class="word-bank" id="bank2"><div class="word-tile" data-word="弟はゲーム">弟はゲーム</div><div class="word-tile" data-word="ばかり">ばかり</div><div class="word-tile" data-word="していて、勉強しない">していて、勉強しない</div></div>
+<div class="quiz-actions"><button class="quiz-btn" onclick="checkAnswer(2)">Cek Jawaban</button><button class="quiz-btn secondary" onclick="resetQuiz(2)">Ulangi</button></div>
+<div class="quiz-result" id="result2"></div></div>
+</div>
+</div>
+
+<div class="content" style="padding-top:0">
+<div class="nav-bottom">
+<a href="tatabahasan3_aidani.html" class="prev"><span class="dir">← Kembali</span>〜間に（selama ~ terjadi／di sela ~）</a>
+<a href="tatabahasajlptn3.html" class="next"><span class="dir">Selanjutnya →</span>Daftar Tata Bahasa N3</a>
+</div>
+</div>
+
+<footer>© Tekipaki Japanese Learning</footer>
+
+<script>
+const quizAnswers={1:["先月買った","ばかりの","車が故障した"],2:["弟はゲーム","ばかり","していて、勉強しない"]};
+const quizState={1:[],2:[]};
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffleBank(id){const bank=document.getElementById("bank"+id);let tiles=Array.from(bank.querySelectorAll(".word-tile")),n=0;do{tiles=shuffleArray(tiles);n++}while(tiles.map(t=>t.dataset.word).join("")===quizAnswers[id].join("")&&n<10);tiles.forEach(t=>bank.appendChild(t))}
+function initQuiz(id){shuffleBank(id);document.getElementById("bank"+id).querySelectorAll(".word-tile").forEach(t=>t.addEventListener("click",()=>placeWord(id,t)))}
+function placeWord(id,tile){
+if(tile.classList.contains("used"))return;
+tile.classList.add("used");quizState[id].push(tile.dataset.word);
+const slot=document.getElementById("slot"+id),p=document.createElement("span");
+p.className="placed";p.textContent=tile.dataset.word;
+p.addEventListener("click",()=>{slot.removeChild(p);const i=quizState[id].indexOf(tile.dataset.word);if(i>-1)quizState[id].splice(i,1);tile.classList.remove("used");document.getElementById("result"+id).className="quiz-result"});
+slot.appendChild(p);document.getElementById("result"+id).className="quiz-result"}
+function checkAnswer(id){const r=document.getElementById("result"+id);
+if(!quizState[id].length){r.className="quiz-result wrong";r.textContent="⚠️ Susun dulu kata-katanya sebelum mengecek jawaban.";return}
+if(quizAnswers[id].join("")===quizState[id].join("")){r.className="quiz-result correct";r.textContent="✅ Benar! Susunan kalimatmu sudah tepat."}
+else{r.className="quiz-result wrong";r.textContent="❌ Belum tepat. Jawaban yang benar: "+quizAnswers[id].join(" ")}}
+function resetQuiz(id){quizState[id]=[];document.getElementById("slot"+id).innerHTML="";document.querySelectorAll("#bank"+id+" .word-tile").forEach(t=>t.classList.remove("used"));document.getElementById("result"+id).className="quiz-result";shuffleBank(id)}
+initQuiz(1);initQuiz(2);
+function toggleBurger(){const n=document.getElementById('navRight'),b=document.getElementById('burgerBtn');n.classList.toggle('mobile-open');b.classList.toggle('open');if(!n.classList.contains('mobile-open'))document.querySelectorAll('.dropdown-menu.show').forEach(m=>{m.classList.remove('show','align-right')})}
+function closeBurgerMenu(){document.getElementById('navRight').classList.remove('mobile-open');document.getElementById('burgerBtn').classList.remove('open')}
+function toggleDropdown(id){
+document.querySelectorAll('.dropdown-menu').forEach(m=>{if(m.id!==id)m.classList.remove('show','align-right')});
+const menu=document.getElementById(id),willShow=!menu.classList.contains('show');
+menu.classList.toggle('show');
+if(willShow){menu.classList.remove('align-right');if(menu.getBoundingClientRect().right>window.innerWidth-8)menu.classList.add('align-right')}}
+window.addEventListener('resize',()=>{document.querySelectorAll('.dropdown-menu.show').forEach(m=>m.classList.remove('show','align-right'));if(window.innerWidth>600)closeBurgerMenu()});
+document.addEventListener("click",e=>{
+if(!e.target.closest(".dropdown"))document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
+if(!e.target.closest("#navRight")&&!e.target.closest("#burgerBtn"))closeBurgerMenu()});
+</script>
+</body>
+</html>
