@@ -111,9 +111,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 <div class="header-inner">
 <div class="eyebrow">📚 MATERI · KOSAKATA N3</div>
 <h1>Daftar Kosakata JLPT N3</h1>
-<p>Kumpulan kosakata tingkat N3 lengkap dengan cara baca dan artinya, dibagi menjadi 30 hari belajar. Belajar satu hari satu section, atau gunakan kolom pencarian untuk menemukan kata tertentu.</p>
+<p>Kumpulan kosakata tingkat N3 lengkap dengan cara baca dan artinya, dibagi per hari belajar, masing-masing 20 kata. Belajar satu hari satu section, atau gunakan kolom pencarian untuk menemukan kata tertentu.</p>
 <div class="source-row"><span class="src-label">SUMBER:</span><span class="source-chip">Irodori</span><span class="source-chip">Marugoto</span><span class="source-chip">Minna no Nihongo</span></div>
-<a href="kanjidasar.html" class="flash-cta">🃏 Latihan dengan Kanji Flash Card</a>
+<a href="contohkalimat.html" class="flash-cta">💬 Lihat Contoh Kalimat</a>
 <div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kanji, cara baca, atau arti..." oninput="filterVocab()"></div>
 <div class="search-count" id="searchCount"></div>
 </div>
@@ -131,8 +131,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 
 <script>
 /* DATA: kata|cara baca|arti — tinggal tambah baris baru di bawah.
-   Semua kata otomatis dibagi rata ke TOTAL_HARI. Judul per hari opsional di HARI_JUDUL. */
-const TOTAL_HARI = 30;
+   Setiap hari berisi KATA_PER_HARI kata (otomatis). Judul per hari opsional di HARI_JUDUL. */
+const KATA_PER_HARI = 20;
 const HARI_JUDUL = [];
 
 const DATA = `
@@ -2334,12 +2334,10 @@ document.getElementById('mobileMenu').innerHTML='<a href="kanjidasar.html" class
 const WORDS=DATA.split("\n").map(l=>l.trim()).filter(l=>l&&l.includes("|")).map(l=>{const [w,r,m]=l.split("|").map(s=>s.trim());return {w,r,m};});
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const navEl=document.getElementById("dayNav");
-const totalDays=Math.min(TOTAL_HARI,WORDS.length);
-const baseSize=Math.floor(WORDS.length/totalDays),extra=WORDS.length%totalDays;
-let htmlSec="",htmlNav="",cursor=0;
+const totalDays=Math.max(1,Math.ceil(WORDS.length/KATA_PER_HARI));
+let htmlSec="",htmlNav="";
 for(let d=0;d<totalDays;d++){
-  const size=baseSize+(d<extra?1:0),start=cursor,chunk=WORDS.slice(start,start+size);
-  cursor+=size;
+  const start=d*KATA_PER_HARI,chunk=WORDS.slice(start,start+KATA_PER_HARI);
   const judul=HARI_JUDUL[d]||"";
   htmlNav+=`<a class="day-chip" href="#hari${d+1}" data-day="${d+1}">Hari ${d+1}</a>`;
   htmlSec+=`<section class="day-section" id="hari${d+1}" data-day="${d+1}"><div class="day-head"><span class="day-num">HARI ${d+1}</span>${judul?`<span class="day-title">${esc(judul)}</span>`:""}<span class="day-count" data-total="${chunk.length}">${chunk.length} kata</span></div><div class="vocab-grid">${chunk.map((it,i)=>`<div class="vocab-card"><span class="v-no">${start+i+1}</span><div class="v-word jp">${esc(it.w)}</div><div class="v-reading jp">${esc(it.r)}</div><div class="v-meaning">${esc(it.m)}</div></div>`).join("")}</div></section>`;
