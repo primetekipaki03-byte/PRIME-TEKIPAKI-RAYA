@@ -6,7 +6,7 @@
 <meta name="googlebot" content="notranslate">
 <meta http-equiv="Content-Language" content="id">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kuis Evaluasi · Tata Bahasa JLPT N4 — Tekipaki Japanese Learning</title>
+<title>Kuis Evaluasi · JFT A2 — Tekipaki Japanese Learning</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -138,6 +138,20 @@ h1,h2,h3{font-family:"Shippori Mincho",serif}
 .optNo{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:10px;border:1.5px solid var(--navy);border-radius:50%;font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;color:var(--navy)}
 .star{color:var(--seal);font-weight:800;border:1.5px solid var(--seal);border-radius:6px;padding:0 6px;margin:0 2px}
 .qText u{text-decoration-thickness:2px;text-underline-offset:6px}
+.fig{font-size:5rem;text-align:center;line-height:1.2;background:var(--paper);border:1px dashed var(--paper2);border-radius:12px;padding:12px;margin-bottom:14px}
+.passage{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;font-weight:500;font-size:1.05rem;line-height:2;color:var(--navy);margin:0 0 18px}
+.board{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:18px 22px;box-shadow:0 4px 14px rgba(10,31,61,.1)}
+.board h4{font-family:"Shippori Mincho",serif;font-size:1.2rem;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
+.board table{width:100%;border-collapse:collapse}
+.board td{padding:7px 6px;border-bottom:1px dashed var(--paper2);vertical-align:top}
+.board td:first-child{font-weight:700;white-space:nowrap;padding-right:16px}
+.board p{margin-top:10px;color:var(--seal);font-weight:700}
+.fig img{max-width:100%;max-height:340px;border-radius:10px}
+.passage img{width:100%;height:auto;border:3px solid var(--navy);border-radius:14px;display:block}
+.figPh{padding:28px 16px;border:2px dashed var(--gold);border-radius:12px;background:var(--paper);text-align:center;color:var(--ink-soft);font-size:.85rem;line-height:1.7}
+.figPh b{display:block;color:var(--navy);font-size:.95rem}
+.imgErr{padding:14px;border:2px dashed var(--seal);border-radius:10px;color:var(--seal);font-size:.85rem;text-align:center}
+.passLabel{font-size:.88rem;color:var(--ink-soft);margin:26px 0 12px;padding-left:12px;border-left:3px solid var(--gold);line-height:1.6}
 footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20px;border-top:1px solid var(--paper2)}
 </style>
 </head>
@@ -206,9 +220,9 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
 <section class="hero">
   <div class="hero-kanji" aria-hidden="true">法</div>
   <div class="hero-inner">
-    <div class="eyebrow"><span class="dot"></span> N4 · TATA BAHASA, GOI &amp; KANJI · KUIS EVALUASI</div>
+    <div class="eyebrow"><span class="dot"></span> JFT A2 · 文字・語彙 · 会話・表現 · 読解</div>
     <h1>Kuis <span>Evaluasi</span></h1>
-    <p>Uji pemahamanmu tentang pola tata bahasa N4, kosakata (goi), kanji, dan kata penghubung N5–N4. Kuis ini terdiri dari <b style="color:#fff;">60 soal format JFT (文法・語彙・漢字・接続詞)</b> dengan waktu pengerjaan <b style="color:#fff;">60 menit</b>.</p>
+    <p>Uji kemampuanmu dengan soal berstruktur seperti JFT-Basic A2: kosakata &amp; kanji, tata bahasa &amp; ungkapan, dan membaca (dengan gambar). Kuis ini terdiri dari <b style="color:#fff;">60 soal</b> dengan waktu pengerjaan <b style="color:#fff;">60 menit</b>.</p>
   </div>
 </section>
 
@@ -218,8 +232,8 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
 
   <div class="section-head">
     <div class="stamp-mini">問</div>
-    <h2>Kuis Evaluasi · Tata Bahasa JLPT N4</h2>
-    <span class="jp">N4文法・語彙・漢字・接続詞・評価クイズ</span>
+    <h2>Kuis Evaluasi · JFT A2</h2>
+    <span class="jp">JFT A2 評価クイズ</span>
   </div>
 
   <div class="infoNote">
@@ -326,549 +340,183 @@ window.addEventListener("resize", function(){
 });
 
 /* ===== KONFIGURASI KUIS ===== */
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  CARA MEMASANG GAMBAR ILUSTRASI  (baca dulu, hanya 4 langkah)    ║
+   ╠══════════════════════════════════════════════════════════════════╣
+   ║ 1. Di GitHub, buat folder bernama  gambar  di tempat yang SAMA   ║
+   ║    dengan file HTML ini.                                         ║
+   ║ 2. Upload gambar ilustrasi ke folder  gambar  itu.               ║
+   ║    - Format: .png / .jpg / .webp                                 ║
+   ║    - Nama file: huruf kecil, tanpa spasi (contoh: soal-01.png)   ║
+   ║    - Ukuran disarankan: lebar 600–900 px, di bawah 300 KB        ║
+   ║ 3. Di bagian A di bawah, HAPUS tanda  //  di depan baris soal    ║
+   ║    yang mau dipakai, lalu samakan nama filenya.                  ║
+   ║ 4. Simpan (commit). Selesai. Gambar langsung muncul di soal.     ║
+   ║                                                                  ║
+   ║ Sebelum gambar dipasang, soal bergambar menampilkan KOTAK        ║
+   ║ PETAK GAMBAR (garis putus-putus emas) berisi deskripsi gambar    ║
+   ║ yang dibutuhkan. Kalau nama file salah, muncul kotak merah       ║
+   ║ "Gambar tidak ditemukan" berisi alamat yang dicari.              ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* ---------- A. GAMBAR UNTUK SOAL ----------
+   Bentuk:  NOMOR_SOAL: "gambar/nama-file.png",
+   Nomor soal = nomor di kartu soal. Gambar tampil di ATAS teks soal.
+   Boleh dipasang di soal MANA SAJA (1–60): tambahkan barisnya di sini
+   DAN deskripsinya di bagian B.                                        */
+var GAMBAR = {
+  // 1: "gambar/soal-01.png",
+  // 2: "gambar/soal-02.png",
+  // 3: "gambar/soal-03.png",
+  // 4: "gambar/soal-04.png",
+  // 5: "gambar/soal-05.png",
+};
+
+/* ---------- B. DESKRIPSI GAMBAR (petunjuk untuk Anda) ----------
+   Tulisan ini hanya muncul di kotak PETAK GAMBAR selama gambar belum
+   dipasang, supaya Anda tahu ilustrasi apa yang harus dibuat/dicari.
+   Soal 1–5 (もんだい 1-1 語の意味) sudah diisi. Tambah baris sendiri
+   kalau soal lain mau diberi gambar.                                   */
+var DESKRIPSI_GAMBAR = {
+  1: "Ilustrasi orang yang sedang menangis (jawaban: なきます)",
+  2: "Ilustrasi orang yang sedang marah (jawaban: おこります)",
+  3: "Ilustrasi orang yang sedang berlari (jawaban: はしります)",
+  4: "Ilustrasi orang yang kepanasan (jawaban: あつい)",
+  5: "Ilustrasi orang yang sedang membaca buku (jawaban: よみます)",
+};
+
+/* Ganti jadi true kalau semua gambar sudah dipasang dan Anda ingin
+   kotak PETAK GAMBAR disembunyikan dari siswa.                         */
+var SEMBUNYIKAN_PETAK_GAMBAR = false;
+
+/* ---------- C. GAMBAR UNTUK BACAAN (もんだい 3, soal 41–60) ----------
+   Satu gambar mewakili SATU bacaan (dipakai oleh 2–3 soal di bawahnya).
+   Kalau diisi, gambar ini MENGGANTIKAN papan teks cadangan (papan teks
+   tetap ada supaya soal masih bisa dijawab sebelum gambar dipasang).
+     bacaan1 = email rapat             (soal 41–42)
+     bacaan2 = pengumuman perpustakaan (soal 43–45)
+     bacaan3 = cara membuang sampah    (soal 46–48)
+     bacaan4 = menu kafe               (soal 49–51)
+     bacaan5 = jadwal kereta           (soal 52–54)
+     bacaan6 = poster festival         (soal 55–57)
+     bacaan7 = pesan ke teman          (soal 58–60)
+   PENTING: isi gambar harus sama dengan isi papan teks, supaya jawaban
+   benar di soal tetap cocok.                                           */
+var GAMBAR_BACAAN = {
+  // bacaan1: "gambar/bacaan-1.png",
+  // bacaan2: "gambar/bacaan-2.png",
+  // bacaan3: "gambar/bacaan-3.png",
+  // bacaan4: "gambar/bacaan-4.png",
+  // bacaan5: "gambar/bacaan-5.png",
+  // bacaan6: "gambar/bacaan-6.png",
+  // bacaan7: "gambar/bacaan-7.png",
+};
+
+/* ---------- Kode pendukung (JANGAN DIUBAH) ---------- */
+function figHtml(n, it){
+  var g = GAMBAR[n];
+  if(g){ return '<div class="fig"><img src="' + g + '" alt="Gambar soal ' + n + '" onerror="gambarError(this)"></div>'; }
+  if(DESKRIPSI_GAMBAR[n] && !SEMBUNYIKAN_PETAK_GAMBAR){
+    return '<div class="figPh"><b>[ PETAK GAMBAR SOAL ' + n + ' ]</b>' + DESKRIPSI_GAMBAR[n] + '<br>Pasang di bagian GAMBAR:  ' + n + ': "gambar/soal-' + (n < 10 ? "0" : "") + n + '.png",</div>';
+  }
+  return '';
+}
+function gambarError(img){
+  var d = document.createElement("div");
+  d.className = "imgErr";
+  d.textContent = "⚠️ Gambar tidak ditemukan: " + img.getAttribute("src") + " — cek nama file & folder gambar.";
+  img.parentNode.replaceChild(d, img);
+}
+
+/* ===== DAFTAR SOAL =====
+   Format tiap baris:  [ "pertanyaan", "pilihan 1", "pilihan 2", "pilihan 3", "pilihan 4", NOMOR_JAWABAN_BENAR, "penjelasan" ]
+   NOMOR_JAWABAN_BENAR: 0 = pilihan 1, 1 = pilihan 2, 2 = pilihan 3, 3 = pilihan 4
+   Gambar TIDAK diisi di sini, tetapi di bagian GAMBAR di atas (pakai nomor soal). */
 var QUIZ = [
-[
-"日本語が上手に（　）ように、毎日勉強しています。",
-"話す",
-"話した",
-"話せる",
-"話して",
-2,
-"V bentuk potensial + ように = 'agar bisa ...'. 話せる = bisa berbicara."
-],
-[
-"母に（　）、部屋を掃除しました。",
-"言って",
-"言われて",
-"言わせて",
-"言われる",
-1,
-"Bentuk pasif 言われる: 'disuruh/dikatakan oleh ibu'. 母に言われて = karena disuruh ibu."
-],
-[
-"先生は学生に漢字を書か（　）。",
-"せました",
-"れました",
-"ました",
-"せません",
-0,
-"Bentuk kausatif 書かせる: guru menyuruh siswa menulis kanji."
-],
-[
-"このカレーは辛（　）て、食べられません。",
-"そう",
-"やすい",
-"にくい",
-"すぎ",
-3,
-"Adj-i (buang い) + すぎる = terlalu ... 辛すぎて = terlalu pedas."
-],
-[
-"窓を（　）まま、出かけてしまいました。",
-"開ける",
-"開けて",
-"開けた",
-"開けない",
-2,
-"V-ta + まま = tetap dalam keadaan ... 開けたまま = dengan jendela tetap terbuka."
-],
-[
-"今日は雨が降り（　）です。",
-"よう",
-"そう",
-"らしい",
-"たい",
-1,
-"V stem + そうです = kelihatannya akan ... 降りそうです = sepertinya akan hujan."
-],
-[
-"友達に引っ越しを手伝って（　）。",
-"もらいました",
-"あげました",
-"くれました",
-"やりました",
-0,
-"Penerima (saya) + 友達に + V-te もらう = dibantu teman. くれる butuh 友達が."
-],
-[
-"先生の話では、明日テストが（　）そうです。",
-"あります",
-"あった",
-"あって",
-"ある",
-3,
-"Kabar dengar-dengar: bentuk biasa + そうです. 明日 = masa depan, jadi ある."
-],
-[
-"日本に（　）ことがありますか。",
-"行く",
-"行って",
-"行った",
-"行かない",
-2,
-"V-ta + ことがある = pernah ..."
-],
-[
-"毎朝、ジョギングを（　）ことにしました。",
-"した",
-"する",
-"して",
-"している",
-1,
-"V-ru + ことにする = memutuskan untuk ..."
-],
-[
-"来月、日本へ行く（　）になりました。",
-"こと",
-"もの",
-"はず",
-"ところ",
-0,
-"V-ru + ことになる = (diputuskan) jadi ..."
-],
-[
-"彼はもう家に着いた（　）です。",
-"より",
-"ため",
-"ほど",
-"はず",
-3,
-"〜はずです = seharusnya/pasti ..."
-],
-[
-"試験に（　）ために、一生懸命勉強しました。",
-"合格した",
-"合格して",
-"合格する",
-"合格します",
-2,
-"V-ru + ために = demi/agar ... (tujuan)."
-],
-[
-"疲れた（　）、今日は早く寝ます。",
-"のに",
-"ので",
-"ても",
-"ながら",
-1,
-"〜ので = karena (sebab-akibat)."
-],
-[
-"薬を飲んだ（　）、まだ熱が下がりません。",
-"のに",
-"ので",
-"から",
-"ながら",
-0,
-"〜のに = padahal (hasil tak sesuai harapan)."
-],
-[
-"音楽を聞き（　）、勉強します。",
-"たまま",
-"すぎ",
-"やすい",
-"ながら",
-3,
-"V stem + ながら = sambil ..."
-],
-[
-"医者に、お酒を飲まない（　）言われました。",
-"ために",
-"そうに",
-"ように",
-"ほどに",
-2,
-"V-nai + ように言われる = disuruh agar tidak ..."
-],
-[
-"日本語で手紙が書ける（　）なりました。",
-"ために",
-"ように",
-"そうに",
-"はずに",
-1,
-"V potensial + ようになる = menjadi bisa ..."
-],
-[
-"部屋に入る（　）、ノックしてください。",
-"前に",
-"後で",
-"間に",
-"うちに",
-0,
-"V-ru + 前に = sebelum ..."
-],
-[
-"宿題が終わった（　）、遊びに行ってもいいです。",
-"まえに",
-"ながら",
-"ために",
-"あとで",
-3,
-"V-ta + あとで = setelah ..."
-],
-[
-"この字は小さくて読み（　）です。",
-"やすい",
-"そう",
-"にくい",
-"たがる",
-2,
-"V stem + にくい = sulit ..."
-],
-[
-"日本人は「いただきます」と言って（　）食べます。",
-"まま",
-"から",
-"ながら",
-"ほど",
-1,
-"V-te + から = setelah ... lalu."
-],
-[
-"私は先生に日本語を教えて（　）。",
-"いただきました",
-"さしあげました",
-"あげました",
-"やりました",
-0,
-"Menerima tindakan dari atasan: V-te いただく."
-],
-[
-"子どものとき、母に野菜を食べ（　）。",
-"させました",
-"られました",
-"せました",
-"させられました",
-3,
-"Kausatif-pasif 食べさせられる = dipaksa makan."
-],
-[
-"電車が（　）ので、会社に遅れました。",
-"あいた",
-"ひろかった",
-"こんだ",
-"すいた",
-2,
-"混む（こむ）= penuh sesak. 電車が混んだ = kereta penuh."
-],
-[
-"部屋が暗いので、電気を（　）。",
-"とめます",
-"つけます",
-"しめます",
-"けします",
-1,
-"電気をつける = menyalakan lampu."
-],
-[
-"分からないことを先生に（　）。",
-"しつもんしました",
-"へんじしました",
-"れんらくしました",
-"しょうかいしました",
-0,
-"質問する = bertanya (hal yang tidak dimengerti)."
-],
-[
-"毎日運動して、体を（　）にしたいです。",
-"しずか",
-"ひま",
-"べんり",
-"じょうぶ",
-3,
-"丈夫（じょうぶ）= kuat/sehat. 体を丈夫にする = menguatkan badan."
-],
-[
-"荷物が（　）ので、タクシーで帰りました。",
-"かるい",
-"せまい",
-"おもい",
-"ひろい",
-2,
-"重い（おもい）= berat."
-],
-[
-"病気で学校を（　）ました。",
-"おくり",
-"やすみ",
-"とまり",
-"ならび",
-1,
-"学校を休む = tidak masuk sekolah."
-],
-[
-"試験の前に、単語を（　）ください。",
-"おぼえて",
-"わすれて",
-"おちて",
-"かえして",
-0,
-"覚える = menghafal."
-],
-[
-"けさ、道で財布を（　）。",
-"おきました",
-"おりました",
-"かえしました",
-"おとしました",
-3,
-"落とす = menjatuhkan/menghilangkan."
-],
-[
-"母は台所で料理を（　）います。",
-"つとめて",
-"つかって",
-"つくって",
-"ならんで",
-2,
-"料理を作る = memasak."
-],
-[
-"日本の生活に（　）ましたか。はい、もうなれました。",
-"とまり",
-"なれ",
-"かえり",
-"のり",
-1,
-"慣れる = terbiasa."
-],
-[
-"会議は何時に（　）ますか。",
-"はじまり",
-"はじめ",
-"おわれ",
-"つづけ",
-0,
-"始まる (自動詞) = dimulai."
-],
-[
-"駅前に大きいスーパーが（　）。",
-"でました",
-"つきました",
-"ひらきました",
-"できました",
-3,
-"できる = terbentuk/dibangun."
-],
-[
-"学校の近くに新しい<u>駅</u>ができました。",
-"えい",
-"いき",
-"えき",
-"てき",
-2,
-"駅 dibaca えき (stasiun)."
-],
-[
-"父は<u>病院</u>で働いています。",
-"ひょういん",
-"びょういん",
-"びよういん",
-"びょうえん",
-1,
-"病院 = びょういん (rumah sakit). びよういん = 美容院 (salon)."
-],
-[
-"来週、<u>ともだち</u>と会います。",
-"友達",
-"友違",
-"反達",
-"支達",
-0,
-"友達 (ともだち) = teman."
-],
-[
-"<u>ようじ</u>があるので、先に帰ります。",
-"要事",
-"周事",
-"甬事",
-"用事",
-3,
-"用事 (ようじ) = urusan/keperluan."
-],
-[
-"<u>図書館</u>で本を借ります。",
-"ずしょかん",
-"とうしょかん",
-"としょかん",
-"とひょかん",
-2,
-"図書館 = としょかん."
-],
-[
-"<u>天気</u>がいいので、散歩します。",
-"でんき",
-"てんき",
-"てんぎ",
-"てんけ",
-1,
-"天気 = てんき (cuaca). でんき = 電気."
-],
-[
-"毎朝<u>電車</u>で会社へ行きます。",
-"でんしゃ",
-"てんしゃ",
-"でんじゃ",
-"てんじゃ",
-0,
-"電車 = でんしゃ."
-],
-[
-"<u>野菜</u>をたくさん食べましょう。",
-"のさい",
-"やざい",
-"のざい",
-"やさい",
-3,
-"野菜 = やさい (sayur)."
-],
-[
-"毎日<u>しごと</u>が忙しいです。",
-"仕時",
-"士事",
-"仕事",
-"任事",
-2,
-"仕事 = しごと (pekerjaan)."
-],
-[
-"<u>げんき</u>な子どもが公園で遊んでいます。",
-"原気",
-"元気",
-"元汽",
-"原汽",
-1,
-"元気 = げんき."
-],
-[
-"今日の<u>夕方</u>は雨でした。",
-"ゆうがた",
-"ゆうほう",
-"せきがた",
-"せきほう",
-0,
-"夕方 = ゆうがた (sore)."
-],
-[
-"<u>こうえん</u>で友達と会いました。",
-"公遠",
-"工園",
-"工遠",
-"公園",
-3,
-"公園 = こうえん (taman)."
-],
-[
-"昨日は熱がありました。（　）、会社を休みました。",
-"しかし",
-"それから",
-"だから",
-"ところで",
-2,
-"だから = karena itu (sebab → akibat)."
-],
-[
-"肉は好きです。（　）、魚は好きではありません。",
-"それで",
-"でも",
-"そして",
-"ですから",
-1,
-"でも = tetapi (pertentangan)."
-],
-[
-"朝ごはんを食べました。（　）、歯をみがきました。",
-"それから",
-"でも",
-"なぜなら",
-"しかし",
-0,
-"それから = lalu/setelah itu (urutan kejadian)."
-],
-[
-"今日はいい天気ですね。（　）、昨日のパーティーはどうでしたか。",
-"しかし",
-"だから",
-"それから",
-"ところで",
-3,
-"ところで = ngomong-ngomong (ganti topik)."
-],
-[
-"今日は寒いです。（　）、コートを着ました。",
-"しかし",
-"それとも",
-"だから",
-"ところで",
-2,
-"だから = karena itu."
-],
-[
-"コーヒーにしますか。（　）、紅茶にしますか。",
-"そして",
-"それとも",
-"だから",
-"しかし",
-1,
-"それとも = atau (pilihan)."
-],
-[
-"彼は背が高いです。（　）、かっこいいです。",
-"そして",
-"しかし",
-"ですから",
-"それとも",
-0,
-"そして = dan (menambah)."
-],
-[
-"一生懸命走りました。（　）、電車に間に合いませんでした。",
-"だから",
-"それから",
-"ところで",
-"しかし",
-3,
-"しかし = tetapi."
-],
-[
-"駅に着きました。（　）、友達はまだ来ていませんでした。",
-"だから",
-"それで",
-"ところが",
-"それとも",
-2,
-"ところが = tetapi ternyata (hasil tak terduga)."
-],
-[
-"試験は難しかったです。（　）、全部できました。",
-"だから",
-"けれども",
-"そして",
-"ですから",
-1,
-"けれども = tetapi/meskipun begitu."
-],
-[
-"今日は休みです。（　）、どこへも行きません。",
-"それで",
-"しかし",
-"ところで",
-"それとも",
-0,
-"それで = karena itu/jadi."
-],
-[
-"京都へ行きました。（　）、奈良へも行きました。",
-"しかし",
-"だから",
-"ところが",
-"それから",
-3,
-"それから = lalu/setelah itu."
-]
+
+  // ======== もんだい 1-1 語の意味（BERGAMBAR） ========
+  /* Soal 1 */ ["絵に あう ことばを えらんでください。", "わらいます", "おこります", "なきます", "ねます", 2, "Artinya: なきます = menangis."],
+  /* Soal 2 */ ["絵に あう ことばを えらんでください。", "なきます", "おこります", "わらいます", "あそびます", 1, "おこります (marah)."],
+  /* Soal 3 */ ["絵に あう ことばを えらんでください。", "はしります", "あるきます", "およぎます", "とびます", 0, "はしります (berlari)."],
+  /* Soal 4 */ ["絵に あう ことばを えらんでください。", "さむい", "すずしい", "ぬるい", "あつい", 3, "あつい (panas)."],
+  /* Soal 5 */ ["絵に あう ことばを えらんでください。", "かきます", "ききます", "よみます", "みます", 2, "よみます (membaca)."],
+
+  // ======== もんだい 1-2 語の使い方 ========
+  /* Soal 6 */ ["この かばんは とても（　）ので、持てません。", "やすい", "おもい", "ひくい", "はやい", 1, "重い（おもい）= berat."],
+  /* Soal 7 */ ["宿題を 忘れたので、先生に（　）。", "しかられました", "ほめられました", "ならいました", "すすみました", 0, "叱られる = dimarahi."],
+  /* Soal 8 */ ["日本の 生活に もう（　）ました。", "おき", "あい", "とり", "なれ", 3, "慣れる = terbiasa."],
+  /* Soal 9 */ ["熱が あるので、病院で くすりを（　）。", "いれました", "さしました", "もらいました", "ぬぎました", 2, "薬をもらう = mendapat obat."],
+  /* Soal 10 */ ["来週から 新しい 仕事を（　）。", "つかいます", "はじめます", "とめます", "あげます", 1, "仕事を始める = mulai bekerja."],
+
+  // ======== もんだい 1-3 漢字の読み ========
+  /* Soal 11 */ ["毎朝 <u>電車</u>で 会社へ 行きます。", "でんしゃ", "でんじゃ", "てんしゃ", "でんしゅ", 0, "電車 = でんしゃ."],
+  /* Soal 12 */ ["駅で <u>切符</u>を 買います。", "きっふ", "せっぷ", "きつぷ", "きっぷ", 3, "切符 = きっぷ (karcis)."],
+  /* Soal 13 */ ["<u>野菜</u>を たくさん 食べます。", "のさい", "やざい", "やさい", "やせい", 2, "野菜 = やさい."],
+  /* Soal 14 */ ["<u>図書館</u>で 本を 借ります。", "ずしょかん", "としょかん", "としょうかん", "とうしょかん", 1, "図書館 = としょかん."],
+  /* Soal 15 */ ["きのうは <u>残業</u>で 遅く なりました。", "ざんぎょう", "ざんごう", "さんぎょう", "ざんぎょ", 0, "残業 = ざんぎょう (lembur)."],
+
+  // ======== もんだい 1-4 漢字の意味と使い方 ========
+  /* Soal 16 */ ["星が きれいに（　）います。", "乗って", "通って", "走って", "光って", 3, "光る = bersinar."],
+  /* Soal 17 */ ["荷物を 家まで（　）ました。", "迎え", "通り", "送り", "走り", 2, "送る = mengirim."],
+  /* Soal 18 */ ["毎日 日本語を（　）して います。", "運動", "勉強", "食事", "仕事", 1, "勉強する = belajar."],
+  /* Soal 19 */ ["夏は とても（　）です。", "暑い", "熱い", "厚い", "悪い", 0, "暑い = panas (cuaca)."],
+  /* Soal 20 */ ["知らない 町で 道に（　）ました。", "習い", "洗い", "通い", "迷い", 3, "道に迷う = tersesat."],
+
+  // ======== もんだい 2-1 文法 ========
+  /* Soal 21 */ ["昨日は 熱が あった（　）、会社を 休みました。", "のに", "ても", "ので", "ながら", 2, "〜ので = karena."],
+  /* Soal 22 */ ["日本に 来て、3年（　）なります。", "で", "に", "を", "が", 1, "〜になります = menjadi (3 tahun)."],
+  /* Soal 23 */ ["友達に 手伝って（　）。", "もらいました", "あげました", "くれました", "やりました", 0, "〜に V-てもらう = dibantu oleh ～."],
+  /* Soal 24 */ ["天気が いい（　）、散歩に 行きましょう。", "のに", "ても", "ばかり", "から", 3, "〜から = karena/maka."],
+  /* Soal 25 */ ["毎日 勉強して いる（　）、まだ 上手に なりません。", "ので", "から", "のに", "ために", 2, "〜のに = padahal."],
+  /* Soal 26 */ ["休みの 日は 友達と 映画を 見たり、買い物を（　）します。", "して", "したり", "した", "する", 1, "V-たり V-たり します."],
+  /* Soal 27 */ ["先生、この 本を 読んでも（　）ですか。", "いい", "よく", "ない", "たい", 0, "V-てもいいですか = bolehkah."],
+  /* Soal 28 */ ["日本語が 話せる（　）なりたいです。", "ために", "ことに", "ながら", "ように", 3, "V potensial + ようになる."],
+  /* Soal 29 */ ["部屋に 入る（　）、くつを ぬぎます。", "後で", "間に", "前に", "ながら", 2, "V-る + 前に = sebelum."],
+  /* Soal 30 */ ["日本へ 行った（　）が ありますか。", "もの", "こと", "ため", "よう", 1, "V-た + ことがある = pernah."],
+
+  // ======== もんだい 2-2 表現 ========
+  /* Soal 31 */ ["A: これ、どうぞ。お土産です。<br>B:（　）。", "ありがとうございます", "どういたしまして", "おげんきで", "しつれいします", 0, "Menerima hadiah: ありがとうございます."],
+  /* Soal 32 */ ["A: すみません、ちょっと 遅れます。<br>B:（　）。", "おめでとうございます", "いってきます", "いただきます", "だいじょうぶですよ", 3, "Menanggapi permintaan maaf: だいじょうぶですよ."],
+  /* Soal 33 */ ["A: いってきます。<br>B:（　）。", "おかえりなさい", "ごちそうさま", "いってらっしゃい", "おやすみなさい", 2, "いってきます → いってらっしゃい."],
+  /* Soal 34 */ ["店員: いらっしゃいませ。<br>お客: すみません、（　）。", "いってきます", "これを ください", "ただいま", "ごちそうさま", 1, "Di toko: これをください = tolong yang ini."],
+  /* Soal 35 */ ["A: 来週、日本語の 試験が あります。<br>B:（　）。", "がんばってください", "おめでとう", "おだいじに", "いただきます", 0, "Menyemangati: がんばってください."],
+  /* Soal 36 */ ["A: 風邪を ひいて、きのうは 休みました。<br>B:（　）。", "おめでとうございます", "いってきます", "はじめまして", "だいじょうぶですか", 3, "Menanyakan kondisi: だいじょうぶですか."],
+  /* Soal 37 */ ["A: ここに すわっても いいですか。<br>B:（　）。", "はい、どうも", "はい、いってきます", "はい、どうぞ", "いいえ、いただきます", 2, "Mengizinkan: はい、どうぞ."],
+  /* Soal 38 */ ["友達の 家から 帰る とき、「（　）。」", "ただいま", "おじゃましました", "いらっしゃいませ", "はじめまして", 1, "Pulang dari rumah orang: おじゃましました."],
+  /* Soal 39 */ ["初めて 会った とき、「（　）。どうぞ よろしく おねがいします。」", "はじめまして", "おひさしぶりです", "おげんきですか", "ごめんなさい", 0, "Pertama bertemu: はじめまして."],
+  /* Soal 40 */ ["A: 何を 飲みますか。<br>B:（　）。", "コーヒーは いらっしゃいます", "コーヒーに いきます", "コーヒーが ありません", "コーヒーを おねがいします", 3, "Memesan: ～をおねがいします."],
+
+  // ======== もんだい 3 読解（bacaan1 = soal 41-42） ========
+  /* Soal 41 */ ["会議は いつ、どこで ありますか。", "月曜日 2時、1階", "火曜日 3時、2階", "月曜日 3時、2階", "月曜日 3時、3階", 2, "Senin jam 3, lantai 2."],
+  /* Soal 42 */ ["資料は だれが コピーしますか。", "山田さん", "田中さん", "会議の 人", "先生", 1, "資料は わたしが（田中）… コピーしておきます."],
+  // --- bacaan2 mulai di soal 43 ---
+  /* Soal 43 */ ["土曜日は 何時まで ですか。", "17時", "19時", "9時", "18時", 0, "土・日 = 9:00〜17:00."],
+  /* Soal 44 */ ["本は 1人 何冊 借りられますか。", "2冊", "14冊", "10冊", "5冊", 3, "貸出 1人 5冊まで."],
+  /* Soal 45 */ ["毎月 第1月曜日は どう ですか。", "9時から です", "19時までです", "休みです", "5冊までです", 2, "休館日 = libur."],
+  // --- bacaan3 mulai di soal 46 ---
+  /* Soal 46 */ ["火曜日は 何を 出しますか。", "燃える ごみ", "ペットボトルと カン", "燃えない ごみ", "紙", 1, "火 = ペットボトル・カン."],
+  /* Soal 47 */ ["木曜日に 出して いい ものは どれですか。", "燃える ごみ", "カン", "ペットボトル", "燃えない ごみ", 0, "月・木 = 燃える ごみ."],
+  /* Soal 48 */ ["ごみは 何時までに 出しますか。", "9時", "7時", "10時", "8時", 3, "朝 8時までに."],
+  // --- bacaan4 mulai di soal 49 ---
+  /* Soal 49 */ ["ケーキと おちゃを 注文すると、いくらですか。", "700円", "550円", "650円", "750円", 2, "400 + 250 = 650円."],
+  /* Soal 50 */ ["サンドイッチと コーヒーを べつべつに 買うより、ランチセットは いくら 安いですか。", "50円", "100円", "200円", "150円", 1, "(500+300) − 700 = 100円."],
+  /* Soal 51 */ ["メニューの 中で、一番 安い ものは どれですか。", "おちゃ", "コーヒー", "ケーキ", "サンドイッチ", 0, "おちゃ 250円 paling murah."],
+  // --- bacaan5 mulai di soal 52 ---
+  /* Soal 52 */ ["9時までに とうきょう駅へ 着きたいです。何時の 電車に のりますか。", "8:40", "9:10", "9:40", "8:10", 3, "8:10 + 30 menit = 8:40 (sampai sebelum jam 9)."],
+  /* Soal 53 */ ["8:40の 電車は 何時に とうきょう駅に 着きますか。", "9:00", "8:40", "9:10", "9:40", 2, "8:40 + 30 menit = 9:10."],
+  /* Soal 54 */ ["電車は 何分ごとに 来ますか。", "10分", "30分", "15分", "60分", 1, "8:10, 8:40, 9:10 … tiap 30 menit."],
+  // --- bacaan6 mulai di soal 55 ---
+  /* Soal 55 */ ["まつりは 何時に おわりますか。", "21時", "20時", "17時", "16時", 0, "17:00〜21:00."],
+  /* Soal 56 */ ["花火は 何時からですか。", "17時", "21時", "19時", "20時", 3, "花火 20:00."],
+  /* Soal 57 */ ["15日に 雨が 降ったら、どう なりますか。", "中止に なる", "17時からに なる", "16日に なる", "お金が いる", 2, "雨の ばあいは 16日."],
+  // --- bacaan7 mulai di soal 58 ---
+  /* Soal 58 */ ["ふたりは、はれの 日、どこで 会いますか。", "ショッピングモール", "さくら駅", "公園", "学校", 1, "あした 10時に さくら駅."],
+  /* Soal 59 */ ["会った あと、最初に 何を しますか。", "昼ごはんを 食べる", "買い物に 行く", "家に 帰る", "映画を 見る", 0, "そのあと 昼ごはん → 買い物."],
+  /* Soal 60 */ ["雨の ときは、どこで 会いますか。", "さくら駅", "リンさんの 家", "学校", "ショッピングモール", 3, "雨の ときは ショッピングモール."],
 ];
-var BLOCKS = [{"at": 0, "head": ["もんだい 1", "文法形式の判断", "Pilih jawaban yang <b>paling tepat</b> untuk mengisi tanda <b>（　）</b>. (Soal 1–24)"]}, {"at": 24, "head": ["もんだい 2", "語彙", "Pilih <b>kosakata</b> yang paling tepat untuk mengisi tanda <b>（　）</b>. (Soal 25–36)"]}, {"at": 36, "head": ["もんだい 3", "漢字", "Pilih <b>cara baca</b> atau <b>kanji</b> yang paling tepat untuk kata yang <u>bergaris bawah</u>. (Soal 37–48)"]}, {"at": 48, "head": ["もんだい 4", "接続詞", "Pilih <b>kata penghubung N5–N4</b> yang paling tepat untuk mengisi tanda <b>（　）</b>. (Soal 49–60)"]}];
+
+/* ===== BAGIAN / JUDUL SOAL & BACAAN (jarang perlu diubah) ===== */
+var BLOCKS = [{"at": 0, "head": ["もんだい 1-1", "語の意味", "<b>絵</b>を 見て、合う ことばを えらんでください。(Soal 1–5)"]}, {"at": 5, "head": ["もんだい 1-2", "語の使い方", "（　）に 入る ことばを えらんでください。(Soal 6–10)"]}, {"at": 10, "head": ["もんだい 1-3", "漢字の読み", "<u>線</u>の 漢字の <b>読み方</b>を えらんでください。(Soal 11–15)"]}, {"at": 15, "head": ["もんだい 1-4", "漢字の意味と使い方", "（　）に 入る <b>漢字の ことば</b>を えらんでください。(Soal 16–20)"]}, {"at": 20, "head": ["もんだい 2-1", "文法", "（　）に 入る <b>文法</b>を えらんでください。(Soal 21–30)"]}, {"at": 30, "head": ["もんだい 2-2", "表現", "会話に 合う <b>表現</b>を えらんでください。(Soal 31–40)"]}, {"at": 40, "head": ["もんだい 3", "読解", "文章や お知らせを 読んで、質問に 答えてください。(Soal 41–60)"], "passage": "<div class=\"board\"><h4>メール</h4>山田さんへ<br>来週の 月曜日の 会議は 3時からです。場所は 2階の 会議室です。<br>資料は わたしが 前の 日に コピーして おきます。<br>田中</div>", "id": "bacaan1"}, {"at": 42, "passage": "<div class=\"board\"><h4>市立図書館 の おしらせ</h4><table><tr><td>月〜金</td><td>9:00 〜 19:00</td></tr><tr><td>土・日</td><td>9:00 〜 17:00</td></tr><tr><td>休館日</td><td>毎月 第1月曜日</td></tr><tr><td>貸出</td><td>1人 5冊まで（2週間）</td></tr></table></div>", "label": "図書館の お知らせを 読んで、質問に 答えてください。", "id": "bacaan2"}, {"at": 45, "passage": "<div class=\"board\"><h4>ごみの 出し方</h4><table><tr><td>月・木</td><td>燃える ごみ</td></tr><tr><td>火</td><td>ペットボトル・カン</td></tr><tr><td>金</td><td>燃えない ごみ</td></tr></table><p>朝 8時までに 出して ください。</p></div>", "label": "ごみの 出し方を 読んで、質問に 答えてください。", "id": "bacaan3"}, {"at": 48, "passage": "<div class=\"board\"><h4>カフェ メニュー</h4><table><tr><td>コーヒー</td><td>300円</td></tr><tr><td>おちゃ</td><td>250円</td></tr><tr><td>ケーキ</td><td>400円</td></tr><tr><td>サンドイッチ</td><td>500円</td></tr><tr><td>ランチセット（サンドイッチ＋コーヒー）</td><td>700円</td></tr></table></div>", "label": "カフェの メニューを 見て、質問に 答えてください。", "id": "bacaan4"}, {"at": 51, "passage": "<div class=\"board\"><h4>さくら駅 → とうきょう駅</h4><table><tr><td>電車</td><td>8:10 ／ 8:40 ／ 9:10 ／ 9:40</td></tr><tr><td>かかる 時間</td><td>30分</td></tr></table></div>", "label": "駅の 時刻表を 見て、質問に 答えてください。", "id": "bacaan5"}, {"at": 54, "passage": "<div class=\"board\"><h4>さくら公園 なつまつり</h4><table><tr><td>日にち</td><td>8月15日（土）</td></tr><tr><td>時間</td><td>17:00 〜 21:00</td></tr><tr><td>花火</td><td>20:00</td></tr><tr><td>入場</td><td>むりょう</td></tr></table><p>雨の ばあいは 16日（日）に します。</p></div>", "label": "ポスターを 見て、質問に 答えてください。", "id": "bacaan6"}, {"at": 57, "passage": "<div class=\"board\"><h4>メッセージ</h4>リンさんへ<br>あした 10時に さくら駅で 会いましょう。そのあと、いっしょに 昼ごはんを 食べて、買い物に 行きます。<br>雨の ときは、ショッピングモールで 会います。かさを 忘れないで ください。<br>マリ</div>", "label": "メッセージを 読んで、質問に 答えてください。", "id": "bacaan7"}];
 
 var ANSWER_KEY = {};
 (function(){
@@ -876,12 +524,14 @@ var ANSWER_KEY = {};
   QUIZ.forEach(function(it, i){
     BLOCKS.forEach(function(bk){
       if(bk.at !== i) return;
-      html += '<div class="partHead"><span class="partBadge">' + bk.head[0] + '</span><div class="partText"><h3>' + bk.head[1] + '</h3><p>' + bk.head[2] + '</p></div></div>';
+      if(bk.head){ html += '<div class="partHead"><span class="partBadge">' + bk.head[0] + '</span><div class="partText"><h3>' + bk.head[1] + '</h3><p>' + bk.head[2] + '</p></div></div>'; }
+      if(bk.label){ html += '<p class="passLabel">' + bk.label + '</p>'; }
+      if(bk.passage){ var pimg = GAMBAR_BACAAN[bk.id]; html += '<div class="passage">' + (pimg ? '<img src="' + pimg + '" alt="' + bk.id + '" onerror="gambarError(this)">' : bk.passage) + '</div>'; }
     });
     var n = i + 1, name = "q" + n;
     ANSWER_KEY[name] = L[it[5]];
     html += '<div class="qCard"><div class="qTop"><span class="qNum">' + n + '</span></div>' +
-      '<div class="qText">' + it[0].replace("★", '<span class="star">★</span>') + '</div>';
+      figHtml(n, it) + '<div class="qText">' + it[0].replace("★", '<span class="star">★</span>') + '</div>';
     for(var k = 0; k < 4; k++){
       html += '<div class="opt"><input type="radio" name="' + name + '" id="' + name + L[k] + '" value="' + L[k] + '">' +
         '<label for="' + name + L[k] + '"><span class="optNo">' + (k + 1) + '</span>' + it[k + 1] + '</label></div>';
@@ -891,7 +541,7 @@ var ANSWER_KEY = {};
   document.getElementById("qList").innerHTML = html;
 })();
 var TOTAL = Object.keys(ANSWER_KEY).length;
-var QUIZ_ID = "kuistatabahasajlptn4";
+var QUIZ_ID = "kuisjfta2struktur";
 var DURATION = 60 * 60; // 60 menit (detik)
 
 function safeGet(store, key){ try{ return store.getItem(key); }catch(e){ return null; } }
@@ -1004,9 +654,9 @@ function showResult(score, name, usedSec, dateStr){
   document.getElementById("resultScore").textContent = score + " / " + TOTAL;
 
   var msg;
-  if(score === TOTAL){ msg = "🎉 Sempurna, " + name + "! Pemahaman tata bahasa dan kanji N4 kamu sudah sangat bagus."; }
+  if(score === TOTAL){ msg = "🎉 Sempurna, " + name + "! Pemahaman JFT A2 kamu sudah sangat bagus."; }
   else if(score >= TOTAL * 0.6){ msg = "👍 Bagus, " + name + "! Masih ada beberapa yang perlu dipelajari ulang. Cek penjelasan di setiap soal."; }
-  else{ msg = "💪 Yuk, " + name + ", baca ulang materi tata bahasa dan kanji N4 lalu cek penjelasan di setiap soal."; }
+  else{ msg = "💪 Yuk, " + name + ", baca ulang materi JFT A2 lalu cek penjelasan di setiap soal."; }
   document.getElementById("resultMsg").textContent = msg;
 
   var card = document.getElementById("resultCard");
