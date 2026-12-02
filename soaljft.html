@@ -25,7 +25,7 @@ a{color:inherit}
 .home-icon{width:22px;height:22px;flex:none}
 .dropdown{position:relative;flex-shrink:0;z-index:1}
 .dropdown.open{z-index:20}
-.dropdown-btn{background:transparent;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-family:inherit;font-weight:bold;cursor:pointer;white-space:nowrap}
+.dropdown-btn{display:inline-block;background:transparent;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-family:inherit;font-size:inherit;font-weight:bold;cursor:pointer;white-space:nowrap;text-decoration:none}
 .dropdown-btn:hover,.dropdown.open .dropdown-btn{background:var(--gold);color:var(--navy2)}
 .dropdown-menu{display:none;position:absolute;top:calc(100% + 7px);left:0;width:max-content;min-width:220px;max-width:calc(100vw - 20px);background:#1f4577;border:1px solid rgba(224,181,42,.35);border-radius:10px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.35)}
 .dropdown-menu.show{display:block}
@@ -85,27 +85,17 @@ a{color:inherit}
 /* TICKETS */
 .group-title{font-family:"Shippori Mincho",serif;font-size:1.1rem;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .group-title::after{content:"";flex:1;height:1px;background:var(--paper2)}
-
-/* wadah grid semua tiket */
 .tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:44px}
-
-/* satu kartu tiket */
 .ticket{display:flex;background:#12365e;border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 3px 12px rgba(10,31,61,.16);transition:.2s;position:relative}
 .ticket:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 12px 28px rgba(10,31,61,.24)}
-
-/* KIRI: kotak nomor kuning */
 .ticket-num{flex:none;width:74px;background:var(--gold);color:var(--navy2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;position:relative}
 .ticket-num .no{font-size:1.7rem;font-weight:700}
 .ticket-num .lbl{font-size:.55rem;letter-spacing:1px;text-transform:uppercase}
 .ticket-num::after{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:16px;height:16px;background:var(--paper);border-radius:50%}
-
-/* KANAN: isi tiket */
 .ticket-body{padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px;flex:1;border-left:2px dashed rgba(255,255,255,.25)}
 .ticket-body .title{font-weight:700;font-size:.98rem}
 .ticket-body .desc{font-size:.8rem;color:#d3deef;line-height:1.4}
 .ticket-body .meta{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted)}
-
-/* label kecil */
 .badge{align-self:flex-start;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(224,181,42,.18);color:var(--gold);border:1px solid rgba(224,181,42,.4)}
 .badge.new{background:rgba(179,56,46,.25);color:#ffb4ac;border-color:rgba(179,56,46,.6)}
 
@@ -130,7 +120,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
 
     <div class="nav-right">
       <div class="dropdown">
-        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <button class="dropdown-btn" type="button" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
         <div class="dropdown-menu" id="learningDropdown">
           <a href="guru.html">GURU</a>
           <a href="elearning.html">SISWA</a>
@@ -138,7 +128,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
       </div>
 
       <div class="dropdown">
-        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <button class="dropdown-btn" type="button" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
         <div class="dropdown-menu" id="materiDropdown">
           <a href="daftarkosakata.html">Kosakata JFT</a>
           <a href="materitatabahasa.html">Tata Bahasa</a>
@@ -149,7 +139,23 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
       </div>
 
       <div class="dropdown">
-        <button class="dropdown-btn" onclick="toggleDropdown('kanjiQuizDropdown')">QUIZ KANJI ▼</button>
+        <button class="dropdown-btn" type="button" onclick="toggleDropdown('latihanDropdown')">LATIHAN JFT ▼</button>
+        <div class="dropdown-menu" id="latihanDropdown">
+          <a href="ujianjfta2test1.html">LATIHAN 1</a>
+          <a href="ujianjfta2test2.html">LATIHAN 2</a>
+          <a href="ujianjfta2test3.html">LATIHAN 3</a>
+          <a href="ujianjfta2test4.html">LATIHAN 4</a>
+          <a href="ujianjfta2test5.html">LATIHAN 5</a>
+          <a href="ujianjfta2test6.html">LATIHAN 6</a>
+          <a href="ujianjfta2test7.html">LATIHAN 7</a>
+          <a href="ujianjfta2test8.html">LATIHAN 8</a>
+          <a href="ujianjfta2test9.html">LATIHAN 9</a>
+          <a href="ujianjfta2test10.html">LATIHAN 10</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropdown-btn" type="button" onclick="toggleDropdown('kanjiQuizDropdown')">QUIZ KANJI ▼</button>
         <div class="dropdown-menu" id="kanjiQuizDropdown">
           <a href="quizkanji1.html">QUIZ KANJI 1</a>
           <a href="quizkanji2.html">QUIZ KANJI 2</a>
@@ -158,13 +164,13 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
           <a href="quizkanji5.html">QUIZ KANJI 5</a>
         </div>
       </div>
+
       <div class="dropdown">
         <a href="soalkanji.html" class="dropdown-btn">QUIZ JLPT</a>
       </div>
-    
+    </div><!-- /nav-right (sekarang sudah ditutup) -->
 
-
-    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+    <button class="burger-btn" type="button" onclick="toggleMobileMenu()" aria-label="Buka menu">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </div>
@@ -172,13 +178,13 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
   <div class="mobile-menu" id="mobileMenu">
     <a class="mobile-link" href="index.html">HOME</a>
 
-    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <button class="mobile-acc-btn" type="button" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
     <div class="mobile-acc-panel">
       <a href="guru.html">GURU</a>
       <a href="elearning.html">SISWA</a>
     </div>
 
-    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <button class="mobile-acc-btn" type="button" onclick="toggleMobileAccordion(this)">MATERI</button>
     <div class="mobile-acc-panel">
       <a href="daftarkosakata.html">Kosakata JFT</a>
       <a href="materitatabahasa.html">Tata Bahasa</a>
@@ -187,7 +193,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
       <a href="materikosakata.html">Materi Kosakata JLPT</a>
     </div>
 
-    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">LATIHAN JFT</button>
+    <button class="mobile-acc-btn" type="button" onclick="toggleMobileAccordion(this)">LATIHAN JFT</button>
     <div class="mobile-acc-panel">
       <a href="ujianjfta2test1.html">LATIHAN 1</a>
       <a href="ujianjfta2test2.html">LATIHAN 2</a>
@@ -201,7 +207,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
       <a href="ujianjfta2test10.html">LATIHAN 10</a>
     </div>
 
-    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">QUIZ KANJI</button>
+    <button class="mobile-acc-btn" type="button" onclick="toggleMobileAccordion(this)">QUIZ KANJI</button>
     <div class="mobile-acc-panel">
       <a href="quizkanji1.html">QUIZ KANJI 1</a>
       <a href="quizkanji2.html">QUIZ KANJI 2</a>
@@ -209,10 +215,8 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
       <a href="quizkanji4.html">QUIZ KANJI 4</a>
       <a href="quizkanji5.html">QUIZ KANJI 5</a>
     </div>
-    <div class="dropdown">
-      <a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a>
-    </div>
 
+    <a class="mobile-link" href="soalkanji.html">QUIZ JLPT</a>
   </div>
 </nav>
 
@@ -223,7 +227,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
     <div class="seal">合格</div>
     <div class="eyebrow">Tekipaki Japanese Learning</div>
     <h1>Latihan Soal <span>JFT A2</span><br>dari Latihan 1 sampai seterusnya</h1>
-    <p>Kerjakan latihan secara berurutan, mulai dari Latihan 1. Setiap latihan berisi soal pilihan ganda dan esai, dengan batas waktu.</p>
+    <p>Kerjakan latihan secara berurutan, mulai dari Latihan 1. Setiap latihan berisi 60 soal pilihan ganda dengan batas waktu 60 menit.</p>
     <div class="hero-cta">
       <a href="#latihan" class="btn btn-gold">▶ Mulai Latihan 1</a>
       <a href="index.html" class="btn btn-ghost">Kembali ke Beranda</a>
@@ -247,10 +251,10 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
   <p class="section-sub">Baca empat aturan ini sebelum memulai latihan.</p>
 
   <div class="info">
-    <div class="info-item"><div class="ic">📋</div><h3>Pilihan Ganda dan Esai</h3><p>Setiap latihan berisi soal pilihan ganda dan soal esai yang dijawab dengan mengetik.</p></div>
-    <div class="info-item"><div class="ic">⏱️</div><h3>Ada Timer</h3><p>Waktu berjalan otomatis begitu latihan dimulai dan tidak bisa dijeda.</p></div>
+    <div class="info-item"><div class="ic">📋</div><h3>60 Soal Pilihan Ganda</h3><p>Setiap latihan berisi 60 soal pilihan ganda: kosakata, kanji, tata bahasa, ungkapan, dan membaca.</p></div>
+    <div class="info-item"><div class="ic">⏱️</div><h3>Ada Timer 60 Menit</h3><p>Waktu berjalan otomatis begitu latihan dimulai dan tidak bisa dijeda.</p></div>
     <div class="info-item warn"><div class="ic">🚫</div><h3>Google Translate Nonaktif</h3><p>Terjemahan otomatis tidak bisa dipakai saat latihan. Soal tampil dalam teks aslinya.</p></div>
-    <div class="info-item warn"><div class="ic">🔒</div><h3>Waktu Habis, Jawaban Terkunci</h3><p>Setelah waktu habis, jawaban tidak bisa diisi atau diubah lagi. Jawaban yang sudah terisi yang dikumpulkan.</p></div>
+    <div class="info-item warn"><div class="ic">🔒</div><h3>Waktu Habis, Jawaban Terkunci</h3><p>Setelah waktu habis, jawaban tidak bisa diisi atau diubah lagi. Jawaban yang sudah terisi akan dikumpulkan otomatis.</p></div>
   </div>
 
   <div id="latihan">
@@ -271,11 +275,13 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
 <script>
 /* =========================================================
    DATA LATIHAN — edit di sini untuk menambah / mengubah
-   no   : nomor latihan
-   file : nama file halaman soal
-   ket  : keterangan singkat latihan
-   tag  : label kecil (boleh dikosongkan "")
-   baru : true = label berwarna merah
+   no    : nomor latihan
+   file  : nama file halaman soal
+   ket   : keterangan singkat latihan
+   tag   : label kecil (boleh dikosongkan "")
+   baru  : true = label berwarna merah
+   soal  : (opsional) jumlah soal khusus latihan ini
+   waktu : (opsional) waktu khusus latihan ini, contoh "45:00"
 ========================================================= */
 const LATIHAN = [
   { no:1,  file:"ujianjfta2test1.html",  ket:"Pengenalan format soal JFT A2, tingkat dasar.",        tag:"Pemula" },
@@ -290,36 +296,33 @@ const LATIHAN = [
   { no:10, file:"ujianjfta2test10.html", ket:"Simulasi akhir sebelum ujian.",                        tag:"Simulasi", baru:true }
 ];
 
-const WAKTU = "20:00";
-const JUMLAH = 20;
-const PER_GRUP = 5;
+const WAKTU = "60:00";   // waktu standar tiap latihan
+const JUMLAH = 60;       // jumlah soal standar tiap latihan
+const PER_GRUP = 5;      // berapa tiket per grup
 
 function pad(n){ return String(n).padStart(2, "0"); }
 
 /* ---------------------------------------------------------
-   Template SATU tiket — ubah susunan div tiket di sini
+   Template SATU tiket
 --------------------------------------------------------- */
 function buatTiket(l){
   const kelasBadge = l.baru ? "badge new" : "badge";
   const badge = l.tag ? `<span class="${kelasBadge}">${l.tag}</span>` : "";
+  const soal = l.soal || JUMLAH;
+  const waktu = l.waktu || WAKTU;
 
   return `
     <a href="${l.file}" class="ticket">
-
-      <!-- KIRI: kotak nomor kuning -->
       <div class="ticket-num">
         <span class="no">${pad(l.no)}</span>
         <span class="lbl">Latihan</span>
       </div>
-
-      <!-- KANAN: isi tiket -->
       <div class="ticket-body">
         ${badge}
         <span class="title">Latihan ${l.no} — JFT A2</span>
         <span class="desc">${l.ket}</span>
-        <span class="meta">PILIHAN GANDA + ESAI · ${WAKTU}</span>
+        <span class="meta">${soal} SOAL · PILIHAN GANDA · ${waktu}</span>
       </div>
-
     </a>`;
 }
 
