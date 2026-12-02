@@ -208,7 +208,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
 <section class="hero">
   <div class="hero-kanji" aria-hidden="true">四</div>
   <div class="hero-inner">
-    <div class="eyebrow"><span class="dot"></span> JFT A2 </div>
+    <div class="eyebrow"><span class="dot"></span> JLPT N4 </div>
     <h1>Kuis <span>Evaluasi</span> N4</h1>
     <p>Uji pemahamanmu pada tiga materi: kosakata N4, tata bahasa N4, dan onomatope (擬音語・擬態語). Kuis ini terdiri dari <b style="color:#fff;">60 soal</b> dengan waktu pengerjaan <b style="color:#fff;">60 menit</b>.</p>
   </div>
@@ -220,12 +220,16 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:34px 20p
 
   <div class="section-head">
     <div class="stamp-mini">問</div>
-    <h2>Kuis Evaluasi · JFT &amp; </h2>
-    <span class="jp">JFT 評価クイズ</span>
+    <h2>Kuis Evaluasi · JLPT N4 &amp; Onomatope</h2>
+    <span class="jp">JLPT 評価クイズ</span>
   </div>
 
   <div class="infoNote">
     <b>Petunjuk umum:</b> Waktu pengerjaan <b>60 menit</b>. Isi nama lengkapmu, lalu tekan <b>"Mulai Kuis"</b>. Waktu mulai berjalan setelah tombol ditekan. Jawab semua soal lalu tekan <b>"Selesai &amp; Periksa Jawaban"</b>. Jika waktu habis, kuis <b>otomatis terkunci</b> dan jawaban yang sudah terisi dikumpulkan. <b>Kuis hanya bisa dikerjakan satu kali per akun siswa</b> — setelah diperiksa, jawaban akan terkunci.
+  </div>
+
+  <div class="warnNote" id="noLoginWarn" style="display:none;">
+    ⚠️ Kamu belum login. Buka kuis ini lewat <b>Dashboard Siswa</b> agar jawabanmu tersimpan dan kuis terkunci setelah dikerjakan.
   </div>
 
   <div class="nameBox">
@@ -442,7 +446,11 @@ var studentCode = (function(){
 var STORAGE_KEY = studentCode ? "tekipaki_" + QUIZ_ID + "_done_" + studentCode : null;
 var START_KEY   = studentCode ? "tekipaki_" + QUIZ_ID + "_start_" + studentCode : null;
 
-if(!studentCode){ document.getElementById("noLoginWarn").style.display = "block"; }
+/* FIX: elemen noLoginWarn sekarang ada di HTML, dan akses diberi pengaman */
+if(!studentCode){
+  var noLoginEl = document.getElementById("noLoginWarn");
+  if(noLoginEl){ noLoginEl.style.display = "block"; }
+}
 
 /* Isi otomatis nama jika elearning.html menyimpannya di sessionStorage */
 var nameInput = document.getElementById("studentName");
@@ -470,6 +478,13 @@ function updateProgress(){
 document.querySelectorAll('#quizForm input[type="radio"]').forEach(function(i){
   i.addEventListener("change", updateProgress);
 });
+
+/* ===== TIMER & TOMBOL MULAI ===== */
+var startTime = null;
+var timerId = null;
+var finished = false;
+var started = false;
+
 /* Klik di mana saja pada kotak pilihan = memilih jawaban */
 document.getElementById("qList").addEventListener("click", function(e){
   var box = e.target.closest(".opt");
@@ -478,12 +493,6 @@ document.getElementById("qList").addEventListener("click", function(e){
   var inp = box.querySelector("input");
   if(inp && !inp.disabled){ inp.checked = true; inp.dispatchEvent(new Event("change", {bubbles:true})); }
 });
-
-/* ===== TIMER & TOMBOL MULAI ===== */
-var startTime = null;
-var timerId = null;
-var finished = false;
-var started = false;
 
 function fmt(sec){
   var m = Math.floor(sec / 60), s = sec % 60;
