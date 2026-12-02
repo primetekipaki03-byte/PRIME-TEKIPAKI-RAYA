@@ -55,7 +55,7 @@ h1,h2,h3{font-family:"Shippori Mincho",serif}
 @media(max-width:760px){.nav-right{width:82vw}}
 
 /* TIMER (sticky) */
-#timerBar{display:none;position:sticky;top:64px;z-index:900;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold);display:flex;justify-content:center;align-items:center;gap:12px;padding:8px 14px;font-size:.85rem}
+#timerBar{display:none;position:sticky;top:64px;z-index:900;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold);justify-content:center;align-items:center;gap:12px;padding:8px 14px;font-size:.85rem}
 #timerBar .lbl{color:var(--muted)}
 #timerText{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.25rem;color:var(--gold);letter-spacing:2px}
 #timerBar.show{display:flex}
@@ -148,7 +148,7 @@ h1,h2,h3{font-family:"Shippori Mincho",serif}
 .board p{margin-top:10px;color:var(--seal);font-weight:700}
 .fig img{max-width:100%;max-height:340px;border-radius:10px}
 .passage img{width:100%;height:auto;border:3px solid var(--navy);border-radius:14px;display:block}
-.figPh{padding:28px 16px;border:2px dashed var(--gold);border-radius:12px;background:var(--paper);text-align:center;color:var(--ink-soft);font-size:.85rem;line-height:1.7}
+.figPh{padding:28px 16px;border:2px dashed var(--gold);border-radius:12px;background:var(--paper);text-align:center;color:var(--ink-soft);font-size:.85rem;line-height:1.7;margin-bottom:14px}
 .figPh b{display:block;color:var(--navy);font-size:.95rem}
 .imgErr{padding:14px;border:2px dashed var(--seal);border-radius:10px;color:var(--seal);font-size:.85rem;text-align:center}
 .passLabel{font-size:.88rem;color:var(--ink-soft);margin:26px 0 12px;padding-left:12px;border-left:3px solid var(--gold);line-height:1.6}
@@ -343,14 +343,14 @@ window.addEventListener("resize", function(){
 /* ╔══════════════════════════════════════════════════════════════════╗
    ║  CARA MEMASANG GAMBAR ILUSTRASI  (baca dulu, hanya 4 langkah)    ║
    ╠══════════════════════════════════════════════════════════════════╣
-   ║ 1. Di GitHub, buat folder bernama  gambar  di tempat yang SAMA   ║
+   ║ 1. Di GitHub, buat folder bernama  images  di tempat yang SAMA   ║
    ║    dengan file HTML ini.                                         ║
-   ║ 2. Upload gambar ilustrasi ke folder  gambar  itu.               ║
+   ║ 2. Upload gambar ilustrasi ke folder  images  itu.               ║
    ║    - Format: .png / .jpg / .webp                                 ║
-   ║    - Nama file: huruf kecil, tanpa spasi (contoh: soal-01.png)   ║
+   ║    - Nama file: huruf kecil, tanpa spasi (contoh: soal-1.png)    ║
    ║    - Ukuran disarankan: lebar 600–900 px, di bawah 300 KB        ║
-   ║ 3. Di bagian A di bawah, HAPUS tanda  //  di depan baris soal    ║
-   ║    yang mau dipakai, lalu samakan nama filenya.                  ║
+   ║ 3. Di bagian A / C di bawah, samakan nama file dengan yang       ║
+   ║    kamu upload (termasuk ekstensinya).                           ║
    ║ 4. Simpan (commit). Selesai. Gambar langsung muncul di soal.     ║
    ║                                                                  ║
    ║ Sebelum gambar dipasang, soal bergambar menampilkan KOTAK        ║
@@ -360,7 +360,7 @@ window.addEventListener("resize", function(){
    ╚══════════════════════════════════════════════════════════════════╝ */
 
 /* ---------- A. GAMBAR UNTUK SOAL ----------
-   Bentuk:  NOMOR_SOAL: "gambar/nama-file.png",
+   Bentuk:  NOMOR_SOAL: "images/nama-file.png",
    Nomor soal = nomor di kartu soal. Gambar tampil di ATAS teks soal.
    Boleh dipasang di soal MANA SAJA (1–60): tambahkan barisnya di sini
    DAN deskripsinya di bagian B.                                        */
@@ -369,20 +369,18 @@ var GAMBAR = {
   2: "images/soal-2.jpg",
   3: "images/soal-3.png",
   4: "images/soal-4.jpg",
-  5: "images/soal-5.png",
+  5: "images/soal-5.png"
 };
 
 /* ---------- B. DESKRIPSI GAMBAR (petunjuk untuk Anda) ----------
    Tulisan ini hanya muncul di kotak PETAK GAMBAR selama gambar belum
-   dipasang, supaya Anda tahu ilustrasi apa yang harus dibuat/dicari.
-   Soal 1–5 (もんだい 1-1 語の意味) sudah diisi. Tambah baris sendiri
-   kalau soal lain mau diberi gambar.                                   */
+   dipasang, supaya Anda tahu ilustrasi apa yang harus dibuat/dicari.   */
 var DESKRIPSI_GAMBAR = {
   1: "Ilustrasi orang yang sedang menangis (jawaban: なきます)",
   2: "Ilustrasi orang yang sedang marah (jawaban: おこります)",
   3: "Ilustrasi orang yang sedang berlari (jawaban: はしります)",
   4: "Ilustrasi orang yang kepanasan (jawaban: あつい)",
-  5: "Ilustrasi orang yang sedang membaca buku (jawaban: よみます)",
+  5: "Ilustrasi orang yang sedang membaca buku (jawaban: よみます)"
 };
 
 /* Ganti jadi true kalau semua gambar sudah dipasang dan Anda ingin
@@ -391,8 +389,9 @@ var SEMBUNYIKAN_PETAK_GAMBAR = false;
 
 /* ---------- C. GAMBAR UNTUK BACAAN (もんだい 3, soal 41–60) ----------
    Satu gambar mewakili SATU bacaan (dipakai oleh 2–3 soal di bawahnya).
-   Kalau diisi, gambar ini MENGGANTIKAN papan teks cadangan (papan teks
-   tetap ada supaya soal masih bisa dijawab sebelum gambar dipasang).
+   Kunci HARUS bacaan1, bacaan2, dst. Kalau diisi, gambar ini
+   MENGGANTIKAN papan teks cadangan. Kalau dikosongkan/di-comment,
+   papan teks cadangan otomatis tampil.
      bacaan1 = email rapat             (soal 41–42)
      bacaan2 = pengumuman perpustakaan (soal 43–45)
      bacaan3 = cara membuang sampah    (soal 46–48)
@@ -402,12 +401,14 @@ var SEMBUNYIKAN_PETAK_GAMBAR = false;
      bacaan7 = pesan ke teman          (soal 58–60)
    PENTING: isi gambar harus sama dengan isi papan teks, supaya jawaban
    benar di soal tetap cocok.                                           */
-var GAMBAR = {
-  1: "images/bacaan-1.webp",
-  2: "images/bacaan-2.jpg",
-  3: "images/bacaan-3.png",
-  4: "images/bacaan-4.jpg",
-  5: "images/bacaan-5.png",
+var GAMBAR_BACAAN = {
+  bacaan1: "images/bacaan-1.webp",
+  bacaan2: "images/bacaan-2.jpg",
+  bacaan3: "images/bacaan-3.png",
+  bacaan4: "images/bacaan-4.jpg",
+  bacaan5: "images/bacaan-5.png"
+  // bacaan6: "images/bacaan-6.png",
+  // bacaan7: "images/bacaan-7.png"
 };
 
 /* ---------- Kode pendukung (JANGAN DIUBAH) ---------- */
@@ -415,7 +416,7 @@ function figHtml(n, it){
   var g = GAMBAR[n];
   if(g){ return '<div class="fig"><img src="' + g + '" alt="Gambar soal ' + n + '" onerror="gambarError(this)"></div>'; }
   if(DESKRIPSI_GAMBAR[n] && !SEMBUNYIKAN_PETAK_GAMBAR){
-    return '<div class="figPh"><b>[ PETAK GAMBAR SOAL ' + n + ' ]</b>' + DESKRIPSI_GAMBAR[n] + '<br>Pasang di bagian GAMBAR:  ' + n + ': "gambar/soal-' + (n < 10 ? "0" : "") + n + '.png",</div>';
+    return '<div class="figPh"><b>[ PETAK GAMBAR SOAL ' + n + ' ]</b>' + DESKRIPSI_GAMBAR[n] + '<br>Pasang di bagian GAMBAR:  ' + n + ': "images/soal-' + n + '.png",</div>';
   }
   return '';
 }
@@ -510,7 +511,7 @@ var QUIZ = [
   // --- bacaan7 mulai di soal 58 ---
   /* Soal 58 */ ["ふたりは、はれの 日、どこで 会いますか。", "ショッピングモール", "さくら駅", "公園", "学校", 1, "あした 10時に さくら駅."],
   /* Soal 59 */ ["会った あと、最初に 何を しますか。", "昼ごはんを 食べる", "買い物に 行く", "家に 帰る", "映画を 見る", 0, "そのあと 昼ごはん → 買い物."],
-  /* Soal 60 */ ["雨の ときは、どこで 会いますか。", "さくら駅", "リンさんの 家", "学校", "ショッピングモール", 3, "雨の ときは ショッピングモール."],
+  /* Soal 60 */ ["雨の ときは、どこで 会いますか。", "さくら駅", "リンさんの 家", "学校", "ショッピングモール", 3, "雨の ときは ショッピングモール."]
 ];
 
 /* ===== BAGIAN / JUDUL SOAL & BACAAN (jarang perlu diubah) ===== */
