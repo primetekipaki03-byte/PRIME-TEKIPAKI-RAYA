@@ -74,8 +74,7 @@ section.alt{background:var(--alt)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .materi-card{display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:6px;padding:22px;text-decoration:none}
 .materi-card:hover{background:var(--paper)}
-.materi-card .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:4px;background:var(--navy);color:#E8C873;font:700 1.45rem 'Shippori Mincho',serif;margin-bottom:4px}
-.materi-card:hover .ic{background:var(--gold);color:#1B3160}
+.materi-card .ic{min-height:44px;display:flex;align-items:center;font-size:1.7rem;line-height:1.2;margin-bottom:2px}
 .materi-card h3{font-size:1.05rem}
 .materi-card p{font-size:.88rem;color:var(--soft)}
 .materi-card .go{margin-top:auto;padding-top:6px;font-size:.8rem;font-weight:700;color:var(--gold-d)}
@@ -199,43 +198,43 @@ const D_KOSA = "Daftar kosakata inti yang paling sering muncul di ujian, dikelom
 const D_KANJI = "Kartu Ujian kanji dasar lengkap dengan cara baca dan artinya. Dan hasil ujian.";
 const MATERI = [
   ["materikosakatan4.html","📝",["Daftar Kosakata N5-N4"],D_KOSA,"BUKA DAFTAR →"],
-  ["keigo_dasar.html","敬",["Keigo Dasar"],"Keigo Dasar JFT A2","BUKA DAFTAR →"],
-  ["miniquiz_penerjemahan.html","訳",["Mini Quiz Penerjemahan"],"Penerjemahan kalimat bahasa Indonesia ke Bahasa Jepang","BUKA DAFTAR →"],
-  ["miniquizjft.html","試",["Mini Quiz JFT"],D_KOSA,"BUKA DAFTAR →"],
-  ["materikomunikasi.html","話",["Cara Berkomunikasi di Dunia Kerja"],"Daftar kosakata yang sering digunakan dalam dunia pekerjaan","BUKA DAFTAR →"],
-  ["miniquiz_tatabahasa.html","文",["Mini Quiz Tata Bahasa"],"Mini Quiz Tata Bahasa JFT A2","MULAI TEST →"],
-  ["kelompok_saseru.html","使",["Kelompok Saseru"],"Kelompok Kata Saseru JFT A2","LIHAT DAFTAR →"],
-  ["miniquiz_dokkai.html","読",["Mini Quiz Dokkai"],"Mini Quiz Dokkai JFT A2","MULAI TEST →"],
-  ["kelompok_katakerja.html","動",["Kelompok Kata Kerja"],"Kelompok Kata Kerja JFT A2","MULAI TEST →"],
-  ["materitatabahasa.html","法",["Tata Bahasa"],"Pola kalimat dan partikel dasar level A2, dengan contoh percakapan sehari-hari.","PELAJARI →"],
-  ["kelompok_meireikei_shieki.html","令",["使役形・命令形","Shieki & Meireikei"],"Mempelajari penggunaan bentuk Shieki dan meireikei dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["kanjitest_mingguan.html","漢",["Kanji Test Kelas Magang"],D_KANJI,"MULAI TEST →"],
-  ["tatabahasaharian.html","日",["Test Tata Bahasa Harian"],"Mengerjakan soal tata bahasa JLPT N4","MULAI TEST →"],
-  ["kata_sifat_i_dan_na.html","形",["Kata Sifat I dan Na"],"Mempelajari penggunaan kata sifat I dan Na dalam bahasa Jepang","PELAJARI →"],
-  ["quizkanji_pertanian.html","農",["Kanji Test Kelas Pertanian"],D_KANJI,"MULAI TEST →"],
-  ["kanjidasar.html","字",["Kanji Flash Card"],"Kartu hafalan kanji dasar lengkap dengan cara baca dan artinya.","MULAI HAFALAN →"],
-  ["kaiwa.html","会",["日常会話練習","Latihan Percakapan Sehari-hari"],"Latihan percakapan bahasa Jepang untuk situasi sehari-hari dan dunia kerja.","MULAI PERCAKAPAN →"],
-  ["pertanian_kosakata.html","葉",["農業の言葉","Daftar Kosakata Pertanian"],"Pelajari kosakata pertanian yang sering digunakan di Jepang.","LIHAT DAFTAR →"],
-  ["shiyakusho.html","市",["市役所","Shiyakusho"],"Informasi tentang 市役所 (City Hall) yang disusun untuk membantu memahami fungsi, layanan yang tersedia, dokumen yang bisa diajukan ke 市役所.","LIHAT →"],
-  ["zairyukado.html","在",["在留カード","Zairyu Ka-do"],"Informasi tentang 在留カード (Zairyū Card) yang disusun untuk membantu memahami fungsi, status tinggal, masa berlaku, dan penggunaannya selama tinggal di Jepang.","LIHAT →"],
-  ["doabersama.html","祈",["Doa Bersama"],"Kumpulan doa-doa harian. Sholawat Jibril, doa belajar, Doa Masuk Rumah, Doa Kebaikan Dunia & Akhirat, Doa Nabi Yusuf, Doa Nabi Yunus, Al Fatihah, Penutup Surat Al-Baqarah.","LIHAT DAFTAR →"],
-  ["hitunganbilangan.html","数",["Hitungan Bilangan"],"Hitungan bilangan dalam bahasa Jepang, benda kecil, Benda panjang, Hewan, Hewan Besar, Orang, Buku dan Majalah, Minuman dalam gelas, Frekuensi, Lantai gedung, Jumlah menginap, Kemasan, Usia, Waktu, dll","LIHAT DAFTAR →"],
-  ["katapenghubung.html","接",["接続詞　Kata Penghubung"],"Kata penghubung dalam bahasa Jepang,","LIHAT DAFTAR →"],
-  ["onomatope.html","音",["オノマトペ　Onomatope"],"Kata yang menggambarkan suara atau bunyi dalam bahasa Jepang","LIHAT DAFTAR →"],
-  ["kanyouku.html","慣",["慣用句　Idiom"],"Ungkapan atau frasa yang memiliki makna khusus dalam bahasa Jepang","LIHAT DAFTAR →"],
-  ["padanankata.html","類",["類義語　Padanan Kata"],"Padanan kata dalam bahasa Jepang, kata yang memiliki arti sama atau mirip","LIHAT DAFTAR →"],
-  ["budayajepang_oterajinja.html","寺",["お寺、神社、お祭り","Budaya Jepang: Otera & Jinja"],"Pelajari tentang budaya Jepang, mulai dari お寺 (Otera), 神社 (Jinja), お祭り (Omatsuri).","LIHAT →"],
-  ["gominokanri.html","塵",["日本のごみ分別","Pemilahan Sampah di Jepang"],"Pelajari cara memilah sampah di Jepang, mulai dari sampah yang dapat dibakar, tidak dapat dibakar, botol, kaleng, PET bottle, hingga aturan membuang sampah sesuai jadwal. Cocok untuk persiapan tinggal, bekerja, maupun belajar di Jepang.","LIHAT DAFTAR →"],
-  ["keterangan_waktu.html","時",["時間","Mengenal Kata Waktu"],"Pelajari tentang kata waktu dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["maner_jepang.html","礼",["マナー","Manner"],"Pelajari tentang tata krama di Jepang.","LIHAT DAFTAR →"],
-  ["nihonnotabemono.html","食",["たべもの","Makanan di Jepang"],"Pelajari tentang makanan di Jepang.","LIHAT DAFTAR →"],
-  ["kensetsudogu.html","建",["建設","Kensetsudogu"],"Pelajari tentang konstruksi dan peralatan di Jepang.","LIHAT DAFTAR →"],
-  ["nogyodogu.html","耕",["農業道具","Nogyodogu"],"Pelajari tentang peralatan pertanian di Jepang.","LIHAT DAFTAR →"],
-  ["katasifat.html","容",["形容詞","Kata Sifat"],"Pelajari tentang kata sifat dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["strukturorganisasi.html","構",["構造","Struktur Organisasi"],"Pelajari tentang struktur organisasi dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["slipgajijepang.html","給",["給料","Slip Gaji di Jepang"],"Pelajari tentang slip gaji di Jepang.","LIHAT DAFTAR →"],
-  ["bentukperintah.html","命",["命令形","Bentuk Perintah"],"Pelajari tentang bentuk kosakata perintah dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["perlengkapansehari-hari.html","品",["日用品","Perlengkapan Sehari-hari"],"Pelajari tentang perlengkapan sehari-hari dalam bahasa Jepang.","LIHAT DAFTAR →"]
+  ["keigo_dasar.html","🙇",["Keigo Dasar"],"Keigo Dasar JFT A2","BUKA DAFTAR →"],
+  ["miniquiz_penerjemahan.html","🌐",["Mini Quiz Penerjemahan"],"Penerjemahan kalimat bahasa Indonesia ke Bahasa Jepang","BUKA DAFTAR →"],
+  ["miniquizjft.html","📝",["Mini Quiz JFT"],D_KOSA,"BUKA DAFTAR →"],
+  ["materikomunikasi.html","🤝",["Cara Berkomunikasi di Dunia Kerja"],"Daftar kosakata yang sering digunakan dalam dunia pekerjaan","BUKA DAFTAR →"],
+  ["miniquiz_tatabahasa.html","✏️",["Mini Quiz Tata Bahasa"],"Mini Quiz Tata Bahasa JFT A2","MULAI TEST →"],
+  ["kelompok_saseru.html","🧩",["Kelompok Saseru"],"Kelompok Kata Saseru JFT A2","LIHAT DAFTAR →"],
+  ["miniquiz_dokkai.html","📄",["Mini Quiz Dokkai"],"Mini Quiz Dokkai JFT A2","MULAI TEST →"],
+  ["kelompok_katakerja.html","🏃",["Kelompok Kata Kerja"],"Kelompok Kata Kerja JFT A2","MULAI TEST →"],
+  ["materitatabahasa.html","✍️",["Tata Bahasa"],"Pola kalimat dan partikel dasar level A2, dengan contoh percakapan sehari-hari.","PELAJARI →"],
+  ["kelompok_meireikei_shieki.html","📢",["使役形・命令形","Shieki & Meireikei"],"Mempelajari penggunaan bentuk Shieki dan meireikei dalam bahasa Jepang.","LIHAT DAFTAR →"],
+  ["kanjitest_mingguan.html","🧑‍🏭",["Kanji Test Kelas Magang"],D_KANJI,"MULAI TEST →"],
+  ["tatabahasaharian.html","📅",["Test Tata Bahasa Harian"],"Mengerjakan soal tata bahasa JLPT N4","MULAI TEST →"],
+  ["kata_sifat_i_dan_na.html","🎨",["Kata Sifat I dan Na"],"Mempelajari penggunaan kata sifat I dan Na dalam bahasa Jepang","PELAJARI →"],
+  ["quizkanji_pertanian.html","🌱",["Kanji Test Kelas Pertanian"],D_KANJI,"MULAI TEST →"],
+  ["kanjidasar.html","🈶",["Kanji Flash Card"],"Kartu hafalan kanji dasar lengkap dengan cara baca dan artinya.","MULAI HAFALAN →"],
+  ["kaiwa.html","💬",["日常会話練習","Latihan Percakapan Sehari-hari"],"Latihan percakapan bahasa Jepang untuk situasi sehari-hari dan dunia kerja.","MULAI PERCAKAPAN →"],
+  ["pertanian_kosakata.html","🌾",["農業の言葉","Daftar Kosakata Pertanian"],"Pelajari kosakata pertanian yang sering digunakan di Jepang.","LIHAT DAFTAR →"],
+  ["shiyakusho.html","🏛️",["市役所","Shiyakusho"],"Informasi tentang 市役所 (City Hall) yang disusun untuk membantu memahami fungsi, layanan yang tersedia, dokumen yang bisa diajukan ke 市役所.","LIHAT →"],
+  ["zairyukado.html","🪪",["在留カード","Zairyu Ka-do"],"Informasi tentang 在留カード (Zairyū Card) yang disusun untuk membantu memahami fungsi, status tinggal, masa berlaku, dan penggunaannya selama tinggal di Jepang.","LIHAT →"],
+  ["doabersama.html","🤲",["Doa Bersama"],"Kumpulan doa-doa harian. Sholawat Jibril, doa belajar, Doa Masuk Rumah, Doa Kebaikan Dunia & Akhirat, Doa Nabi Yusuf, Doa Nabi Yunus, Al Fatihah, Penutup Surat Al-Baqarah.","LIHAT DAFTAR →"],
+  ["hitunganbilangan.html","🔢",["Hitungan Bilangan"],"Hitungan bilangan dalam bahasa Jepang, benda kecil, Benda panjang, Hewan, Hewan Besar, Orang, Buku dan Majalah, Minuman dalam gelas, Frekuensi, Lantai gedung, Jumlah menginap, Kemasan, Usia, Waktu, dll","LIHAT DAFTAR →"],
+  ["katapenghubung.html","🔗",["接続詞　Kata Penghubung"],"Kata penghubung dalam bahasa Jepang,","LIHAT DAFTAR →"],
+  ["onomatope.html","🗣️",["オノマトペ　Onomatope"],"Kata yang menggambarkan suara atau bunyi dalam bahasa Jepang","LIHAT DAFTAR →"],
+  ["kanyouku.html","🎭",["慣用句　Idiom"],"Ungkapan atau frasa yang memiliki makna khusus dalam bahasa Jepang","LIHAT DAFTAR →"],
+  ["padanankata.html","🔁",["類義語　Padanan Kata"],"Padanan kata dalam bahasa Jepang, kata yang memiliki arti sama atau mirip","LIHAT DAFTAR →"],
+  ["budayajepang_oterajinja.html","⛩️",["お寺、神社、お祭り","Budaya Jepang: Otera & Jinja"],"Pelajari tentang budaya Jepang, mulai dari お寺 (Otera), 神社 (Jinja), お祭り (Omatsuri).","LIHAT →"],
+  ["gominokanri.html","♻️",["日本のごみ分別","Pemilahan Sampah di Jepang"],"Pelajari cara memilah sampah di Jepang, mulai dari sampah yang dapat dibakar, tidak dapat dibakar, botol, kaleng, PET bottle, hingga aturan membuang sampah sesuai jadwal. Cocok untuk persiapan tinggal, bekerja, maupun belajar di Jepang.","LIHAT DAFTAR →"],
+  ["keterangan_waktu.html","🕒",["時間","Mengenal Kata Waktu"],"Pelajari tentang kata waktu dalam bahasa Jepang.","LIHAT DAFTAR →"],
+  ["maner_jepang.html","🎌",["マナー","Manner"],"Pelajari tentang tata krama di Jepang.","LIHAT DAFTAR →"],
+  ["nihonnotabemono.html","🍱",["たべもの","Makanan di Jepang"],"Pelajari tentang makanan di Jepang.","LIHAT DAFTAR →"],
+  ["kensetsudogu.html","🏗️",["建設","Kensetsudogu"],"Pelajari tentang konstruksi dan peralatan di Jepang.","LIHAT DAFTAR →"],
+  ["nogyodogu.html","🚜",["農業道具","Nogyodogu"],"Pelajari tentang peralatan pertanian di Jepang.","LIHAT DAFTAR →"],
+  ["katasifat.html","🌈",["形容詞","Kata Sifat"],"Pelajari tentang kata sifat dalam bahasa Jepang.","LIHAT DAFTAR →"],
+  ["strukturorganisasi.html","🏢",["構造","Struktur Organisasi"],"Pelajari tentang struktur organisasi dalam bahasa Jepang.","LIHAT DAFTAR →"],
+  ["slipgajijepang.html","💴",["給料","Slip Gaji di Jepang"],"Pelajari tentang slip gaji di Jepang.","LIHAT DAFTAR →"],
+  ["bentukperintah.html","❗",["命令形","Bentuk Perintah"],"Pelajari tentang bentuk kosakata perintah dalam bahasa Jepang.","LIHAT DAFTAR →"],
+  ["perlengkapansehari-hari.html","🧴",["日用品","Perlengkapan Sehari-hari"],"Pelajari tentang perlengkapan sehari-hari dalam bahasa Jepang.","LIHAT DAFTAR →"]
 ];
 
 const JFT_TESTS = 5, JFT_SOAL = 20, JFT_WAKTU = "20:00";
