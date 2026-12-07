@@ -92,16 +92,19 @@ section.alt{background:var(--alt)}
 
 /* KANJI */
 .kanji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.kanji-tile{position:relative;overflow:hidden;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border-radius:6px;text-decoration:none;color:#fff;background:linear-gradient(150deg,var(--c1),var(--c2));border-top:3px solid var(--gold)}
-.kanji-tile:hover{filter:brightness(1.1)}
-.kanji-tile .bg{position:absolute;right:8px;top:-4px;font:700 5.6rem 'Shippori Mincho',serif;line-height:1;color:rgba(255,255,255,.2)}
-.kanji-tile .kj{font:700 1.3rem 'Shippori Mincho',serif;line-height:1.2}
-.kanji-tile .lbl2{font-size:.8rem;opacity:.9}
-.kanji-tile:nth-child(1){--c1:#1B3160;--c2:#3F6AB0}
-.kanji-tile:nth-child(2){--c1:#B3382E;--c2:#E0645A}
-.kanji-tile:nth-child(3){--c1:#2F6F5E;--c2:#58A58F}
-.kanji-tile:nth-child(4){--c1:#8A6A1C;--c2:#C9A24B}
-.kanji-tile:nth-child(5){--c1:#4B3F8F;--c2:#7C6FC4}
+.kanji-tile{position:relative;overflow:hidden;aspect-ratio:3/4;display:flex;flex-direction:column;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.kanji-tile::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:2px;opacity:.7;pointer-events:none}
+.kanji-tile:hover{border-color:var(--gold);transform:translateY(-3px)}
+.kanji-tile .pat{position:absolute;left:0;bottom:0;width:100%;height:55%;-webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
+.kanji-tile .hanko{position:relative;z-index:1;align-self:flex-start;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--red);border-radius:4px;color:var(--red);font:700 .95rem 'Shippori Mincho',serif;transform:rotate(-7deg);margin:6px 0 0 4px}
+.kanji-tile .vert{position:absolute;z-index:1;top:16px;right:16px;writing-mode:vertical-rl;font:500 .78rem 'Shippori Mincho',serif;letter-spacing:.35em;color:var(--soft)}
+.kanji-tile .big{position:relative;z-index:1;flex:1;display:grid;place-items:center;font:700 clamp(3.4rem,6vw,5rem) 'Shippori Mincho',serif;line-height:1;color:var(--navy)}
+.kanji-tile .cap{position:relative;z-index:1;text-align:center;padding-bottom:4px}
+.kanji-tile .kj{font:700 .98rem 'Shippori Mincho',serif;line-height:1.2}
+.kanji-tile .lbl2{font-size:.78rem;color:var(--gold-d);font-weight:700}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .kanji-tile .big{color:var(--gold-d)}}
+:root[data-theme="dark"] .kanji-tile .big{color:var(--gold-d)}
+@media(max-width:760px){.kanji-tile{aspect-ratio:4/5}}
 
 footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:.85rem}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
@@ -257,8 +260,14 @@ $("ticketGrid").innerHTML = Array.from({length:JFT_TESTS}, (_, i) => {
   </a>`;
 }).join("");
 
+/* Tile quiz kanji: kartu washi dengan angka kanji besar, stempel merah, dan pola seigaiha (pattern #sg dari hero) */
 $("kanjiGrid").innerHTML = Array.from({length:KANJI_SETS}, (_, i) => `
-  <a href="quizkanji${i+1}.html" class="kanji-tile"><span class="bg" aria-hidden="true">${"一二三四五"[i]}</span><div class="kj">Quiz Kanji</div><div class="lbl2">Set ${i+1}</div></a>`).join("");
+  <a href="quizkanji${i+1}.html" class="kanji-tile">
+    <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sg)"/></svg>
+    <span class="hanko" aria-hidden="true">漢</span><span class="vert" aria-hidden="true">漢字クイズ</span>
+    <div class="big" aria-hidden="true">${"一二三四五"[i]}</div>
+    <div class="cap"><div class="kj">Quiz Kanji</div><div class="lbl2">Set ${i+1}</div></div>
+  </a>`).join("");
 
 /* PERILAKU NAVBAR */
 function closeAllDropdowns(){
