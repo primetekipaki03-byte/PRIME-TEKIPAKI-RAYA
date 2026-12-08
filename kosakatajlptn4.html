@@ -4,398 +4,103 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kosakata JLPT N4</title>
-
+<title>Sakubun JLPT N4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-
-:root{
-    --navy:#001f3f;
-    --navy-deep:#001530;
-    --navy2:#022655;
-    --gold:#e0b52a;
-    --gold-bright:#facc15;
-    --paper:#fffdf7;
-    --ink:#001f3f;
-    --muted:#5b6b7d;
-}
-
+:root{--navy:#001f3f;--navy-deep:#001530;--navy2:#022655;--gold:#e0b52a;--gold-bright:#facc15;--paper:#fffdf7;--ink:#001f3f;--muted:#5b6b7d;--ok:#1b8a4b;--bad:#c0392b;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins","Segoe UI",Arial,sans-serif;}
 .jp{font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;}
 html{scroll-behavior:smooth;}
 body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
-
-/* =======================
-        NAVBAR
-======================= */
-#navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);
-    border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
-.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;}
-.nav-left{display:flex;align-items:center;}
-.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
-.home-btn{display:flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy-deep);
-    text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;}
-.home-btn:hover{opacity:.85;}
-.home-icon{width:24px;height:24px;object-fit:cover;border-radius:4px;}
-.dropdown{position:relative;}
-.dropdown-btn{background:none;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;
-    border-radius:8px;font-weight:bold;cursor:pointer;}
-.dropdown-btn:hover{background:var(--gold);color:var(--navy-deep);}
-.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:var(--navy2);border-radius:10px;
-    overflow:hidden;min-width:220px;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.4);}
-.dropdown-menu.align-right{left:auto;right:0;}
-.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none;}
-.dropdown-menu a:hover{background:var(--gold);color:var(--navy-deep);}
-.show{display:block;}
-
-.nav-link-btn{
-  display:inline-block;text-decoration:none;padding:8px 14px;
-  border:2px solid var(--gold-bright);background:var(--gold-bright);
-  color:var(--navy-deep);border-radius:8px;font-weight:bold;
-}
-.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
-
-.hamburger-btn{
-  display:none;flex-direction:column;justify-content:center;gap:5px;
-  width:40px;height:40px;background:none;border:2px solid var(--gold);
-  border-radius:8px;cursor:pointer;padding:0;
-}
-.hamburger-btn span{
-  display:block;width:20px;height:2px;background:var(--gold);
-  margin:0 auto;border-radius:2px;transition:transform .25s ease, opacity .25s ease;
-}
-.hamburger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger-btn.open span:nth-child(2){opacity:0;}
-.hamburger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-
-.mobile-menu{
-  display:none;background:var(--navy-deep);border-top:1px solid rgba(250,204,21,.2);
-  max-height:0;overflow:hidden;transition:max-height .3s ease;
-}
-.mobile-menu.open{max-height:80vh;overflow-y:auto;}
-.mobile-section{border-bottom:1px solid rgba(255,255,255,.08);}
-.mobile-section-btn{
-  width:100%;display:flex;justify-content:space-between;align-items:center;
-  background:none;border:none;color:var(--gold-bright);font-weight:700;font-size:14px;
-  letter-spacing:.06em;padding:14px 20px;cursor:pointer;
-}
-.mobile-section-btn .chevron{transition:transform .2s ease;}
-.mobile-section-btn.open .chevron{transform:rotate(180deg);}
-.mobile-section-links{display:none;flex-direction:column;background:rgba(0,0,0,.15);}
-.mobile-section-links.show{display:flex;}
-.mobile-section-links a{
-  padding:12px 30px;color:#dbe4f0;text-decoration:none;font-size:13.5px;
-  border-top:1px solid rgba(255,255,255,.05);
-}
-.mobile-section-links a:hover{background:rgba(250,204,21,.12);color:var(--gold-bright);}
-.mobile-link{
-  display:block;padding:14px 20px;color:var(--navy-deep);background:var(--gold-bright);
-  font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;
-}
-.mobile-link:hover{opacity:.9;}
-
-@media(max-width:600px){
-  .nav-right{display:none;}
-  .hamburger-btn{display:flex;}
-  .mobile-menu{display:block;}
-}
-
-/* =======================
-        HEADER
-======================= */
-header{
-  position:relative;
-  background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);
-  color:#fff;padding:50px 20px 40px;text-align:center;overflow:hidden;
-}
-header .kanji-watermark{
-  position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);
-  top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;
-  pointer-events:none;user-select:none;white-space:nowrap;
-}
-.header-inner{position:relative;z-index:2;}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);
-  color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;
-  padding:6px 14px;border-radius:999px;margin-bottom:16px;
-}
+#navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;gap:8px;flex-wrap:wrap;}
+.home-btn,.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;background:var(--gold-bright);color:var(--navy-deep);border:2px solid var(--gold-bright);}
+.nav-link-btn{border-radius:8px;}
+.home-btn:hover,.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
+header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:46px 20px 36px;text-align:center;overflow:hidden;}
+.wm{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;white-space:nowrap;}
+.hi{position:relative;z-index:2;}
+.eyebrow{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px;}
 header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;}
 header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-height:1.7;}
-
-.source-row{
-  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:16px;
-}
-.source-row .src-label{font-size:12px;color:#9fb0c8;font-weight:600;letter-spacing:.06em;}
-.source-chip{
-  font-size:12px;font-weight:700;color:var(--gold-bright);
-  background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.35);
-  padding:5px 12px;border-radius:999px;
-}
-
-.flash-cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;background:var(--gold-bright);color:var(--navy-deep);font-weight:700;font-size:15px;text-decoration:none;border-radius:12px;border:2px solid var(--gold-bright);box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .2s ease, background .2s ease, color .2s ease;}
-.flash-cta:hover{transform:translateY(-2px);background:transparent;color:var(--gold-bright);}
-.flash-cta:focus-visible{outline:3px solid #fff;outline-offset:3px;}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px;}
-.cta-row .flash-cta{margin-top:0;}
-.flash-cta.alt{background:transparent;color:var(--gold-bright);}
-.flash-cta.alt:hover{background:var(--gold-bright);color:var(--navy-deep);}
-.day-nav{scroll-margin-top:84px;}
-
-/* =======================
-        SEARCH
-======================= */
-.search-wrap{max-width:520px;margin:22px auto 0;position:relative;z-index:2;}
-.search-wrap input{
-  width:100%;padding:13px 18px 13px 42px;border-radius:12px;border:none;
-  font-size:14.5px;color:var(--navy);background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);
-}
-.search-wrap input:focus{outline:2px solid var(--gold-bright);}
-.search-wrap::before{
-  content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);
-  font-size:15px;z-index:3;
-}
-.search-count{text-align:center;color:#cdd8ea;font-size:12.5px;margin-top:10px;min-height:18px;}
-
-/* =======================
-     LONCAT KE HARI (chips)
-======================= */
-.day-nav{
-  max-width:1200px;margin:0 auto;padding:18px 20px 0;
-  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
-}
-.day-chip{
-  text-decoration:none;font-size:12.5px;font-weight:600;color:var(--navy);
-  background:#fff;border:2px solid rgba(0,31,63,.12);border-radius:999px;
-  padding:6px 14px;transition:.15s;
-}
-.day-chip:hover{background:var(--gold-bright);border-color:var(--gold-bright);}
-.day-chip.hide{display:none;}
-
-/* =======================
-        SECTION HARI
-======================= */
-.container{max-width:1200px;margin:auto;padding:20px 20px 20px;}
-
-.day-section{margin-top:30px;scroll-margin-top:84px;}
-.day-section.hide{display:none;}
-.day-head{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  background:linear-gradient(120deg,var(--navy-deep),var(--navy2));
-  color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:16px;
-  border-left:6px solid var(--gold-bright);
-}
-.day-num{
-  font-size:1.15rem;font-weight:800;color:var(--gold-bright);letter-spacing:.04em;
-}
-.day-title{font-size:.95rem;color:#cdd8ea;}
-.day-count{
-  margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-deep);
-  background:var(--gold-bright);border-radius:999px;padding:4px 12px;
-}
-
-.vocab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-
-.vocab-card{
-  position:relative;background:var(--paper);border:2px solid rgba(0,31,63,.08);
-  border-radius:14px;padding:16px 12px 14px;text-align:center;
-  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-}
-.vocab-card:hover{
-  transform:translateY(-4px);border-color:var(--gold);
-  box-shadow:0 10px 22px rgba(0,31,63,.15);
-}
-.v-no{position:absolute;top:8px;left:10px;font-size:10.5px;font-weight:700;color:#b8bfcb;}
-.v-word{font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:6px;word-break:keep-all;}
-.v-reading{font-size:12.5px;color:#a4780a;font-weight:600;margin-bottom:6px;}
-.v-meaning{font-size:12px;color:var(--muted);line-height:1.4;}
-.vocab-card.hide{display:none;}
-
-.empty{
-  display:none;text-align:center;color:var(--muted);padding:50px 20px;font-size:14px;
-}
-
-@media(max-width:1000px){ .vocab-grid{grid-template-columns:repeat(3,1fr);} }
-@media(max-width:700px){ .vocab-grid{grid-template-columns:repeat(2,1fr);} }
-@media(max-width:420px){
-  header h1{font-size:1.5rem;}
-  .v-word{font-size:1.25rem;}
-  .vocab-grid{gap:10px;}
-}
-
+.toolbar{position:sticky;top:62px;z-index:900;background:#f6f5f1;padding:12px 20px;border-bottom:1px solid rgba(0,31,63,.1);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+.tool-btn{padding:10px 18px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:var(--gold-bright);font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;transition:.15s;}
+.tool-btn:hover{background:transparent;color:var(--navy);}
+.tool-btn.off{background:var(--gold-bright);border-color:var(--gold-bright);color:var(--navy-deep);}
+.container{max-width:900px;margin:auto;padding:10px 20px 20px;}
+.sak{margin-top:30px;scroll-margin-top:130px;}
+.sak-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy-deep),var(--navy2));color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:14px;border-left:6px solid var(--gold-bright);}
+.sak-num{font-weight:800;color:var(--gold-bright);}
+.sak-title{font-size:.95rem;color:#cdd8ea;}
+.sak-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-deep);background:var(--gold-bright);border-radius:999px;padding:4px 12px;}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px;}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.chip{background:var(--paper);border:2px solid rgba(0,31,63,.1);border-radius:12px;padding:12px 8px;text-align:center;line-height:1.35;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:86px;}
+.chip b{display:block;font-size:1.2rem;color:var(--navy);}
+.chip i{display:block;font-style:normal;font-size:11px;color:#a4780a;font-weight:600;}
+.chip span{font-size:11px;color:var(--muted);}
+.passage{background:var(--paper);border:2px solid rgba(0,31,63,.08);border-radius:14px;padding:18px 20px;box-shadow:0 6px 18px rgba(0,31,63,.08);}
+.s-jp{font-size:1.1rem;line-height:2;color:var(--navy);}
+.s-id{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:8px;}
+rt{font-size:.5em;color:#a4780a;font-weight:600;}
+body.hide-id .s-id{display:none;}
+body.hide-rt rt{display:none;}
+.q{background:#fff;border:2px solid rgba(0,31,63,.08);border-radius:14px;padding:16px 18px;margin-bottom:12px;}
+.q-text{font-weight:600;font-size:14.5px;margin-bottom:10px;line-height:1.5;}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid rgba(0,31,63,.12);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px;color:var(--navy);cursor:pointer;transition:.15s;}
+.opt:hover{border-color:var(--gold);}
+.opt.ok{background:#e6f5ec;border-color:var(--ok);color:var(--ok);font-weight:600;}
+.opt.bad{background:#fdecea;border-color:var(--bad);color:var(--bad);}
+.opt:disabled{cursor:default;}
+.hl{background:rgba(250,204,21,.22);border-bottom:2px solid var(--gold);border-radius:6px 6px 2px 2px;padding:1px 4px;font-weight:600;color:var(--navy);}
+.legend{font-size:12.5px;color:var(--muted);margin:10px 2px 0;}
+.legend .hl{padding:0 6px;}
+.opt.sel{background:#fff8dc;border-color:var(--gold);font-weight:600;}
+.tabs{max-width:900px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;}
+@media(max-width:700px){.tabs{grid-template-columns:repeat(5,1fr);}}
+.tab{padding:8px 2px;text-align:center;white-space:nowrap;border-radius:999px;border:2px solid rgba(0,31,63,.15);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;}
+.tab:hover{border-color:var(--gold);}
+.tab.on{background:var(--navy);border-color:var(--navy);color:var(--gold-bright);}
+.s-jp+.s-jp{margin-top:10px;}
+.score{text-align:center;font-weight:700;color:var(--navy);margin-top:6px;min-height:22px;}
+.reset{display:block;margin:8px auto 0;}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;}
-
-/* =======================
-     TOMBOL KE ATAS
-======================= */
-.back-to-top{
-  position:fixed;right:20px;bottom:20px;z-index:998;
-  width:48px;height:48px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--gold-bright);color:var(--navy-deep);
-  border:2px solid var(--gold-bright);cursor:pointer;
-  box-shadow:0 8px 20px rgba(0,0,0,.35);
-  opacity:0;visibility:hidden;transform:translateY(12px);
-  transition:opacity .25s ease, transform .25s ease, visibility .25s ease, background .2s ease, color .2s ease;
-}
-.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0);}
-.back-to-top:hover{background:var(--navy-deep);color:var(--gold-bright);}
-.back-to-top:focus-visible{outline:3px solid #fff;outline-offset:3px;}
-.back-to-top svg{width:22px;height:22px;}
-@media(max-width:600px){
-  .back-to-top{right:14px;bottom:14px;width:44px;height:44px;}
-}
-
+@media(max-width:900px){.chips{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:700px){.chips{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.s-jp{font-size:1rem;}}
+@media(max-width:420px){.chips{grid-template-columns:repeat(2,1fr);}}
 </style>
 </head>
 <body>
 
-<nav id="navbar">
-<div class="navbar-inner">
-<div class="nav-left">
-<a href="index.html" class="home-btn">
-<svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/>
-</svg>
-HOME
-</a>
-</div>
-
-<div class="nav-right">
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
-<div class="dropdown-menu" id="materi">
-<a href="daftarkosakata.html">Kosakata JFT</a>
-<a href="kosakatan5.html">Kosakata JLPT N5</a>
-<a href="materitatabahasa.html">Tata Bahasa</a>
-<a href="daftarkanji.html">Daftar Kanji N5</a>
-<a href="daftarkanjin4.html">Daftar Kanji N4</a>
-<a href="kanjidasar.html">Kanji Flash Card</a>
-</div>
-</div>
-
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button>
-<div class="dropdown-menu" id="quiz">
-<a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a>
-<a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a>
-<a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a>
-<a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a>
-<a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a>
-</div>
-</div>
-
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button>
-<div class="dropdown-menu" id="kanjiquiz">
-<a href="quizkanji1.html">QUIZ KANJI 1</a>
-<a href="quizkanji2.html">QUIZ KANJI 2</a>
-<a href="quizkanji3.html">QUIZ KANJI 3</a>
-<a href="quizkanji4.html">QUIZ KANJI 4</a>
-<a href="quizkanji5.html">QUIZ KANJI 5</a>
-</div>
-</div>
-
-<a href="kanjidasar.html" class="nav-link-btn">FLASH CARD</a>
-</div>
-
-<button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
-<span></span><span></span><span></span>
-</button>
-</div>
-
-<div class="mobile-menu" id="mobileMenu">
-
-<a href="kanjidasar.html" class="mobile-link">🃏 KANJI FLASH CARD</a>
-
-<div class="mobile-section">
-<button class="mobile-section-btn" onclick="toggleMobileSection('m-materi')">MATERI <span class="chevron">▼</span></button>
-<div class="mobile-section-links" id="m-materi">
-<a href="daftarkosakata.html">Kosakata JFT</a>
-<a href="kosakatan5.html">Kosakata JLPT N5</a>
-<a href="materitatabahasa.html">Tata Bahasa</a>
-<a href="daftarkanji.html">Daftar Kanji N5</a>
-<a href="daftarkanjin4.html">Daftar Kanji N4</a>
-<a href="kanjidasar.html">Kanji Flash Card</a>
-</div>
-</div>
-
-<div class="mobile-section">
-<button class="mobile-section-btn" onclick="toggleMobileSection('m-quiz')">QUIZ JFT <span class="chevron">▼</span></button>
-<div class="mobile-section-links" id="m-quiz">
-<a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a>
-<a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a>
-<a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a>
-<a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a>
-<a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a>
-</div>
-</div>
-
-<div class="mobile-section">
-<button class="mobile-section-btn" onclick="toggleMobileSection('m-kanjiquiz')">QUIZ KANJI <span class="chevron">▼</span></button>
-<div class="mobile-section-links" id="m-kanjiquiz">
-<a href="quizkanji1.html">QUIZ KANJI 1</a>
-<a href="quizkanji2.html">QUIZ KANJI 2</a>
-<a href="quizkanji3.html">QUIZ KANJI 3</a>
-<a href="quizkanji4.html">QUIZ KANJI 4</a>
-<a href="quizkanji5.html">QUIZ KANJI 5</a>
-</div>
-</div>
-
-</div>
-</nav>
+<nav id="navbar"><div class="navbar-inner">
+<a href="index.html" class="home-btn">HOME</a>
+<a href="contohkalimatn4.html" class="nav-link-btn">CONTOH KALIMAT N4</a>
+</div></nav>
 
 <header>
-  <div class="kanji-watermark jp">単語</div>
-  <div class="header-inner">
-    <div class="eyebrow">🈷️ MATERI · KOSAKATA N4</div>
-    <h1>Kosakata JLPT N4</h1>
-    <p>Kumpulan kosakata tingkat N4 lengkap dengan kanji, cara baca, dan artinya, dibagi menjadi 50 hari belajar. Belajar satu hari satu section, atau gunakan kolom pencarian untuk menemukan kata tertentu.</p>
-    <div class="source-row">
-      <span class="src-label">SUMBER:</span>
-      <span class="source-chip">Irodori</span>
-      <span class="source-chip">Marugoto</span>
-      <span class="source-chip">Minna no Nihongo</span>
-    </div>
-    <a href="contohkosakatan4.html" class="flash-cta">✍️ Contoh Kalimat</a>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Cari kanji, cara baca, atau arti..." oninput="filterVocab()">
-    </div>
-    <div class="search-count" id="searchCount"></div>
-  </div>
+<div class="wm jp">作文</div>
+<div class="hi">
+<div class="eyebrow">✍️ MATERI · SAKUBUN N4</div>
+<h1>Sakubun JLPT N4</h1>
+<p>Bacaan pendek (作文) dari 20 kosakata N4 per hari, Hari 1 sampai Hari 50. Baca dulu, lalu jawab soal pemahaman di bawahnya.</p>
+</div>
 </header>
 
-<div class="day-nav" id="dayNav"></div>
-
-<div class="container">
-  <div id="daySections"></div>
-  <div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
-</div>
-
-<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
-</button>
-
-<footer>© 2026 Tekipaki Japanese Learning | Kosakata JLPT N4 · Sumber: Irodori, Marugoto, Minna no Nihongo</footer>
+<div class="tabs" id="tabs"></div>
+<div class="container" id="app"></div>
+<footer>© 2026 Tekipaki Japanese Learning | Sakubun JLPT N4</footer>
 
 <script>
-/* =========================================================
-   DATA KOSAKATA
-   Format tiap baris:  kata | cara baca | arti
-   - Tinggal tambah baris baru di paling bawah (sebelum `;).
-   - Seluruh kata otomatis dibagi rata ke TOTAL_HARI section "Hari".
-   - Ubah TOTAL_HARI kalau mau jumlah hari berbeda.
-   - Judul per hari (opsional) isi di HARI_JUDUL, urut dari Hari 1.
-========================================================= */
-const TOTAL_HARI = 50;
-
-const HARI_JUDUL = [];
-
-const DATA = `
-消火|しょうか|pemadaman api
+/* Format kosakata: kata|cara baca|arti */
+const D=(day,title,words,text,qs)=>({day,title,words,text,qs});
+const SAK = [
+{
+ day:"HARI 1",
+ title:"最近の私 (Belakangan Ini)",
+ words:`消火|しょうか|pemadaman api
 食事|しょくじ|makan / santapan
 曲がる|まがる|berbelok
 渡る|わたる|menyeberang
@@ -414,8 +119,29 @@ const DATA = `
 最近|さいきん|baru-baru ini
 困る|こまる|kesulitan / bingung
 駅|えき|stasiun
-薬|くすり|obat
-建物|たてもの|bangunan
+薬|くすり|obat`,
+ text:[
+ ["最近[さいきん]、新[あたら]しい会社[かいしゃ]で仕事[しごと]を始[はじ]めました。","Belakangan ini saya mulai bekerja di perusahaan baru."],
+ ["会社[かいしゃ]の社員[しゃいん]は三十[さんじゅう]人[にん]です。","Karyawan perusahaan itu ada tiga puluh orang."],
+ ["日本[にほん]の生活[せいかつ]にまだ慣[な]れなくて、困[こま]ることが多[おお]いです。","Saya belum terbiasa dengan kehidupan di Jepang, jadi sering kesulitan."],
+ ["先週[せんしゅう]、頭[あたま]が痛[いた]むので、病院[びょういん]へ行[い]きました。","Minggu lalu kepala saya terasa sakit, jadi saya pergi ke rumah sakit."],
+ ["駅[えき]を出[で]て、右[みぎ]に曲[ま]がって、橋[はし]を渡[わた]りましたが、道[みち]に迷[まよ]いました。","Saya keluar dari stasiun, belok kanan, dan menyeberangi jembatan, tetapi tersesat."],
+ ["病院[びょういん]の入口[いりぐち]は小[ちい]さくて、見[み]つけにくかったです。","Pintu masuk rumah sakit kecil dan sulit ditemukan."],
+ ["医者[いしゃ]に住所[じゅうしょ]を書[か]いて、薬[くすり]をもらいました。","Saya menulis alamat untuk dokter, lalu menerima obat."],
+ ["薬[くすり]は食事[しょくじ]のあとで飲[の]みます。","Obat diminum setelah makan."],
+ ["来週[らいしゅう]の予定[よてい]は、会社[かいしゃ]で消火[しょうか]の練習[れんしゅう]です。","Jadwal minggu depan adalah latihan pemadaman api di perusahaan."],
+ ["帰[かえ]ったら、壊[こわ]れた時計[とけい]を直[なお]すつもりです。","Kalau sudah pulang, saya berencana memperbaiki jam yang rusak."]
+ ],
+ qs:[
+ ["その会社の社員は何人ですか。",["二十人です","三十人です","三百人です"]],
+ ["どうして病院へ行きましたか。",["頭が痛いからです","足を怪我したからです","熱があるからです"]],
+ ["橋を渡ったあと、どうなりましたか。",["すぐ着きました","道に迷いました","電車に乗りました"]],
+ ["薬はいつ飲みますか。",["寝る前です","食事のあとです","朝だけです"]],
+ ["来週、会社で何をしますか。",["大きい会議です","出張です","消火の練習です"]]
+ ]
+},
+
+D("HARI 2","銀行を探す (Mencari Bank)",`建物|たてもの|bangunan
 探す|さがす|mencari
 周り|まわり|sekitar
 窓口|まどぐち|loket
@@ -434,8 +160,15 @@ const DATA = `
 遠い|とおい|jauh
 信号|しんごう|lampu lalu lintas
 部屋|へや|kamar
-銀行|ぎんこう|bank
-明るい|あかるい|terang / cerah
+銀行|ぎんこう|bank`,
+"日曜日、友達と会う約束をしました。その前に銀行へ行く必要があったので、地図で銀行を探しました。銀行は私の部屋から遠いです。大きい建物の周りを歩いて、広場の近くで銀行を見つけました。信号が多いので、注意して道を渡りました。窓口でお金をおろして、必ず財布に入れました。食堂でメニューを選んで、少し休みました。それから、約束の場所に戻りました。",
+[["銀行はどこにありましたか。",["広場の近くです","駅の前です","食堂の中です"]],
+["銀行を探すとき、何を使いましたか。",["地図です","電話です","新聞です"]],
+["道を渡るとき、どうしましたか。",["注意しました","走りました","休みました"]],
+["お金をおろしたあと、どうしましたか。",["財布に入れました","銀行に置きました","友達にあげました"]],
+["食堂で何をしましたか。",["メニューを選んで、休みました","仕事をしました","友達に会いました"]]]),
+
+D("HARI 3","雨の日の学校 (Hari Hujan)",`明るい|あかるい|terang / cerah
 暗い|くらい|gelap
 電車|でんしゃ|kereta listrik
 電話|でんわ|telepon
@@ -454,8 +187,15 @@ const DATA = `
 簡単|かんたん|mudah / sederhana
 使う|つかう|menggunakan
 手伝う|てつだう|membantu
-教える|おしえる|mengajar
-説明|せつめい|penjelasan
+教える|おしえる|mengajar`,
+"ハナさんは元気で、明るい人です。今日は朝から雨で、空が暗いです。天気が悪いので、電車で学校へ行きました。電車は便利ですが、少し高いです。安いバスは時間が長くかかります。ハナさんは日本語が好きで、有名な先生に教えてもらっています。私は彼女の宿題を手伝いました。短い文章を書くのは簡単です。電話で先生に質問して、辞書も使いました。",
+[["今日の天気はどうですか。",["雨です","晴れです","雪です"]],
+["ハナさんはどんな人ですか。",["元気で明るい人です","静かな人です","忙しい人です"]],
+["どうして電車で学校へ行きましたか。",["天気が悪いからです","バスがないからです","電車が安いからです"]],
+["バスは電車よりどうですか。",["安いですが、時間が長くかかります","高いですが、速いです","安くて、速いです"]],
+["私はハナさんの何を手伝いましたか。",["宿題です","料理です","仕事です"]]]),
+
+D("HARI 4","家族でお出かけ (Pergi Bersama Keluarga)",`説明|せつめい|penjelasan
 運転|うんてん|mengemudi
 安全|あんぜん|aman
 連絡|れんらく|kontak / hubungan
@@ -474,8 +214,15 @@ const DATA = `
 反対|はんたい|lawan / menentang
 公園|こうえん|taman
 交番|こうばん|pos polisi
-並ぶ|ならぶ|berbaris / mengantre
-集まる|あつまる|berkumpul
+並ぶ|ならぶ|berbaris / mengantre`,
+"週末、家族で公園へ行く準備をしました。台所でお弁当を作って、荷物を車に入れました。父が運転して、母が地図を見て案内しました。母は右だと言いましたが、私は左だと思いました。反対の道に入ってしまって、交番で道を説明してもらいました。安全のために、急がないでゆっくり走りました。家に連絡すると、心配していた祖母は安心しました。予約した場所の前には、たくさんの人が並んでいました。大変でしたが、楽しい一日でした。",
+[["誰が運転しましたか。",["父です","母です","私です"]],
+["母は道について何と言いましたか。",["右だと言いました","左だと言いました","まっすぐだと言いました"]],
+["道が分からなくて、どこで聞きましたか。",["交番です","銀行です","駅です"]],
+["どうして急がないで走りましたか。",["安全のためです","時間がたくさんあったからです","車が古いからです"]],
+["予約した場所の前で、人は何をしていましたか。",["並んでいました","歌っていました","寝ていました"]]]),
+
+D("HARI 5","友達が集まった日 (Hari Teman Berkumpul)",`集まる|あつまる|berkumpul
 決める|きめる|memutuskan
 地震|じしん|gempa bumi
 景色|けしき|pemandangan
@@ -494,8 +241,15 @@ const DATA = `
 料理|りょうり|masakan
 首|くび|leher
 耳|みみ|telinga
-顔|かお|wajah
-観光|かんこう|wisata
+顔|かお|wajah`,
+"土曜日、友達が私の家に集まりました。何を作るか決めて、料理を始めました。お湯を沸かす鍋がなかったので、隣の人に借りました。友達はエプロンを忘れたので、私が貸しました。食事中に地震があって、みんな驚きました。窓の外の景色を見ながら食べました。友達の一人はペットショップで働いていて、動物の話をしました。店員が無料のチケットをくれたそうです。チケットは先週届きました。犬と遊んで、顔も首も耳も汚れてしまいました。電車に間に合うように、早く帰りました。鍋は洗って返しました。",
+[["隣の人に何を借りましたか。",["鍋です","エプロンです","チケットです"]],
+["友達は何を忘れましたか。",["エプロンです","財布です","傘です"]],
+["食事中に何がありましたか。",["地震です","台風です","停電です"]],
+["友達の一人はどこで働いていますか。",["ペットショップです","銀行です","学校です"]],
+["鍋はどうしましたか。",["洗って返しました","捨てました","友達に貸しました"]]]),
+
+D("HARI 6","台風のあと (Setelah Topan)",`観光|かんこう|wisata
 作る|つくる|membuat
 洗う|あらう|mencuci
 郵便局|ゆうびんきょく|kantor pos
@@ -514,8 +268,15 @@ const DATA = `
 思い出す|おもいだす|mengingat kembali
 練習する|れんしゅうする|berlatih
 売る|うる|menjual
-落ちる|おちる|jatuh
-送る|おくる|mengirim
+落ちる|おちる|jatuh`,
+"台風が来る前の日は、風が強くて、気温が低かったです。次の日は晴れて、観光に行きました。朝早く起きて、お弁当を作りました。郵便局で手紙を出して、写真を撮りました。手を洗ってから、図書館で勉強しました。友達は病気で、体が弱くて、声も小さかったです。日本語を練習していると、昔の先生の名前を思い出しました。店で野菜を売る人を見ました。財布が落ちたので、拾いました。宿題が終わって、うれしかったです。",
+[["台風が来る前の日は、風はどうでしたか。",["強かったです","弱かったです","ありませんでした"]],
+["次の日の天気はどうでしたか。",["晴れでした","雨でした","雪でした"]],
+["手を洗ってから、どこで勉強しましたか。",["図書館です","教室です","家です"]],
+["友達はどうでしたか。",["病気で、声も小さかったです","元気で、声が大きかったです","忙しくて、会えませんでした"]],
+["財布が落ちたとき、どうしましたか。",["拾いました","捨てました","売りました"]]]),
+
+D("HARI 7","友達の旅行 (Perjalanan Teman)",`送る|おくる|mengirim
 歩く|あるく|berjalan kaki
 走る|はしる|berlari
 調べる|しらべる|memeriksa / meneliti
@@ -534,8 +295,15 @@ const DATA = `
 新しい|あたらしい|baru
 旅行|りょこう|perjalanan / wisata
 重い|おもい|berat
-軽い|かるい|ringan
-雷|かみなり|petir
+軽い|かるい|ringan`,
+"友達の彼女は、来月、彼と旅行に行きます。彼女は料理が上手ですが、彼は下手です。旅行先は暑い日も寒い日もあるので、天気を調べました。重い荷物は無理なので、軽いかばんを買いました。新しい財布は、私が送りました。彼女は毎朝、庭の野菜に水をやって、公園まで歩いて、少し走ります。でも、長い道を走る自信はまだありません。",
+[["彼女は誰と旅行に行きますか。",["彼です","私です","先生です"]],
+["料理が上手なのは誰ですか。",["彼女です","彼です","私です"]],
+["旅行先の天気はどうですか。",["暑い日も寒い日もあります","ずっと暑いです","ずっと雨です"]],
+["私は何を送りましたか。",["新しい財布です","軽いかばんです","野菜です"]],
+["彼女は毎朝、何をしますか。",["庭の野菜に水をやります","旅行の準備をします","会社へ行きます"]]]),
+
+D("HARI 8","雷の日 (Hari Petir)",`雷|かみなり|petir
 中止|ちゅうし|pembatalan
 出発|しゅっぱつ|keberangkatan
 選手|せんしゅ|atlet / pemain
@@ -554,8 +322,15 @@ const DATA = `
 雲|くも|awan
 用事|ようじ|urusan / keperluan
 理由|りゆう|alasan
-途中|とちゅう|di tengah jalan
-使い方|つかいかた|cara pakai
+途中|とちゅう|di tengah jalan`,
+"今朝は雲が多くて、雷が鳴りました。山では雪が降って、風も強かったです。雲の動きがとても速かったです。サッカーの試合は中止になりました。選手たちは出発する予定でしたが、理由を聞いて家に戻りました。私は用事があって出かける途中でしたが、母に電話で状況を伝えました。夜は停電になったので、電池のライトを点けました。古い電池は光が弱かったので、新しい電池と比べました。古い電池は捨てました。寝る前にライトを消して、ラジオで歌手の歌を聞きました。",
+[["今朝は何が鳴りましたか。",["雷です","電話です","鐘です"]],
+["サッカーの試合はどうなりましたか。",["中止になりました","勝ちました","始まりました"]],
+["私は母に何をしましたか。",["電話で状況を伝えました","手紙を送りました","メールを返しました"]],
+["古い電池はどうでしたか。",["光が弱かったです","とても強かったです","新しかったです"]],
+["寝る前に何をしましたか。",["ライトを消して、ラジオを聞きました","試合を見ました","勉強しました"]]]),
+
+D("HARI 9","都会の会社 (Perusahaan di Kota Besar)",`使い方|つかいかた|cara pakai
 量|りょう|jumlah / kuantitas
 都会|とかい|kota besar
 文化|ぶんか|budaya
@@ -574,8 +349,15 @@ const DATA = `
 相談する|そうだんする|berkonsultasi
 難しい|むずかしい|sulit
 到着する|とうちゃくする|tiba
-不便|ふべん|tidak praktis
-美味しい|おいしい|enak
+不便|ふべん|tidak praktis`,
+"私は都会の会社で働いています。会社の文化は私の国と違うので、最初は難しかったです。夕方になると、仕事の量が増えて残業します。先月、面接を受けて、今月は上司と面談をしました。給料について相談して、仕事の結果を報告しました。朝は荷物を運んで、部屋を掃除します。電気の使い方を確認するのも仕事です。海の近くで強い風が吹いた日は、津波に注意しました。駅から遠いと不便ですが、電車は時間どおりに到着します。",
+[["私はどこで働いていますか。",["都会の会社です","田舎の工場です","学校です"]],
+["会社の文化は、最初どうでしたか。",["難しかったです","簡単でした","楽しかったです"]],
+["今月、上司と何をしましたか。",["面談です","面接です","旅行です"]],
+["夕方になると、どうなりますか。",["仕事の量が増えて、残業します","早く帰ります","会議が始まります"]],
+["朝はどんな仕事をしますか。",["荷物を運んで、部屋を掃除します","会議をします","電話をかけます"]]]),
+
+D("HARI 10","山登りの日曜日 (Minggu Mendaki Gunung)",`美味しい|おいしい|enak
 登る|のぼる|mendaki / naik
 乗る|のる|naik (kendaraan)
 申し込む|もうしこむ|mendaftar / mengajukan
@@ -594,8 +376,17 @@ const DATA = `
 暖かい|あたたかい|hangat
 空気|くうき|udara
 気持ち|きもち|perasaan
-涼しい|すずしい|sejuk
-教室|きょうしつ|ruang kelas
+涼しい|すずしい|sejuk`,
+"私は自然が豊かな町に住んでいます。町は静かで、空気がきれいです。日曜日、友達と電車に乗って、山に登りました。朝は涼しくて、昼は暖かかったです。古い寺の外で、お弁当を持って来て食べました。とても美味しくて、気持ちがよかったです。来週、日本語の試験に申し込みました。漢字が苦手なので、会議室で友達と勉強します。一人で勉強すると寂しいですし、試験に落ちたら悲しいです。",
+[["町はどんなところですか。",["自然が豊かで、静かです","とてもにぎやかです","空気が悪いです"]],
+["日曜日、どうやって山へ行きましたか。",["電車に乗りました","車で行きました","歩いて行きました"]],
+["朝と昼の天気はどうでしたか。",["朝は涼しく、昼は暖かかったです","一日中寒かったです","一日中暑かったです"]],
+["何に申し込みましたか。",["日本語の試験です","旅行です","料理のクラスです"]],
+["試験のために、どこで勉強しますか。",["会議室です","図書館です","公園です"]]])
+];
+
+SAK.push(
+D("HARI 11","教室の事故 (Kecelakaan di Kelas)",`教室|きょうしつ|ruang kelas
 家族|かぞく|keluarga
 今度|こんど|lain kali / kali ini
 昨日|きのう|kemarin
@@ -614,8 +405,15 @@ const DATA = `
 片付ける|かたづける|membereskan
 払う|はらう|membayar
 書類|しょるい|dokumen
-料金|りょうきん|biaya / tarif
-現金|げんきん|uang tunai
+料金|りょうきん|biaya / tarif`,
+"昨日、教室で作業をしていたとき、事故がありました。機械が動かなくなって、危険だったので、みんなで外に出ました。修理の人を呼んで、料金を聞きました。書類に名前を書いて、お金を払いました。今度は家族のために、お菓子と果物を買って、お弁当も作ります。寒いので窓を閉めて、暑くなったらドアを開けます。明日は朝からコートを着て、教室を片付けます。",
+[["いつ事故がありましたか。",["昨日です","今日です","明日です"]],
+["事故のあと、みんなはどうしましたか。",["外に出ました","仕事を続けました","寝ました"]],
+["誰に料金を聞きましたか。",["修理の人です","先生です","店員です"]],
+["今度、家族のために何をしますか。",["お菓子と果物を買って、お弁当を作ります","旅行します","掃除します"]],
+["明日は何をしますか。",["コートを着て、教室を片付けます","家で休みます","書類を書きます"]]]),
+
+D("HARI 12","会話クラス (Kelas Percakapan)",`現金|げんきん|uang tunai
 脱ぐ|ぬぐ|melepas (pakaian)
 方法|ほうほう|cara / metode
 結果|けっか|hasil
@@ -634,8 +432,15 @@ const DATA = `
 男性|だんせい|pria
 利用する|りようする|menggunakan / memanfaatkan
 広い|ひろい|luas
-狭い|せまい|sempit
-油|あぶら|minyak
+狭い|せまい|sempit`,
+"日本語の会話のクラスに参加しました。全員で三十人で、女性も男性も、大人が多かったです。教室は広くて、白い壁と黒い机と青い椅子がありました。隣の部屋は狭くて、道具を置く場所です。靴を脱いで入ります。先生は新しい方法を説明して、私は大きい声で返事をしました。授業のあと、現金で米のお弁当を買いました。テストの結果は全部よかったです。放課後は図書館も利用します。",
+[["クラスに何人いましたか。",["三十人です","十人です","百人です"]],
+["教室はどんな教室ですか。",["広くて、白い壁があります","狭くて暗いです","とても古いです"]],
+["隣の部屋は何の場所ですか。",["道具を置く場所です","食堂です","事務所です"]],
+["授業のあと、何を買いましたか。",["米のお弁当です","本です","新しい靴です"]],
+["テストの結果はどうでしたか。",["全部よかったです","悪かったです","まだ分かりません"]]]),
+
+D("HARI 13","特別な日 (Hari Istimewa)",`油|あぶら|minyak
 知ります|しります|mengetahui
 拾う|ひろう|memungut
 特別|とくべつ|istimewa
@@ -654,8 +459,15 @@ const DATA = `
 事務所|じむしょ|kantor
 市役所|しやくしょ|balai kota
 打ち合わせ|うちあわせ|pertemuan / rapat kecil
-待ち合わせ|まちあわせ|janji bertemu
-趣味|しゅみ|hobi
+待ち合わせ|まちあわせ|janji bertemu`,
+"私は市役所の近くに住んでいます。今日は特別な日で、最初に事務所で打ち合わせがありました。授業で使う教科書の話をして、部屋の温度を設定しました。午後は博物館の前で、友達と待ち合わせをしました。道に落ちていたペンを拾いました。その店のことは、友達が知っています。市役所の隣に、新しい図書館を建てます。町はどんどん変わっています。夜は油を使って、自由に料理しました。朝は弟を起こします。最後に、家へ帰りました。",
+[["今日、最初にどこで打ち合わせがありましたか。",["事務所です","博物館です","図書館です"]],
+["午後、友達とどこで待ち合わせをしましたか。",["博物館の前です","駅の中です","市役所の前です"]],
+["道で何を拾いましたか。",["ペンです","財布です","鍵です"]],
+["市役所の隣に何を建てますか。",["図書館です","博物館です","学校です"]],
+["夜、何を使って料理しましたか。",["油です","塩です","砂糖です"]]]),
+
+D("HARI 14","趣味は絵 (Hobi Menggambar)",`趣味|しゅみ|hobi
 ご飯|ごはん|nasi / makanan
 絵|え|gambar / lukisan
 辛い|からい|pedas
@@ -674,8 +486,15 @@ const DATA = `
 後ろ|うしろ|belakang
 隣|となり|sebelah
 向かい|むかい|seberang / depan
-覚える|おぼえる|mengingat / menghafal
-分別する|ふんべつする|memilah (sampah)
+覚える|おぼえる|mengingat / menghafal`,
+"私の趣味は絵を描くことです。隣の席の友達は親切で、絵に詳しいです。昼ご飯のカレーは辛くて、デザートは甘かったです。苦いコーヒーは嫌いです。昼は店の列の後ろに並びました。店の向かいに公園があって、道の横には桜の木があります。公園でたばこを吸う人を見ました。友達とのゲームに負けて悔しかったですが、楽しかったです。新しい漢字を覚えて嬉しくて、幸せな一日でした。",
+[["私の趣味は何ですか。",["絵を描くことです","写真を撮ることです","料理です"]],
+["昼ご飯のカレーはどうでしたか。",["辛かったです","甘かったです","苦かったです"]],
+["どんなコーヒーが嫌いですか。",["苦いコーヒーです","甘いコーヒーです","冷たいコーヒーです"]],
+["店の向かいに何がありますか。",["公園です","銀行です","駅です"]],
+["どうして悔しかったですか。",["ゲームに負けたからです","財布を落としたからです","雨が降ったからです"]]]),
+
+D("HARI 15","停電の夜 (Malam Mati Listrik)",`分別する|ふんべつする|memilah (sampah)
 分析します|ぶんせきします|menganalisis
 節約します|せつやくします|menghemat
 要約する|ようやくする|meringkas
@@ -694,8 +513,17 @@ const DATA = `
 考える|かんがえる|berpikir
 待つ|まつ|menunggu
 若い|わかい|muda
-手紙|てがみ|surat
-引く|ひく|menarik
+手紙|てがみ|surat`,
+"最近、ごみを分別して、電気を節約しています。昨日は停電になって、暗い部屋で手紙を書きました。コップが割れましたが、新しいのは買いません。日本語を話す機会が増えて、毎日データを分析し、結果を要約します。旅行で船に乗る予定でしたが、体調が悪くて、調子もよくなかったので、残念でした。睡眠が不足していたからです。冷たい水はやめて、温かいお茶を飲みました。よく考えて、元気になるまで待つことにしました。若い医者は、薬を減らしてくれました。",
+[["昨日の夜、何がありましたか。",["停電です","地震です","事故です"]],
+["暗い部屋で何をしましたか。",["手紙を書きました","勉強しました","料理しました"]],
+["旅行で何に乗る予定でしたか。",["船です","電車です","飛行機です"]],
+["何を飲みましたか。",["温かいお茶です","冷たい水です","コーヒーです"]],
+["若い医者は何をしてくれましたか。",["薬を減らしてくれました","手紙を書いてくれました","船を予約してくれました"]]])
+);
+
+SAK.push(
+D("HARI 16","公園の祭り (Festival di Taman)",`引く|ひく|menarik
 押す|おす|mendorong / menekan
 開く|ひらく|terbuka / membuka
 始まる|はじまる|dimulai
@@ -714,8 +542,15 @@ const DATA = `
 喜ぶ|よろこぶ|bergembira
 眠る|ねむる|tidur
 泳ぐ|およぐ|berenang
-飛ぶ|とぶ|terbang
-歌う|うたう|menyanyi
+飛ぶ|とぶ|terbang`,
+"今日、公園で祭りが始まりました。人がたくさん集まって、歌が聞こえました。店のドアは、引くと開きます。入口の前で、友達は笑って、子どもは泣いていました。急にドアを押すと危ないので、止まって待ちました。大きい音に驚いて、犬が怒りました。空に鳥が飛んでいるのが見えて、池では子どもが泳いでいました。プレゼントをもらって、みんなが喜びました。友達は切手を集めています。祭りは夜まで続きました。私は自転車を止めて、最後まで見続けて、家に帰ってすぐ眠りました。来週から、泳ぐ練習を始めます。",
+[["公園で何が始まりましたか。",["祭りです","試合です","授業です"]],
+["入口の前で、子どもはどうしていましたか。",["泣いていました","笑っていました","寝ていました"]],
+["犬はどうして怒りましたか。",["大きい音に驚いたからです","雨が降ったからです","ご飯がなかったからです"]],
+["池で何をしていましたか。",["子どもが泳いでいました","鳥が眠っていました","友達が歌っていました"]],
+["来週から何を始めますか。",["泳ぐ練習です","日本語の勉強です","新しい仕事です"]]]),
+
+D("HARI 17","姉と私の勉強 (Kakak dan Belajar Saya)",`歌う|うたう|menyanyi
 踊る|おどる|menari
 遊ぶ|あそぶ|bermain
 笑顔|えがお|wajah tersenyum
@@ -734,8 +569,15 @@ const DATA = `
 習う|ならう|belajar (dari guru)
 研究|けんきゅう|penelitian
 留学|りゅうがく|studi di luar negeri
-大学|だいがく|universitas
-経験|けいけん|pengalaman
+大学|だいがく|universitas`,
+"姉は大学を卒業して、結婚しました。去年、赤ちゃんが生まれて、毎日大変ですが、笑顔で育てています。赤ちゃんは歌を歌うと喜んで、踊るように遊びます。祖父は三年前に死にました。私は来年、日本へ留学して、大学で文化を研究します。今はピアノを習っています。宿題の問題が難しいと、辞書で意味を調べて、先生に質問します。先生は、いつも詳しく答えます。来月、私も日本語学校に入学します。",
+[["姉は大学を卒業して、何をしましたか。",["結婚しました","留学しました","入学しました"]],
+["赤ちゃんは歌を歌うと、どうなりますか。",["喜びます","泣きます","眠ります"]],
+["私は来年、何をしますか。",["日本へ留学します","結婚します","会社に入ります"]],
+["問題が難しいとき、まず何をしますか。",["辞書で意味を調べます","友達に電話します","宿題を捨てます"]],
+["来月、私は何に入学しますか。",["日本語学校です","大学です","高校です"]]]),
+
+D("HARI 18","夢と季節 (Cita-cita dan Musim)",`経験|けいけん|pengalaman
 将来|しょうらい|masa depan
 目的|もくてき|tujuan
 夢|ゆめ|mimpi / cita-cita
@@ -754,8 +596,15 @@ const DATA = `
 秋|あき|musim gugur
 冬|ふゆ|musim dingin
 海|うみ|laut
-山|やま|gunung
-川|かわ|sungai
+山|やま|gunung`,
+"私の将来の夢は、日本で働くことです。その目的は、いい経験をすることです。来月、友達の結婚のお祝いがあるので、計画を立てています。会場は山の近くで、受付で名前を書きます。友達が私を招待してくれたので、お礼に贈り物を買いました。日本には、お土産を買う習慣があります。日本は季節が四つあって、春、夏、秋、冬があります。夏は海へ行って、秋は山へ行きます。",
+[["私の将来の夢は何ですか。",["日本で働くことです","医者になることです","歌手になることです"]],
+["来月、何がありますか。",["友達の結婚のお祝いです","試験です","旅行です"]],
+["会場はどこにありますか。",["山の近くです","海の前です","駅の中です"]],
+["お礼に何を買いましたか。",["贈り物です","お菓子です","花です"]],
+["日本には、いくつ季節がありますか。",["四つです","三つです","二つです"]]]),
+
+D("HARI 19","島の国 (Negara Kepulauan)",`川|かわ|sungai
 池|いけ|kolam
 森|もり|hutan
 林|はやし|hutan kecil
@@ -774,8 +623,15 @@ const DATA = `
 乗り換える|のりかえる|berpindah kendaraan
 降りる|おりる|turun (kendaraan)
 橋|はし|jembatan
-道|みち|jalan
-交差点|こうさてん|persimpangan
+道|みち|jalan`,
+"私の国は島が多くて、森や川や池があります。村には小さい林があって、町には大きい橋があります。世界には、いろいろな国があります。外国へ行く日は、自動車で町の駅まで行きます。切符を買って、地下鉄で乗り換えて、空港でバスを降ります。飛行機に乗ります。帰りは、自転車で川の道を走ります。",
+[["村には何がありますか。",["小さい林です","大きい橋です","空港です"]],
+["町には何がありますか。",["大きい橋です","小さい林です","大きい池です"]],
+["外国へ行く日、何で駅へ行きますか。",["自動車です","自転車です","船です"]],
+["駅で何を買いますか。",["切符です","傘です","鍵です"]],
+["帰りは何で道を走りますか。",["自転車です","電車です","飛行機です"]]]),
+
+D("HARI 20","買い物の日 (Hari Belanja)",`交差点|こうさてん|persimpangan
 踏切|ふみきり|perlintasan kereta
 歩道|ほどう|trotoar
 駐車場|ちゅうしゃじょう|tempat parkir
@@ -794,8 +650,17 @@ const DATA = `
 傘|かさ|payung
 靴|くつ|sepatu
 服|ふく|pakaian
-帽子|ぼうし|topi
-眼鏡|めがね|kacamata
+帽子|ぼうし|topi`,
+"店は交差点の近くにあって、歩道を歩いて行きます。踏切を渡ると、駐車場があって、後ろには工場があります。今日は安売りで、靴の売り場に人がたくさんいました。値段が高かったので、割引のお店で服と帽子を買いました。税金も払って、お金は財布に入れました。店の人が、袋に入れてくれました。箱と紙も、一緒にもらいました。帰り道は雨だったので、傘をさして、家の鍵を開けました。",
+[["店はどこにありますか。",["交差点の近くです","駅の中です","公園の前です"]],
+["駐車場の後ろに何がありますか。",["工場です","銀行です","学校です"]],
+["今日はどうして人がたくさんいましたか。",["安売りだったからです","雨だったからです","祭りだったからです"]],
+["割引のお店で何を買いましたか。",["服と帽子です","靴です","傘です"]],
+["帰り道は、どうして傘をさしましたか。",["雨だったからです","暑かったからです","風が強かったからです"]]])
+);
+
+SAK.push(
+D("HARI 21","新しい家 (Rumah Baru)",`眼鏡|めがね|kacamata
 時計|とけい|jam
 机|つくえ|meja
 椅子|いす|kursi
@@ -814,8 +679,15 @@ const DATA = `
 魚|さかな|ikan
 卵|たまご|telur
 牛乳|ぎゅうにゅう|susu sapi
-砂糖|さとう|gula
-塩|しお|garam
+砂糖|さとう|gula`,
+"先月、新しい家に引っ越しました。玄関を入ると、階段があります。屋根は赤くて、壁は白いです。私の部屋には机と椅子と棚があります。机の上に眼鏡と時計を置きました。朝は洗濯をして、掃除をします。台所の冷蔵庫には、肉と魚と卵と牛乳が入っています。皿と茶碗と箸も新しく買いました。コーヒーには砂糖を入れて飲みます。",
+[["家の屋根は何色ですか。",["白いです","赤いです","黒いです"]],
+["机の上に何を置きましたか。",["皿と箸です","肉と魚です","眼鏡と時計です"]],
+["朝は何をしますか。",["洗濯と掃除です","料理と勉強です","散歩と買い物です"]],
+["冷蔵庫に何が入っていますか。",["皿と茶碗です","肉と魚と卵と牛乳です","砂糖と塩です"]],
+["コーヒーに何を入れますか。",["塩です","牛乳です","砂糖です"]]]),
+
+D("HARI 22","食事と体 (Makan dan Tubuh)",`塩|しお|garam
 味|あじ|rasa
 朝ご飯|あさごはん|sarapan
 昼ご飯|ひるごはん|makan siang
@@ -834,8 +706,15 @@ const DATA = `
 指|ゆび|jari
 背|せ|punggung / tinggi badan
 髪|かみ|rambut
-熱|ねつ|demam
-風邪|かぜ|flu
+熱|ねつ|demam`,
+"毎日、朝ご飯と昼ご飯と晩ご飯を食べます。昼は喫茶店へ行って、飲み物と食べ物を注文します。味が薄いときは、塩を入れます。今日は朝からお腹が痛くて、頭も痛かったです。熱もありました。友達は背が高くて、髪が長い人です。彼は私の顔を見て、目と鼻が赤いと言いました。口も乾いていました。食事のあとは、歯をみがいて、手と足を洗いました。指が冷たかったので、温かいお茶を飲みました。",
+[["昼ご飯はどこで食べますか。",["家です","会社です","喫茶店です"]],
+["味が薄いとき、何を入れますか。",["塩です","砂糖です","油です"]],
+["今日、朝からどうでしたか。",["足を怪我しました","お腹と頭が痛かったです","歯が痛かったです"]],
+["友達はどんな人ですか。",["背が低くて、髪が短い人です","背が高くて、髪が長い人です","背が高くて、髪が短い人です"]],
+["指が冷たかったとき、何を飲みましたか。",["冷たい水です","コーヒーです","温かいお茶です"]]]),
+
+D("HARI 23","入院した友達 (Teman yang Dirawat)",`風邪|かぜ|flu
 怪我|けが|luka / cedera
 健康|けんこう|kesehatan
 医者|いしゃ|dokter
@@ -854,8 +733,15 @@ const DATA = `
 薄い|うすい|tipis
 深い|ふかい|dalam
 浅い|あさい|dangkal
-速い|はやい|cepat
-遅い|おそい|lambat / terlambat
+速い|はやい|cepat`,
+"友達の田中さんは健康な人ですが、風邪をひいて、そのあと怪我もして入院しました。最近は仕事が忙しくて、いつも眠かったそうです。今日は暇だったので、お見舞いに行きました。病院は綺麗で、看護師さんが親切でした。医者は、来週、退院できると言いました。病院の帰りに公園を通りました。池は浅いですが、川は深いです。川の水は綺麗でしたが、池は少し汚かったです。太い木と細い木がありました。本屋で厚い本と薄い本を買って、速い電車で帰りました。",
+[["田中さんはどうして入院しましたか。",["仕事が忙しいからです","風邪をひいて、怪我もしたからです","眠かったからです"]],
+["どうしてお見舞いに行きましたか。",["医者だからです","病院が近いからです","暇だったからです"]],
+["田中さんはいつ退院できますか。",["来週です","今日です","来月です"]],
+["池と川はどうですか。",["池は深くて、川は浅いです","どちらも浅いです","池は浅くて、川は深いです"]],
+["本屋で何を買いましたか。",["厚い本と薄い本です","新聞と雑誌です","辞書だけです"]]]),
+
+D("HARI 24","真面目な先生 (Guru yang Rajin)",`遅い|おそい|lambat / terlambat
 早い|はやい|awal / pagi
 多い|おおい|banyak
 少ない|すくない|sedikit
@@ -874,8 +760,15 @@ const DATA = `
 十分|じゅうぶん|cukup
 色々|いろいろ|bermacam-macam
 特に|とくに|terutama
-全然|ぜんぜん|sama sekali
-例えば|たとえば|misalnya
+全然|ぜんぜん|sama sekali`,
+"私の日本語の先生は真面目で、優しい人ですが、宿題には厳しいです。先生は色々な国の話をしてくれます。特に日本の祭りの話は珍しくて、おもしろいです。祭りが盛んな町は、人が多くて、夜も明るいそうです。でも、私は夜の道は怖いです。昨日は寝るのが遅くて、今朝は早く起きました。授業で正しい答えを言ったので、全然恥ずかしくありませんでした。先生は「毎日の練習が大切です。復習も大事です。丈夫な体も必要です」と言いました。私は日本の祭りを見たいですが、お金が少ないです。お金が十分あったら、日本へ行って、欲しい着物も買いたいです。",
+[["先生は宿題にどうですか。",["優しいです","厳しいです","少ないです"]],
+["特にどんな話がおもしろいですか。",["料理の話です","天気の話です","日本の祭りの話です"]],
+["昨日、私はどうでしたか。",["寝るのが遅かったです","早く寝ました","全然寝ませんでした"]],
+["正しい答えを言って、どうでしたか。",["とても恥ずかしかったです","全然恥ずかしくありませんでした","怖かったです"]],
+["お金が十分あったら、何をしたいですか。",["日本へ行って、着物を買いたいです","先生に会いたいです","学校を休みたいです"]]]),
+
+D("HARI 25","喫茶店で偶然 (Bertemu Kebetulan di Kafe)",`例えば|たとえば|misalnya
 同じ|おなじ|sama
 違う|ちがう|berbeda / salah
 普通|ふつう|biasa
@@ -894,8 +787,15 @@ const DATA = `
 新聞|しんぶん|koran
 雑誌|ざっし|majalah
 映画|えいが|film
-音楽|おんがく|musik
-並べる|ならべる|menyusun / menata
+音楽|おんがく|musik`,
+"昨日、駅の前で偶然、友達に会いました。突然、雨が降ってきたので、近くの喫茶店に入りました。そこは静かな所で、普通の店より安いです。場所は駅から歩いて五分です。コーヒーは三百円以下で、ケーキ以外は全部安いです。十人以上の場合は、予約が必要です。店の番号は新聞に出ていました。私と友達は趣味が違います。例えば、私は映画が好きですが、友達は音楽が好きです。でも、好きな番組は同じです。二時間以内に帰る予定でしたが、話が楽しくて、急に時間が過ぎました。雑誌も読みました。",
+[["昨日、駅の前で誰に会いましたか。",["先生です","友達です","医者です"]],
+["どうして喫茶店に入りましたか。",["お腹が痛かったからです","約束があったからです","突然、雨が降ってきたからです"]],
+["コーヒーはいくらですか。",["五百円以上です","三百円以下です","千円です"]],
+["十人以上の場合は、どうしますか。",["並びます","入れません","予約が必要です"]],
+["私と友達の趣味はどうですか。",["同じです","違います","分かりません"]]]),
+
+D("HARI 26","嵐のあと (Setelah Badai)",`並べる|ならべる|menyusun / menata
 運動|うんどう|olahraga
 掛ける|かける|menggantung / menelepon
 掛かる|かかる|memakan (waktu/biaya)
@@ -914,8 +814,15 @@ const DATA = `
 鳴る|なる|berbunyi
 鳴く|なく|berkicau / bersuara (hewan)
 咲く|さく|mekar
-枯れる|かれる|layu
-流れる|ながれる|mengalir
+枯れる|かれる|layu`,
+"昨夜は雷が鳴って、電気が消えました。ろうそくを付けて、早く寝ました。今朝、庭を見ると、木が倒れていて、枝が折れていました。花は枯れていましたが、桜は咲いていました。窓が壊れたので、直す人に電話を掛けました。直すのに二時間掛かるそうです。私は濡れた服を外で乾かしました。それから、大きい枝は切って、小さい枝は手で折って、道の横に並べました。ナイフが切れないので、大変でした。風で傘も壊れたので、曲がった部分を手で曲げて、直しました。古い箱は壊して、捨てました。運動のために公園まで歩くと、鳥が鳴いていて、池の水が光っていました。",
+[["昨夜、何が鳴りましたか。",["雷です","犬です","電話です"]],
+["今朝、庭の木はどうなっていましたか。",["咲いていました","倒れていました","枯れていました"]],
+["窓が壊れて、どうしましたか。",["自分で直しました","そのままにしました","直す人に電話を掛けました"]],
+["濡れた服はどうしましたか。",["洗いました","外で乾かしました","捨てました"]],
+["公園で、池の水はどうでしたか。",["汚かったです","凍っていました","光っていました"]]]),
+
+D("HARI 27","山へ行く日 (Hari Pergi ke Gunung)",`流れる|ながれる|mengalir
 下がる|さがる|turun
 上がる|あがる|naik
 上げる|あげる|menaikkan
@@ -934,8 +841,15 @@ const DATA = `
 分かる|わかる|mengerti
 分ける|わける|membagi
 足す|たす|menambah
-数える|かぞえる|menghitung
-計る|はかる|mengukur (waktu/jumlah)
+数える|かぞえる|menghitung`,
+"今日はクラスで山へ行きました。駅から山に向かって、川の横を通りました。川は速く流れていました。橋を越えて、道を進むと、坂が上がっていきました。先生は、グループから離れないでくださいと言いました。二つのグループに分けて、人数を数えました。足すと、二十人です。先生は地図を回して、道を説明しました。私は道が分かったので、手を上げて答えました。頂上に近づくと、気温が下がって、寒くなりました。山を回って、また駅に戻りました。友達のラジオの音が大きかったので、先生は音を下げるように言いました。帰りに友達と別れて、前を向いて家まで歩きました。学校に通う道とは違う道でした。",
+[["川はどうでしたか。",["静かで、流れていませんでした","速く流れていました","とても浅かったです"]],
+["先生は何と言いましたか。",["走ってください","写真を撮ってください","グループから離れないでください"]],
+["全部で何人ですか。",["十人です","二十人です","三十人です"]],
+["頂上に近づくと、気温はどうなりましたか。",["上がりました","変わりませんでした","下がりました"]],
+["ラジオの音が大きかったとき、先生は何と言いましたか。",["音を下げるように言いました","もっと上げるように言いました","ラジオを借りると言いました"]]]),
+
+D("HARI 28","ダイエットと試合 (Diet dan Pertandingan)",`計る|はかる|mengukur (waktu/jumlah)
 測る|はかる|mengukur (panjang/suhu)
 決まる|きまる|diputuskan / ditetapkan
 変える|かえる|mengubah
@@ -954,8 +868,15 @@ const DATA = `
 守る|まもる|menjaga / menaati
 謝る|あやまる|meminta maaf
 褒める|ほめる|memuji
-叱る|しかる|memarahi
-頼む|たのむ|meminta / memesan
+叱る|しかる|memarahi`,
+"最近、少し太ったので、毎日体重を測ります。走る時間は時計で計ります。壊れていた時計が直ったからです。始めは疲れましたが、今は慣れて、三キロ痩せました。私は父に似て、すぐ太ります。先週、サッカーの試合がありました。試合の日は、先月決まりました。バスで行きましたが、私は酔いました。コーチは、ルールを守る選手を褒めて、遅れた選手を叱ります。私は遅れて、謝りました。足を怪我した友達は、まだ治っていないので、私が代わりに出ました。試合は負けましたが、次は勝つつもりです。次の試合のために、練習の方法を変えて、新しい靴にも替えます。",
+[["毎日、何を測りますか。",["身長です","体重です","温度です"]],
+["試合の日は、いつ決まりましたか。",["昨日です","先週です","先月です"]],
+["バスの中で、私はどうなりましたか。",["酔いました","寝ました","笑いました"]],
+["友達が怪我をしたので、誰が代わりに出ましたか。",["コーチです","父です","私です"]],
+["試合の結果はどうでしたか。",["勝ちました","負けました","中止になりました"]]]),
+
+D("HARI 29","先生を訪ねる (Mengunjungi Guru)",`頼む|たのむ|meminta / memesan
 誘う|さそう|mengajak
 断る|ことわる|menolak
 許す|ゆるす|memaafkan / mengizinkan
@@ -974,8 +895,15 @@ const DATA = `
 伺う|うかがう|berkunjung / bertanya (sopan)
 申す|もうす|berkata (rendah hati)
 参る|まいる|pergi / datang (rendah hati)
-召し上がる|めしあがる|makan / minum (hormat)
-拝見する|はいけんする|melihat (rendah hati)
+召し上がる|めしあがる|makan / minum (hormat)`,
+"週末、山田さんが、先生の家を訪ねようと私を誘いました。私は用事があったので、最初は断りましたが、山田さんに頼まれて、行くことにしました。少し遅れたので、先生に謝ると、先生は笑って許してくれました。先生の家の前で、山田さんが先生を呼びました。私は、「山田と申します。今日はお話を伺いに参りました」と言いました。先生は「お茶を召し上がりますか」と尋ねました。先生は、若いときの話を楽しそうに語りました。私は自分の日本語が上手になるか疑っていましたが、先生は、自分を信じてくださいと話しました。私は先生の言葉が大切だと思って、強い気持ちを感じました。先生は私の将来を願って、祈ると言いました。帰りに、駅の前で山田さんが「楽しかった！」と叫びました。",
+[["山田さんは、どこへ行こうと私を誘いましたか。",["先生の家です","学校です","駅です"]],
+["私は最初、どうしましたか。",["すぐに賛成しました","断りました","遅れました"]],
+["先生は私に何と尋ねましたか。",["日本語が上手ですかと尋ねました","何時に来ましたかと尋ねました","お茶を召し上がりますかと尋ねました"]],
+["日本語を疑っていた私に、先生は何と話しましたか。",["もっと勉強してくださいと話しました","自分を信じてくださいと話しました","日本へ行ってくださいと話しました"]],
+["帰りに、山田さんは何をしましたか。",["泣きました","眠りました","「楽しかった！」と叫びました"]]]),
+
+D("HARI 30","先輩へのお礼 (Terima Kasih untuk Senior)",`拝見する|はいけんする|melihat (rendah hati)
 存じる|ぞんじる|mengetahui (rendah hati)
 差し上げる|さしあげる|memberi (rendah hati)
 頂く|いただく|menerima (rendah hati)
@@ -994,8 +922,17 @@ const DATA = `
 後輩|こうはい|junior
 先日|せんじつ|beberapa hari lalu
 今夜|こんや|malam ini
-今朝|けさ|pagi ini
-毎週|まいしゅう|setiap minggu
+今朝|けさ|pagi ini`,
+"先日、仕事で先輩に会いました。先輩は私の世話をしてくださる、優しい人です。性格が明るくて、後輩の気持ちをよく考えてくれます。今朝、先輩が作った資料を拝見して、とても勉強になりました。先輩のお名前は前から存じていましたが、話したのは最近です。先輩は、仕事の方法を教えて下さいました。お礼に、お土産を差し上げると、先輩は喜んで頂きました。私は心から感謝しました。先輩とは友人のように付き合っています。来月、新しい後輩を迎える予定なので、気をつけて準備します。今夜は先輩と食事をして、帰りに駅まで見送ります。いい気分で帰れそうです。",
+[["先輩はどんな人ですか。",["私の世話をしてくださる、優しい人です","とても厳しい人です","静かな人です"]],
+["今朝、何を拝見しましたか。",["新聞です","手紙です","先輩が作った資料です"]],
+["お礼に何を差し上げましたか。",["お金です","お土産です","花です"]],
+["来月、何をする予定ですか。",["留学です","引っ越しです","新しい後輩を迎える予定です"]],
+["今夜、帰りに何をしますか。",["先輩を駅まで見送ります","先輩を迎えに行きます","一人で食事します"]]])
+);
+
+SAK.push(
+D("HARI 31","一週間と一年 (Seminggu dan Setahun)",`毎週|まいしゅう|setiap minggu
 毎月|まいつき|setiap bulan
 毎年|まいとし|setiap tahun
 来週|らいしゅう|minggu depan
@@ -1014,8 +951,15 @@ const DATA = `
 週末|しゅうまつ|akhir pekan
 平日|へいじつ|hari kerja
 祝日|しゅくじつ|hari libur nasional
-休日|きゅうじつ|hari libur
-休暇|きゅうか|cuti
+休日|きゅうじつ|hari libur`,
+"私は毎週、日曜日に友達と会います。毎月、一回は家族に電話します。毎年、夏に海へ行きます。昔は、日本語が全然分かりませんでした。去年から勉強を始めて、今は少し話せます。今年の試験は十二月です。来年は、もっと上手になりたいです。平日は、午前に仕事をして、午後は日本語の授業に出ます。正午に昼ご飯を食べて、夜中まで宿題をすることもあります。先週は祝日があったので、三日間の休日に旅行しました。来週は、週末に友達と山へ行きます。先月は忙しかったですが、来月は少し暇です。",
+[["毎週、日曜日に何をしますか。",["山へ行きます","家族に電話します","友達と会います"]],
+["毎年、夏にどこへ行きますか。",["海です","山です","日本です"]],
+["去年から何を始めましたか。",["旅行です","日本語の勉強です","新しい仕事です"]],
+["平日、午後は何をしますか。",["仕事をします","寝ます","日本語の授業に出ます"]],
+["来週の週末は何をしますか。",["友達と山へ行きます","家で休みます","試験を受けます"]]]),
+
+D("HARI 32","日本語の勉強と仕事 (Belajar Bahasa Jepang dan Pekerjaan)",`休暇|きゅうか|cuti
 予習|よしゅう|persiapan pelajaran
 復習|ふくしゅう|mengulang pelajaran
 発表|はっぴょう|presentasi / pengumuman
@@ -1034,8 +978,15 @@ const DATA = `
 部長|ぶちょう|kepala bagian
 課長|かちょう|kepala seksi
 社長|しゃちょう|direktur utama
-同僚|どうりょう|rekan kerja
-上司|じょうし|atasan
+同僚|どうりょう|rekan kerja`,
+"私は来月、休暇を取って、日本語の勉強に集中します。毎日、予習と復習をして、発音の練習もします。文法は難しいですが、漢字は好きです。作文を書くときは、いい言葉を選びます。文章が長いと、間違えます。授業では、みんなの前で発表します。英語の通訳をしている同僚が、日本語の翻訳も手伝ってくれます。先週、私は部長に頼まれて、資料の翻訳を担当しました。この仕事は責任が重いです。課長と社長も、その資料を読みます。",
+[["来月、何をしますか。",["旅行します","休暇を取って、日本語を勉強します","新しい会社に入ります"]],
+["毎日、何をしますか。",["予習と復習です","会議です","出張です"]],
+["私は何が好きですか。",["文法です","発音です","漢字です"]],
+["同僚は何をしていますか。",["英語の通訳です","料理です","営業です"]],
+["誰がその資料を読みますか。",["先生です","課長と社長です","友達です"]]]),
+
+D("HARI 33","会社の規則 (Aturan Perusahaan)",`上司|じょうし|atasan
 客|きゃく|tamu / pelanggan
 お客様|おきゃくさま|tamu terhormat
 店長|てんちょう|manajer toko
@@ -1054,8 +1005,15 @@ const DATA = `
 規則|きそく|peraturan
 禁止|きんし|larangan
 許可|きょか|izin
-無駄|むだ|sia-sia
-迷惑|めいわく|gangguan / merepotkan
+無駄|むだ|sia-sia`,
+"私は去年、就職して、今は営業の仕事をしています。上司は厳しいですが、規則を守れば、怒りません。遅刻も欠席も禁止です。朝の会議には必ず出席します。休憩は一時間です。お客様が来ると、店長が案内します。客が多い日は、無駄な時間がありません。来月、出張があります。出張の期間は三日で、上司の許可はもらいました。今週の金曜日が、報告書の締め切りです。新しい人の履歴書の期限も金曜日です。退職する先輩のために、お別れ会の準備もします。",
+[["私はいつ就職しましたか。",["去年です","先月です","来年です"]],
+["会社で禁止されているのは何ですか。",["休憩です","遅刻と欠席です","出張です"]],
+["休憩は何時間ですか。",["三十分です","二時間です","一時間です"]],
+["出張の期間は何日ですか。",["一日です","五日です","三日です"]],
+["今週の金曜日は、何の締め切りですか。",["報告書です","出張です","試験です"]]]),
+
+D("HARI 34","チームの失敗 (Kegagalan Tim)",`迷惑|めいわく|gangguan / merepotkan
 邪魔|じゃま|gangguan / penghalang
 失敗|しっぱい|kegagalan
 成功|せいこう|keberhasilan
@@ -1074,8 +1032,15 @@ const DATA = `
 南|みなみ|selatan
 東|ひがし|timur
 西|にし|barat
-方向|ほうこう|arah
-角|かど|sudut / tikungan
+方向|ほうこう|arah`,
+"先月、チームの仕事で失敗しました。原因は、情報が足りなかったことです。資料の部分を間違えて、全体に影響が出ました。みんなに迷惑をかけて、私は邪魔になったと思いました。でも、チームの人と協力して、努力しました。内容をもう一度確認して、作り直しました。今回は成功しました。仕事の中心は、人との関係です。会社は駅の北にあって、私の家は南にあります。私の部屋は、東にも西にも窓があって、帰る方向はいつも南です。",
+[["失敗の原因は何ですか。",["時間がなかったことです","情報が足りなかったことです","人が少なかったことです"]],
+["何を間違えましたか。",["資料の部分です","お金です","約束の時間です"]],
+["失敗のあと、どうしましたか。",["仕事をやめました","一人で作りました","チームの人と協力して、努力しました"]],
+["会社は駅のどちらにありますか。",["北です","南です","東です"]],
+["私の部屋の窓はどうですか。",["東にも西にもあります","北にだけあります","一つもありません"]]]),
+
+D("HARI 35","私の部屋 (Kamar Saya)",`角|かど|sudut / tikungan
 隅|すみ|pojok
 真ん中|まんなか|tengah
 間|あいだ|di antara / selama
@@ -1094,8 +1059,15 @@ const DATA = `
 相手|あいて|lawan bicara
 自分|じぶん|diri sendiri
 一人|ひとり|satu orang
-一緒|いっしょ|bersama
-暮らす|くらす|hidup / tinggal
+一緒|いっしょ|bersama`,
+"私の部屋は、階段を上がって、角を曲がった所にあります。部屋の真ん中に机があって、隅に棚があります。机の上に紙を置きました。紙の表には名前を書いて、裏には住所を書きます。窓とドアの間に、小さい椅子があります。部屋の内は静かで、誰も来ません。次の日、友達が来ました。他の友達も、皆で来ました。私は一人で住んでいますから、友達と一緒にご飯を食べるのが好きです。何も話さないで、直接会うだけでも楽しいです。話す相手がいると、自分の気持ちが分かります。家の前で、皆と別れました。机の下で、猫が寝ていました。",
+[["部屋の真ん中に何がありますか。",["棚です","机です","椅子です"]],
+["紙の裏に何を書きますか。",["住所です","名前です","電話番号です"]],
+["次の日、誰が来ましたか。",["先生です","友達と、他の友達も皆で来ました","誰も来ませんでした"]],
+["私はどんな生活をしていますか。",["家族と住んでいます","友達と住んでいます","一人で住んでいます"]],
+["机の下に何がいましたか。",["猫です","犬です","鳥です"]]]),
+
+D("HARI 36","田舎の暮らし (Hidup di Desa)",`暮らす|くらす|hidup / tinggal
 育つ|そだつ|tumbuh / dibesarkan
 伸びる|のびる|memanjang / berkembang
 組む|くむ|menyusun / bergabung
@@ -1114,8 +1086,15 @@ const DATA = `
 巻く|まく|menggulung / melilit
 縛る|しばる|mengikat
 掘る|ほる|menggali
-埋める|うめる|mengubur / menimbun
-注ぐ|そそぐ|menuang
+埋める|うめる|mengubur / menimbun`,
+"私は田舎で暮らしています。春に、庭の土を掘って、種を埋めました。野菜は少しずつ育って、夏には大きく伸びました。毎朝、野菜を取って、かごに乗せます。同じことを毎日繰り返しますが、楽しいです。友達に、地図で畑の場所を示しました。隣の人と組んで、市場で売ります。野菜は紙で包んで、ひもで縛って、車に積みます。花は茎に紙を巻いて、最後にリボンを結びます。うちの犬は、ひもを離すと畑を走ります。おもちゃを隠して、自分も野菜の間に隠れます。探していると、突然現れます。うれしい気持ちを、しっぽで表します。",
+[["春に何をしましたか。",["野菜を売りました","土を掘って、種を埋めました","市場へ行きました"]],
+["毎朝、何をしますか。",["野菜を取って、かごに乗せます","犬と散歩します","市場で売ります"]],
+["市場で売るとき、野菜をどうしますか。",["そのまま車に入れます","紙で包んで、ひもで縛って、車に積みます","袋に入れて、冷蔵庫に入れます"]],
+["花はどうしますか。",["水に入れます","茎に紙を巻いて、リボンを結びます","そのまま売ります"]],
+["犬はうれしい気持ちを、どう表しますか。",["しっぽで表します","大きい声で表します","走って表します"]]]),
+
+D("HARI 37","晩ご飯の料理 (Memasak Makan Malam)",`注ぐ|そそぐ|menuang
 混ぜる|まぜる|mencampur
 溶ける|とける|larut / mencair
 溶かす|とかす|melarutkan / melelehkan
@@ -1134,8 +1113,15 @@ const DATA = `
 燃える|もえる|terbakar
 燃やす|もやす|membakar
 焦げる|こげる|gosong
-落とす|おとす|menjatuhkan
-掴む|つかむ|menggenggam / menangkap
+落とす|おとす|menjatuhkan`,
+"今夜は、家族のために晩ご飯を作りました。肉が凍っていたので、温めて溶かしました。ガスの火が燃えて、お湯が沸きました。野菜は蒸して、卵は茹でました。フライは油で揚げました。魚は焼きましたが、少し焦げました。中は焼けていて、おいしかったです。カレーは、肉を炒めて、水を注いで、煮ました。ルーを入れて、よく混ぜると、溶けます。サラダは冷蔵庫で冷やして、冷えたまま出しました。ご飯は温めました。皿を一枚落としましたが、割れませんでした。食べたあと、庭で紙のごみを燃やしました。",
+[["肉はどうでしたか。",["凍っていました","焦げていました","冷えていました"]],
+["魚はどうなりましたか。",["少し焦げました","生でした","割れました"]],
+["カレーはどうやって作りましたか。",["肉を揚げて、水を注ぎました","肉を炒めて、水を注いで、煮ました","肉を蒸して、サラダを作りました"]],
+["サラダはどうしましたか。",["冷蔵庫で冷やしました","温めました","焼きました"]],
+["皿を落として、どうなりましたか。",["割れました","割れませんでした","なくなりました"]]]),
+
+D("HARI 38","公園で遊ぶ (Bermain di Taman)",`掴む|つかむ|menggenggam / menangkap
 握る|にぎる|mengepal / memegang erat
 叩く|たたく|memukul / mengetuk
 蹴る|ける|menendang
@@ -1154,8 +1140,15 @@ const DATA = `
 転ぶ|ころぶ|terjatuh / tersandung
 滑る|すべる|tergelincir / meluncur
 沈む|しずむ|tenggelam
-浮かぶ|うかぶ|mengapung / terlintas
-昇る|のぼる|terbit / naik
+浮かぶ|うかぶ|mengapung / terlintas`,
+"日曜日、公園でみんなと遊びました。友達がボールを投げて、私は両手で掴みました。私が蹴ると、ボールは遠くまで飛びました。野球では、バットを強く握って、ボールを打ちます。ゲームが終わると、みんなで手を叩きました。私は走って跳んだとき、濡れた草で滑って、転びました。ズボンが破れて、恥ずかしかったです。池の水は冷たくて、体が震えました。池には葉が浮かんでいて、風で木が揺れていました。私は写真を撮って、あとで絵に描きました。色を塗って、壁に貼りました。失敗した絵は破って、捨てました。夕日が沈むころ、濡れた服を干しました。",
+[["友達が投げたボールを、私はどうしましたか。",["蹴りました","掴みました","打ちました"]],
+["転んだとき、何が破れましたか。",["ズボンです","靴です","絵です"]],
+["池で、どうして体が震えましたか。",["病気だったからです","怖かったからです","水が冷たかったからです"]],
+["公園のあと、何をしましたか。",["写真を撮って、絵を描きました","野球をしました","買い物をしました"]],
+["失敗した絵はどうしましたか。",["壁に貼りました","破って、捨てました","友達にあげました"]]]),
+
+D("HARI 39","事件と試合 (Kejadian dan Pertandingan)",`昇る|のぼる|terbit / naik
 眺める|ながめる|memandang
 見つめる|みつめる|menatap
 狙う|ねらう|membidik / mengincar
@@ -1174,8 +1167,15 @@ const DATA = `
 招く|まねく|mengundang
 争う|あらそう|bertengkar / bersaing
 戦う|たたかう|bertarung / berperang
-助ける|たすける|menolong
-救う|すくう|menyelamatkan
+助ける|たすける|menolong`,
+"今朝、早く起きて、太陽が昇るのを眺めました。そのとき、男の人が女の人のかばんを奪って、逃げました。私は驚いて、その人を見つめました。若い男の人が追いかけて、警察も追いました。警察は、前からその男を狙っていたそうです。男は、店で財布を盗んで、お客様を騙したこともあります。やっと捕まえました。女の人は、かばんを受け取って、助けてくれた人にお礼を言いました。午後は、友達に招かれて、サッカーの試合を見に行きました。二つのチームは、勝つために争って、強く戦いました。一つのチームは、点を失いましたが、すぐに点を得ました。試合のあと、選手は、ファンに元気を与えました。私は、来週、日本語の試験を受けます。",
+[["今朝、何を眺めましたか。",["試合です","太陽が昇るところです","警察です"]],
+["男の人は何を奪いましたか。",["財布です","女の人のかばんです","車です"]],
+["警察は、前からその男をどうしていましたか。",["助けていました","招いていました","狙っていました"]],
+["友達に招かれて、どこへ行きましたか。",["サッカーの試合です","警察です","試験です"]],
+["来週、何を受けますか。",["日本語の試験です","サッカーの試合です","面接です"]]]),
+
+D("HARI 40","社会と環境 (Masyarakat dan Lingkungan)",`救う|すくう|menyelamatkan
 避ける|さける|menghindari
 防ぐ|ふせぐ|mencegah / melindungi
 備える|そなえる|bersiap / melengkapi
@@ -1194,8 +1194,17 @@ const DATA = `
 産業|さんぎょう|industri
 農業|のうぎょう|pertanian
 環境|かんきょう|lingkungan
-資源|しげん|sumber daya
-植物|しょくぶつ|tumbuhan
+資源|しげん|sumber daya`,
+"私は、日本の社会に興味があります。授業では、経済と政治と歴史を勉強します。地理も好きで、数学と科学の授業もあります。新しい技術は、産業や農業を支えています。でも、環境の問題もあります。資源を大切にしないと、環境を保つことができません。災害を防ぐことは難しいですが、危険を避けて、備えることはできます。災害のとき、人を救う仕事は大切です。私は、来月から、ボランティアのグループに加わります。グループの計画に、私の意見も加えました。",
+[["授業では何を勉強しますか。",["経済と政治と歴史です","料理と音楽です","英語と数学だけです"]],
+["新しい技術は何を支えていますか。",["学校です","産業や農業です","病院です"]],
+["資源を大切にしないと、どうなりますか。",["環境を保つことができません","環境がよくなります","何も変わりません"]],
+["災害に対して、何ができますか。",["防ぐことだけです","何もできません","危険を避けて、備えることです"]],
+["来月から何に加わりますか。",["ボランティアのグループです","会社です","大学です"]]])
+);
+
+SAK.push(
+D("HARI 41","町の自然 (Alam di Kota Kecil)",`植物|しょくぶつ|tumbuhan
 花|はな|bunga
 草|くさ|rumput
 木|き|pohon / kayu
@@ -1214,8 +1223,15 @@ const DATA = `
 犬|いぬ|anjing
 猫|ねこ|kucing
 馬|うま|kuda
-牛|うし|sapi
-豚|ぶた|babi
+牛|うし|sapi`,
+"私の町には、いろいろな植物があります。春は花がたくさん咲いて、夏は草が伸びます。大きい木の葉は、秋に赤くなります。道には石が多くて、川の横には砂と土があります。冬は水が氷になって、寒いので火を使います。お風呂の湯も温かいです。港の近くには畑があって、虫や鳥がたくさんいます。うちには犬と猫がいて、隣の家には馬と牛がいます。",
+[["春は何がたくさん咲きますか。",["草です","花です","木です"]],
+["秋に何が赤くなりますか。",["大きい木の葉です","石です","砂です"]],
+["冬は水がどうなりますか。",["氷になります","湯になります","砂になります"]],
+["港の近くに何がありますか。",["森です","畑です","山です"]],
+["隣の家に何がいますか。",["犬と猫です","鳥と虫です","馬と牛です"]]]),
+
+D("HARI 42","家族と体 (Keluarga dan Tubuh)",`豚|ぶた|babi
 腕|うで|lengan
 肩|かた|bahu
 胸|むね|dada
@@ -1234,8 +1250,15 @@ const DATA = `
 祖母|そぼ|nenek
 両親|りょうしん|orang tua
 兄弟|きょうだい|saudara
-姉妹|しまい|saudari
-親戚|しんせき|kerabat
+姉妹|しまい|saudari`,
+"私の家族は、両親と祖父と祖母と、兄弟が二人、姉妹が一人います。祖父は、豚を育てる仕事をしていました。若いときは腕が強くて、肩も胸も大きかったです。今は腰と膝が痛いので、ゆっくり歩きます。祖母は、爪をきれいにするのが好きで、皮膚も大切にしています。去年、祖父は転んで、骨を折りました。血が出て、汗もたくさん出ました。私は涙が出そうでしたが、息を大きく吸って、落ち着きました。命が助かって、本当によかったです。祖父は、人生で一番大切なのは家族だと言います。",
+[["祖父は昔、どんな仕事をしていましたか。",["豚を育てる仕事です","会社の仕事です","学校の仕事です"]],
+["今、祖父はどこが痛いですか。",["腕と肩です","腰と膝です","胸と頭です"]],
+["祖父は去年、どうしましたか。",["入院しました","旅行しました","転んで、骨を折りました"]],
+["私はどうして息を大きく吸いましたか。",["落ち着くためです","走ったからです","寒かったからです"]],
+["祖父は、人生で何が一番大切だと言いますか。",["お金です","仕事です","家族です"]]]),
+
+D("HARI 43","親戚の家 (Rumah Kerabat)",`親戚|しんせき|kerabat
 子供|こども|anak
 赤ちゃん|あかちゃん|bayi
 夫婦|ふうふ|suami istri
@@ -1254,8 +1277,15 @@ const DATA = `
 天井|てんじょう|langit-langit
 畳|たたみ|tatami
 包丁|ほうちょう|pisau dapur
-鍋|なべ|panci
-瓶|びん|botol
+鍋|なべ|panci`,
+"先週、親戚の家に泊まりました。その家には、夫婦と子供が二人と、赤ちゃんがいます。主人は会社員で、奥さんは先生です。私の姉の恋人も来ていました。夜は、畳の部屋に布団を敷いて、毛布をかけて、枕を使って寝ました。朝、鏡の前で髪を直して、浴室で顔を洗いました。風呂は広くて、気持ちがよかったです。引き出しからタオルを出して、扉を閉めました。床は冷たくて、天井は高かったです。台所で、包丁と鍋を使って、朝ご飯を作りました。",
+[["親戚の家に誰がいますか。",["夫婦と子供二人と赤ちゃんです","おじいさんだけです","友達だけです"]],
+["奥さんは何をしていますか。",["医者です","先生です","店員です"]],
+["夜、どこで寝ましたか。",["畳の部屋です","車の中です","台所です"]],
+["朝、鏡の前で何をしましたか。",["勉強しました","料理しました","髪を直しました"]],
+["朝ご飯を作るとき、何を使いましたか。",["包丁と鍋です","皿と箸です","布団と枕です"]]]),
+
+D("HARI 44","寿司の店 (Restoran Sushi)",`瓶|びん|botol
 豆腐|とうふ|tahu
 味噌|みそ|miso
 醤油|しょうゆ|kecap asin
@@ -1274,8 +1304,15 @@ const DATA = `
 法律|ほうりつ|hukum
 犯人|はんにん|pelaku kejahatan
 泥棒|どろぼう|pencuri
-火事|かじ|kebakaran
-災害|さいがい|bencana
+火事|かじ|kebakaran`,
+"昨日、友達と寿司の店へ行きました。刺身と、豆腐と味噌汁を頼みました。味噌汁の味噌は、少し辛かったです。醤油は、小さい瓶に入っていました。友達は酒を飲んで、私は紅茶を飲みました。緑茶もありました。メニューには、鶏肉と豚肉と牛肉もありました。帰りに、桜の木の下で、泥棒が逃げるのを見ました。警察が来て、犯人を捕まえました。火事もあって、消防の人も来ました。法律を守らない人は、裁判を受けます。",
+[["昨日、どこへ行きましたか。",["寿司の店です","喫茶店です","銀行です"]],
+["友達は何を飲みましたか。",["紅茶です","緑茶です","酒です"]],
+["私は何を飲みましたか。",["酒です","水です","紅茶です"]],
+["桜の木の下で、何を見ましたか。",["火事です","泥棒が逃げるところです","試合です"]],
+["法律を守らない人は、どうなりますか。",["裁判を受けます","お金をもらいます","学校へ行きます"]]]),
+
+D("HARI 45","私の地域 (Daerah Saya)",`災害|さいがい|bencana
 洪水|こうずい|banjir
 地域|ちいき|wilayah
 住民|じゅうみん|penduduk
@@ -1294,8 +1331,15 @@ const DATA = `
 祭り|まつり|festival
 花火|はなび|kembang api
 行事|ぎょうじ|acara / perayaan
-正月|しょうがつ|tahun baru
-誕生日|たんじょうび|ulang tahun
+正月|しょうがつ|tahun baru`,
+"私の地域では、去年、洪水の災害がありました。洪水のあと、政府の人と大臣が来ました。市と区も、住民を助けました。私の県は小さいですが、首都に近いです。選挙のとき、みんなが平和な生活を願います。戦争はいやです。宗教は人によって違います。近くの神社と寺は、正月に人がたくさん来ます。祭りでは、花火や行事があります。",
+[["去年、地域で何がありましたか。",["洪水の災害です","祭りです","選挙です"]],
+["洪水のあと、誰が来ましたか。",["先生です","警察だけです","政府の人と大臣です"]],
+["私の県はどうですか。",["大きいですが、首都から遠いです","小さいですが、首都に近いです","小さくて、首都から遠いです"]],
+["神社と寺に、いつ人がたくさん来ますか。",["夏です","正月です","秋です"]],
+["祭りでは何がありますか。",["花火や行事です","試験です","戦争です"]]]),
+
+D("HARI 46","私の誕生日 (Ulang Tahun Saya)",`誕生日|たんじょうび|ulang tahun
 記念|きねん|peringatan
 伝統|でんとう|tradisi
 条件|じょうけん|syarat
@@ -1314,8 +1358,15 @@ const DATA = `
 関心|かんしん|perhatian / ketertarikan
 才能|さいのう|bakat
 能力|のうりょく|kemampuan
-力|ちから|tenaga
-勇気|ゆうき|keberanian
+力|ちから|tenaga`,
+"今日は私の誕生日です。記念に、家族と写真を撮りました。夜は、友達と日本の伝統について話しました。話す条件は、日本語だけです。友達は最近、状態があまりよくありません。事情を聞くと、会社の状況が大変だそうです。それは事実でした。私の目標は、日本語の先生になることです。希望は、来年、日本へ留学することです。友達は、私の意見を聞いて、いい考えだと言いました。私の話に感動して、印象もよかったという感想をくれました。私は日本の文化に興味と関心があります。才能はありませんが、能力は少しずつ伸ばしたいです。力が足りなくても、がんばります。",
+[["今日は何の日ですか。",["私の誕生日です","試験の日です","祭りの日です"]],
+["友達と話す条件は何ですか。",["英語だけで話すことです","日本語だけで話すことです","小さい声で話すことです"]],
+["友達の会社は今、どうですか。",["状況が大変です","とても忙しくありません","もうやめました"]],
+["私の目標は何ですか。",["会社員になることです","医者になることです","日本語の先生になることです"]],
+["私の希望は何ですか。",["来年、日本へ留学することです","来月、結婚することです","今年、就職することです"]]]),
+
+D("HARI 47","私の学校 (Sekolah Saya)",`勇気|ゆうき|keberanian
 最高|さいこう|terbaik / tertinggi
 最低|さいてい|terendah / terburuk
 平均|へいきん|rata-rata
@@ -1334,8 +1385,15 @@ const DATA = `
 中学校|ちゅうがっこう|sekolah menengah pertama
 高校|こうこう|sekolah menengah atas
 教師|きょうし|guru
-校長|こうちょう|kepala sekolah
-運動会|うんどうかい|hari olahraga
+校長|こうちょう|kepala sekolah`,
+"私の町には、小学校と中学校と高校があります。私の学校は高校で、生徒が三百人います。校長と教師は、生徒の年齢と国籍を調べました。身長と体重の平均は、毎年あまり変わりません。男の学生と女の学生の割合は、半分ずつで、合計は三百人です。先月のテストは、平均が七十点で、最高は九十点、最低は四十点でした。難しさの程度は、普通でした。卒業したら、将来の職業を決めます。みんな、勇気を持って、がんばっています。",
+[["私の学校は何ですか。",["高校です","小学校です","中学校です"]],
+["生徒は何人いますか。",["百人です","三百人です","千人です"]],
+["校長と教師は何を調べましたか。",["成績です","お金です","生徒の年齢と国籍です"]],
+["テストの最高点は何点ですか。",["七十点です","四十点です","九十点です"]],
+["卒業したら、何を決めますか。",["将来の職業です","引っ越しです","旅行の場所です"]]]),
+
+D("HARI 48","運動会 (Hari Olahraga)",`運動会|うんどうかい|hari olahraga
 試合|しあい|pertandingan
 練習|れんしゅう|latihan
 応援|おうえん|dukungan
@@ -1354,8 +1412,15 @@ const DATA = `
 派手|はで|mencolok
 地味|じみ|sederhana / kalem
 複雑|ふくざつ|rumit
-単純|たんじゅん|sederhana
-不思議|ふしぎ|aneh / ajaib
+単純|たんじゅん|sederhana`,
+"今日は運動会でした。試合の前に、みんなで練習しました。友達の一人は、熱心で、夢中になって走りました。私は一生懸命、応援しました。結果は、私のクラスが優勝しました。ゴールの時間は正確に計りました。確か、去年は負けました。明らかに、今年のほうがよかったです。転んだ人もいましたが、無事で、平気でした。先生の服は、立派で素敵でした。地味な色ではなくて、派手な色でした。ルールは複雑ではなくて、単純でした。細かい説明は、いりませんでした。",
+[["今日は何がありましたか。",["運動会です","試験です","祭りです"]],
+["友達は、どうやって走りましたか。",["ゆっくり走りました","歩きました","夢中になって走りました"]],
+["私は何をしましたか。",["一生懸命、応援しました","走りました","写真を撮りました"]],
+["優勝したのは、どのクラスですか。",["私のクラスです","隣のクラスです","先生のクラスです"]],
+["先生の服はどんな色でしたか。",["地味な色です","派手な色です","白い色です"]]]),
+
+D("HARI 49","山登りの経験 (Pengalaman Mendaki)",`不思議|ふしぎ|aneh / ajaib
 当然|とうぜん|tentu saja
 確実|かくじつ|pasti
 必死|ひっし|mati-matian
@@ -1374,8 +1439,15 @@ const DATA = `
 再び|ふたたび|sekali lagi
 絶対|ぜったい|mutlak / pasti
 決して|けっして|sama sekali tidak
-是非|ぜひ|pasti / harap
-本当|ほんとう|sungguh / benar
+是非|ぜひ|pasti / harap`,
+"昨日、初めて、一人で山に登りました。沢山の人が登っていて、少し驚きました。道は、不思議な形の石が多くて、非常に面白かったです。頂上までの道は、随分長くて、相当疲れましたが、必死で登りました。段々、空が明るくなって、景色が一杯に広がりました。結構寒かったですが、大体の人は元気でした。殆どの人が、頂上でお弁当を食べました。次第に雲が出てきて、雨が降りそうでした。当然、傘を持っていました。天気予報は確実ではないので、傘は絶対に必要です。決して無理をしないで、また来たいです。是非、友達も誘いたいです。再び来るときは、もっと準備します。",
+[["昨日、初めて何をしましたか。",["一人で山に登りました","友達と海へ行きました","日本へ行きました"]],
+["道には何が多かったですか。",["花です","不思議な形の石です","犬です"]],
+["頂上までの道はどうでしたか。",["随分長くて、相当疲れました","とても短くて、簡単でした","全然疲れませんでした"]],
+["頂上で、殆どの人は何をしましたか。",["お弁当を食べました","寝ました","歌いました"]],
+["どうして傘が必要ですか。",["天気予報は確実ではないからです","雪が降るからです","暑いからです"]]]),
+
+D("HARI 50","日本語の勉強 (Belajar Bahasa Jepang)",`本当|ほんとう|sungguh / benar
 実は|じつは|sebenarnya
 実際|じっさい|kenyataannya
 確かに|たしかに|memang / tentu
@@ -1394,205 +1466,47 @@ const DATA = `
 度々|たびたび|berulang kali
 常に|つねに|selalu
 普段|ふだん|sehari-hari
-日常|にちじょう|keseharian
-`;
+日常|にちじょう|keseharian`,
+"本当に、日本語の勉強は楽しいです。実は、一年前は、全然話せませんでした。実際に日本人と話すと、緊張しました。試験の時は、特に緊張します。確かに難しいですが、少なくとも毎日、五分は勉強します。最も大切なのは、続けることです。一番うれしかったのは、友達の言葉です。私たちは互いに助けています。友達とは別の学校で、別々に勉強しますが、毎日連絡します。友達は、既に試験に合格しました。先ず、私も一つ目の試験を受けて、後で二つ目を受けます。直ぐに結果は出ませんが、時々、不安になります。度々、同じ漢字を間違えます。でも、常に前に進みます。普段の勉強と日常の会話が、大きい力になります。",
+[["一年前は、どうでしたか。",["全然話せませんでした","上手に話せました","日本にいました"]],
+["毎日、少なくとも何分勉強しますか。",["三十分です","五分です","一時間です"]],
+["最も大切なのは何ですか。",["続けることです","急ぐことです","休むことです"]],
+["友達は、既に何をしましたか。",["試験に合格しました","日本へ行きました","学校をやめました"]],
+["普段の勉強と何が、大きい力になりますか。",["日常の会話です","新しい辞書です","高い教科書です"]]])
+);
 
-/* =========================================================
-   RENDER
-========================================================= */
-const WORDS = DATA.split("\n")
-  .map(l => l.trim())
-  .filter(l => l && l.includes("|"))
-  .map(l => { const [w, r, m] = l.split("|").map(s => s.trim()); return {w, r, m}; });
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const stems=w=>[...new Set(w.split("\n").map(l=>l.split("|")[0].trim()).filter(Boolean).map(x=>/(ちゃん|さん)$/.test(x)?x:(x.replace(/[ぁ-ん]+$/,"")||x)))].sort((a,b)=>b.length-a.length);
 
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-
-const sectionsEl = document.getElementById("daySections");
-const navEl = document.getElementById("dayNav");
-const totalDays = Math.min(TOTAL_HARI, WORDS.length);
-
-/* Bagi rata: hari-hari awal mendapat 1 kata ekstra bila ada sisa */
-const baseSize = Math.floor(WORDS.length / totalDays);
-const extra = WORDS.length % totalDays;
-
-let htmlSec = "", htmlNav = "", cursor = 0;
-for (let d = 0; d < totalDays; d++) {
-  const size = baseSize + (d < extra ? 1 : 0);
-  const start = cursor;
-  const chunk = WORDS.slice(start, start + size);
-  cursor += size;
-  const judul = HARI_JUDUL[d] ? HARI_JUDUL[d] : "";
-  htmlNav += `<a class="day-chip" href="#hari${d+1}" data-day="${d+1}">Hari ${d+1}</a>`;
-  htmlSec += `
-  <section class="day-section" id="hari${d+1}" data-day="${d+1}">
-    <div class="day-head">
-      <span class="day-num">HARI ${d+1}</span>
-      ${judul ? `<span class="day-title">${esc(judul)}</span>` : ""}
-      <span class="day-count" data-total="${chunk.length}">${chunk.length} kata</span>
-    </div>
-    <div class="vocab-grid">
-      ${chunk.map((it, i) => `
-      <div class="vocab-card">
-        <span class="v-no">${start + i + 1}</span>
-        <div class="v-word jp">${esc(it.w)}</div>
-        <div class="v-reading jp">${esc(it.r)}</div>
-        <div class="v-meaning">${esc(it.m)}</div>
-      </div>`).join("")}
-    </div>
+function show(i){
+  const s=SAK[i], re=new RegExp(stems(s.words).join("|"),"g");
+  /* 生 di dalam 先生 tidak di-highlight */
+  const hl=t=>esc(t).replace(re,(m,off,str)=>((m==="生"&&str[off-1]==="先")||(m==="先"&&str[off+1]==="生"))?m:`<mark class="hl">${m}</mark>`);
+  const raw=(Array.isArray(s.text)?s.text.map(a=>a[0]).join(""):s.text).replace(/\[[^\]]*\]/g,"");
+  const chip=g=>g.split("\n").map(l=>l.split("|")).filter(a=>a.length>2).map(([w,r,m])=>
+    `<div class="chip"><i class="jp">${esc(r)}</i><b class="jp">${esc(w)}</b><span>${esc(m)}</span></div>`).join("");
+  const qs=s.qs.map((q,qi)=>`<div class="q"><div class="q-text jp">${qi+1}. ${hl(q[0])}</div>`+
+    q[1].map(o=>`<button class="opt jp" onclick="pick(this)">${esc(o)}</button>`).join("")+`</div>`).join("");
+  document.getElementById("app").innerHTML=`<section class="sak" id="sak${i+1}">
+  <div class="sak-head"><span class="sak-num">${s.day}</span><span class="sak-title jp">${esc(s.title)}</span><span class="sak-count">${s.words.split("\n").length} kosakata</span></div>
+  <div class="label">KOSAKATA YANG DIPAKAI</div><div class="chips">${chip(s.words)}</div>
+  <div class="label">BACAAN</div><div class="legend">Kata yang diberi <span class="hl">highlight</span> adalah kosakata ${s.day.toLowerCase().replace("hari","Hari")}.</div>
+  <div class="passage">${raw.split("\n").map(t=>`<div class="s-jp jp">${hl(t)}</div>`).join("")}</div>
+  <div class="label">SOAL PEMAHAMAN</div>${qs}
+  <button class="tool-btn reset" onclick="rst(${i})">🔄 Reset Pilihan</button>
   </section>`;
+  document.querySelectorAll(".tab").forEach((b,k)=>b.classList.toggle("on",k===i));
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-sectionsEl.innerHTML = htmlSec;
-navEl.innerHTML = htmlNav;
-
-function filterVocab(){
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
-  let visible = 0;
-
-  document.querySelectorAll(".day-section").forEach(sec => {
-    let secVisible = 0;
-    sec.querySelectorAll(".vocab-card").forEach(card => {
-      const text = card.textContent.toLowerCase();
-      const ok = !q || text.includes(q);
-      card.classList.toggle("hide", !ok);
-      if (ok) secVisible++;
-    });
-    sec.classList.toggle("hide", secVisible === 0);
-    const cnt = sec.querySelector(".day-count");
-    cnt.textContent = q ? (secVisible + " / " + cnt.dataset.total + " kata") : (cnt.dataset.total + " kata");
-    const chip = navEl.querySelector('[data-day="' + sec.dataset.day + '"]');
-    if (chip) chip.classList.toggle("hide", secVisible === 0);
-    visible += secVisible;
-  });
-
-  document.getElementById("emptyMsg").style.display = visible === 0 ? "block" : "none";
-  document.getElementById("searchCount").textContent =
-    q ? (visible + " dari " + WORDS.length + " kata ditemukan")
-      : (WORDS.length + " kata · " + totalDays + " hari");
+document.getElementById("tabs").innerHTML=SAK.map((s,i)=>`<button class="tab" onclick="show(${i})">${s.day}</button>`).join("");
+function pick(btn){
+  btn.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+  btn.classList.add("sel");
 }
-filterVocab();
-
-/* =========================================================
-   PERILAKU NAVBAR
-========================================================= */
-function toggleDropdown(id){
-  document.querySelectorAll('.dropdown-menu').forEach(m=>{
-    if(m.id!==id){
-      m.classList.remove('show');
-      m.classList.remove('align-right');
-      m.closest('.dropdown').classList.remove('open');
-    }
-  });
-  const menu = document.getElementById(id);
-  const wrap = menu.closest('.dropdown');
-  const willShow = !menu.classList.contains('show');
-
-  menu.classList.toggle('show');
-  wrap.classList.toggle('open');
-
-  if(willShow){
-    menu.classList.remove('align-right');
-    const rect = menu.getBoundingClientRect();
-    if(rect.right > window.innerWidth - 8){
-      menu.classList.add('align-right');
-    }
-    const rect2 = menu.getBoundingClientRect();
-    if(rect2.left < 8){
-      menu.style.left = (8 - wrap.getBoundingClientRect().left) + 'px';
-      menu.style.right = 'auto';
-    }
-  }
+function rst(i){
+  document.querySelectorAll("#sak"+(i+1)+" .opt").forEach(b=>b.classList.remove("sel"));
 }
-
-window.addEventListener('resize', ()=>{
-  document.querySelectorAll('.dropdown-menu.show').forEach(m=>{
-    m.classList.remove('show');
-    m.classList.remove('align-right');
-    m.style.left = '';
-    m.style.right = '';
-    m.closest('.dropdown').classList.remove('open');
-  });
-  if(window.innerWidth > 600){
-    closeMobileMenu();
-  }
-});
-
-function toggleMobileMenu(){
-  const menu = document.getElementById('mobileMenu');
-  const btn = document.getElementById('hamburgerBtn');
-  const willOpen = !menu.classList.contains('open');
-  menu.classList.toggle('open');
-  btn.classList.toggle('open');
-  if(!willOpen){
-    document.querySelectorAll('.mobile-section-links.show').forEach(l=>l.classList.remove('show'));
-    document.querySelectorAll('.mobile-section-btn.open').forEach(b=>b.classList.remove('open'));
-  }
-}
-
-function closeMobileMenu(){
-  const menu = document.getElementById('mobileMenu');
-  const btn = document.getElementById('hamburgerBtn');
-  menu.classList.remove('open');
-  btn.classList.remove('open');
-  document.querySelectorAll('.mobile-section-links.show').forEach(l=>l.classList.remove('show'));
-  document.querySelectorAll('.mobile-section-btn.open').forEach(b=>b.classList.remove('open'));
-}
-
-function toggleMobileSection(id){
-  const links = document.getElementById(id);
-  const btn = links.previousElementSibling;
-  const willShow = !links.classList.contains('show');
-  links.classList.toggle('show');
-  btn.classList.toggle('open');
-  if(willShow){
-    document.querySelectorAll('.mobile-section-links.show').forEach(l=>{
-      if(l.id !== id){
-        l.classList.remove('show');
-        l.previousElementSibling.classList.remove('open');
-      }
-    });
-  }
-}
-
-document.addEventListener('click', e=>{
-  if(!e.target.closest('.dropdown')){
-    document.querySelectorAll('.dropdown-menu').forEach(m=>{
-      m.classList.remove('show');
-      m.classList.remove('align-right');
-      m.style.left = '';
-      m.style.right = '';
-    });
-    document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open'));
-  }
-});
-
-/* =========================================================
-   TOMBOL KEMBALI KE ATAS
-========================================================= */
-const backToTopBtn = document.getElementById('backToTop');
-function updateBackToTop(){
-  backToTopBtn.classList.toggle('visible', window.scrollY > 400);
-}
-function scrollToTop(){
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-window.addEventListener('scroll', updateBackToTop, {passive:true});
-updateBackToTop();
-
-/* Proteksi salin (sama seperti halaman Daftar Kanji) */
-document.addEventListener('contextmenu', e => { if(!e.target.closest('input')) e.preventDefault(); });
-document.addEventListener('copy',        e => { if(!e.target.closest('input')) e.preventDefault(); });
-document.addEventListener('cut',         e => { if(!e.target.closest('input')) e.preventDefault(); });
-document.addEventListener('selectstart', e => { if(!e.target.closest('input')) e.preventDefault(); });
-document.addEventListener('dragstart',   e => e.preventDefault());
-document.addEventListener('keydown', e => {
-  if(e.target.closest && e.target.closest('input')) return;
-  if(
-    (e.ctrlKey && ['c','u','s','p','a'].includes(e.key.toLowerCase())) ||
-    e.key === 'F12' ||
-    (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase()))
-  ){ e.preventDefault(); }
-});
+show(0);
 </script>
-
 </body>
 </html>
