@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kosakata JLPT N5 + Contoh Kalimat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001f3f;--navy-deep:#001530;--navy2:#022655;--gold:#e0b52a;--gold-bright:#facc15;--paper:#fffdf7;--ink:#001f3f;--muted:#5b6b7d;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins","Segoe UI",Arial,sans-serif;}
+.jp{font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
+
+/* NAVBAR */
+#navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;}
+.nav-left{display:flex;align-items:center;}
+.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+.home-btn{display:flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy-deep);text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;}
+.home-btn:hover{opacity:.85;}
+.home-icon{width:24px;height:24px;border-radius:4px;}
+.dropdown{position:relative;}
+.dropdown-btn{background:none;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;}
+.dropdown-btn:hover{background:var(--gold);color:var(--navy-deep);}
+.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:var(--navy2);border-radius:10px;overflow:hidden;min-width:220px;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.4);}
+.dropdown-menu.align-right{left:auto;right:0;}
+.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none;}
+.dropdown-menu a:hover{background:var(--gold);color:var(--navy-deep);}
+.show{display:block;}
+.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border:2px solid var(--gold-bright);background:var(--gold-bright);color:var(--navy-deep);border-radius:8px;font-weight:bold;}
+.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
+.hamburger-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:2px solid var(--gold);border-radius:8px;cursor:pointer;padding:0;}
+.hamburger-btn span{display:block;width:20px;height:2px;background:var(--gold);margin:0 auto;border-radius:2px;transition:transform .25s ease,opacity .25s ease;}
+.hamburger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger-btn.open span:nth-child(2){opacity:0;}
+.hamburger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;background:var(--navy-deep);border-top:1px solid rgba(250,204,21,.2);max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.mobile-menu.open{max-height:80vh;overflow-y:auto;}
+.mobile-section{border-bottom:1px solid rgba(255,255,255,.08);}
+.mobile-section-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:var(--gold-bright);font-weight:700;font-size:14px;letter-spacing:.06em;padding:14px 20px;cursor:pointer;}
+.mobile-section-btn .chevron{transition:transform .2s ease;}
+.mobile-section-btn.open .chevron{transform:rotate(180deg);}
+.mobile-section-links{display:none;flex-direction:column;background:rgba(0,0,0,.15);}
+.mobile-section-links.show{display:flex;}
+.mobile-section-links a{padding:12px 30px;color:#dbe4f0;text-decoration:none;font-size:13.5px;border-top:1px solid rgba(255,255,255,.05);}
+.mobile-section-links a:hover{background:rgba(250,204,21,.12);color:var(--gold-bright);}
+.mobile-link{display:block;padding:14px 20px;color:var(--navy-deep);background:var(--gold-bright);font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;}
+.mobile-link:hover{opacity:.9;}
+@media(max-width:600px){.nav-right{display:none;}.hamburger-btn{display:flex;}.mobile-menu{display:block;}}
+
+/* HEADER */
+header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:50px 20px 40px;text-align:center;overflow:hidden;}
+header .kanji-watermark{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;user-select:none;white-space:nowrap;}
+.header-inner{position:relative;z-index:2;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:16px;}
+header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;}
+header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-height:1.7;}
+
+/* SEARCH */
+.search-wrap{max-width:520px;margin:22px auto 0;position:relative;z-index:2;}
+.search-wrap input{width:100%;padding:13px 18px 13px 42px;border-radius:12px;border:none;font-size:14.5px;color:var(--navy);background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+.search-wrap input:focus{outline:2px solid var(--gold-bright);}
+.search-wrap::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;z-index:3;}
+.search-count{text-align:center;color:#cdd8ea;font-size:12.5px;margin-top:10px;min-height:18px;}
+
+/* TOOLBAR */
+.toolbar{position:sticky;top:62px;z-index:900;background:#f6f5f1;padding:12px 20px;border-bottom:1px solid rgba(0,31,63,.1);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;}
+.tool-btn{padding:10px 18px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:var(--gold-bright);font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;transition:.15s;}
+.tool-btn:hover{background:transparent;color:var(--navy);}
+.tool-btn.off{background:var(--gold-bright);border-color:var(--gold-bright);color:var(--navy-deep);}
+
+/* TABLE */
+.table-wrap{max-width:1200px;margin:20px auto;padding:0 20px;}
+.scroll{overflow-x:auto;border-radius:14px;box-shadow:0 6px 18px rgba(0,31,63,.1);}
+table{width:100%;border-collapse:collapse;background:var(--paper);min-width:640px;}
+th{background:var(--navy-deep);color:var(--gold-bright);text-align:left;padding:14px 16px;font-size:13px;letter-spacing:.06em;position:sticky;top:0;}
+td{padding:14px 16px;border-top:1px solid rgba(0,31,63,.08);vertical-align:top;}
+tr:hover td{background:#fff8dc;}
+.c-no{width:56px;color:#b8bfcb;font-weight:700;font-size:12px;}
+.c-word{width:260px;}
+.t-kanji{font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1.3;}
+.t-read{font-size:12.5px;color:#a4780a;font-weight:600;}
+.t-mean{font-size:12px;color:var(--muted);margin-top:2px;}
+.s-jp{font-size:1.05rem;color:var(--navy);line-height:2;}
+rt{font-size:.55em;color:#a4780a;font-weight:600;}
+.s-id{font-size:12.5px;color:var(--muted);margin-top:4px;}
+.s-none{color:#b8bfcb;}
+body.hide-sent .c-sent{display:none;}
+body.hide-sent .c-word{width:auto;}
+tr.hide{display:none;}
+.empty{display:none;text-align:center;color:var(--muted);padding:50px 20px;font-size:14px;}
+@media(max-width:600px){.toolbar{top:60px;}.t-kanji{font-size:1.25rem;}}
+@media(max-width:420px){header h1{font-size:1.5rem;}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;}
+
+/* BACK TO TOP */
+.back-to-top{position:fixed;right:20px;bottom:20px;z-index:998;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold-bright);color:var(--navy-deep);border:2px solid var(--gold-bright);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s ease,background .2s ease,color .2s ease;}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0);}
+.back-to-top:hover{background:var(--navy-deep);color:var(--gold-bright);}
+.back-to-top svg{width:22px;height:22px;}
+@media(max-width:600px){.back-to-top{right:14px;bottom:14px;width:44px;height:44px;}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+<div class="navbar-inner">
+<div class="nav-left"><a href="index.html" class="home-btn"><svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME</a></div>
+<div class="nav-right" id="navRight"></div>
+<button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</div>
+<div class="mobile-menu" id="mobileMenu"></div>
+</nav>
+
+<header>
+<div class="kanji-watermark jp">言葉</div>
+<div class="header-inner">
+<div class="eyebrow">📚 MATERI · KOSAKATA N5</div>
+<h1>Kosakata JLPT N5</h1>
+<p>Tabel kosakata N5 lengkap dengan cara baca, arti, contoh kalimat, dan terjemahannya. Tekan tombol di bawah untuk menyembunyikan contoh kalimat saat ingin menguji ingatanmu.</p>
+<div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kosakata, cara baca, arti, atau kalimat..." oninput="filterRows()"></div>
+<div class="search-count" id="searchCount"></div>
+</div>
+</header>
+
+<div class="toolbar">
+<button class="tool-btn" id="toggleBtn" onclick="toggleSent()">🙈 Sembunyikan Contoh Kalimat</button>
+<a class="tool-btn" href="kanjidasar.html">🃏 Kanji Flash Card</a>
+</div>
+
+<div class="table-wrap">
+<div class="scroll">
+<table>
+<thead><tr><th>NO</th><th>KOSAKATA</th><th class="c-sent">CONTOH KALIMAT</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<footer>© 2026 Tekipaki Japanese Learning | Kosakata JLPT N5</footer>
+
+<script>
+/* Format: kata | cara baca | arti | kalimat Jepang (furigana: 漢字[かんじ]) | terjemahan */
+const DATA = `
+私|わたし|saya|私[わたし]は学生[がくせい]です。|Saya adalah pelajar.
+あなた|あなた|kamu|あなたの名前[なまえ]は何[なん]ですか。|Siapa namamu?
+先生|せんせい|guru|先生[せんせい]は毎日[まいにち]学校[がっこう]に来[き]ます。|Guru datang ke sekolah setiap hari.
+学生|がくせい|pelajar / mahasiswa|弟[おとうと]は大学[だいがく]の学生[がくせい]です。|Adik laki-laki saya mahasiswa universitas.
+会社員|かいしゃいん|karyawan|父[ちち]は会社員[かいしゃいん]です。|Ayah saya karyawan perusahaan.
+友達|ともだち|teman|友達[ともだち]と公園[こうえん]で遊[あそ]びます。|Saya bermain di taman bersama teman.
+家族|かぞく|keluarga|私[わたし]の家族[かぞく]は四人[よにん]です。|Keluarga saya empat orang.
+父|ちち|ayah (milik sendiri)|父[ちち]は七時[しちじ]に家[いえ]を出[で]ます。|Ayah keluar rumah jam tujuh.
+母|はは|ibu (milik sendiri)|母[はは]は台所[だいどころ]で料理[りょうり]をしています。|Ibu sedang memasak di dapur.
+兄|あに|kakak laki-laki (milik sendiri)|兄[あに]は東京[とうきょう]で働[はたら]いています。|Kakak laki-laki saya bekerja di Tokyo.
+姉|あね|kakak perempuan (milik sendiri)|姉[あね]は看護師[かんごし]です。|Kakak perempuan saya adalah perawat.
+弟|おとうと|adik laki-laki|弟[おとうと]は小学生[しょうがくせい]です。|Adik laki-laki saya murid sekolah dasar.
+妹|いもうと|adik perempuan|妹[いもうと]は歌[うた]が好[す]きです。|Adik perempuan saya suka lagu.
+子供|こども|anak|子供[こども]が公園[こうえん]で遊[あそ]んでいます。|Anak-anak sedang bermain di taman.
+男の人|おとこのひと|laki-laki|あの男[おとこ]の人[ひと]は誰[だれ]ですか。|Siapa laki-laki itu?
+女の人|おんなのひと|perempuan|あの女[おんな]の人[ひと]は先生[せんせい]です。|Perempuan itu adalah guru.
+医者|いしゃ|dokter|医者[いしゃ]に薬[くすり]をもらいました。|Saya mendapat obat dari dokter.
+警察|けいさつ|polisi|警察[けいさつ]は駅[えき]の前[まえ]にいます。|Polisi ada di depan stasiun.
+銀行員|ぎんこういん|pegawai bank|友達[ともだち]のお父[とう]さんは銀行員[ぎんこういん]です。|Ayah teman saya adalah pegawai bank.
+店員|てんいん|pelayan toko|店員[てんいん]は親切[しんせつ]です。|Pelayan toko itu baik hati.
+朝|あさ|pagi|朝[あさ]は六時[ろくじ]に起[お]きます。|Pagi hari saya bangun jam enam.
+昼|ひる|siang|昼[ひる]は会社[かいしゃ]で食[た]べます。|Siang hari saya makan di kantor.
+夜|よる|malam|夜[よる]は十時[じゅうじ]に寝[ね]ます。|Malam hari saya tidur jam sepuluh.
+今日|きょう|hari ini|今日[きょう]は天気[てんき]がいいです。|Hari ini cuacanya bagus.
+昨日|きのう|kemarin|昨日[きのう]は雨[あめ]でした。|Kemarin hujan.
+明日|あした|besok|明日[あした]は日曜日[にちようび]です。|Besok hari Minggu.
+今朝|けさ|pagi ini|今朝[けさ]はパンを食[た]べました。|Pagi ini saya makan roti.
+今晩|こんばん|malam ini|今晩[こんばん]は友達[ともだち]に会[あ]います。|Malam ini saya bertemu teman.
+毎日|まいにち|setiap hari|毎日[まいにち]日本語[にほんご]を勉強[べんきょう]します。|Setiap hari saya belajar bahasa Jepang.
+毎朝|まいあさ|setiap pagi|毎朝[まいあさ]、コーヒーを飲[の]みます。|Setiap pagi saya minum kopi.
+今週|こんしゅう|minggu ini|今週[こんしゅう]は忙[いそが]しいです。|Minggu ini saya sibuk.
+来週|らいしゅう|minggu depan|来週[らいしゅう]、京都[きょうと]へ行[い]きます。|Minggu depan saya pergi ke Kyoto.
+先週|せんしゅう|minggu lalu|先週[せんしゅう]、映画[えいが]を見[み]ました。|Minggu lalu saya menonton film.
+今月|こんげつ|bulan ini|今月[こんげつ]は仕事[しごと]が多[おお]いです。|Bulan ini pekerjaan saya banyak.
+来月|らいげつ|bulan depan|来月[らいげつ]、日本[にほん]へ行[い]きます。|Bulan depan saya pergi ke Jepang.
+先月|せんげつ|bulan lalu|先月[せんげつ]、新[あたら]しい家[いえ]に引[ひ]っ越[こ]しました。|Bulan lalu saya pindah ke rumah baru.
+今年|ことし|tahun ini|今年[ことし]の夏[なつ]は暑[あつ]いです。|Musim panas tahun ini panas.
+来年|らいねん|tahun depan|来年[らいねん]、大学[だいがく]に入[はい]ります。|Tahun depan saya masuk universitas.
+去年|きょねん|tahun lalu|去年[きょねん]、日本[にほん]に来[き]ました。|Tahun lalu saya datang ke Jepang.
+誕生日|たんじょうび|hari ulang tahun|誕生日[たんじょうび]は五月[ごがつ]です。|Ulang tahun saya bulan Mei.
+家|いえ|rumah|家[いえ]は駅[えき]から近[ちか]いです。|Rumah saya dekat dari stasiun.
+学校|がっこう|sekolah|学校[がっこう]は八時[はちじ]に始[はじ]まります。|Sekolah dimulai jam delapan.
+会社|かいしゃ|perusahaan|会社[かいしゃ]まで電車[でんしゃ]で行[い]きます。|Saya pergi ke kantor naik kereta.
+病院|びょういん|rumah sakit|病院[びょういん]は駅[えき]の隣[となり]にあります。|Rumah sakit ada di sebelah stasiun.
+銀行|ぎんこう|bank|銀行[ぎんこう]は九時[くじ]に開[あ]きます。|Bank buka jam sembilan.
+郵便局|ゆうびんきょく|kantor pos|郵便局[ゆうびんきょく]で切手[きって]を買[か]いました。|Saya membeli prangko di kantor pos.
+図書館|としょかん|perpustakaan|図書館[としょかん]で本[ほん]を借[か]ります。|Saya meminjam buku di perpustakaan.
+駅|えき|stasiun|駅[えき]で友達[ともだち]を待[ま]ちます。|Saya menunggu teman di stasiun.
+空港|くうこう|bandara|空港[くうこう]まで迎[むか]えに行[い]きます。|Saya pergi menjemput ke bandara.
+公園|こうえん|taman|公園[こうえん]を散歩[さんぽ]します。|Saya jalan-jalan di taman.
+店|みせ|toko|あの店[みせ]は安[やす]いです。|Toko itu murah.
+スーパー|スーパー|supermarket|スーパーで野菜[やさい]を買[か]いました。|Saya membeli sayur di supermarket.
+レストラン|レストラン|restoran|レストランで晩[ばん]ご飯[はん]を食[た]べました。|Saya makan malam di restoran.
+喫茶店|きっさてん|kafe|喫茶店[きっさてん]でコーヒーを飲[の]みます。|Saya minum kopi di kafe.
+教室|きょうしつ|ruang kelas|教室[きょうしつ]に学生[がくせい]が十人[じゅうにん]います。|Di ruang kelas ada sepuluh murid.
+部屋|へや|kamar / ruangan|私[わたし]の部屋[へや]は二階[にかい]です。|Kamar saya ada di lantai dua.
+トイレ|トイレ|toilet|トイレはどこですか。|Toilet di mana?
+台所|だいどころ|dapur|台所[だいどころ]で水[みず]を飲[の]みます。|Saya minum air di dapur.
+玄関|げんかん|pintu masuk|玄関[げんかん]に傘[かさ]があります。|Ada payung di pintu masuk.
+庭|にわ|halaman / kebun|庭[にわ]に花[はな]があります。|Ada bunga di halaman.
+行く|いく|pergi|明日[あした]、学校[がっこう]へ行[い]きます。|Besok saya pergi ke sekolah.
+来る|くる|datang|友達[ともだち]が私[わたし]の家[いえ]に来[き]ます。|Teman datang ke rumah saya.
+帰る|かえる|pulang|五時[ごじ]に家[いえ]へ帰[かえ]ります。|Saya pulang ke rumah jam lima.
+食べる|たべる|makan|朝[あさ]ご飯[はん]にパンを食[た]べます。|Saya makan roti untuk sarapan.
+飲む|のむ|minum|毎朝[まいあさ]、牛乳[ぎゅうにゅう]を飲[の]みます。|Setiap pagi saya minum susu.
+見る|みる|melihat|夜[よる]、テレビを見[み]ます。|Malam hari saya menonton TV.
+聞く|きく|mendengar / bertanya|毎日[まいにち]、音楽[おんがく]を聞[き]きます。|Setiap hari saya mendengarkan musik.
+読む|よむ|membaca|毎晩[まいばん]、本[ほん]を読[よ]みます。|Setiap malam saya membaca buku.
+書く|かく|menulis|ノートに名前[なまえ]を書[か]きます。|Saya menulis nama di buku catatan.
+話す|はなす|berbicara|友達[ともだち]と日本語[にほんご]で話[はな]します。|Saya berbicara dengan teman dalam bahasa Jepang.
+買う|かう|membeli|デパートで靴[くつ]を買[か]いました。|Saya membeli sepatu di department store.
+会う|あう|bertemu|明日[あした]、友達[ともだち]に会[あ]います。|Besok saya bertemu teman.
+起きる|おきる|bangun|毎朝[まいあさ]六時[ろくじ]に起[お]きます。|Setiap pagi saya bangun jam enam.
+寝る|ねる|tidur|夜[よる]十一時[じゅういちじ]に寝[ね]ます。|Malam hari saya tidur jam sebelas.
+働く|はたらく|bekerja|兄[あに]は銀行[ぎんこう]で働[はたら]いています。|Kakak laki-laki saya bekerja di bank.
+休む|やすむ|istirahat / libur|日曜日[にちようび]は会社[かいしゃ]を休[やす]みます。|Hari Minggu saya libur dari kantor.
+勉強する|べんきょうする|belajar|図書館[としょかん]で勉強[べんきょう]します。|Saya belajar di perpustakaan.
+住む|すむ|tinggal|私[わたし]は東京[とうきょう]に住[す]んでいます。|Saya tinggal di Tokyo.
+待つ|まつ|menunggu|バス停[てい]でバスを待[ま]ちます。|Saya menunggu bus di halte.
+歩く|あるく|berjalan|駅[えき]まで歩[ある]いて行[い]きます。|Saya berjalan kaki ke stasiun.
+大きい|おおきい|besar|この家[いえ]は大[おお]きいです。|Rumah ini besar.
+小さい|ちいさい|kecil|小[ちい]さい犬[いぬ]がいます。|Ada anjing kecil.
+新しい|あたらしい|baru|新[あたら]しい車[くるま]を買[か]いました。|Saya membeli mobil baru.
+古い|ふるい|lama|この本[ほん]は古[ふる]いです。|Buku ini sudah tua.
+高い|たかい|tinggi / mahal|この時計[とけい]は高[たか]いです。|Jam ini mahal.
+安い|やすい|murah|あの店[みせ]の野菜[やさい]は安[やす]いです。|Sayur di toko itu murah.
+長い|ながい|panjang|この川[かわ]は長[なが]いです。|Sungai ini panjang.
+短い|みじかい|pendek|私[わたし]の髪[かみ]は短[みじか]いです。|Rambut saya pendek.
+多い|おおい|banyak|この町[まち]は人[ひと]が多[おお]いです。|Di kota ini banyak orang.
+少ない|すくない|sedikit|今日[きょう]は客[きゃく]が少[すく]ないです。|Hari ini pelanggannya sedikit.
+暑い|あつい|panas (cuaca)|夏[なつ]は暑[あつ]いです。|Musim panas itu panas.
+寒い|さむい|dingin (cuaca)|冬[ふゆ]は寒[さむ]いです。|Musim dingin itu dingin.
+美味しい|おいしい|enak|このケーキは美味[おい]しいです。|Kue ini enak.
+忙しい|いそがしい|sibuk|今日[きょう]は忙[いそが]しいです。|Hari ini saya sibuk.
+楽しい|たのしい|menyenangkan|昨日[きのう]のパーティーは楽[たの]しかったです。|Pesta kemarin menyenangkan.
+難しい|むずかしい|sulit|日本語[にほんご]は難[むずか]しいです。|Bahasa Jepang itu sulit.
+易しい|やさしい|mudah|この問題[もんだい]は易[やさ]しいです。|Soal ini mudah.
+元気(な)|げんき|sehat / bersemangat|おじいさんは元気[げんき]です。|Kakek sehat dan bersemangat.
+静か(な)|しずか|tenang|図書館[としょかん]は静[しず]かです。|Perpustakaan itu tenang.
+きれい(な)|きれい|cantik / bersih|この公園[こうえん]はきれいです。|Taman ini bersih dan indah.
+一|いち|satu|一[いち]から十[じゅう]まで数[かぞ]えます。|Saya menghitung dari satu sampai sepuluh.
+二|に|dua|二[に]に二[に]を足[た]すと四[よん]です。|Dua ditambah dua sama dengan empat.
+三|さん|tiga|三[さん]に四[よん]を足[た]すと七[なな]です。|Tiga ditambah empat sama dengan tujuh.
+四|よん／し|empat|四[よん]に一[いち]を足[た]すと五[ご]です。|Empat ditambah satu sama dengan lima.
+五|ご|lima|五[ご]に五[ご]を足[た]すと十[じゅう]です。|Lima ditambah lima sama dengan sepuluh.
+六|ろく|enam|六[ろく]に二[に]を足[た]すと八[はち]です。|Enam ditambah dua sama dengan delapan.
+七|なな／しち|tujuh|七[なな]に二[に]を足[た]すと九[きゅう]です。|Tujuh ditambah dua sama dengan sembilan.
+八|はち|delapan|八[はち]に二[に]を足[た]すと十[じゅう]です。|Delapan ditambah dua sama dengan sepuluh.
+九|きゅう／く|sembilan|九[きゅう]に一[いち]を足[た]すと十[じゅう]です。|Sembilan ditambah satu sama dengan sepuluh.
+十|じゅう|sepuluh|十[じゅう]に十[じゅう]を足[た]すと二十[にじゅう]です。|Sepuluh ditambah sepuluh sama dengan dua puluh.
+百|ひゃく|seratus|この本[ほん]は百円[ひゃくえん]です。|Buku ini seratus yen.
+千|せん|seribu|千円[せんえん]でお茶[ちゃ]を買[か]いました。|Saya membeli teh dengan seribu yen.
+万|まん|sepuluh ribu|この時計[とけい]は一万円[いちまんえん]です。|Jam ini sepuluh ribu yen.
+一つ|ひとつ|satu (benda)|りんごを一[ひと]つください。|Tolong beri satu apel.
+二つ|ふたつ|dua (benda)|卵[たまご]を二[ふた]つ買[か]いました。|Saya membeli dua butir telur.
+三つ|みっつ|tiga (benda)|みかんを三[みっ]つ食[た]べました。|Saya makan tiga jeruk mandarin.
+四つ|よっつ|empat (benda)|ケーキを四[よっ]つ作[つく]りました。|Saya membuat empat kue.
+五つ|いつつ|lima (benda)|机[つくえ]の上[うえ]にりんごが五[いつ]つあります。|Di atas meja ada lima apel.
+六つ|むっつ|enam (benda)|パンを六[むっ]つ買[か]いました。|Saya membeli enam roti.
+七つ|ななつ|tujuh (benda)|あめを七[なな]つもらいました。|Saya menerima tujuh permen.
+八つ|やっつ|delapan (benda)|箱[はこ]の中[なか]に卵[たまご]が八[やっ]つあります。|Di dalam kotak ada delapan butir telur.
+九つ|ここのつ|sembilan (benda)|石[いし]を九[ここの]つ拾[ひろ]いました。|Saya memungut sembilan batu.
+一人|ひとり|satu orang|教室[きょうしつ]に先生[せんせい]が一人[ひとり]います。|Di ruang kelas ada satu guru.
+二人|ふたり|dua orang|私[わたし]は二人[ふたり]で映画[えいが]を見[み]ました。|Kami berdua menonton film.
+何人|なんにん|berapa orang|家族[かぞく]は何人[なんにん]ですか。|Keluarga Anda berapa orang?
+一枚|いちまい|satu lembar (benda tipis)|切手[きって]を一枚[いちまい]ください。|Tolong beri satu lembar prangko.
+一本|いっぽん|satu batang (benda panjang)|ペンを一本[いっぽん]貸[か]してください。|Tolong pinjamkan satu pulpen.
+一冊|いっさつ|satu buah (buku)|本[ほん]を一冊[いっさつ]買[か]いました。|Saya membeli satu buku.
+一台|いちだい|satu unit (mesin / kendaraan)|会社[かいしゃ]に車[くるま]が一台[いちだい]あります。|Di perusahaan ada satu mobil.
+一個|いっこ|satu buah (benda kecil)|りんごを一個[いっこ]食[た]べました。|Saya makan satu buah apel.
+一杯|いっぱい|satu gelas / cangkir|水[みず]を一杯[いっぱい]ください。|Tolong beri saya segelas air.
+一匹|いっぴき|satu ekor (hewan kecil)|庭[にわ]に猫[ねこ]が一匹[いっぴき]います。|Di halaman ada seekor kucing.
+一回|いっかい|satu kali|週[しゅう]に一回[いっかい]プールへ行[い]きます。|Saya pergi ke kolam renang seminggu sekali.
+一階|いっかい|lantai satu|トイレは一階[いっかい]にあります。|Toilet ada di lantai satu.
+円|えん|yen|このパンは百二十円[ひゃくにじゅうえん]です。|Roti ini seratus dua puluh yen.
+何時|なんじ|jam berapa|今[いま]、何時[なんじ]ですか。|Sekarang jam berapa?
+半|はん|setengah|九時半[くじはん]に会[あ]いましょう。|Mari bertemu jam setengah sepuluh.
+いくつ|いくつ|berapa banyak / berapa umur|りんごはいくつありますか。|Ada berapa apel?
+いくら|いくら|berapa harga|この靴[くつ]はいくらですか。|Berapa harga sepatu ini?
+何歳|なんさい|umur berapa|あなたは何歳[なんさい]ですか。|Berapa umurmu?
+ご飯|ごはん|nasi / makan|毎日[まいにち]、ご飯[はん]を食[た]べます。|Setiap hari saya makan nasi.
+パン|パン|roti|朝[あさ]はパンを食[た]べます。|Pagi hari saya makan roti.
+卵|たまご|telur|冷蔵庫[れいぞうこ]に卵[たまご]があります。|Ada telur di dalam kulkas.
+肉|にく|daging|肉[にく]を焼[や]いて食[た]べます。|Saya memanggang daging lalu memakannya.
+魚|さかな|ikan|魚[さかな]は好[す]きですか。|Apakah kamu suka ikan?
+野菜|やさい|sayur|野菜[やさい]をたくさん食[た]べます。|Saya makan banyak sayur.
+果物|くだもの|buah|果物[くだもの]は体[からだ]にいいです。|Buah baik untuk tubuh.
+りんご|りんご|apel|りんごが好[す]きです。|Saya suka apel.
+みかん|みかん|jeruk mandarin|冬[ふゆ]はみかんをよく食[た]べます。|Di musim dingin saya sering makan jeruk mandarin.
+牛乳|ぎゅうにゅう|susu|牛乳[ぎゅうにゅう]を冷蔵庫[れいぞうこ]に入[い]れます。|Saya memasukkan susu ke dalam kulkas.
+お茶|おちゃ|teh|お茶[ちゃ]を飲[の]みませんか。|Mau minum teh?
+水|みず|air|水[みず]をください。|Tolong beri saya air.
+コーヒー|コーヒー|kopi|朝[あさ]はコーヒーを飲[の]みます。|Pagi hari saya minum kopi.
+ジュース|ジュース|jus|子供[こども]はジュースが好[す]きです。|Anak-anak suka jus.
+ビール|ビール|bir|夜[よる]、ビールを飲[の]みます。|Malam hari saya minum bir.
+お酒|おさけ|minuman beralkohol / sake|お酒[さけ]は飲[の]みません。|Saya tidak minum minuman beralkohol.
+朝ご飯|あさごはん|sarapan|朝[あさ]ご飯[はん]はパンと卵[たまご]です。|Sarapan saya roti dan telur.
+昼ご飯|ひるごはん|makan siang|昼[ひる]ご飯[はん]は十二時[じゅうにじ]に食[た]べます。|Makan siang saya makan jam dua belas.
+晩ご飯|ばんごはん|makan malam|晩[ばん]ご飯[はん]は何[なに]を食[た]べますか。|Makan malam mau makan apa?
+料理|りょうり|masakan|母[はは]は料理[りょうり]が上手[じょうず]です。|Ibu pandai memasak.
+本|ほん|buku|机[つくえ]の上[うえ]に本[ほん]があります。|Ada buku di atas meja.
+鉛筆|えんぴつ|pensil|鉛筆[えんぴつ]で名前[なまえ]を書[か]きます。|Saya menulis nama dengan pensil.
+ペン|ペン|pulpen|このペンは黒[くろ]いです。|Pulpen ini hitam.
+ノート|ノート|buku catatan|ノートに漢字[かんじ]を書[か]きます。|Saya menulis kanji di buku catatan.
+辞書|じしょ|kamus|辞書[じしょ]で言葉[ことば]を調[しら]べます。|Saya mencari kata di kamus.
+鞄|かばん|tas|鞄[かばん]の中[なか]に財布[さいふ]があります。|Ada dompet di dalam tas.
+傘|かさ|payung|雨[あめ]なので、傘[かさ]を持[も]って行[い]きます。|Karena hujan, saya membawa payung.
+時計|とけい|jam|この時計[とけい]は父[ちち]のです。|Jam ini milik ayah.
+眼鏡|めがね|kacamata|眼鏡[めがね]をかけて本[ほん]を読[よ]みます。|Saya membaca buku sambil memakai kacamata.
+靴|くつ|sepatu|玄関[げんかん]で靴[くつ]を脱[ぬ]ぎます。|Saya melepas sepatu di pintu masuk.
+帽子|ぼうし|topi|夏[なつ]は帽子[ぼうし]をかぶります。|Di musim panas saya memakai topi.
+服|ふく|pakaian|この服[ふく]は大[おお]きいです。|Baju ini besar.
+財布|さいふ|dompet|財布[さいふ]にお金[かね]がありません。|Tidak ada uang di dompet.
+鍵|かぎ|kunci|家[いえ]の鍵[かぎ]を探[さが]しています。|Saya sedang mencari kunci rumah.
+携帯電話|けいたいでんわ|ponsel|携帯電話[けいたいでんわ]で写真[しゃしん]を撮[と]ります。|Saya memotret dengan ponsel.
+テレビ|テレビ|televisi|部屋[へや]にテレビがあります。|Di kamar ada televisi.
+カメラ|カメラ|kamera|このカメラは軽[かる]いです。|Kamera ini ringan.
+机|つくえ|meja|机[つくえ]の上[うえ]に辞書[じしょ]があります。|Ada kamus di atas meja.
+椅子|いす|kursi|椅子[いす]に座[すわ]ってください。|Silakan duduk di kursi.
+写真|しゃしん|foto|京都[きょうと]で写真[しゃしん]を撮[と]りました。|Saya memotret di Kyoto.
+電車|でんしゃ|kereta listrik|毎朝[まいあさ]、電車[でんしゃ]で会社[かいしゃ]へ行[い]きます。|Setiap pagi saya ke kantor naik kereta.
+車|くるま|mobil|父[ちち]は車[くるま]で仕事[しごと]に行[い]きます。|Ayah pergi bekerja naik mobil.
+自転車|じてんしゃ|sepeda|自転車[じてんしゃ]で学校[がっこう]へ行[い]きます。|Saya ke sekolah naik sepeda.
+バス|バス|bus|バスで駅[えき]まで行[い]きます。|Saya pergi ke stasiun naik bus.
+タクシー|タクシー|taksi|雨[あめ]なので、タクシーに乗[の]ります。|Karena hujan, saya naik taksi.
+飛行機|ひこうき|pesawat|飛行機[ひこうき]で北海道[ほっかいどう]へ行[い]きます。|Saya pergi ke Hokkaido naik pesawat.
+船|ふね|kapal|船[ふね]で島[しま]へ行[い]きます。|Saya pergi ke pulau naik kapal.
+地下鉄|ちかてつ|kereta bawah tanah|地下鉄[ちかてつ]は速[はや]いです。|Kereta bawah tanah itu cepat.
+バス停|バスてい|halte bus|バス停[てい]は駅[えき]の前[まえ]です。|Halte bus ada di depan stasiun.
+切符|きっぷ|tiket|駅[えき]で切符[きっぷ]を買[か]います。|Saya membeli tiket di stasiun.
+道|みち|jalan|この道[みち]をまっすぐ行[い]ってください。|Tolong lurus terus di jalan ini.
+信号|しんごう|lampu lalu lintas|信号[しんごう]が赤[あか]です。|Lampu lalu lintas merah.
+橋|はし|jembatan|橋[はし]を渡[わた]ります。|Saya menyeberangi jembatan.
+交差点|こうさてん|persimpangan|交差点[こうさてん]を右[みぎ]に曲[ま]がります。|Saya belok kanan di persimpangan.
+角|かど|sudut / tikungan|その角[かど]を左[ひだり]に曲[ま]がってください。|Tolong belok kiri di tikungan itu.
+地図|ちず|peta|地図[ちず]を見[み]ながら歩[ある]きます。|Saya berjalan sambil melihat peta.
+乗る|のる|naik (kendaraan)|毎朝[まいあさ]、八時[はちじ]のバスに乗[の]ります。|Setiap pagi saya naik bus jam delapan.
+降りる|おりる|turun (dari kendaraan)|次[つぎ]の駅[えき]で降[お]ります。|Saya turun di stasiun berikutnya.
+止まる|とまる|berhenti|電車[でんしゃ]が駅[えき]に止[と]まります。|Kereta berhenti di stasiun.
+渡る|わたる|menyeberang|道[みち]を渡[わた]るとき、気[き]をつけてください。|Hati-hati saat menyeberang jalan.
+上|うえ|atas|猫[ねこ]は椅子[いす]の上[うえ]にいます。|Kucing ada di atas kursi.
+下|した|bawah|ベッドの下[した]に靴[くつ]があります。|Ada sepatu di bawah tempat tidur.
+中|なか|dalam|箱[はこ]の中[なか]に何[なに]がありますか。|Apa isi di dalam kotak?
+外|そと|luar|外[そと]は寒[さむ]いです。|Di luar dingin.
+前|まえ|depan|駅[えき]の前[まえ]で会[あ]いましょう。|Mari bertemu di depan stasiun.
+後ろ|うしろ|belakang|私[わたし]の後[うし]ろに先生[せんせい]がいます。|Guru ada di belakang saya.
+右|みぎ|kanan|郵便局[ゆうびんきょく]は右[みぎ]にあります。|Kantor pos ada di sebelah kanan.
+左|ひだり|kiri|トイレは左[ひだり]です。|Toilet ada di sebelah kiri.
+横|よこ|samping|銀行[ぎんこう]の横[よこ]にコンビニがあります。|Di samping bank ada minimarket.
+隣|となり|sebelah|私[わたし]の隣[となり]に友達[ともだち]が座[すわ]っています。|Teman duduk di sebelah saya.
+近く|ちかく|dekat / sekitar|家[いえ]の近[ちか]くに公園[こうえん]があります。|Dekat rumah ada taman.
+間|あいだ|antara|学校[がっこう]と駅[えき]の間[あいだ]に店[みせ]があります。|Di antara sekolah dan stasiun ada toko.
+東|ひがし|timur|太陽[たいよう]は東[ひがし]から昇[のぼ]ります。|Matahari terbit dari timur.
+西|にし|barat|太陽[たいよう]は西[にし]に沈[しず]みます。|Matahari terbenam di barat.
+南|みなみ|selatan|冬[ふゆ]は南[みなみ]へ旅行[りょこう]したいです。|Di musim dingin saya ingin bepergian ke selatan.
+北|きた|utara|北[きた]は寒[さむ]いです。|Utara itu dingin.
+ここ|ここ|di sini|ここは図書館[としょかん]です。|Ini adalah perpustakaan.
+そこ|そこ|di situ|そこに座[すわ]ってください。|Silakan duduk di situ.
+あそこ|あそこ|di sana|あそこに銀行[ぎんこう]があります。|Di sana ada bank.
+どこ|どこ|di mana|駅[えき]はどこですか。|Stasiun di mana?
+天気|てんき|cuaca|今日[きょう]はいい天気[てんき]です。|Hari ini cuacanya bagus.
+雨|あめ|hujan|明日[あした]は雨[あめ]が降[ふ]ります。|Besok akan turun hujan.
+雪|ゆき|salju|冬[ふゆ]は雪[ゆき]が降[ふ]ります。|Di musim dingin salju turun.
+風|かぜ|angin|風[かぜ]が冷[つめ]たいです。|Anginnya dingin.
+空|そら|langit|空[そら]が青[あお]いです。|Langitnya biru.
+山|やま|gunung|夏[なつ]に山[やま]へ行[い]きます。|Di musim panas saya pergi ke gunung.
+川|かわ|sungai|川[かわ]で魚[さかな]を見[み]ました。|Saya melihat ikan di sungai.
+海|うみ|laut|夏[なつ]は海[うみ]で泳[およ]ぎます。|Di musim panas saya berenang di laut.
+花|はな|bunga|春[はる]に花[はな]が咲[さ]きます。|Pada musim semi bunga mekar.
+木|き|pohon|公園[こうえん]に大[おお]きい木[き]があります。|Di taman ada pohon besar.
+犬|いぬ|anjing|私[わたし]は犬[いぬ]を一匹[いっぴき]飼[か]っています。|Saya memelihara seekor anjing.
+猫|ねこ|kucing|猫[ねこ]は魚[さかな]が好[す]きです。|Kucing suka ikan.
+鳥|とり|burung|朝[あさ]、鳥[とり]の声[こえ]が聞[き]こえます。|Pagi hari terdengar suara burung.
+春|はる|musim semi|春[はる]は暖[あたた]かいです。|Musim semi itu hangat.
+夏|なつ|musim panas|夏[なつ]は暑[あつ]いです。|Musim panas itu panas.
+秋|あき|musim gugur|秋[あき]は涼[すず]しいです。|Musim gugur itu sejuk.
+冬|ふゆ|musim dingin|冬[ふゆ]は寒[さむ]いです。|Musim dingin itu dingin.
+曇り|くもり|berawan|今日[きょう]は曇[くも]りです。|Hari ini berawan.
+晴れ|はれ|cerah|明日[あした]は晴[は]れです。|Besok cerah.
+池|いけ|kolam|公園[こうえん]の池[いけ]に魚[さかな]がいます。|Di kolam taman ada ikan.
+体|からだ|tubuh|運動[うんどう]して、体[からだ]を動[うご]かします。|Saya berolahraga dan menggerakkan tubuh.
+頭|あたま|kepala|頭[あたま]が痛[いた]いです。|Kepala saya sakit.
+顔|かお|wajah|朝[あさ]、顔[かお]を洗[あら]います。|Pagi hari saya mencuci muka.
+目|め|mata|目[め]が大[おお]きいですね。|Matamu besar, ya.
+耳|みみ|telinga|象[ぞう]は耳[みみ]が大[おお]きいです。|Gajah telinganya besar.
+鼻|はな|hidung|鼻[はな]が高[たか]いです。|Hidungnya mancung.
+口|くち|mulut|口[くち]を開[あ]けてください。|Tolong buka mulut.
+歯|は|gigi|寝[ね]る前[まえ]に歯[は]をみがきます。|Sebelum tidur saya menyikat gigi.
+手|て|tangan|食[た]べる前[まえ]に手[て]を洗[あら]います。|Sebelum makan saya mencuci tangan.
+足|あし|kaki|足[あし]が痛[いた]いです。|Kaki saya sakit.
+お腹|おなか|perut|お腹[なか]がすきました。|Saya lapar.
+背|せ|punggung / tinggi badan|弟[おとうと]は私[わたし]より背[せ]が高[たか]いです。|Adik laki-laki saya lebih tinggi dari saya.
+声|こえ|suara|大[おお]きい声[こえ]で話[はな]してください。|Tolong bicara dengan suara keras.
+髪|かみ|rambut|姉[あね]は髪[かみ]が長[なが]いです。|Rambut kakak perempuan saya panjang.
+病気|びょうき|sakit (penyakit)|母[はは]は病気[びょうき]で寝[ね]ています。|Ibu sedang sakit dan berbaring.
+薬|くすり|obat|この薬[くすり]を飲[の]んでください。|Tolong minum obat ini.
+風邪|かぜ|masuk angin / flu|風邪[かぜ]をひきました。|Saya masuk angin.
+熱|ねつ|demam|熱[ねつ]があります。|Saya demam.
+痛い|いたい|sakit / nyeri|歯[は]が痛[いた]いです。|Gigi saya sakit.
+指|ゆび|jari|指[ゆび]が冷[つめ]たいです。|Jari saya dingin.
+立つ|たつ|berdiri|ここに立[た]たないでください。|Tolong jangan berdiri di sini.
+座る|すわる|duduk|椅子[いす]に座[すわ]ります。|Saya duduk di kursi.
+開ける|あける|membuka|窓[まど]を開[あ]けます。|Saya membuka jendela.
+閉める|しめる|menutup|ドアを閉[し]めてください。|Tolong tutup pintunya.
+着る|きる|memakai (baju)|冬[ふゆ]はコートを着[き]ます。|Di musim dingin saya memakai mantel.
+脱ぐ|ぬぐ|melepas (baju / sepatu)|靴[くつ]を脱[ぬ]いでください。|Tolong lepas sepatu.
+洗う|あらう|mencuci|手[て]を洗[あら]います。|Saya mencuci tangan.
+使う|つかう|menggunakan|このペンを使[つか]ってもいいですか。|Boleh saya pakai pulpen ini?
+作る|つくる|membuat|母[はは]は晩[ばん]ご飯[はん]を作[つく]ります。|Ibu membuat makan malam.
+教える|おしえる|mengajar / memberi tahu|先生[せんせい]は日本語[にほんご]を教[おし]えます。|Guru mengajar bahasa Jepang.
+習う|ならう|belajar (dari guru)|私[わたし]はピアノを習[なら]っています。|Saya belajar piano.
+貸す|かす|meminjamkan|辞書[じしょ]を貸[か]してください。|Tolong pinjamkan kamus.
+借りる|かりる|meminjam|友達[ともだち]に本[ほん]を借[か]りました。|Saya meminjam buku dari teman.
+持つ|もつ|membawa / memegang|重[おも]い荷物[にもつ]を持[も]ちます。|Saya membawa barang berat.
+取る|とる|mengambil|その本[ほん]を取[と]ってください。|Tolong ambilkan buku itu.
+切る|きる|memotong|ナイフでパンを切[き]ります。|Saya memotong roti dengan pisau.
+送る|おくる|mengirim|母[はは]に手紙[てがみ]を送[おく]ります。|Saya mengirim surat kepada ibu.
+出す|だす|mengeluarkan|郵便局[ゆうびんきょく]で手紙[てがみ]を出[だ]します。|Saya mengirimkan surat di kantor pos.
+入る|はいる|masuk|部屋[へや]に入[はい]ります。|Saya masuk ke kamar.
+出る|でる|keluar|七時[しちじ]に家[いえ]を出[で]ます。|Saya keluar rumah jam tujuh.
+遊ぶ|あそぶ|bermain|日曜日[にちようび]は公園[こうえん]で遊[あそ]びます。|Hari Minggu saya bermain di taman.
+泳ぐ|およぐ|berenang|夏[なつ]は海[うみ]で泳[およ]ぎます。|Di musim panas saya berenang di laut.
+歌う|うたう|menyanyi|カラオケで日本[にほん]の歌[うた]を歌[うた]います。|Saya menyanyikan lagu Jepang di karaoke.
+走る|はしる|berlari|毎朝[まいあさ]、公園[こうえん]を走[はし]ります。|Setiap pagi saya berlari di taman.
+飛ぶ|とぶ|terbang|鳥[とり]が空[そら]を飛[と]んでいます。|Burung terbang di langit.
+笑う|わらう|tertawa|みんなで笑[わら]いました。|Kami semua tertawa.
+泣く|なく|menangis|赤[あか]ちゃんが泣[な]いています。|Bayi sedang menangis.
+思う|おもう|berpikir / mengira|明日[あした]は雨[あめ]だと思[おも]います。|Saya kira besok hujan.
+知る|しる|mengetahui|田中[たなか]さんを知[し]っていますか。|Apakah Anda mengenal Tanaka-san?
+分かる|わかる|mengerti|日本語[にほんご]が分[わ]かります。|Saya mengerti bahasa Jepang.
+忘れる|わすれる|lupa|宿題[しゅくだい]を忘[わす]れました。|Saya lupa mengerjakan PR.
+覚える|おぼえる|menghafal / mengingat|毎日[まいにち]、新[あたら]しい言葉[ことば]を覚[おぼ]えます。|Setiap hari saya menghafal kata baru.
+呼ぶ|よぶ|memanggil|友達[ともだち]を家[いえ]に呼[よ]びます。|Saya mengundang teman ke rumah.
+答える|こたえる|menjawab|先生[せんせい]の質問[しつもん]に答[こた]えます。|Saya menjawab pertanyaan guru.
+始まる|はじまる|dimulai|授業[じゅぎょう]は九時[くじ]に始[はじ]まります。|Pelajaran dimulai jam sembilan.
+終わる|おわる|selesai|会議[かいぎ]は五時[ごじ]に終[お]わります。|Rapat selesai jam lima.
+疲れる|つかれる|lelah|たくさん歩[ある]いて、疲[つか]れました。|Saya lelah karena banyak berjalan.
+遅れる|おくれる|terlambat|電車[でんしゃ]が遅[おく]れました。|Keretanya terlambat.
+急ぐ|いそぐ|bergegas|時間[じかん]がないので、急[いそ]ぎましょう。|Karena tidak ada waktu, ayo bergegas.
+かける|かける|menelepon / menggantung|友達[ともだち]に電話[でんわ]をかけます。|Saya menelepon teman.
+明るい|あかるい|terang|この部屋[へや]は明[あか]るいです。|Kamar ini terang.
+暗い|くらい|gelap|夜[よる]の道[みち]は暗[くら]いです。|Jalan di malam hari gelap.
+重い|おもい|berat|この荷物[にもつ]は重[おも]いです。|Barang ini berat.
+軽い|かるい|ringan|このかばんは軽[かる]いです。|Tas ini ringan.
+早い|はやい|cepat / awal (waktu)|朝[あさ]が早[はや]いので、もう寝[ね]ます。|Karena besok paginya awal, saya tidur sekarang.
+速い|はやい|cepat (kecepatan)|新幹線[しんかんせん]は速[はや]いです。|Shinkansen itu cepat.
+遅い|おそい|lambat / terlambat|バスが遅[おそ]いです。|Busnya lambat.
+近い|ちかい|dekat|駅[えき]は家[いえ]から近[ちか]いです。|Stasiun dekat dari rumah.
+遠い|とおい|jauh|学校[がっこう]は家[いえ]から遠[とお]いです。|Sekolah jauh dari rumah.
+強い|つよい|kuat|この犬[いぬ]は強[つよ]いです。|Anjing ini kuat.
+弱い|よわい|lemah|私[わたし]は暑[あつ]さに弱[よわ]いです。|Saya lemah terhadap panas.
+太い|ふとい|tebal / gemuk|この木[き]は太[ふと]いです。|Pohon ini besar.
+細い|ほそい|ramping / tipis|この道[みち]は細[ほそ]いです。|Jalan ini sempit.
+広い|ひろい|luas|この部屋[へや]は広[ひろ]いです。|Ruangan ini luas.
+狭い|せまい|sempit|私[わたし]の部屋[へや]は狭[せま]いです。|Kamar saya sempit.
+面白い|おもしろい|menarik / lucu|この映画[えいが]は面白[おもしろ]いです。|Film ini menarik.
+つまらない|つまらない|membosankan|この本[ほん]はつまらないです。|Buku ini membosankan.
+悪い|わるい|buruk|天気[てんき]が悪[わる]いです。|Cuacanya buruk.
+いい|いい|baik / bagus|いい友達[ともだち]がいます。|Saya punya teman yang baik.
+甘い|あまい|manis|このケーキは甘[あま]いです。|Kue ini manis.
+辛い|からい|pedas|このカレーは辛[から]いです。|Kari ini pedas.
+冷たい|つめたい|dingin (benda)|冷[つめ]たい水[みず]をください。|Tolong beri saya air dingin.
+温かい|あたたかい|hangat|温[あたた]かいお茶[ちゃ]を飲[の]みます。|Saya minum teh hangat.
+涼しい|すずしい|sejuk|秋[あき]は涼[すず]しいです。|Musim gugur itu sejuk.
+赤い|あかい|merah|赤[あか]い花[はな]があります。|Ada bunga merah.
+青い|あおい|biru|海[うみ]は青[あお]いです。|Lautnya biru.
+白い|しろい|putih|白[しろ]いシャツを着[き]ます。|Saya memakai kemeja putih.
+黒い|くろい|hitam|黒[くろ]い猫[ねこ]がいます。|Ada kucing hitam.
+黄色い|きいろい|kuning|黄色[きいろ]い花[はな]が咲[さ]いています。|Bunga kuning sedang mekar.
+茶色|ちゃいろ|cokelat|茶色[ちゃいろ]のかばんを買[か]いました。|Saya membeli tas cokelat.
+色|いろ|warna|好[す]きな色[いろ]は何[なん]ですか。|Apa warna kesukaanmu?
+若い|わかい|muda|あの先生[せんせい]は若[わか]いです。|Guru itu masih muda.
+有名(な)|ゆうめい|terkenal|京都[きょうと]は有名[ゆうめい]です。|Kyoto terkenal.
+便利(な)|べんり|praktis / nyaman|この辞書[じしょ]は便利[べんり]です。|Kamus ini praktis.
+親切(な)|しんせつ|baik hati|隣[となり]の人[ひと]は親切[しんせつ]です。|Tetangga sebelah baik hati.
+大変(な)|たいへん|berat / repot|今日[きょう]の仕事[しごと]は大変[たいへん]でした。|Pekerjaan hari ini berat.
+好き(な)|すき|suka|私[わたし]は音楽[おんがく]が好[す]きです。|Saya suka musik.
+嫌い(な)|きらい|tidak suka|私[わたし]は虫[むし]が嫌[きら]いです。|Saya tidak suka serangga.
+上手(な)|じょうず|pandai|田中[たなか]さんは歌[うた]が上手[じょうず]です。|Tanaka-san pandai bernyanyi.
+下手(な)|へた|kurang pandai|私[わたし]は絵[え]が下手[へた]です。|Saya kurang pandai menggambar.
+授業|じゅぎょう|pelajaran / kelas|今日[きょう]の授業[じゅぎょう]は面白[おもしろ]かったです。|Pelajaran hari ini menarik.
+宿題|しゅくだい|PR|毎日[まいにち]、宿題[しゅくだい]があります。|Setiap hari ada PR.
+試験|しけん|ujian|来週[らいしゅう]、試験[しけん]があります。|Minggu depan ada ujian.
+質問|しつもん|pertanyaan|質問[しつもん]がありますか。|Apakah ada pertanyaan?
+問題|もんだい|soal / masalah|この問題[もんだい]は難[むずか]しいです。|Soal ini sulit.
+答え|こたえ|jawaban|答[こた]えを書[か]いてください。|Tolong tulis jawabannya.
+意味|いみ|arti|この言葉[ことば]の意味[いみ]は何[なん]ですか。|Apa arti kata ini?
+言葉|ことば|kata / bahasa|新[あたら]しい言葉[ことば]を覚[おぼ]えました。|Saya menghafal kata baru.
+日本語|にほんご|bahasa Jepang|私[わたし]は日本語[にほんご]を勉強[べんきょう]しています。|Saya sedang belajar bahasa Jepang.
+英語|えいご|bahasa Inggris|英語[えいご]の本[ほん]を読[よ]みます。|Saya membaca buku berbahasa Inggris.
+外国|がいこく|luar negeri|外国[がいこく]へ行[い]きたいです。|Saya ingin pergi ke luar negeri.
+外国人|がいこくじん|orang asing|この町[まち]には外国人[がいこくじん]が多[おお]いです。|Di kota ini banyak orang asing.
+仕事|しごと|pekerjaan|仕事[しごと]は九時[くじ]から五時[ごじ]までです。|Pekerjaan dari jam sembilan sampai jam lima.
+休み|やすみ|libur / istirahat|明日[あした]は休[やす]みです。|Besok libur.
+会議|かいぎ|rapat|会議[かいぎ]は三時[さんじ]からです。|Rapat mulai jam tiga.
+電話|でんわ|telepon|あとで電話[でんわ]します。|Nanti saya telepon.
+手紙|てがみ|surat|母[はは]に手紙[てがみ]を書[か]きます。|Saya menulis surat untuk ibu.
+荷物|にもつ|barang bawaan|荷物[にもつ]が多[おお]いです。|Barang bawaan saya banyak.
+名前|なまえ|nama|ここに名前[なまえ]を書[か]いてください。|Tolong tulis nama Anda di sini.
+住所|じゅうしょ|alamat|住所[じゅうしょ]を教[おし]えてください。|Tolong beri tahu alamat Anda.
+誰|だれ|siapa|あの人[ひと]は誰[だれ]ですか。|Siapa orang itu?
+いつ|いつ|kapan|誕生日[たんじょうび]はいつですか。|Kapan ulang tahunmu?
+どう|どう|bagaimana|日本[にほん]の生活[せいかつ]はどうですか。|Bagaimana kehidupan di Jepang?
+どれ|どれ|yang mana|あなたのかばんはどれですか。|Tasmu yang mana?
+どの|どの|... yang mana|どの本[ほん]が好[す]きですか。|Buku yang mana yang kamu suka?
+どちら|どちら|yang mana (dua pilihan)|コーヒーと紅茶[こうちゃ]とどちらが好[す]きですか。|Lebih suka kopi atau teh hitam?
+なぜ|なぜ|mengapa|なぜ遅[おそ]れましたか。|Mengapa Anda terlambat?
+どうして|どうして|kenapa|どうして学校[がっこう]を休[やす]みましたか。|Kenapa kamu tidak masuk sekolah?
+これ|これ|ini|これは私[わたし]の本[ほん]です。|Ini buku saya.
+それ|それ|itu|それは何[なん]ですか。|Itu apa?
+あれ|あれ|itu (jauh)|あれは銀行[ぎんこう]です。|Itu adalah bank.
+この|この|... ini|この靴[くつ]はいくらですか。|Berapa harga sepatu ini?
+その|その|... itu|その本[ほん]を見[み]せてください。|Tolong tunjukkan buku itu.
+あの|あの|... itu (jauh)|あの人[ひと]は先生[せんせい]です。|Orang itu adalah guru.
+こちら|こちら|sebelah sini / ini (sopan)|こちらは田中[たなか]さんです。|Ini adalah Tanaka-san.
+そちら|そちら|sebelah situ / itu (sopan)|そちらの天気[てんき]はどうですか。|Bagaimana cuaca di sana?
+あちら|あちら|sebelah sana / itu (sopan)|トイレはあちらです。|Toilet ada di sebelah sana.
+何か|なにか|sesuatu|何[なに]か飲[の]みませんか。|Mau minum sesuatu?
+誰か|だれか|seseorang|誰[だれ]か来[き]ましたか。|Apakah ada seseorang yang datang?
+みんな|みんな|semuanya|みんなで食[た]べましょう。|Mari kita makan bersama-sama.
+とても|とても|sangat|この料理[りょうり]はとても美味[おい]しいです。|Masakan ini sangat enak.
+少し|すこし|sedikit|砂糖[さとう]を少[すこ]し入[い]れます。|Saya memasukkan sedikit gula.
+全然|ぜんぜん|sama sekali (tidak)|全然[ぜんぜん]分[わ]かりません。|Saya sama sekali tidak mengerti.
+もう|もう|sudah / lagi|宿題[しゅくだい]はもう終[お]わりました。|PR sudah selesai.
+まだ|まだ|belum / masih|まだ食[た]べていません。|Saya belum makan.
+よく|よく|sering / baik-baik|私[わたし]はよく映画[えいが]を見[み]ます。|Saya sering menonton film.
+時々|ときどき|kadang-kadang|時々[ときどき]、友達[ともだち]と食事[しょくじ]します。|Kadang-kadang saya makan bersama teman.
+いつも|いつも|selalu|いつも七時[しちじ]に起[お]きます。|Saya selalu bangun jam tujuh.
+一緒に|いっしょに|bersama-sama|友達[ともだち]と一緒[いっしょ]に行[い]きます。|Saya pergi bersama teman.
+一番|いちばん|paling|私[わたし]は夏[なつ]が一番[いちばん]好[す]きです。|Saya paling suka musim panas.
+もっと|もっと|lebih|もっとゆっくり話[はな]してください。|Tolong bicara lebih pelan.
+ちょっと|ちょっと|sebentar / sedikit|ちょっと待[ま]ってください。|Tolong tunggu sebentar.
+たくさん|たくさん|banyak|昨日[きのう]、たくさん食[た]べました。|Kemarin saya makan banyak.
+全部|ぜんぶ|semua|宿題[しゅくだい]を全部[ぜんぶ]やりました。|Saya sudah mengerjakan semua PR.
+すぐ|すぐ|segera|すぐ行[い]きます。|Saya segera pergi.
+ゆっくり|ゆっくり|pelan-pelan|ゆっくり歩[ある]きましょう。|Mari berjalan pelan-pelan.
+一人で|ひとりで|sendirian|一人[ひとり]で旅行[りょこう]します。|Saya bepergian sendirian.
+それから|それから|setelah itu|朝[あさ]ご飯[はん]を食[た]べました。それから学校[がっこう]へ行[い]きました。|Saya makan sarapan. Setelah itu saya pergi ke sekolah.
+でも|でも|tetapi|日本語[にほんご]は難[むずか]しいです。でも、面白[おもしろ]いです。|Bahasa Jepang itu sulit. Tetapi, menarik.
+だから|だから|karena itu|雨[あめ]です。だから、傘[かさ]を持[も]って行[い]きます。|Hujan. Karena itu, saya membawa payung.
+窓|まど|jendela|窓[まど]から海[うみ]が見[み]えます。|Dari jendela terlihat laut.
+ドア|ドア|pintu|ドアの前[まえ]に猫[ねこ]がいます。|Ada kucing di depan pintu.
+階段|かいだん|tangga|階段[かいだん]で二階[にかい]へ行[い]きます。|Saya naik tangga ke lantai dua.
+電気|でんき|listrik / lampu|暗[くら]いので、電気[でんき]をつけます。|Karena gelap, saya menyalakan lampu.
+冷蔵庫|れいぞうこ|kulkas|牛乳[ぎゅうにゅう]は冷蔵庫[れいぞうこ]にあります。|Susu ada di dalam kulkas.
+洗濯機|せんたくき|mesin cuci|洗濯機[せんたくき]で服[ふく]を洗[あら]います。|Saya mencuci baju dengan mesin cuci.
+エアコン|エアコン|AC|暑[あつ]いので、エアコンをつけます。|Karena panas, saya menyalakan AC.
+風呂|ふろ|bak mandi|毎晩[まいばん]、お風呂[ふろ]に入[はい]ります。|Setiap malam saya mandi berendam.
+シャワー|シャワー|shower|朝[あさ]、シャワーを浴[あ]びます。|Pagi hari saya mandi dengan shower.
+ベッド|ベッド|tempat tidur|ベッドで寝[ね]ます。|Saya tidur di tempat tidur.
+本棚|ほんだな|rak buku|本棚[ほんだな]に本[ほん]を並[なら]べます。|Saya menata buku di rak buku.
+箱|はこ|kotak|箱[はこ]の中[なか]にペンがあります。|Ada pulpen di dalam kotak.
+皿|さら|piring|皿[さら]を洗[あら]います。|Saya mencuci piring.
+コップ|コップ|gelas|コップに水[みず]を入[い]れます。|Saya menuang air ke dalam gelas.
+箸|はし|sumpit|箸[はし]でご飯[はん]を食[た]べます。|Saya makan nasi dengan sumpit.
+スプーン|スプーン|sendok|スプーンでスープを飲[の]みます。|Saya minum sup dengan sendok.
+フォーク|フォーク|garpu|フォークでケーキを食[た]べます。|Saya makan kue dengan garpu.
+ナイフ|ナイフ|pisau|ナイフで肉[にく]を切[き]ります。|Saya memotong daging dengan pisau.
+石鹸|せっけん|sabun|石鹸[せっけん]で手[て]を洗[あら]います。|Saya mencuci tangan dengan sabun.
+タオル|タオル|handuk|タオルで顔[かお]をふきます。|Saya mengelap wajah dengan handuk.
+趣味|しゅみ|hobi|私[わたし]の趣味[しゅみ]は音楽[おんがく]です。|Hobi saya adalah musik.
+音楽|おんがく|musik|好[す]きな音楽[おんがく]は何[なん]ですか。|Musik apa yang kamu suka?
+映画|えいが|film|週末[しゅうまつ]、映画[えいが]を見[み]に行[い]きます。|Akhir pekan saya pergi menonton film.
+旅行|りょこう|perjalanan / wisata|夏休[なつやす]みに旅行[りょこう]します。|Saat liburan musim panas saya bepergian.
+散歩|さんぽ|jalan-jalan|朝[あさ]、犬[いぬ]と散歩[さんぽ]します。|Pagi hari saya jalan-jalan dengan anjing.
+買い物|かいもの|belanja|日曜日[にちようび]に買[か]い物[もの]に行[い]きます。|Hari Minggu saya pergi berbelanja.
+掃除|そうじ|bersih-bersih|毎朝[まいあさ]、部屋[へや]を掃除[そうじ]します。|Setiap pagi saya membersihkan kamar.
+洗濯|せんたく|mencuci pakaian|日曜日[にちようび]に洗濯[せんたく]します。|Hari Minggu saya mencuci pakaian.
+スポーツ|スポーツ|olahraga|私[わたし]はスポーツが好[す]きです。|Saya suka olahraga.
+テニス|テニス|tenis|週末[しゅうまつ]、友達[ともだち]とテニスをします。|Akhir pekan saya bermain tenis dengan teman.
+サッカー|サッカー|sepak bola|兄[あに]はサッカーが上手[じょうず]です。|Kakak laki-laki saya pandai bermain sepak bola.
+野球|やきゅう|bisbol|父[ちち]は野球[やきゅう]を見[み]るのが好[す]きです。|Ayah suka menonton bisbol.
+歌|うた|lagu|姉[あね]は歌[うた]が上手[じょうず]です。|Kakak perempuan saya pandai bernyanyi.
+絵|え|gambar / lukisan|子供[こども]が絵[え]をかいています。|Anak itu sedang menggambar.
+切手|きって|prangko|切手[きって]を集[あつ]めるのが趣味[しゅみ]です。|Hobi saya mengumpulkan prangko.
+プレゼント|プレゼント|hadiah|母[はは]にプレゼントをあげました。|Saya memberi ibu hadiah.
+約束|やくそく|janji|友達[ともだち]と約束[やくそく]があります。|Saya punya janji dengan teman.
+結婚|けっこん|pernikahan|姉[あね]は来年[らいねん]結婚[けっこん]します。|Kakak perempuan saya akan menikah tahun depan.
+パーティー|パーティー|pesta|土曜日[どようび]にパーティーがあります。|Hari Sabtu ada pesta.
+運動|うんどう|olahraga / gerak badan|毎朝[まいあさ]、運動[うんどう]します。|Setiap pagi saya berolahraga.
+`;
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ruby = t => esc(t).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+const plain = t => t.replace(/\[[^\]]*\]/g,"");
+
+const WORDS = DATA.split("\n").map(l=>l.trim()).filter(l=>l.includes("|")).map(l=>{
+  const [w,r,m,j,t] = l.split("|").map(s=>s.trim());
+  return {w,r,m,j,t};
+});
+
+document.getElementById("tbody").innerHTML = WORDS.map((it,i)=>{
+  const has = !!it.j;
+  const s = (it.w+" "+it.r+" "+it.m+" "+(has?plain(it.j)+" "+it.t:"")).toLowerCase();
+  return `<tr data-s="${esc(s)}">
+    <td class="c-no">${i+1}</td>
+    <td class="c-word"><div class="t-kanji jp">${esc(it.w)}</div><div class="t-read jp">${esc(it.r)}</div><div class="t-mean">${esc(it.m)}</div></td>
+    <td class="c-sent">${has?`<div class="s-jp jp">${ruby(it.j)}</div><div class="s-id">${esc(it.t)}</div>`:`<span class="s-none">—</span>`}</td>
+  </tr>`;
+}).join("");
+
+function toggleSent(){
+  const hidden = document.body.classList.toggle("hide-sent");
+  const b = document.getElementById("toggleBtn");
+  b.classList.toggle("off", hidden);
+  b.textContent = hidden ? "👁️ Tampilkan Contoh Kalimat" : "🙈 Sembunyikan Contoh Kalimat";
+}
+
+function filterRows(){
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  let v = 0;
+  document.querySelectorAll("#tbody tr").forEach(tr=>{
+    const ok = !q || tr.dataset.s.includes(q);
+    tr.classList.toggle("hide", !ok);
+    if(ok) v++;
+  });
+  document.getElementById("emptyMsg").style.display = v===0 ? "block" : "none";
+  document.getElementById("searchCount").textContent = q ? (v+" dari "+WORDS.length+" kata ditemukan") : (WORDS.length+" kata · "+WORDS.filter(x=>x.j).length+" contoh kalimat");
+}
+filterRows();
+
+/* ===== NAVBAR ===== */
+const MENUS=[
+["MATERI","materi",[["daftarkosakata.html","Kosakata JFT"],["kosakatajlptn5.html","Kosakata JLPT N5"],["materitatabahasa.html","Tata Bahasa"],["daftarkanji.html","Daftar Kanji N5"],["daftarkanjin4.html","Daftar Kanji N4"],["kanjidasar.html","Kanji Flash Card"]]],
+["QUIZ JFT","quiz",[1,2,3,4,5].map(n=>["ujianjfta2test"+n+".html","SOAL JFT A — TEST "+n])],
+["QUIZ KANJI","kanjiquiz",[1,2,3,4,5].map(n=>["quizkanji"+n+".html","QUIZ KANJI "+n])]
+];
+const lk=l=>l.map(a=>'<a href="'+a[0]+'">'+a[1]+'</a>').join('');
+document.getElementById('navRight').innerHTML=MENUS.map(m=>'<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown(\''+m[1]+'\')">'+m[0]+' ▼</button><div class="dropdown-menu" id="'+m[1]+'">'+lk(m[2])+'</div></div>').join('')+'<a href="kanjidasar.html" class="nav-link-btn">FLASH CARD</a>';
+document.getElementById('mobileMenu').innerHTML='<a href="kanjidasar.html" class="mobile-link">🃏 KANJI FLASH CARD</a>'+MENUS.map(m=>'<div class="mobile-section"><button class="mobile-section-btn" onclick="toggleMobileSection(\'m-'+m[1]+'\')">'+m[0]+' <span class="chevron">▼</span></button><div class="mobile-section-links" id="m-'+m[1]+'">'+lk(m[2])+'</div></div>').join('');
+
+function toggleDropdown(id){
+  document.querySelectorAll('.dropdown-menu').forEach(m=>{if(m.id!==id){m.classList.remove('show','align-right');}});
+  const menu=document.getElementById(id),wrap=menu.closest('.dropdown');
+  const willShow=!menu.classList.contains('show');
+  menu.classList.toggle('show');
+  if(willShow){
+    menu.classList.remove('align-right');
+    if(menu.getBoundingClientRect().right>window.innerWidth-8){menu.classList.add('align-right');}
+    const r2=menu.getBoundingClientRect();
+    if(r2.left<8){menu.style.left=(8-wrap.getBoundingClientRect().left)+'px';menu.style.right='auto';}
+  }
+}
+function closeMobileMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+  document.querySelectorAll('.mobile-section-links.show').forEach(l=>l.classList.remove('show'));
+  document.querySelectorAll('.mobile-section-btn.open').forEach(b=>b.classList.remove('open'));
+}
+function toggleMobileMenu(){
+  const menu=document.getElementById('mobileMenu'),btn=document.getElementById('hamburgerBtn');
+  const willOpen=!menu.classList.contains('open');
+  menu.classList.toggle('open');btn.classList.toggle('open');
+  if(!willOpen){closeMobileMenu();}
+}
+function toggleMobileSection(id){
+  const links=document.getElementById(id),btn=links.previousElementSibling;
+  const willShow=!links.classList.contains('show');
+  links.classList.toggle('show');btn.classList.toggle('open');
+  if(willShow){
+    document.querySelectorAll('.mobile-section-links.show').forEach(l=>{
+      if(l.id!==id){l.classList.remove('show');l.previousElementSibling.classList.remove('open');}
+    });
+  }
+}
+window.addEventListener('resize',()=>{
+  document.querySelectorAll('.dropdown-menu.show').forEach(m=>{m.classList.remove('show','align-right');m.style.left='';m.style.right='';});
+  if(window.innerWidth>600){closeMobileMenu();}
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.dropdown')){
+    document.querySelectorAll('.dropdown-menu').forEach(m=>{m.classList.remove('show','align-right');m.style.left='';m.style.right='';});
+  }
+});
+
+/* ===== KE ATAS ===== */
+const backToTopBtn=document.getElementById('backToTop');
+function updateBackToTop(){backToTopBtn.classList.toggle('visible',window.scrollY>400);}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+updateBackToTop();
+
+/* ===== PROTEKSI SALIN ===== */
+const inInput=e=>e.target.closest&&e.target.closest('input');
+document.addEventListener('contextmenu',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('copy',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('cut',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(inInput(e))return;
+  if((e.ctrlKey&&['c','u','s','p','a'].includes(e.key.toLowerCase()))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();}
+});
+</script>
+</body>
+</html>
