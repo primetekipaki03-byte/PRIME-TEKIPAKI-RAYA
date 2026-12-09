@@ -5,627 +5,1540 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daftar Kosakata JFT A2</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-
-:root{
-    --navy:#001f3f;
-    --navy2:#002a54;
-    --gold:#facc15;
-    --gold-soft:#fff3c4;
-    --paper:#fffdf7;
-    --text:#001f3f;
-    --muted:#5b6b7d;
-}
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Poppins","Segoe UI",Arial,sans-serif;
-}
-
-body{
-    background:#f6f5f1;
-    color:var(--text);
-}
-
-.jp{
-    font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;
-}
-
-/* =======================
-        NAVBAR
-======================= */
-
-#navbar{
-    position:sticky;
-    top:0;
-    z-index:999;
-    background:#001530;
-    border-bottom:2px solid rgba(250,204,21,.25);
-    box-shadow:0 4px 14px rgba(0,0,0,.35);
-}
-
-.navbar-inner{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:10px 20px;
-    position:relative;
-}
-
-.nav-left{
-    display:flex;
-    align-items:center;
-}
-
-.nav-right{
-    display:flex;
-    gap:8px;
-    align-items:center;
-}
-
-.home-btn{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    background:var(--gold);
-    color:#001530;
-    text-decoration:none;
-    padding:8px 14px;
-    border-radius:10px;
-    font-weight:bold;
-}
-
-.home-btn:hover{
-    opacity:.85;
-}
-
-.home-icon{
-    width:24px;
-    height:24px;
-    object-fit:cover;
-    border-radius:4px;
-}
-
-.dropdown{
-    position:relative;
-}
-
-.dropdown-btn{
-    background:none;
-    border:2px solid var(--gold);
-    color:var(--gold);
-    padding:8px 14px;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-    white-space:nowrap;
-}
-
-.dropdown-btn:hover{
-    background:var(--gold);
-    color:#001530;
-}
-
-.dropdown-menu{
-    display:none;
-    position:absolute;
-    top:45px;
-    left:0;
-    background:#022655;
-    border-radius:10px;
-    overflow:hidden;
-    min-width:220px;
-    box-shadow:0 8px 20px rgba(0,0,0,.4);
-    z-index:1000;
-}
-
-.dropdown-menu a{
-    display:block;
-    padding:12px 15px;
-    color:#ffd700;
-    text-decoration:none;
-}
-
-.dropdown-menu a:hover{
-    background:var(--gold);
-    color:#001530;
-}
-
-.show{
-    display:block;
-}
-
-/* =======================
-     HAMBURGER BUTTON
-======================= */
-
-.burger-btn{
-    display:none;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:5px;
-    width:42px;
-    height:38px;
-    background:none;
-    border:2px solid var(--gold);
-    border-radius:8px;
-    cursor:pointer;
-    padding:0;
-}
-
-.burger-btn span{
-    display:block;
-    width:20px;
-    height:2px;
-    background:var(--gold);
-    border-radius:2px;
-    transition:.25s;
-}
-
-.burger-btn.open span:nth-child(1){
-    transform:translateY(7px) rotate(45deg);
-}
-
-.burger-btn.open span:nth-child(2){
-    opacity:0;
-}
-
-.burger-btn.open span:nth-child(3){
-    transform:translateY(-7px) rotate(-45deg);
-}
-
-/* =======================
-       HEADER
-======================= */
-
-header{
-    text-align:center;
-    padding:52px 20px 20px;
-}
-
-.eyebrow{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    background:var(--navy);
-    color:var(--gold);
-    font-size:13px;
-    font-weight:600;
-    letter-spacing:.12em;
-    padding:7px 16px;
-    border-radius:999px;
-    margin-bottom:18px;
-}
-
-header h1{
-    font-size:42px;
-    color:var(--navy);
-    margin-bottom:12px;
-    letter-spacing:-.01em;
-}
-
-header p{
-    font-size:16px;
-    color:var(--muted);
-    max-width:600px;
-    margin:0 auto;
-    line-height:1.7;
-}
-
-/* =======================
-      UNIT LIST
-======================= */
-
-.container{
-    max-width:820px;
-    margin:0 auto;
-    padding:30px 24px 80px;
-}
-
-.unit-card{
-    position:relative;
-    display:flex;
-    align-items:center;
-    gap:20px;
-    background:var(--paper);
-    border:2px solid #e7e2d3;
-    border-radius:16px;
-    padding:18px 22px;
-    margin-bottom:16px;
-    text-decoration:none;
-    color:var(--text);
-    overflow:hidden;
-    transition:.25s;
-}
-
-.unit-card::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:0;
-    bottom:0;
-    width:6px;
-    background:var(--gold);
-    transition:.25s;
-}
-
-.unit-card:hover{
-    border-color:var(--navy);
-    transform:translateX(6px);
-    box-shadow:0 8px 20px rgba(0,31,63,.12);
-}
-
-.unit-card:hover::before{
-    width:100%;
-    opacity:.06;
-}
-
-.unit-icon{
-    flex-shrink:0;
-    width:56px;
-    height:56px;
-    border-radius:14px;
-    background:var(--navy);
-    color:var(--gold);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:20px;
-    font-weight:800;
-    letter-spacing:.02em;
-    position:relative;
-    z-index:1;
-}
-
-.unit-body{
-    flex:1;
-    position:relative;
-    z-index:1;
-}
-
-.unit-tag{
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:.1em;
-    color:var(--gold);
-    background:var(--navy);
-    display:inline-block;
-    padding:3px 10px;
-    border-radius:999px;
-    margin-bottom:6px;
-}
-
-.unit-title{
-    font-size:19px;
-    font-weight:700;
-    color:var(--navy);
-}
-
-.unit-desc{
-    font-size:13px;
-    color:var(--muted);
-    margin-top:2px;
-}
-
-.unit-meta{
-    flex-shrink:0;
-    text-align:right;
-    position:relative;
-    z-index:1;
-}
-
-.unit-count{
-    font-size:13px;
-    font-weight:600;
-    color:var(--navy2);
-}
-
-.unit-arrow{
-    margin-top:6px;
-    font-size:18px;
-    color:var(--navy);
-    transition:.25s;
-}
-
-.unit-card:hover .unit-arrow{
-    transform:translateX(4px);
-    color:var(--gold);
-    filter:drop-shadow(0 0 1px var(--navy));
-}
-
-/* =======================
-     RESPONSIVE / MOBILE
-======================= */
-
-@media(max-width:768px){
-
-    .burger-btn{
-        display:flex;
-    }
-
-    .nav-right{
-        display:none;
-        flex-direction:column;
-        align-items:stretch;
-        gap:0;
-        position:absolute;
-        top:100%;
-        left:0;
-        right:0;
-        background:#001530;
-        border-top:1px solid rgba(250,204,21,.25);
-        box-shadow:0 10px 20px rgba(0,0,0,.4);
-        padding:10px;
-    }
-
-    .nav-right.mobile-open{
-        display:flex;
-    }
-
-    .nav-right .dropdown{
-        width:100%;
-    }
-
-    .nav-right .dropdown-btn{
-        width:100%;
-        text-align:left;
-        margin-bottom:6px;
-        border-radius:8px;
-    }
-
-    .nav-right .dropdown-menu{
-        position:static;
-        width:100%;
-        margin-bottom:6px;
-        box-shadow:none;
-    }
-}
-
-@media(max-width:600px){
-    .unit-card{
-        flex-wrap:wrap;
-        padding:16px;
-    }
-    .unit-meta{
-        width:100%;
-        text-align:left;
-        margin-top:8px;
-        padding-left:76px;
-    }
-    header h1{
-        font-size:30px;
-    }
-}
-
-footer{
-    text-align:center;
-    padding:30px;
-    color:#8a93a0;
-    font-size:14px;
-}
-
+:root{--navy:#001f3f;--navy-deep:#001530;--navy2:#022655;--gold:#e0b52a;--gold-bright:#facc15;--paper:#fffdf7;--ink:#001f3f;--muted:#5b6b7d;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins","Segoe UI",Arial,sans-serif;}
+.jp{font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
+#navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;gap:8px;flex-wrap:wrap;}
+.home-btn,.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;background:var(--gold-bright);color:var(--navy-deep);border:2px solid var(--gold-bright);}
+.nav-link-btn{border-radius:8px;}
+.home-btn:hover,.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
+header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:46px 20px 36px;text-align:center;overflow:hidden;}
+.wm{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;white-space:nowrap;}
+.hi{position:relative;z-index:2;}
+.eyebrow{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px;}
+header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;}
+header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-height:1.7;}
+.container{max-width:900px;margin:auto;padding:10px 20px 20px;}
+.sak{margin-top:30px;scroll-margin-top:130px;}
+.sak-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy-deep),var(--navy2));color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:14px;border-left:6px solid var(--gold-bright);}
+.sak-num{font-weight:800;color:var(--gold-bright);}
+.sak-title{font-size:.95rem;color:#cdd8ea;}
+.sak-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-deep);background:var(--gold-bright);border-radius:999px;padding:4px 12px;}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px;}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.chip{background:var(--paper);border:2px solid rgba(0,31,63,.1);border-radius:12px;padding:12px 8px;text-align:center;line-height:1.35;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:86px;}
+.chip b{display:block;font-size:1.2rem;color:var(--navy);}
+.chip i{display:block;font-style:normal;font-size:11px;color:#a4780a;font-weight:600;}
+.chip span{font-size:11px;color:var(--muted);}
+.tabs{max-width:900px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;}
+@media(max-width:700px){.tabs{grid-template-columns:repeat(5,1fr);}}
+.tab{padding:8px 2px;text-align:center;white-space:nowrap;border-radius:999px;border:2px solid rgba(0,31,63,.15);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;}
+.tab:hover{border-color:var(--gold);}
+.tab.on{background:var(--navy);border-color:var(--navy);color:var(--gold-bright);}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;}
+@media(max-width:900px){.chips{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:700px){.chips{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:420px){.chips{grid-template-columns:repeat(2,1fr);}}
 </style>
 </head>
-
 <body>
 
-<nav id="navbar">
-<div class="navbar-inner">
-
-<div class="nav-left">
-<a href="index.html" class="home-btn">
-<svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/>
-</svg>
-HOME
-</a>
-</div>
-
-<button class="burger-btn" id="burgerBtn" onclick="toggleMobileNav()" aria-label="Menu">
-<span></span>
-<span></span>
-<span></span>
-</button>
-
-<div class="nav-right" id="navRight">
-
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
-<div class="dropdown-menu" id="materi">
-<a href="jfta2.html">Kosakata JFT</a>
-<a href="materitatabahasa.html">Tata Bahasa</a>
-<a href="kanjidasar.html">Kanji Flash Card</a>
-</div>
-</div>
-
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button>
-<div class="dropdown-menu" id="quiz">
-<a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a>
-<a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a>
-<a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a>
-<a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a>
-<a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a>
-</div>
-</div>
-
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button>
-<div class="dropdown-menu" id="kanjiquiz">
-<a href="quizkanji1.html">QUIZ KANJI 1</a>
-<a href="quizkanji2.html">QUIZ KANJI 2</a>
-<a href="quizkanji3.html">QUIZ KANJI 3</a>
-<a href="quizkanji4.html">QUIZ KANJI 4</a>
-<a href="quizkanji5.html">QUIZ KANJI 5</a>
-</div>
-</div>
-
-</div>
-</div>
-</nav>
+<nav id="navbar"><div class="navbar-inner">
+<a href="index.html" class="home-btn">HOME</a>
+<a href="contohkosakatajfta2.html" class="nav-link-btn">CONTOH KOSAKATA</a>
+</div></nav>
 
 <header>
-<div class="eyebrow">📚 DAFTAR KOSAKATA SEHARI-HARI</div>
-<h1>Daftar Kosakata Sehari-hari</h1>
-<p>Kosakata dibagi menjadi 37 unit. Pilih salah satu unit di bawah untuk mulai belajar dengan flashcard interaktif.</p>
+<div class="wm jp">言葉</div>
+<div class="hi">
+<div class="eyebrow">📚 MATERI · KOSAKATA JFT A2</div>
+<h1>Daftar Kosakata JFT A2</h1>
+<p id="sub"></p>
+</div>
 </header>
 
-<div class="container" id="unitList"></div>
-
-<footer>
-© 2026 Tekipaki Japanese Learning | Daftar Kosakata JFT A2
-</footer>
+<div class="tabs" id="tabs"></div>
+<div class="container" id="app"></div>
+<footer>© 2026 Tekipaki Japanese Learning | Daftar Kosakata JFT A2</footer>
 
 <script>
+/* DATA: kata|cara baca|arti. Tambah baris baru di DATA_N5 / DATA_N4.
+   Setiap 20 kata otomatis jadi 1 hari. Kata yang sama persis hanya ditampilkan sekali. Judul per hari opsional di HARI_JUDUL. */
+const PER_HARI=20;
+const HARI_JUDUL=["Orang & Keluarga","Waktu","Tempat","Kata Kerja Dasar","Kata Sifat","Angka","Hitungan & Satuan","Makanan & Minuman","Benda Sehari-hari","Transportasi & Jalan","Arah & Posisi","Alam, Hewan & Musim","Tubuh & Kesehatan","Kata Kerja 2","Kata Kerja 3","Kata Sifat 2","Kata Sifat 3 & Warna","Sekolah & Pekerjaan","Kata Tanya & Penunjuk","Kata Keterangan","Perabot Rumah","Hobi & Kegiatan"];
 
-const TOTAL_UNITS = 37;
-const WORDS_PER_UNIT = 15;
+const DATA_N5=`
+私|わたし|saya
+あなた|あなた|kamu
+先生|せんせい|guru
+学生|がくせい|pelajar / mahasiswa
+会社員|かいしゃいん|karyawan
+友達|ともだち|teman
+家族|かぞく|keluarga
+父|ちち|ayah (milik sendiri)
+母|はは|ibu (milik sendiri)
+兄|あに|kakak laki-laki (milik sendiri)
+姉|あね|kakak perempuan (milik sendiri)
+弟|おとうと|adik laki-laki
+妹|いもうと|adik perempuan
+子供|こども|anak
+男の人|おとこのひと|laki-laki
+女の人|おんなのひと|perempuan
+医者|いしゃ|dokter
+警察|けいさつ|polisi
+銀行員|ぎんこういん|pegawai bank
+店員|てんいん|pelayan toko
+朝|あさ|pagi
+昼|ひる|siang
+夜|よる|malam
+今日|きょう|hari ini
+昨日|きのう|kemarin
+明日|あした|besok
+今朝|けさ|pagi ini
+今晩|こんばん|malam ini
+毎日|まいにち|setiap hari
+毎朝|まいあさ|setiap pagi
+今週|こんしゅう|minggu ini
+来週|らいしゅう|minggu depan
+先週|せんしゅう|minggu lalu
+今月|こんげつ|bulan ini
+来月|らいげつ|bulan depan
+先月|せんげつ|bulan lalu
+今年|ことし|tahun ini
+来年|らいねん|tahun depan
+去年|きょねん|tahun lalu
+誕生日|たんじょうび|hari ulang tahun
+家|いえ|rumah
+学校|がっこう|sekolah
+会社|かいしゃ|perusahaan
+病院|びょういん|rumah sakit
+銀行|ぎんこう|bank
+郵便局|ゆうびんきょく|kantor pos
+図書館|としょかん|perpustakaan
+駅|えき|stasiun
+空港|くうこう|bandara
+公園|こうえん|taman
+店|みせ|toko
+スーパー|スーパー|supermarket
+レストラン|レストラン|restoran
+喫茶店|きっさてん|kafe
+教室|きょうしつ|ruang kelas
+部屋|へや|kamar / ruangan
+トイレ|トイレ|toilet
+台所|だいどころ|dapur
+玄関|げんかん|pintu masuk
+庭|にわ|halaman / kebun
+行く|いく|pergi
+来る|くる|datang
+帰る|かえる|pulang
+食べる|たべる|makan
+飲む|のむ|minum
+見る|みる|melihat
+聞く|きく|mendengar / bertanya
+読む|よむ|membaca
+書く|かく|menulis
+話す|はなす|berbicara
+買う|かう|membeli
+会う|あう|bertemu
+起きる|おきる|bangun
+寝る|ねる|tidur
+働く|はたらく|bekerja
+休む|やすむ|istirahat / libur
+勉強する|べんきょうする|belajar
+住む|すむ|tinggal
+待つ|まつ|menunggu
+歩く|あるく|berjalan
+大きい|おおきい|besar
+小さい|ちいさい|kecil
+新しい|あたらしい|baru
+古い|ふるい|lama
+高い|たかい|tinggi / mahal
+安い|やすい|murah
+長い|ながい|panjang
+短い|みじかい|pendek
+多い|おおい|banyak
+少ない|すくない|sedikit
+暑い|あつい|panas (cuaca)
+寒い|さむい|dingin (cuaca)
+美味しい|おいしい|enak
+忙しい|いそがしい|sibuk
+楽しい|たのしい|menyenangkan
+難しい|むずかしい|sulit
+易しい|やさしい|mudah
+元気(な)|げんき|sehat / bersemangat
+静か(な)|しずか|tenang
+きれい(な)|きれい|cantik / bersih
+一|いち|satu
+二|に|dua
+三|さん|tiga
+四|よん／し|empat
+五|ご|lima
+六|ろく|enam
+七|なな／しち|tujuh
+八|はち|delapan
+九|きゅう／く|sembilan
+十|じゅう|sepuluh
+百|ひゃく|seratus
+千|せん|seribu
+万|まん|sepuluh ribu
+一つ|ひとつ|satu (benda)
+二つ|ふたつ|dua (benda)
+三つ|みっつ|tiga (benda)
+四つ|よっつ|empat (benda)
+五つ|いつつ|lima (benda)
+六つ|むっつ|enam (benda)
+七つ|ななつ|tujuh (benda)
+八つ|やっつ|delapan (benda)
+九つ|ここのつ|sembilan (benda)
+一人|ひとり|satu orang
+二人|ふたり|dua orang
+何人|なんにん|berapa orang
+一枚|いちまい|satu lembar (benda tipis)
+一本|いっぽん|satu batang (benda panjang)
+一冊|いっさつ|satu buah (buku)
+一台|いちだい|satu unit (mesin / kendaraan)
+一個|いっこ|satu buah (benda kecil)
+一杯|いっぱい|satu gelas / cangkir
+一匹|いっぴき|satu ekor (hewan kecil)
+一回|いっかい|satu kali
+一階|いっかい|lantai satu
+円|えん|yen
+何時|なんじ|jam berapa
+半|はん|setengah
+いくつ|いくつ|berapa banyak / berapa umur
+いくら|いくら|berapa harga
+何歳|なんさい|umur berapa
+ご飯|ごはん|nasi / makan
+パン|パン|roti
+卵|たまご|telur
+肉|にく|daging
+魚|さかな|ikan
+野菜|やさい|sayur
+果物|くだもの|buah
+りんご|りんご|apel
+みかん|みかん|jeruk mandarin
+牛乳|ぎゅうにゅう|susu
+お茶|おちゃ|teh
+水|みず|air
+コーヒー|コーヒー|kopi
+ジュース|ジュース|jus
+ビール|ビール|bir
+お酒|おさけ|minuman beralkohol / sake
+朝ご飯|あさごはん|sarapan
+昼ご飯|ひるごはん|makan siang
+晩ご飯|ばんごはん|makan malam
+料理|りょうり|masakan
+本|ほん|buku
+鉛筆|えんぴつ|pensil
+ペン|ペン|pulpen
+ノート|ノート|buku catatan
+辞書|じしょ|kamus
+鞄|かばん|tas
+傘|かさ|payung
+時計|とけい|jam
+眼鏡|めがね|kacamata
+靴|くつ|sepatu
+帽子|ぼうし|topi
+服|ふく|pakaian
+財布|さいふ|dompet
+鍵|かぎ|kunci
+携帯電話|けいたいでんわ|ponsel
+テレビ|テレビ|televisi
+カメラ|カメラ|kamera
+机|つくえ|meja
+椅子|いす|kursi
+写真|しゃしん|foto
+電車|でんしゃ|kereta listrik
+車|くるま|mobil
+自転車|じてんしゃ|sepeda
+バス|バス|bus
+タクシー|タクシー|taksi
+飛行機|ひこうき|pesawat
+船|ふね|kapal
+地下鉄|ちかてつ|kereta bawah tanah
+バス停|バスてい|halte bus
+切符|きっぷ|tiket
+道|みち|jalan
+信号|しんごう|lampu lalu lintas
+橋|はし|jembatan
+交差点|こうさてん|persimpangan
+角|かど|sudut / tikungan
+地図|ちず|peta
+乗る|のる|naik (kendaraan)
+降りる|おりる|turun (dari kendaraan)
+止まる|とまる|berhenti
+渡る|わたる|menyeberang
+上|うえ|atas
+下|した|bawah
+中|なか|dalam
+外|そと|luar
+前|まえ|depan
+後ろ|うしろ|belakang
+右|みぎ|kanan
+左|ひだり|kiri
+横|よこ|samping
+隣|となり|sebelah
+近く|ちかく|dekat / sekitar
+間|あいだ|antara
+東|ひがし|timur
+西|にし|barat
+南|みなみ|selatan
+北|きた|utara
+ここ|ここ|di sini
+そこ|そこ|di situ
+あそこ|あそこ|di sana
+どこ|どこ|di mana
+天気|てんき|cuaca
+雨|あめ|hujan
+雪|ゆき|salju
+風|かぜ|angin
+空|そら|langit
+山|やま|gunung
+川|かわ|sungai
+海|うみ|laut
+花|はな|bunga
+木|き|pohon
+犬|いぬ|anjing
+猫|ねこ|kucing
+鳥|とり|burung
+春|はる|musim semi
+夏|なつ|musim panas
+秋|あき|musim gugur
+冬|ふゆ|musim dingin
+曇り|くもり|berawan
+晴れ|はれ|cerah
+池|いけ|kolam
+体|からだ|tubuh
+頭|あたま|kepala
+顔|かお|wajah
+目|め|mata
+耳|みみ|telinga
+鼻|はな|hidung
+口|くち|mulut
+歯|は|gigi
+手|て|tangan
+足|あし|kaki
+お腹|おなか|perut
+背|せ|punggung / tinggi badan
+声|こえ|suara
+髪|かみ|rambut
+病気|びょうき|sakit (penyakit)
+薬|くすり|obat
+風邪|かぜ|masuk angin / flu
+熱|ねつ|demam
+痛い|いたい|sakit / nyeri
+指|ゆび|jari
+立つ|たつ|berdiri
+座る|すわる|duduk
+開ける|あける|membuka
+閉める|しめる|menutup
+着る|きる|memakai (baju)
+脱ぐ|ぬぐ|melepas (baju / sepatu)
+洗う|あらう|mencuci
+使う|つかう|menggunakan
+作る|つくる|membuat
+教える|おしえる|mengajar / memberi tahu
+習う|ならう|belajar (dari guru)
+貸す|かす|meminjamkan
+借りる|かりる|meminjam
+持つ|もつ|membawa / memegang
+取る|とる|mengambil
+切る|きる|memotong
+送る|おくる|mengirim
+出す|だす|mengeluarkan
+入る|はいる|masuk
+出る|でる|keluar
+遊ぶ|あそぶ|bermain
+泳ぐ|およぐ|berenang
+歌う|うたう|menyanyi
+走る|はしる|berlari
+飛ぶ|とぶ|terbang
+笑う|わらう|tertawa
+泣く|なく|menangis
+思う|おもう|berpikir / mengira
+知る|しる|mengetahui
+分かる|わかる|mengerti
+忘れる|わすれる|lupa
+覚える|おぼえる|menghafal / mengingat
+呼ぶ|よぶ|memanggil
+答える|こたえる|menjawab
+始まる|はじまる|dimulai
+終わる|おわる|selesai
+疲れる|つかれる|lelah
+遅れる|おくれる|terlambat
+急ぐ|いそぐ|bergegas
+かける|かける|menelepon / menggantung
+明るい|あかるい|terang
+暗い|くらい|gelap
+重い|おもい|berat
+軽い|かるい|ringan
+早い|はやい|cepat / awal (waktu)
+速い|はやい|cepat (kecepatan)
+遅い|おそい|lambat / terlambat
+近い|ちかい|dekat
+遠い|とおい|jauh
+強い|つよい|kuat
+弱い|よわい|lemah
+太い|ふとい|tebal / gemuk
+細い|ほそい|ramping / tipis
+広い|ひろい|luas
+狭い|せまい|sempit
+面白い|おもしろい|menarik / lucu
+つまらない|つまらない|membosankan
+悪い|わるい|buruk
+いい|いい|baik / bagus
+甘い|あまい|manis
+辛い|からい|pedas
+冷たい|つめたい|dingin (benda)
+温かい|あたたかい|hangat
+涼しい|すずしい|sejuk
+赤い|あかい|merah
+青い|あおい|biru
+白い|しろい|putih
+黒い|くろい|hitam
+黄色い|きいろい|kuning
+茶色|ちゃいろ|cokelat
+色|いろ|warna
+若い|わかい|muda
+有名(な)|ゆうめい|terkenal
+便利(な)|べんり|praktis / nyaman
+親切(な)|しんせつ|baik hati
+大変(な)|たいへん|berat / repot
+好き(な)|すき|suka
+嫌い(な)|きらい|tidak suka
+上手(な)|じょうず|pandai
+下手(な)|へた|kurang pandai
+授業|じゅぎょう|pelajaran / kelas
+宿題|しゅくだい|PR
+試験|しけん|ujian
+質問|しつもん|pertanyaan
+問題|もんだい|soal / masalah
+答え|こたえ|jawaban
+意味|いみ|arti
+言葉|ことば|kata / bahasa
+日本語|にほんご|bahasa Jepang
+英語|えいご|bahasa Inggris
+外国|がいこく|luar negeri
+外国人|がいこくじん|orang asing
+仕事|しごと|pekerjaan
+休み|やすみ|libur / istirahat
+会議|かいぎ|rapat
+電話|でんわ|telepon
+手紙|てがみ|surat
+荷物|にもつ|barang bawaan
+名前|なまえ|nama
+住所|じゅうしょ|alamat
+誰|だれ|siapa
+いつ|いつ|kapan
+どう|どう|bagaimana
+どれ|どれ|yang mana
+どの|どの|... yang mana
+どちら|どちら|yang mana (dua pilihan)
+なぜ|なぜ|mengapa
+どうして|どうして|kenapa
+これ|これ|ini
+それ|それ|itu
+あれ|あれ|itu (jauh)
+この|この|... ini
+その|その|... itu
+あの|あの|... itu (jauh)
+こちら|こちら|sebelah sini / ini (sopan)
+そちら|そちら|sebelah situ / itu (sopan)
+あちら|あちら|sebelah sana / itu (sopan)
+何か|なにか|sesuatu
+誰か|だれか|seseorang
+みんな|みんな|semuanya
+とても|とても|sangat
+少し|すこし|sedikit
+全然|ぜんぜん|sama sekali (tidak)
+もう|もう|sudah / lagi
+まだ|まだ|belum / masih
+よく|よく|sering / baik-baik
+時々|ときどき|kadang-kadang
+いつも|いつも|selalu
+一緒に|いっしょに|bersama-sama
+一番|いちばん|paling
+もっと|もっと|lebih
+ちょっと|ちょっと|sebentar / sedikit
+たくさん|たくさん|banyak
+全部|ぜんぶ|semua
+すぐ|すぐ|segera
+ゆっくり|ゆっくり|pelan-pelan
+一人で|ひとりで|sendirian
+それから|それから|setelah itu
+でも|でも|tetapi
+だから|だから|karena itu
+窓|まど|jendela
+ドア|ドア|pintu
+階段|かいだん|tangga
+電気|でんき|listrik / lampu
+冷蔵庫|れいぞうこ|kulkas
+洗濯機|せんたくき|mesin cuci
+エアコン|エアコン|AC
+風呂|ふろ|bak mandi
+シャワー|シャワー|shower
+ベッド|ベッド|tempat tidur
+本棚|ほんだな|rak buku
+箱|はこ|kotak
+皿|さら|piring
+コップ|コップ|gelas
+箸|はし|sumpit
+スプーン|スプーン|sendok
+フォーク|フォーク|garpu
+ナイフ|ナイフ|pisau
+石鹸|せっけん|sabun
+タオル|タオル|handuk
+趣味|しゅみ|hobi
+音楽|おんがく|musik
+映画|えいが|film
+旅行|りょこう|perjalanan / wisata
+散歩|さんぽ|jalan-jalan
+買い物|かいもの|belanja
+掃除|そうじ|bersih-bersih
+洗濯|せんたく|mencuci pakaian
+スポーツ|スポーツ|olahraga
+テニス|テニス|tenis
+サッカー|サッカー|sepak bola
+野球|やきゅう|bisbol
+歌|うた|lagu
+絵|え|gambar / lukisan
+切手|きって|prangko
+プレゼント|プレゼント|hadiah
+約束|やくそく|janji
+結婚|けっこん|pernikahan
+パーティー|パーティー|pesta
+運動|うんどう|olahraga / gerak badan
+`;
+const DATA_N4=`
+消火|しょうか|pemadaman api
+食事|しょくじ|makan / santapan
+曲がる|まがる|berbelok
+渡る|わたる|menyeberang
+迷う|まよう|tersesat / bimbang
+入口|いりぐち|pintu masuk
+直す|なおす|memperbaiki
+病院|びょういん|rumah sakit
+出る|でる|keluar
+痛む|いたむ|terasa sakit / nyeri
+生活|せいかつ|kehidupan
+予定|よてい|rencana / jadwal
+住所|じゅうしょ|alamat
+会社|かいしゃ|perusahaan
+仕事|しごと|pekerjaan
+社員|しゃいん|karyawan
+最近|さいきん|baru-baru ini
+困る|こまる|kesulitan / bingung
+駅|えき|stasiun
+薬|くすり|obat
+建物|たてもの|bangunan
+探す|さがす|mencari
+周り|まわり|sekitar
+窓口|まどぐち|loket
+広場|ひろば|lapangan / alun-alun
+地図|ちず|peta
+食堂|しょくどう|kantin / rumah makan
+見つける|みつける|menemukan
+選ぶ|えらぶ|memilih
+休む|やすむ|istirahat
+必要|ひつよう|perlu
+注意|ちゅうい|perhatian / hati-hati
+必ず|かならず|pasti
+約束|やくそく|janji
+戻る|もどる|kembali
+近く|ちかく|dekat
+遠い|とおい|jauh
+信号|しんごう|lampu lalu lintas
+部屋|へや|kamar
+銀行|ぎんこう|bank
+明るい|あかるい|terang / cerah
+暗い|くらい|gelap
+電車|でんしゃ|kereta listrik
+電話|でんわ|telepon
+長い|ながい|panjang
+短い|みじかい|pendek
+安い|やすい|murah
+高い|たかい|mahal / tinggi
+空|そら|langit
+雨|あめ|hujan
+時間|じかん|waktu
+天気|てんき|cuaca
+便利|べんり|praktis / nyaman
+有名|ゆうめい|terkenal
+元気|げんき|sehat / semangat
+好き|すき|suka
+簡単|かんたん|mudah / sederhana
+使う|つかう|menggunakan
+手伝う|てつだう|membantu
+教える|おしえる|mengajar
+説明|せつめい|penjelasan
+運転|うんてん|mengemudi
+安全|あんぜん|aman
+連絡|れんらく|kontak / hubungan
+予約|よやく|reservasi
+心配|しんぱい|khawatir
+荷物|にもつ|barang bawaan
+急ぐ|いそぐ|buru-buru
+台所|だいどころ|dapur
+家|いえ|rumah
+安心|あんしん|tenang / lega
+左|ひだり|kiri
+右|みぎ|kanan
+大変|たいへん|berat / sulit
+準備|じゅんび|persiapan
+案内|あんない|panduan / pemandu
+反対|はんたい|lawan / menentang
+公園|こうえん|taman
+交番|こうばん|pos polisi
+並ぶ|ならぶ|berbaris / mengantre
+集まる|あつまる|berkumpul
+決める|きめる|memutuskan
+地震|じしん|gempa bumi
+景色|けしき|pemandangan
+店員|てんいん|pelayan toko
+働く|はたらく|bekerja
+忘れる|わすれる|lupa
+借りる|かりる|meminjam
+返す|かえす|mengembalikan
+貸す|かす|meminjamkan
+沸かす|わかす|merebus / memanaskan air
+間に合う|まにあう|keburu / tepat waktu
+届く|とどく|sampai / terkirim
+汚れる|よごれる|menjadi kotor
+動物|どうぶつ|hewan
+無料|むりょう|gratis
+料理|りょうり|masakan
+首|くび|leher
+耳|みみ|telinga
+顔|かお|wajah
+観光|かんこう|wisata
+作る|つくる|membuat
+洗う|あらう|mencuci
+郵便局|ゆうびんきょく|kantor pos
+台風|たいふう|topan
+晴れ|はれ|cerah
+風|かぜ|angin
+終わる|おわる|selesai
+気温|きおん|suhu udara
+写真|しゃしん|foto
+勉強|べんきょう|belajar
+図書館|としょかん|perpustakaan
+病気|びょうき|sakit / penyakit
+体|からだ|tubuh
+声|こえ|suara
+起きる|おきる|bangun
+思い出す|おもいだす|mengingat kembali
+練習する|れんしゅうする|berlatih
+売る|うる|menjual
+落ちる|おちる|jatuh
+送る|おくる|mengirim
+歩く|あるく|berjalan kaki
+走る|はしる|berlari
+調べる|しらべる|memeriksa / meneliti
+無理|むり|tidak mungkin / memaksakan
+庭|にわ|taman / halaman
+彼|かれ|dia (laki-laki)
+彼女|かのじょ|dia (perempuan) / pacar
+野菜|やさい|sayuran
+財布|さいふ|dompet
+友達|ともだち|teman
+上手|じょうず|pandai / mahir
+下手|へた|tidak mahir
+暑い|あつい|panas (cuaca)
+寒い|さむい|dingin (cuaca)
+自信|じしん|percaya diri
+新しい|あたらしい|baru
+旅行|りょこう|perjalanan / wisata
+重い|おもい|berat
+軽い|かるい|ringan
+雷|かみなり|petir
+中止|ちゅうし|pembatalan
+出発|しゅっぱつ|keberangkatan
+選手|せんしゅ|atlet / pemain
+歌手|かしゅ|penyanyi
+捨てる|すてる|membuang
+電池|でんち|baterai
+降る|ふる|turun (hujan/salju)
+比べる|くらべる|membandingkan
+伝える|つたえる|menyampaikan
+点ける|つける|menyalakan
+消す|けす|mematikan / menghapus
+強い|つよい|kuat
+弱い|よわい|lemah
+動き|うごき|gerakan
+雪|ゆき|salju
+雲|くも|awan
+用事|ようじ|urusan / keperluan
+理由|りゆう|alasan
+途中|とちゅう|di tengah jalan
+使い方|つかいかた|cara pakai
+量|りょう|jumlah / kuantitas
+都会|とかい|kota besar
+文化|ぶんか|budaya
+電気|でんき|listrik
+夕方|ゆうがた|sore hari
+給料|きゅうりょう|gaji
+吹く|ふく|bertiup / meniup
+運ぶ|はこぶ|membawa / mengangkut
+確認する|かくにんする|memastikan / mengonfirmasi
+報告する|ほうこくする|melaporkan
+残業|ざんぎょう|lembur
+面接|めんせつ|wawancara
+面談|めんだん|konsultasi / wawancara
+津波|つなみ|tsunami
+掃除する|そうじする|membersihkan
+相談する|そうだんする|berkonsultasi
+難しい|むずかしい|sulit
+到着する|とうちゃくする|tiba
+不便|ふべん|tidak praktis
+美味しい|おいしい|enak
+登る|のぼる|mendaki / naik
+乗る|のる|naik (kendaraan)
+申し込む|もうしこむ|mendaftar / mengajukan
+苦手|にがて|kurang jago / kurang suka
+悲しい|かなしい|sedih
+寂しい|さびしい|kesepian
+古い|ふるい|lama / kuno
+会議|かいぎ|rapat
+室|しつ|ruangan
+試験|しけん|ujian
+自然|しぜん|alam
+豊か|ゆたか|kaya / melimpah
+外|そと|luar
+持つ|もつ|membawa / memegang
+静か|しずか|tenang / sunyi
+暖かい|あたたかい|hangat
+空気|くうき|udara
+気持ち|きもち|perasaan
+涼しい|すずしい|sejuk
+教室|きょうしつ|ruang kelas
+家族|かぞく|keluarga
+今度|こんど|lain kali / kali ini
+昨日|きのう|kemarin
+明日|あした|besok
+事故|じこ|kecelakaan
+修理|しゅうり|perbaikan
+危険|きけん|bahaya
+作業|さぎょう|pekerjaan / kerja
+動く|うごく|bergerak
+お菓子|おかし|kue / camilan
+果物|くだもの|buah-buahan
+弁当|べんとう|bekal makan
+閉める|しめる|menutup
+開ける|あける|membuka
+着る|きる|memakai (baju)
+片付ける|かたづける|membereskan
+払う|はらう|membayar
+書類|しょるい|dokumen
+料金|りょうきん|biaya / tarif
+現金|げんきん|uang tunai
+脱ぐ|ぬぐ|melepas (pakaian)
+方法|ほうほう|cara / metode
+結果|けっか|hasil
+道具|どうぐ|alat
+返事|へんじ|balasan / jawaban
+会話|かいわ|percakapan
+白い|しろい|putih
+黒い|くろい|hitam
+青い|あおい|biru
+参加する|さんかする|berpartisipasi
+大人|おとな|orang dewasa
+米|こめ|beras
+全員|ぜんいん|semua orang
+全部|ぜんぶ|semuanya
+女性|じょせい|wanita
+男性|だんせい|pria
+利用する|りようする|menggunakan / memanfaatkan
+広い|ひろい|luas
+狭い|せまい|sempit
+油|あぶら|minyak
+知ります|しります|mengetahui
+拾う|ひろう|memungut
+特別|とくべつ|istimewa
+起こす|おこす|membangunkan
+最初|さいしょ|pertama / awal
+最後|さいご|terakhir
+建てる|たてる|membangun
+住む|すむ|tinggal / menetap
+自由|じゆう|bebas
+温度|おんど|suhu
+設定|せってい|pengaturan
+変わる|かわる|berubah
+教科書|きょうかしょ|buku pelajaran
+授業|じゅぎょう|pelajaran / kelas
+博物館|はくぶつかん|museum
+事務所|じむしょ|kantor
+市役所|しやくしょ|balai kota
+打ち合わせ|うちあわせ|pertemuan / rapat kecil
+待ち合わせ|まちあわせ|janji bertemu
+趣味|しゅみ|hobi
+ご飯|ごはん|nasi / makanan
+絵|え|gambar / lukisan
+辛い|からい|pedas
+甘い|あまい|manis
+苦い|にがい|pahit
+幸せ|しあわせ|bahagia
+吸う|すう|menghisap / menghirup
+親切|しんせつ|baik hati
+嫌い|きらい|benci / tidak suka
+楽しい|たのしい|menyenangkan
+嬉しい|うれしい|senang / gembira
+詳しい|くわしい|detail / paham betul
+悔しい|くやしい|menyesal / kesal
+横|よこ|samping
+列|れつ|baris / antrean
+後ろ|うしろ|belakang
+隣|となり|sebelah
+向かい|むかい|seberang / depan
+覚える|おぼえる|mengingat / menghafal
+分別する|ふんべつする|memilah (sampah)
+分析します|ぶんせきします|menganalisis
+節約します|せつやくします|menghemat
+要約する|ようやくする|meringkas
+停電|ていでん|mati listrik
+割れる|われる|pecah
+増える|ふえる|bertambah
+減らす|へらす|mengurangi
+不足|ふそく|kekurangan
+機会|きかい|kesempatan
+残念|ざんねん|sayang sekali
+船|ふね|kapal
+調子|ちょうし|kondisi
+体調|たいちょう|kondisi tubuh
+冷たい|つめたい|dingin (benda)
+温かい|あたたかい|hangat
+考える|かんがえる|berpikir
+待つ|まつ|menunggu
+若い|わかい|muda
+手紙|てがみ|surat
+引く|ひく|menarik
+押す|おす|mendorong / menekan
+開く|ひらく|terbuka / membuka
+始まる|はじまる|dimulai
+始める|はじめる|memulai
+続ける|つづける|melanjutkan
+続く|つづく|berlanjut
+止まる|とまる|berhenti
+止める|とめる|menghentikan / memarkir
+集める|あつめる|mengumpulkan
+見える|みえる|terlihat
+聞こえる|きこえる|terdengar
+笑う|わらう|tertawa
+泣く|なく|menangis
+怒る|おこる|marah
+驚く|おどろく|terkejut
+喜ぶ|よろこぶ|bergembira
+眠る|ねむる|tidur
+泳ぐ|およぐ|berenang
+飛ぶ|とぶ|terbang
+歌う|うたう|menyanyi
+踊る|おどる|menari
+遊ぶ|あそぶ|bermain
+笑顔|えがお|wajah tersenyum
+育てる|そだてる|membesarkan / merawat
+生まれる|うまれる|lahir
+死ぬ|しぬ|meninggal
+結婚|けっこん|pernikahan
+卒業|そつぎょう|kelulusan
+入学|にゅうがく|masuk sekolah
+宿題|しゅくだい|pekerjaan rumah
+質問|しつもん|pertanyaan
+答える|こたえる|menjawab
+問題|もんだい|masalah / soal
+意味|いみ|arti
+辞書|じしょ|kamus
+習う|ならう|belajar (dari guru)
+研究|けんきゅう|penelitian
+留学|りゅうがく|studi di luar negeri
+大学|だいがく|universitas
+経験|けいけん|pengalaman
+将来|しょうらい|masa depan
+目的|もくてき|tujuan
+夢|ゆめ|mimpi / cita-cita
+計画|けいかく|rencana
+会場|かいじょう|lokasi acara
+受付|うけつけ|resepsionis / penerimaan
+招待|しょうたい|undangan
+お祝い|おいわい|perayaan / hadiah selamat
+お礼|おれい|ucapan terima kasih
+お土産|おみやげ|oleh-oleh
+贈り物|おくりもの|hadiah
+習慣|しゅうかん|kebiasaan
+季節|きせつ|musim
+春|はる|musim semi
+夏|なつ|musim panas
+秋|あき|musim gugur
+冬|ふゆ|musim dingin
+海|うみ|laut
+山|やま|gunung
+川|かわ|sungai
+池|いけ|kolam
+森|もり|hutan
+林|はやし|hutan kecil
+島|しま|pulau
+町|まち|kota kecil
+村|むら|desa
+国|くに|negara
+世界|せかい|dunia
+外国|がいこく|luar negeri
+空港|くうこう|bandara
+飛行機|ひこうき|pesawat
+自転車|じてんしゃ|sepeda
+自動車|じどうしゃ|mobil
+地下鉄|ちかてつ|kereta bawah tanah
+切符|きっぷ|tiket
+乗り換える|のりかえる|berpindah kendaraan
+降りる|おりる|turun (kendaraan)
+橋|はし|jembatan
+道|みち|jalan
+交差点|こうさてん|persimpangan
+踏切|ふみきり|perlintasan kereta
+歩道|ほどう|trotoar
+駐車場|ちゅうしゃじょう|tempat parkir
+工場|こうじょう|pabrik
+店|みせ|toko
+売り場|うりば|tempat penjualan
+値段|ねだん|harga
+税金|ぜいきん|pajak
+お金|おかね|uang
+安売り|やすうり|obral
+割引|わりびき|diskon
+袋|ふくろ|kantong
+箱|はこ|kotak
+紙|かみ|kertas
+鍵|かぎ|kunci
+傘|かさ|payung
+靴|くつ|sepatu
+服|ふく|pakaian
+帽子|ぼうし|topi
+眼鏡|めがね|kacamata
+時計|とけい|jam
+机|つくえ|meja
+椅子|いす|kursi
+棚|たな|rak
+壁|かべ|dinding
+屋根|やね|atap
+階段|かいだん|tangga
+玄関|げんかん|pintu depan
+冷蔵庫|れいぞうこ|kulkas
+洗濯|せんたく|mencuci pakaian
+掃除|そうじ|bersih-bersih
+皿|さら|piring
+茶碗|ちゃわん|mangkuk nasi
+箸|はし|sumpit
+肉|にく|daging
+魚|さかな|ikan
+卵|たまご|telur
+牛乳|ぎゅうにゅう|susu sapi
+砂糖|さとう|gula
+塩|しお|garam
+味|あじ|rasa
+朝ご飯|あさごはん|sarapan
+昼ご飯|ひるごはん|makan siang
+晩ご飯|ばんごはん|makan malam
+喫茶店|きっさてん|kafe
+飲み物|のみもの|minuman
+食べ物|たべもの|makanan
+お腹|おなか|perut
+頭|あたま|kepala
+目|め|mata
+鼻|はな|hidung
+口|くち|mulut
+歯|は|gigi
+手|て|tangan
+足|あし|kaki
+指|ゆび|jari
+背|せ|punggung / tinggi badan
+髪|かみ|rambut
+熱|ねつ|demam
+風邪|かぜ|flu
+怪我|けが|luka / cedera
+健康|けんこう|kesehatan
+医者|いしゃ|dokter
+看護師|かんごし|perawat
+入院|にゅういん|rawat inap
+退院|たいいん|keluar dari rumah sakit
+お見舞い|おみまい|menjenguk orang sakit
+眠い|ねむい|mengantuk
+忙しい|いそがしい|sibuk
+暇|ひま|waktu luang
+汚い|きたない|kotor
+綺麗|きれい|cantik / bersih
+細い|ほそい|kurus / ramping
+太い|ふとい|tebal / gemuk
+厚い|あつい|tebal
+薄い|うすい|tipis
+深い|ふかい|dalam
+浅い|あさい|dangkal
+速い|はやい|cepat
+遅い|おそい|lambat / terlambat
+早い|はやい|awal / pagi
+多い|おおい|banyak
+少ない|すくない|sedikit
+怖い|こわい|menakutkan
+恥ずかしい|はずかしい|malu
+欲しい|ほしい|ingin (benda)
+珍しい|めずらしい|langka / jarang
+優しい|やさしい|lembut / baik hati
+厳しい|きびしい|ketat / keras
+正しい|ただしい|benar
+丈夫|じょうぶ|kuat / awet
+盛ん|さかん|giat / berkembang
+真面目|まじめ|serius / rajin
+大切|たいせつ|penting / berharga
+大事|だいじ|penting
+十分|じゅうぶん|cukup
+色々|いろいろ|bermacam-macam
+特に|とくに|terutama
+全然|ぜんぜん|sama sekali
+例えば|たとえば|misalnya
+同じ|おなじ|sama
+違う|ちがう|berbeda / salah
+普通|ふつう|biasa
+急に|きゅうに|tiba-tiba
+突然|とつぜん|mendadak
+偶然|ぐうぜん|kebetulan
+以外|いがい|selain
+以上|いじょう|lebih dari
+以下|いか|kurang dari
+以内|いない|dalam batas
+場合|ばあい|dalam hal / kasus
+場所|ばしょ|tempat
+所|ところ|tempat / bagian
+番号|ばんごう|nomor
+番組|ばんぐみ|acara (TV)
+新聞|しんぶん|koran
+雑誌|ざっし|majalah
+映画|えいが|film
+音楽|おんがく|musik
+並べる|ならべる|menyusun / menata
+運動|うんどう|olahraga
+掛ける|かける|menggantung / menelepon
+掛かる|かかる|memakan (waktu/biaya)
+付く|つく|menempel / menyala
+消える|きえる|padam / menghilang
+壊す|こわす|merusak
+壊れる|こわれる|rusak
+折る|おる|mematahkan / melipat
+切る|きる|memotong
+切れる|きれる|terputus / habis
+曲げる|まげる|membengkokkan
+倒れる|たおれる|roboh / pingsan
+乾く|かわく|kering
+濡れる|ぬれる|basah
+光る|ひかる|bersinar
+鳴る|なる|berbunyi
+鳴く|なく|berkicau / bersuara (hewan)
+咲く|さく|mekar
+枯れる|かれる|layu
+流れる|ながれる|mengalir
+下がる|さがる|turun
+上がる|あがる|naik
+上げる|あげる|menaikkan
+下げる|さげる|menurunkan
+進む|すすむ|maju
+越える|こえる|melewati / melampaui
+通る|とおる|melewati
+通う|かよう|bolak-balik / ulang-alik
+回る|まわる|berputar
+回す|まわす|memutar
+向く|むく|menghadap
+向かう|むかう|menuju
+近づく|ちかづく|mendekat
+離れる|はなれる|menjauh
+別れる|わかれる|berpisah
+分かる|わかる|mengerti
+分ける|わける|membagi
+足す|たす|menambah
+数える|かぞえる|menghitung
+計る|はかる|mengukur (waktu/jumlah)
+測る|はかる|mengukur (panjang/suhu)
+決まる|きまる|diputuskan / ditetapkan
+変える|かえる|mengubah
+替える|かえる|mengganti / menukar
+代わる|かわる|menggantikan
+治る|なおる|sembuh
+直る|なおる|diperbaiki / pulih
+慣れる|なれる|terbiasa
+疲れる|つかれる|lelah
+酔う|よう|mabuk
+太る|ふとる|menjadi gemuk
+痩せる|やせる|menjadi kurus
+似る|にる|mirip
+勝つ|かつ|menang
+負ける|まける|kalah
+守る|まもる|menjaga / menaati
+謝る|あやまる|meminta maaf
+褒める|ほめる|memuji
+叱る|しかる|memarahi
+頼む|たのむ|meminta / memesan
+誘う|さそう|mengajak
+断る|ことわる|menolak
+許す|ゆるす|memaafkan / mengizinkan
+信じる|しんじる|percaya
+疑う|うたがう|meragukan
+思う|おもう|berpikir / merasa
+感じる|かんじる|merasakan
+願う|ねがう|berharap / memohon
+祈る|いのる|berdoa
+話す|はなす|berbicara
+語る|かたる|menceritakan
+呼ぶ|よぶ|memanggil
+叫ぶ|さけぶ|berteriak
+尋ねる|たずねる|bertanya
+訪ねる|たずねる|mengunjungi
+伺う|うかがう|berkunjung / bertanya (sopan)
+申す|もうす|berkata (rendah hati)
+参る|まいる|pergi / datang (rendah hati)
+召し上がる|めしあがる|makan / minum (hormat)
+拝見する|はいけんする|melihat (rendah hati)
+存じる|ぞんじる|mengetahui (rendah hati)
+差し上げる|さしあげる|memberi (rendah hati)
+頂く|いただく|menerima (rendah hati)
+下さる|くださる|memberi (hormat)
+会う|あう|bertemu
+付き合う|つきあう|bergaul / berpacaran
+見送る|みおくる|mengantar kepergian
+迎える|むかえる|menyambut / menjemput
+世話|せわ|mengurus / merawat
+心|こころ|hati
+気|き|perasaan / semangat
+気分|きぶん|suasana hati
+性格|せいかく|watak
+友人|ゆうじん|kawan
+先輩|せんぱい|senior
+後輩|こうはい|junior
+先日|せんじつ|beberapa hari lalu
+今夜|こんや|malam ini
+今朝|けさ|pagi ini
+毎週|まいしゅう|setiap minggu
+毎月|まいつき|setiap bulan
+毎年|まいとし|setiap tahun
+来週|らいしゅう|minggu depan
+先週|せんしゅう|minggu lalu
+来月|らいげつ|bulan depan
+先月|せんげつ|bulan lalu
+来年|らいねん|tahun depan
+去年|きょねん|tahun lalu
+今年|ことし|tahun ini
+昔|むかし|dahulu
+今|いま|sekarang
+午前|ごぜん|pagi (AM)
+午後|ごご|siang / sore (PM)
+正午|しょうご|tengah hari
+夜中|よなか|tengah malam
+週末|しゅうまつ|akhir pekan
+平日|へいじつ|hari kerja
+祝日|しゅくじつ|hari libur nasional
+休日|きゅうじつ|hari libur
+休暇|きゅうか|cuti
+予習|よしゅう|persiapan pelajaran
+復習|ふくしゅう|mengulang pelajaran
+発表|はっぴょう|presentasi / pengumuman
+発音|はつおん|pelafalan
+文法|ぶんぽう|tata bahasa
+文章|ぶんしょう|kalimat / tulisan
+作文|さくぶん|karangan
+漢字|かんじ|kanji
+言葉|ことば|kata / bahasa
+日本語|にほんご|bahasa Jepang
+英語|えいご|bahasa Inggris
+通訳|つうやく|penerjemah lisan
+翻訳|ほんやく|terjemahan
+担当|たんとう|penanggung jawab
+責任|せきにん|tanggung jawab
+部長|ぶちょう|kepala bagian
+課長|かちょう|kepala seksi
+社長|しゃちょう|direktur utama
+同僚|どうりょう|rekan kerja
+上司|じょうし|atasan
+客|きゃく|tamu / pelanggan
+お客様|おきゃくさま|tamu terhormat
+店長|てんちょう|manajer toko
+営業|えいぎょう|penjualan / operasional
+出張|しゅっちょう|perjalanan dinas
+就職|しゅうしょく|mendapat pekerjaan
+退職|たいしょく|berhenti kerja
+履歴書|りれきしょ|CV / riwayat hidup
+休憩|きゅうけい|istirahat
+遅刻|ちこく|terlambat
+欠席|けっせき|tidak hadir
+出席|しゅっせき|hadir
+締め切り|しめきり|tenggat
+期間|きかん|jangka waktu
+期限|きげん|batas waktu
+規則|きそく|peraturan
+禁止|きんし|larangan
+許可|きょか|izin
+無駄|むだ|sia-sia
+迷惑|めいわく|gangguan / merepotkan
+邪魔|じゃま|gangguan / penghalang
+失敗|しっぱい|kegagalan
+成功|せいこう|keberhasilan
+努力|どりょく|usaha
+協力|きょうりょく|kerja sama
+原因|げんいん|penyebab
+影響|えいきょう|pengaruh
+関係|かんけい|hubungan
+情報|じょうほう|informasi
+内容|ないよう|isi
+資料|しりょう|materi / data
+部分|ぶぶん|bagian
+全体|ぜんたい|keseluruhan
+中心|ちゅうしん|pusat
+北|きた|utara
+南|みなみ|selatan
+東|ひがし|timur
+西|にし|barat
+方向|ほうこう|arah
+角|かど|sudut / tikungan
+隅|すみ|pojok
+真ん中|まんなか|tengah
+間|あいだ|di antara / selama
+内|うち|dalam
+表|おもて|depan / permukaan
+裏|うら|belakang / sisi lain
+上|うえ|atas
+下|した|bawah
+前|まえ|depan / sebelum
+次|つぎ|berikutnya
+他|ほか|lainnya
+皆|みんな|semuanya
+誰|だれ|siapa
+何|なに|apa
+直接|ちょくせつ|langsung
+相手|あいて|lawan bicara
+自分|じぶん|diri sendiri
+一人|ひとり|satu orang
+一緒|いっしょ|bersama
+暮らす|くらす|hidup / tinggal
+育つ|そだつ|tumbuh / dibesarkan
+伸びる|のびる|memanjang / berkembang
+組む|くむ|menyusun / bergabung
+結ぶ|むすぶ|mengikat / menghubungkan
+繰り返す|くりかえす|mengulang
+離す|はなす|memisahkan / melepaskan
+隠す|かくす|menyembunyikan
+隠れる|かくれる|bersembunyi
+現れる|あらわれる|muncul
+表す|あらわす|menyatakan / menunjukkan
+示す|しめす|menunjukkan
+取る|とる|mengambil
+乗せる|のせる|menaikkan / menaruh di atas
+積む|つむ|menumpuk / memuat
+包む|つつむ|membungkus
+巻く|まく|menggulung / melilit
+縛る|しばる|mengikat
+掘る|ほる|menggali
+埋める|うめる|mengubur / menimbun
+注ぐ|そそぐ|menuang
+混ぜる|まぜる|mencampur
+溶ける|とける|larut / mencair
+溶かす|とかす|melarutkan / melelehkan
+焼く|やく|membakar / memanggang
+焼ける|やける|terbakar / matang
+炒める|いためる|menumis
+煮る|にる|merebus (dengan bumbu)
+茹でる|ゆでる|merebus (dengan air)
+揚げる|あげる|menggoreng (banyak minyak)
+蒸す|むす|mengukus
+冷やす|ひやす|mendinginkan
+冷える|ひえる|menjadi dingin
+温める|あたためる|menghangatkan
+沸く|わく|mendidih
+凍る|こおる|membeku
+燃える|もえる|terbakar
+燃やす|もやす|membakar
+焦げる|こげる|gosong
+落とす|おとす|menjatuhkan
+掴む|つかむ|menggenggam / menangkap
+握る|にぎる|mengepal / memegang erat
+叩く|たたく|memukul / mengetuk
+蹴る|ける|menendang
+投げる|なげる|melempar
+打つ|うつ|memukul / mengetik
+撮る|とる|memotret / merekam
+描く|えがく|menggambar
+塗る|ぬる|mengoles / mengecat
+貼る|はる|menempel
+破る|やぶる|merobek
+破れる|やぶれる|sobek
+干す|ほす|menjemur
+揺れる|ゆれる|bergoyang
+震える|ふるえる|gemetar
+跳ぶ|とぶ|melompat
+転ぶ|ころぶ|terjatuh / tersandung
+滑る|すべる|tergelincir / meluncur
+沈む|しずむ|tenggelam
+浮かぶ|うかぶ|mengapung / terlintas
+昇る|のぼる|terbit / naik
+眺める|ながめる|memandang
+見つめる|みつめる|menatap
+狙う|ねらう|membidik / mengincar
+逃げる|にげる|melarikan diri
+追う|おう|mengejar
+追いかける|おいかける|mengejar
+捕まえる|つかまえる|menangkap
+盗む|ぬすむ|mencuri
+騙す|だます|menipu
+奪う|うばう|merampas
+与える|あたえる|memberikan
+受ける|うける|menerima / mengikuti (ujian)
+受け取る|うけとる|menerima (barang)
+得る|える|memperoleh
+失う|うしなう|kehilangan
+招く|まねく|mengundang
+争う|あらそう|bertengkar / bersaing
+戦う|たたかう|bertarung / berperang
+助ける|たすける|menolong
+救う|すくう|menyelamatkan
+避ける|さける|menghindari
+防ぐ|ふせぐ|mencegah / melindungi
+備える|そなえる|bersiap / melengkapi
+支える|ささえる|menopang / mendukung
+保つ|たもつ|mempertahankan / menjaga
+加える|くわえる|menambahkan
+加わる|くわわる|bergabung / bertambah
+経済|けいざい|ekonomi
+政治|せいじ|politik
+社会|しゃかい|masyarakat
+歴史|れきし|sejarah
+地理|ちり|geografi
+科学|かがく|sains
+数学|すうがく|matematika
+技術|ぎじゅつ|teknologi
+産業|さんぎょう|industri
+農業|のうぎょう|pertanian
+環境|かんきょう|lingkungan
+資源|しげん|sumber daya
+植物|しょくぶつ|tumbuhan
+花|はな|bunga
+草|くさ|rumput
+木|き|pohon / kayu
+葉|は|daun
+石|いし|batu
+土|つち|tanah
+砂|すな|pasir
+火|ひ|api
+水|みず|air
+湯|ゆ|air panas
+氷|こおり|es
+港|みなと|pelabuhan
+畑|はたけ|ladang
+虫|むし|serangga
+鳥|とり|burung
+犬|いぬ|anjing
+猫|ねこ|kucing
+馬|うま|kuda
+牛|うし|sapi
+豚|ぶた|babi
+腕|うで|lengan
+肩|かた|bahu
+胸|むね|dada
+腰|こし|pinggang
+膝|ひざ|lutut
+爪|つめ|kuku
+皮膚|ひふ|kulit
+骨|ほね|tulang
+血|ち|darah
+汗|あせ|keringat
+涙|なみだ|air mata
+息|いき|napas
+命|いのち|nyawa
+人生|じんせい|kehidupan manusia
+祖父|そふ|kakek
+祖母|そぼ|nenek
+両親|りょうしん|orang tua
+兄弟|きょうだい|saudara
+姉妹|しまい|saudari
+親戚|しんせき|kerabat
+子供|こども|anak
+赤ちゃん|あかちゃん|bayi
+夫婦|ふうふ|suami istri
+主人|しゅじん|suami / tuan
+奥さん|おくさん|istri (orang lain)
+恋人|こいびと|kekasih
+布団|ふとん|kasur lipat
+毛布|もうふ|selimut
+枕|まくら|bantal
+鏡|かがみ|cermin
+浴室|よくしつ|kamar mandi
+風呂|ふろ|bak mandi
+引き出し|ひきだし|laci
+扉|とびら|pintu
+床|ゆか|lantai
+天井|てんじょう|langit-langit
+畳|たたみ|tatami
+包丁|ほうちょう|pisau dapur
+鍋|なべ|panci
+瓶|びん|botol
+豆腐|とうふ|tahu
+味噌|みそ|miso
+醤油|しょうゆ|kecap asin
+紅茶|こうちゃ|teh hitam
+緑茶|りょくちゃ|teh hijau
+酒|さけ|minuman keras / sake
+寿司|すし|sushi
+刺身|さしみ|sashimi
+鶏肉|とりにく|daging ayam
+豚肉|ぶたにく|daging babi
+牛肉|ぎゅうにく|daging sapi
+桜|さくら|bunga sakura
+警察|けいさつ|polisi
+消防|しょうぼう|pemadam kebakaran
+裁判|さいばん|pengadilan
+法律|ほうりつ|hukum
+犯人|はんにん|pelaku kejahatan
+泥棒|どろぼう|pencuri
+火事|かじ|kebakaran
+災害|さいがい|bencana
+洪水|こうずい|banjir
+地域|ちいき|wilayah
+住民|じゅうみん|penduduk
+市|し|kota
+県|けん|prefektur
+区|く|distrik
+首都|しゅと|ibu kota
+政府|せいふ|pemerintah
+大臣|だいじん|menteri
+選挙|せんきょ|pemilihan umum
+戦争|せんそう|perang
+平和|へいわ|perdamaian
+宗教|しゅうきょう|agama
+神社|じんじゃ|kuil Shinto
+寺|てら|kuil Buddha
+祭り|まつり|festival
+花火|はなび|kembang api
+行事|ぎょうじ|acara / perayaan
+正月|しょうがつ|tahun baru
+誕生日|たんじょうび|ulang tahun
+記念|きねん|peringatan
+伝統|でんとう|tradisi
+条件|じょうけん|syarat
+状態|じょうたい|keadaan
+状況|じょうきょう|situasi
+事情|じじょう|keadaan / alasan
+事実|じじつ|fakta
+目標|もくひょう|target
+希望|きぼう|harapan
+意見|いけん|pendapat
+考え|かんがえ|pemikiran
+感想|かんそう|kesan
+印象|いんしょう|impresi
+感動|かんどう|terharu
+興味|きょうみ|minat
+関心|かんしん|perhatian / ketertarikan
+才能|さいのう|bakat
+能力|のうりょく|kemampuan
+力|ちから|tenaga
+勇気|ゆうき|keberanian
+最高|さいこう|terbaik / tertinggi
+最低|さいてい|terendah / terburuk
+平均|へいきん|rata-rata
+合計|ごうけい|total
+割合|わりあい|proporsi
+程度|ていど|tingkat / kadar
+年齢|ねんれい|usia
+身長|しんちょう|tinggi badan
+体重|たいじゅう|berat badan
+国籍|こくせき|kewarganegaraan
+職業|しょくぎょう|profesi
+生徒|せいと|murid
+学生|がくせい|mahasiswa / pelajar
+学校|がっこう|sekolah
+小学校|しょうがっこう|sekolah dasar
+中学校|ちゅうがっこう|sekolah menengah pertama
+高校|こうこう|sekolah menengah atas
+教師|きょうし|guru
+校長|こうちょう|kepala sekolah
+運動会|うんどうかい|hari olahraga
+試合|しあい|pertandingan
+練習|れんしゅう|latihan
+応援|おうえん|dukungan
+優勝|ゆうしょう|juara
+細かい|こまかい|rinci / halus
+正確|せいかく|akurat
+確か|たしか|pasti / seingatku
+明らか|あきらか|jelas
+無事|ぶじ|selamat
+平気|へいき|tidak apa-apa
+夢中|むちゅう|asyik / tergila-gila
+熱心|ねっしん|antusias
+一生懸命|いっしょうけんめい|sungguh-sungguh
+立派|りっぱ|hebat / megah
+素敵|すてき|indah / keren
+派手|はで|mencolok
+地味|じみ|sederhana / kalem
+複雑|ふくざつ|rumit
+単純|たんじゅん|sederhana
+不思議|ふしぎ|aneh / ajaib
+当然|とうぜん|tentu saja
+確実|かくじつ|pasti
+必死|ひっし|mati-matian
+沢山|たくさん|banyak
+少し|すこし|sedikit
+一杯|いっぱい|penuh / segelas
+随分|ずいぶん|cukup / sangat
+結構|けっこう|lumayan / cukup
+非常に|ひじょうに|sangat
+相当|そうとう|cukup banyak / lumayan
+大体|だいたい|kira-kira / umumnya
+殆ど|ほとんど|hampir semua
+次第に|しだいに|lambat laun
+段々|だんだん|semakin / berangsur
+初めて|はじめて|untuk pertama kali
+再び|ふたたび|sekali lagi
+絶対|ぜったい|mutlak / pasti
+決して|けっして|sama sekali tidak
+是非|ぜひ|pasti / harap
+本当|ほんとう|sungguh / benar
+実は|じつは|sebenarnya
+実際|じっさい|kenyataannya
+確かに|たしかに|memang / tentu
+少なくとも|すくなくとも|setidaknya
+最も|もっとも|paling
+一番|いちばん|nomor satu / paling
+互い|たがい|satu sama lain
+別|べつ|lain / terpisah
+別々|べつべつ|masing-masing
+既に|すでに|sudah
+先ず|まず|pertama-tama
+後で|あとで|nanti
+直ぐ|すぐ|segera
+時々|ときどき|kadang-kadang
+時|とき|waktu / saat
+度々|たびたび|berulang kali
+常に|つねに|selalu
+普段|ふだん|sehari-hari
+日常|にちじょう|keseharian
+`;
 
-// 👇 TAMBAHKAN INI: link khusus untuk unit tertentu (opsional)
- const customLinks = {
-    1: "kosakataunit1.html",
-    2: "kosakataunit2.html",
-    3: "kosakataunit3.html",
-    4: "kosakataunit4.html",
-    5: "kosakataunit5.html",
-    6: "kosakataunit6.html",
-    7: "kosakataunit7.html",
-    8: "kosakataunit8.html",
-    9: "kosakataunit9.html",
-    10: "kosakataunit10.html",
-    11: "kosakataunit11.html",
-    12: "kosakataunit12.html",
-    13: "kosakataunit13.html",
-    14: "kosakataunit14.html",
-    15: "kosakataunit15.html",
-    16: "kosakataunit16.html",
-    17: "kosakataunit17.html",
-    18: "kosakataunit18.html",
-    19: "kosakataunit19.html",
-    20: "kosakataunit20.html",
-    21: "kosakataunit21.html",
-    22: "kosakataunit22.html",
-    23: "kosakataunit23.html",
-    24: "kosakataunit24.html",
-    25: "kosakataunit25.html",
-    26: "kosakataunit26.html",
-    27: "kosakataunit27.html",
-    28: "kosakataunit28.html",
-    29: "kosakataunit29.html",
-    30: "kosakataunit30.html",
-    31: "kosakataunit31.html",
-    32: "kosakataunit32.html",
-    33: "kosakataunit33.html",
-    34: "kosakataunit34.html",
-    35: "kosakataunit35.html",
-    36: "kosakataunit36.html",
-    37: "kosakataunit37.html"
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const parse=t=>t.split("\n").map(l=>l.trim().split("|").map(x=>x.trim())).filter(p=>p.length===3&&p[0]&&p[1]&&p[2]);
+const seen=new Set(),WORDS=[];
+[DATA_N5,DATA_N4].forEach(t=>parse(t).forEach(p=>{const k=p[0]+"|"+p[1];if(!seen.has(k)){seen.add(k);WORDS.push(p);}}));
+const SAK=[];
+for(let i=0;i<WORDS.length;i+=PER_HARI)SAK.push({day:"HARI "+(SAK.length+1),title:HARI_JUDUL[SAK.length]||"Kosakata Lanjutan",words:WORDS.slice(i,i+PER_HARI)});
 
-};
-
-const list = document.getElementById("unitList");
-
-for(let i=1; i<=TOTAL_UNITS; i++){
-    const n = String(i).padStart(2,"0");
-    const a = document.createElement("a");
-
-    // 👇 UBAH BARIS INI
-    a.href = customLinks[i] || ("kosakata_unit" + i + ".html");
-
-    a.className = "unit-card";
-    a.innerHTML = `
-        <div class="unit-icon">${n}</div>
-        <div class="unit-body">
-            <div class="unit-title">Unit ${i}</div>
-        </div>
-        <div class="unit-meta">
-            <div class="unit-count">${WORDS_PER_UNIT} kosakata</div>
-            <div class="unit-arrow">→</div>
-        </div>
-    `;
-    list.appendChild(a);
+function show(i){
+  const s=SAK[i];
+  const chips=s.words.map(([w,r,m])=>`<div class="chip"><i class="jp">${esc(r)}</i><b class="jp">${esc(w)}</b><span>${esc(m)}</span></div>`).join("");
+  document.getElementById("app").innerHTML=`<section class="sak" id="sak${i+1}">
+  <div class="sak-head"><span class="sak-num">${s.day}</span><span class="sak-title">${esc(s.title)}</span><span class="sak-count">${s.words.length} kosakata</span></div>
+  <div class="label">KOSAKATA</div><div class="chips">${chips}</div>
+  </section>`;
+  document.querySelectorAll(".tab").forEach((b,k)=>b.classList.toggle("on",k===i));
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-//============================
-// DROPDOWN
-//============================
-
-function toggleDropdown(id){
-    document.querySelectorAll(".dropdown-menu").forEach(function(menu){
-        if(menu.id!=id){
-            menu.classList.remove("show");
-        }
-    });
-    document.getElementById(id).classList.toggle("show");
-}
-
-document.addEventListener("click",function(e){
-    if(!e.target.closest(".dropdown")){
-        document.querySelectorAll(".dropdown-menu").forEach(function(menu){
-            menu.classList.remove("show");
-        });
-    }
-});
-
-//============================
-// MOBILE BURGER MENU
-//============================
-
-function toggleMobileNav(){
-    const navRight = document.getElementById("navRight");
-    const burgerBtn = document.getElementById("burgerBtn");
-    navRight.classList.toggle("mobile-open");
-    burgerBtn.classList.toggle("open");
-}
-
-// tutup menu mobile jika klik di luar navbar
-document.addEventListener("click",function(e){
-    const nav = document.getElementById("navbar");
-    if(!nav.contains(e.target)){
-        document.getElementById("navRight").classList.remove("mobile-open");
-        document.getElementById("burgerBtn").classList.remove("open");
-    }
-});
-
-// tutup menu mobile otomatis saat layar dibesarkan lagi (misal rotasi/resize ke desktop)
-window.addEventListener("resize",function(){
-    if(window.innerWidth>768){
-        document.getElementById("navRight").classList.remove("mobile-open");
-        document.getElementById("burgerBtn").classList.remove("open");
-    }
-});
-
-//============================
-// PROTEKSI
-//============================
-
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("copy",e=>e.preventDefault());
-document.addEventListener("cut",e=>e.preventDefault());
-document.addEventListener("selectstart",e=>e.preventDefault());
-document.addEventListener("dragstart",e=>e.preventDefault());
-
-document.addEventListener("keydown",function(e){
-    if(
-        (e.ctrlKey&&["c","u","s","p"].includes(e.key.toLowerCase()))
-        ||
-        e.key==="F12"
-        ||
-        (e.ctrlKey&&e.shiftKey&&["i","j","c"].includes(e.key.toLowerCase()))
-    ){
-        e.preventDefault();
-    }
-});
-
+document.getElementById("sub").textContent="Kosakata JFT A2 per hari, Hari 1 sampai Hari "+SAK.length+".";
+document.getElementById("tabs").innerHTML=SAK.map((s,i)=>`<button class="tab" onclick="show(${i})">${s.day}</button>`).join("");
+show(0);
 </script>
-
 </body>
 </html>
