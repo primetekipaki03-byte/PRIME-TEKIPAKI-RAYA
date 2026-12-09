@@ -7,9 +7,13 @@
 <title>敬語（けいご）| Sonkeigo &amp; Kenjōgo | Tata Bahasa</title>
 
 <style>
-:root{--navy:#001f3f;--navy2:#002a54;--navy3:#022655;--gold:#facc15;--gold2:#ffd700;--text:#001f3f;--son:#5b8bb0;--ken:#c98a4d;--tei:#c17b7b;}
+:root{--navy:#001f3f;--navy2:#002a54;--navy3:#022655;--gold:#facc15;--gold2:#ffd700;--text:#001f3f;--son:#5b8bb0;--ken:#c98a4d;--tei:#c17b7b;--furi:#d97706;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif;}
 body{background:#ffffff;color:var(--text);}
+
+/* FURIGANA (di atas kanji) */
+ruby rt{font-size:10px;color:var(--furi);font-weight:700;letter-spacing:0;}
+.example:hover ruby rt{color:var(--gold);}
 
 /* ======================= NAVBAR ======================= */
 #navbar{position:sticky;top:0;z-index:999;background:#001530;border-bottom:2px solid rgba(224,181,42,.3);box-shadow:0 4px 14px rgba(0,0,0,.25);}
@@ -96,11 +100,12 @@ body{background:#ffffff;color:var(--text);}
 .compare-table thead th.th-tei{background:var(--tei);color:#fff;}
 .panel.p-son .konjugasi-table thead th,.panel.p-son .compare-table thead th{background:var(--son);color:#fff;}
 .panel.p-ken .konjugasi-table thead th,.panel.p-ken .compare-table thead th{background:var(--ken);color:#fff;}
-.konjugasi-table td,.compare-table td{padding:12px 16px;border-bottom:1px solid #e3e9f2;color:#333;vertical-align:middle;}
+.konjugasi-table td,.compare-table td{padding:12px 16px;border-bottom:1px solid #e3e9f2;color:#333;vertical-align:middle;line-height:1.9;}
 .konjugasi-table tbody tr:nth-child(even),.compare-table tbody tr:nth-child(even){background:#f5f8fc;}
 .konjugasi-table tbody tr:hover,.compare-table tbody tr:hover{background:#fffbe6;}
 .kamus{font-weight:bold;font-size:17px;color:var(--navy);}
 .yomi-small{display:block;font-size:12px;color:#8892a3;font-weight:400;}
+.kamus-jp{display:block;font-size:14px;color:#8892a3;font-weight:600;}
 .arti-small{display:block;font-size:12px;font-weight:400;font-style:italic;color:#8892a3;margin-top:3px;}
 .arrow{color:var(--gold2);font-weight:900;font-size:18px;}
 .v-son{font-weight:bold;font-size:17px;color:var(--son);}
@@ -137,9 +142,7 @@ body{background:#ffffff;color:var(--text);}
 .example:hover{background:var(--navy3);color:#fff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,31,63,.2);}
 .example .pt{display:inline-block;font-size:11px;font-weight:bold;padding:3px 10px;border-radius:999px;background:rgba(0,31,63,.08);color:var(--navy);margin-bottom:8px;}
 .example:hover .pt{background:rgba(250,204,21,.2);color:var(--gold);}
-.example .jp{font-size:20px;font-weight:bold;margin-bottom:6px;}
-.example .yomi{font-size:14px;color:#8892a3;margin-bottom:8px;}
-.example:hover .yomi{color:#c9d6e8;}
+.example .jp{font-size:20px;font-weight:bold;margin-bottom:6px;line-height:2.1;}
 .example .id{font-size:15px;color:#333;font-style:italic;}
 .example:hover .id{color:#e6edf7;}
 
@@ -161,18 +164,17 @@ body{background:#ffffff;color:var(--text);}
 .k-bubble{background:#fff;border:2px solid #dbe4f0;border-radius:14px;padding:10px 14px;max-width:calc(100% - 80px);}
 .k-line.a .k-bubble{border-top-left-radius:4px;}
 .k-line.b .k-bubble{border-top-right-radius:4px;background:#f5f8fc;}
-.k-bubble .jp{font-size:17px;font-weight:bold;color:var(--navy);line-height:1.6;}
-.k-bubble .yomi{font-size:12px;color:#8892a3;margin-top:2px;}
+.k-bubble .jp{font-size:17px;font-weight:bold;color:var(--navy);line-height:2.1;}
 .k-bubble .id{font-size:14px;color:#333;font-style:italic;margin-top:4px;}
 .k-bubble mark{background:#fff3b0;border-radius:4px;padding:0 3px;}
-.kaiwa.hide-yomi .yomi{display:none;}
+.kaiwa.hide-yomi rt{display:none;}
 .kaiwa.hide-id .id{filter:blur(7px);user-select:none;cursor:pointer;}
 .kaiwa.hide-id .id:hover{filter:none;}
 .k-note{font-size:14px;line-height:1.8;color:#4a4020;background:#fffbe6;border-radius:10px;padding:12px 16px;margin-top:6px;}
 .k-note b{color:var(--navy);}
 
 /* CATATAN */
-.note-box{background:#fffbe6;border-left:5px solid var(--gold);border-radius:10px;padding:16px 20px;font-size:15px;line-height:1.8;color:#4a4020;}
+.note-box{background:#fffbe6;border-left:5px solid var(--gold);border-radius:10px;padding:16px 20px;font-size:15px;line-height:2;color:#4a4020;}
 .note-box b{color:var(--navy);}
 .note-box + .note-box{margin-top:14px;}
 .note-box.bad{background:#fdeaea;border-left-color:#e57373;color:#5a2323;}
@@ -290,7 +292,6 @@ HOME
     <div class="mean">meninggikan orang lain／merendahkan diri sendiri</div>
 </div>
 
-<!-- ============ TOMBOL MENU MATERI ============ -->
 <div class="tabs" id="tabs">
   <button class="tab-btn on" data-tab="intro">📘 Pengantar<small>はじめに</small></button>
   <button class="tab-btn t-son" data-tab="son">尊敬語 Sonkeigo<small>meninggikan orang lain</small></button>
@@ -300,9 +301,7 @@ HOME
 
 <div class="content">
 
-<!-- ======================================================= -->
 <!-- ===================== PENGANTAR ======================= -->
-<!-- ======================================================= -->
 <div class="panel on" id="panel-intro">
 
     <div class="section-block">
@@ -361,39 +360,39 @@ HOME
                 </thead>
                 <tbody>
                     <tr>
-                        <td><span class="kamus">makan</span><span class="yomi-small">食べる</span></td>
-                        <td><span class="v-son">召し上がります</span><span class="yomi-small">めしあがります</span><span class="arti-small">Bapak／Ibu makan</span></td>
+                        <td><span class="kamus">makan</span><span class="kamus-jp"><ruby>食<rt>た</rt></ruby>べる</span></td>
+                        <td><span class="v-son"><ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がります</span><span class="arti-small">Bapak／Ibu makan</span></td>
                         <td><span class="v-ken">いただきます</span><span class="arti-small">saya makan</span></td>
-                        <td><span class="v-tei">食べます</span><span class="yomi-small">たべます</span></td>
+                        <td><span class="v-tei"><ruby>食<rt>た</rt></ruby>べます</span></td>
                     </tr>
                     <tr>
-                        <td><span class="kamus">berkata</span><span class="yomi-small">言う</span></td>
+                        <td><span class="kamus">berkata</span><span class="kamus-jp"><ruby>言<rt>い</rt></ruby>う</span></td>
                         <td><span class="v-son">おっしゃいます</span><span class="arti-small">Bapak／Ibu berkata</span></td>
-                        <td><span class="v-ken">申します</span><span class="yomi-small">もうします</span><span class="arti-small">saya berkata</span></td>
-                        <td><span class="v-tei">言います</span><span class="yomi-small">いいます</span></td>
+                        <td><span class="v-ken"><ruby>申<rt>もう</rt></ruby>します</span><span class="arti-small">saya berkata</span></td>
+                        <td><span class="v-tei"><ruby>言<rt>い</rt></ruby>います</span></td>
                     </tr>
                     <tr>
-                        <td><span class="kamus">pergi／datang</span><span class="yomi-small">行く・来る</span></td>
+                        <td><span class="kamus">pergi／datang</span><span class="kamus-jp"><ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る</span></td>
                         <td><span class="v-son">いらっしゃいます</span><span class="arti-small">Bapak／Ibu pergi／datang</span></td>
-                        <td><span class="v-ken">参ります</span><span class="yomi-small">まいります</span><span class="arti-small">saya pergi／datang</span></td>
-                        <td><span class="v-tei">行きます・来ます</span><span class="yomi-small">いきます・きます</span></td>
+                        <td><span class="v-ken"><ruby>参<rt>まい</rt></ruby>ります</span><span class="arti-small">saya pergi／datang</span></td>
+                        <td><span class="v-tei"><ruby>行<rt>い</rt></ruby>きます・<ruby>来<rt>き</rt></ruby>ます</span></td>
                     </tr>
                     <tr>
-                        <td><span class="kamus">melihat</span><span class="yomi-small">見る</span></td>
-                        <td><span class="v-son">ご覧になります</span><span class="yomi-small">ごらんになります</span><span class="arti-small">Bapak／Ibu melihat</span></td>
-                        <td><span class="v-ken">拝見します</span><span class="yomi-small">はいけんします</span><span class="arti-small">saya melihat</span></td>
-                        <td><span class="v-tei">見ます</span><span class="yomi-small">みます</span></td>
+                        <td><span class="kamus">melihat</span><span class="kamus-jp"><ruby>見<rt>み</rt></ruby>る</span></td>
+                        <td><span class="v-son">ご<ruby>覧<rt>らん</rt></ruby>になります</span><span class="arti-small">Bapak／Ibu melihat</span></td>
+                        <td><span class="v-ken"><ruby>拝見<rt>はいけん</rt></ruby>します</span><span class="arti-small">saya melihat</span></td>
+                        <td><span class="v-tei"><ruby>見<rt>み</rt></ruby>ます</span></td>
                     </tr>
                     <tr>
-                        <td><span class="kamus">melakukan</span><span class="yomi-small">する</span></td>
+                        <td><span class="kamus">melakukan</span><span class="kamus-jp">する</span></td>
                         <td><span class="v-son">なさいます</span><span class="arti-small">Bapak／Ibu melakukan</span></td>
                         <td><span class="v-ken">いたします</span><span class="arti-small">saya melakukan</span></td>
                         <td><span class="v-tei">します</span></td>
                     </tr>
                     <tr>
-                        <td><span class="kamus">memberi</span><span class="yomi-small">あげる・くれる</span></td>
+                        <td><span class="kamus">memberi</span><span class="kamus-jp">あげる・くれる</span></td>
                         <td><span class="v-son">くださいます</span><span class="arti-small">Bapak／Ibu memberi (kepada saya)</span></td>
-                        <td><span class="v-ken">差し上げます</span><span class="yomi-small">さしあげます</span><span class="arti-small">saya memberi (kepada Bapak／Ibu)</span></td>
+                        <td><span class="v-ken"><ruby>差<rt>さ</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます</span><span class="arti-small">saya memberi (kepada Bapak／Ibu)</span></td>
                         <td><span class="v-tei">あげます</span></td>
                     </tr>
                 </tbody>
@@ -410,8 +409,8 @@ HOME
             gelar. Bandingkan:
         </p>
         <div class="note-box" style="margin-top:12px;">
-            Kepada atasan sendiri: <b>山田部長はいらっしゃいますか。</b> (sonkeigo)<br>
-            Kepada tamu dari luar: <b>山田はただいま席を外しております。</b> (kenjōgo／teichōgo, tanpa 部長)
+            Kepada atasan sendiri: <b><ruby>山田部長<rt>やまだぶちょう</rt></ruby>はいらっしゃいますか。</b> (sonkeigo)<br>
+            Kepada tamu dari luar: <b><ruby>山田<rt>やまだ</rt></ruby>はただいま<ruby>席<rt>せき</rt></ruby>を<ruby>外<rt>はず</rt></ruby>しております。</b> (kenjōgo／teichōgo, tanpa <ruby>部長<rt>ぶちょう</rt></ruby>)
         </div>
     </div>
 
@@ -420,9 +419,7 @@ HOME
     </div>
 </div>
 
-<!-- ======================================================= -->
 <!-- ====================== SONKEIGO ======================= -->
-<!-- ======================================================= -->
 <div class="panel p-son" id="panel-son">
 
     <div class="section-block">
@@ -437,24 +434,24 @@ HOME
         <h2><span class="tag">POLA 1</span> お／ご＋V＋になる</h2>
         <div class="formula-box">
             お＋Vます（tanpa ます）＋になる
-            <small>Untuk kata benda bentuk Cina: ご＋N＋になる（例：ご利用になる）</small>
+            <small>Untuk kata benda bentuk Cina: ご＋N＋になる（例：ご<ruby>利用<rt>りよう</rt></ruby>になる）</small>
         </div>
         <div class="table-wrap">
             <table class="konjugasi-table">
                 <thead><tr><th>Kata Kerja</th><th></th><th>Sonkeigo</th><th>Artinya</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="kamus">読む</span><span class="yomi-small">よむ</span></td><td class="arrow">→</td><td><span class="v-son">お読みになる</span><span class="yomi-small">およみになる</span></td><td>(beliau) membaca</td></tr>
-                    <tr><td><span class="kamus">書く</span><span class="yomi-small">かく</span></td><td class="arrow">→</td><td><span class="v-son">お書きになる</span><span class="yomi-small">おかきになる</span></td><td>(beliau) menulis</td></tr>
-                    <tr><td><span class="kamus">帰る</span><span class="yomi-small">かえる</span></td><td class="arrow">→</td><td><span class="v-son">お帰りになる</span><span class="yomi-small">おかえりになる</span></td><td>(beliau) pulang</td></tr>
-                    <tr><td><span class="kamus">待つ</span><span class="yomi-small">まつ</span></td><td class="arrow">→</td><td><span class="v-son">お待ちになる</span><span class="yomi-small">おまちになる</span></td><td>(beliau) menunggu</td></tr>
-                    <tr><td><span class="kamus">使う</span><span class="yomi-small">つかう</span></td><td class="arrow">→</td><td><span class="v-son">お使いになる</span><span class="yomi-small">おつかいになる</span></td><td>(beliau) memakai</td></tr>
-                    <tr><td><span class="kamus">決める</span><span class="yomi-small">きめる</span></td><td class="arrow">→</td><td><span class="v-son">お決めになる</span><span class="yomi-small">おきめになる</span></td><td>(beliau) memutuskan</td></tr>
-                    <tr><td><span class="kamus">利用</span><span class="yomi-small">りよう</span></td><td class="arrow">→</td><td><span class="v-son">ご利用になる</span><span class="yomi-small">ごりようになる</span></td><td>(beliau) menggunakan</td></tr>
+                    <tr><td><span class="kamus"><ruby>読<rt>よ</rt></ruby>む</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>読<rt>よ</rt></ruby>みになる</span></td><td>(beliau) membaca</td></tr>
+                    <tr><td><span class="kamus"><ruby>書<rt>か</rt></ruby>く</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>書<rt>か</rt></ruby>きになる</span></td><td>(beliau) menulis</td></tr>
+                    <tr><td><span class="kamus"><ruby>帰<rt>かえ</rt></ruby>る</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>帰<rt>かえ</rt></ruby>りになる</span></td><td>(beliau) pulang</td></tr>
+                    <tr><td><span class="kamus"><ruby>待<rt>ま</rt></ruby>つ</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>待<rt>ま</rt></ruby>ちになる</span></td><td>(beliau) menunggu</td></tr>
+                    <tr><td><span class="kamus"><ruby>使<rt>つか</rt></ruby>う</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>使<rt>つか</rt></ruby>いになる</span></td><td>(beliau) memakai</td></tr>
+                    <tr><td><span class="kamus"><ruby>決<rt>き</rt></ruby>める</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>決<rt>き</rt></ruby>めになる</span></td><td>(beliau) memutuskan</td></tr>
+                    <tr><td><span class="kamus"><ruby>利用<rt>りよう</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-son">ご<ruby>利用<rt>りよう</rt></ruby>になる</span></td><td>(beliau) menggunakan</td></tr>
                 </tbody>
             </table>
         </div>
         <div class="note-box" style="margin-top:14px;">
-            <b>Tidak bisa dipakai</b> untuk kata kerja yang stem-nya hanya satu suku kata, misalnya 見る, 着る, いる, 寝る,
+            <b>Tidak bisa dipakai</b> untuk kata kerja yang stem-nya hanya satu suku kata, misalnya <ruby>見<rt>み</rt></ruby>る, <ruby>着<rt>き</rt></ruby>る, いる, <ruby>寝<rt>ね</rt></ruby>る,
             karena bentuknya jadi janggal (お見になる ✗). Untuk kata kerja seperti ini pakai kata kerja khusus di bawah.
         </div>
     </div>
@@ -469,10 +466,10 @@ HOME
             <table class="konjugasi-table">
                 <thead><tr><th>Kata Kerja</th><th></th><th>Sonkeigo</th><th>Artinya</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="kamus">書く</span><span class="yomi-small">かく</span></td><td class="arrow">→</td><td><span class="v-son">書かれる</span><span class="yomi-small">かかれる</span></td><td>(beliau) menulis</td></tr>
-                    <tr><td><span class="kamus">帰る</span><span class="yomi-small">かえる</span></td><td class="arrow">→</td><td><span class="v-son">帰られる</span><span class="yomi-small">かえられる</span></td><td>(beliau) pulang</td></tr>
-                    <tr><td><span class="kamus">来る</span><span class="yomi-small">くる</span></td><td class="arrow">→</td><td><span class="v-son">来られる</span><span class="yomi-small">こられる</span></td><td>(beliau) datang</td></tr>
-                    <tr><td><span class="kamus">する</span><span class="yomi-small">する</span></td><td class="arrow">→</td><td><span class="v-son">される</span><span class="yomi-small">される</span></td><td>(beliau) melakukan</td></tr>
+                    <tr><td><span class="kamus"><ruby>書<rt>か</rt></ruby>く</span></td><td class="arrow">→</td><td><span class="v-son"><ruby>書<rt>か</rt></ruby>かれる</span></td><td>(beliau) menulis</td></tr>
+                    <tr><td><span class="kamus"><ruby>帰<rt>かえ</rt></ruby>る</span></td><td class="arrow">→</td><td><span class="v-son"><ruby>帰<rt>かえ</rt></ruby>られる</span></td><td>(beliau) pulang</td></tr>
+                    <tr><td><span class="kamus"><ruby>来<rt>く</rt></ruby>る</span></td><td class="arrow">→</td><td><span class="v-son"><ruby>来<rt>こ</rt></ruby>られる</span></td><td>(beliau) datang</td></tr>
+                    <tr><td><span class="kamus">する</span></td><td class="arrow">→</td><td><span class="v-son">される</span></td><td>(beliau) melakukan</td></tr>
                 </tbody>
             </table>
         </div>
@@ -488,15 +485,15 @@ HOME
             <table class="konjugasi-table">
                 <thead><tr><th>Kata Kerja Biasa</th><th></th><th>Sonkeigo</th><th>Bentuk ます</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="kamus">行く・来る・いる</span><span class="yomi-small">pergi／datang／ada</span></td><td class="arrow">→</td><td><span class="v-son">いらっしゃる</span></td><td>いらっしゃいます</td></tr>
-                    <tr><td><span class="kamus">言う</span><span class="yomi-small">berkata</span></td><td class="arrow">→</td><td><span class="v-son">おっしゃる</span></td><td>おっしゃいます</td></tr>
-                    <tr><td><span class="kamus">食べる・飲む</span><span class="yomi-small">makan／minum</span></td><td class="arrow">→</td><td><span class="v-son">召し上がる</span><span class="yomi-small">めしあがる</span></td><td>召し上がります</td></tr>
-                    <tr><td><span class="kamus">見る</span><span class="yomi-small">melihat</span></td><td class="arrow">→</td><td><span class="v-son">ご覧になる</span><span class="yomi-small">ごらんになる</span></td><td>ご覧になります</td></tr>
+                    <tr><td><span class="kamus"><ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る・いる</span><span class="yomi-small">pergi／datang／ada</span></td><td class="arrow">→</td><td><span class="v-son">いらっしゃる</span></td><td>いらっしゃいます</td></tr>
+                    <tr><td><span class="kamus"><ruby>言<rt>い</rt></ruby>う</span><span class="yomi-small">berkata</span></td><td class="arrow">→</td><td><span class="v-son">おっしゃる</span></td><td>おっしゃいます</td></tr>
+                    <tr><td><span class="kamus"><ruby>食<rt>た</rt></ruby>べる・<ruby>飲<rt>の</rt></ruby>む</span><span class="yomi-small">makan／minum</span></td><td class="arrow">→</td><td><span class="v-son"><ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がる</span></td><td><ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がります</td></tr>
+                    <tr><td><span class="kamus"><ruby>見<rt>み</rt></ruby>る</span><span class="yomi-small">melihat</span></td><td class="arrow">→</td><td><span class="v-son">ご<ruby>覧<rt>らん</rt></ruby>になる</span></td><td>ご<ruby>覧<rt>らん</rt></ruby>になります</td></tr>
                     <tr><td><span class="kamus">する</span><span class="yomi-small">melakukan</span></td><td class="arrow">→</td><td><span class="v-son">なさる</span></td><td>なさいます</td></tr>
                     <tr><td><span class="kamus">くれる</span><span class="yomi-small">memberi kepada saya</span></td><td class="arrow">→</td><td><span class="v-son">くださる</span></td><td>くださいます</td></tr>
-                    <tr><td><span class="kamus">知っている</span><span class="yomi-small">tahu／kenal</span></td><td class="arrow">→</td><td><span class="v-son">ご存じだ</span><span class="yomi-small">ごぞんじだ</span></td><td>ご存じです</td></tr>
-                    <tr><td><span class="kamus">寝る</span><span class="yomi-small">tidur</span></td><td class="arrow">→</td><td><span class="v-son">お休みになる</span><span class="yomi-small">おやすみになる</span></td><td>お休みになります</td></tr>
-                    <tr><td><span class="kamus">着る</span><span class="yomi-small">memakai (baju)</span></td><td class="arrow">→</td><td><span class="v-son">お召しになる</span><span class="yomi-small">おめしになる</span></td><td>お召しになります</td></tr>
+                    <tr><td><span class="kamus"><ruby>知<rt>し</rt></ruby>っている</span><span class="yomi-small">tahu／kenal</span></td><td class="arrow">→</td><td><span class="v-son">ご<ruby>存<rt>ぞん</rt></ruby>じだ</span></td><td>ご<ruby>存<rt>ぞん</rt></ruby>じです</td></tr>
+                    <tr><td><span class="kamus"><ruby>寝<rt>ね</rt></ruby>る</span><span class="yomi-small">tidur</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>休<rt>やす</rt></ruby>みになる</span></td><td>お<ruby>休<rt>やす</rt></ruby>みになります</td></tr>
+                    <tr><td><span class="kamus"><ruby>着<rt>き</rt></ruby>る</span><span class="yomi-small">memakai (baju)</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>召<rt>め</rt></ruby>しになる</span></td><td>お<ruby>召<rt>め</rt></ruby>しになります</td></tr>
                 </tbody>
             </table>
         </div>
@@ -513,18 +510,18 @@ HOME
             <table class="konjugasi-table">
                 <thead><tr><th>Biasa</th><th></th><th>Sonkeigo</th><th>Artinya</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="kamus">名前</span><span class="yomi-small">なまえ</span></td><td class="arrow">→</td><td><span class="v-son">お名前</span><span class="yomi-small">おなまえ</span></td><td>nama (Bapak／Ibu)</td></tr>
-                    <tr><td><span class="kamus">仕事</span><span class="yomi-small">しごと</span></td><td class="arrow">→</td><td><span class="v-son">お仕事</span><span class="yomi-small">おしごと</span></td><td>pekerjaan (Bapak／Ibu)</td></tr>
-                    <tr><td><span class="kamus">家族</span><span class="yomi-small">かぞく</span></td><td class="arrow">→</td><td><span class="v-son">ご家族</span><span class="yomi-small">ごかぞく</span></td><td>keluarga (Bapak／Ibu)</td></tr>
-                    <tr><td><span class="kamus">住所</span><span class="yomi-small">じゅうしょ</span></td><td class="arrow">→</td><td><span class="v-son">ご住所</span><span class="yomi-small">ごじゅうしょ</span></td><td>alamat (Bapak／Ibu)</td></tr>
-                    <tr><td><span class="kamus">忙しい</span><span class="yomi-small">いそがしい</span></td><td class="arrow">→</td><td><span class="v-son">お忙しい</span><span class="yomi-small">おいそがしい</span></td><td>sibuk</td></tr>
-                    <tr><td><span class="kamus">元気</span><span class="yomi-small">げんき</span></td><td class="arrow">→</td><td><span class="v-son">お元気</span><span class="yomi-small">おげんき</span></td><td>sehat</td></tr>
+                    <tr><td><span class="kamus"><ruby>名前<rt>なまえ</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>名前<rt>なまえ</rt></ruby></span></td><td>nama (Bapak／Ibu)</td></tr>
+                    <tr><td><span class="kamus"><ruby>仕事<rt>しごと</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>仕事<rt>しごと</rt></ruby></span></td><td>pekerjaan (Bapak／Ibu)</td></tr>
+                    <tr><td><span class="kamus"><ruby>家族<rt>かぞく</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-son">ご<ruby>家族<rt>かぞく</rt></ruby></span></td><td>keluarga (Bapak／Ibu)</td></tr>
+                    <tr><td><span class="kamus"><ruby>住所<rt>じゅうしょ</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-son">ご<ruby>住所<rt>じゅうしょ</rt></ruby></span></td><td>alamat (Bapak／Ibu)</td></tr>
+                    <tr><td><span class="kamus"><ruby>忙<rt>いそが</rt></ruby>しい</span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>忙<rt>いそが</rt></ruby>しい</span></td><td>sibuk</td></tr>
+                    <tr><td><span class="kamus"><ruby>元気<rt>げんき</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-son">お<ruby>元気<rt>げんき</rt></ruby></span></td><td>sehat</td></tr>
                 </tbody>
             </table>
         </div>
         <div class="note-box" style="margin-top:14px;">
             Umumnya <b>お</b> dipakai untuk kata asli Jepang (和語) dan <b>ご</b> untuk kata bentuk Cina (漢語).
-            Ada pengecualian, misalnya お電話, お食事.
+            Ada pengecualian, misalnya お<ruby>電話<rt>でんわ</rt></ruby>, お<ruby>食事<rt>しょくじ</rt></ruby>.
         </div>
     </div>
 
@@ -536,13 +533,13 @@ HOME
         </div>
         <div class="table-wrap">
             <table class="konjugasi-table">
-                <thead><tr><th>Bentuk</th><th>Cara Baca</th><th>Artinya</th></tr></thead>
+                <thead><tr><th>Bentuk</th><th>Artinya</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="v-son">お待ちください</span></td><td>おまちください</td><td>Mohon tunggu sebentar</td></tr>
-                    <tr><td><span class="v-son">お入りください</span></td><td>おはいりください</td><td>Silakan masuk</td></tr>
-                    <tr><td><span class="v-son">ご覧ください</span></td><td>ごらんください</td><td>Silakan lihat</td></tr>
-                    <tr><td><span class="v-son">ご確認ください</span></td><td>ごかくにんください</td><td>Mohon dikonfirmasi</td></tr>
-                    <tr><td><span class="v-son">ご注意ください</span></td><td>ごちゅういください</td><td>Harap berhati-hati</td></tr>
+                    <tr><td><span class="v-son">お<ruby>待<rt>ま</rt></ruby>ちください</span></td><td>Mohon tunggu sebentar</td></tr>
+                    <tr><td><span class="v-son">お<ruby>入<rt>はい</rt></ruby>りください</span></td><td>Silakan masuk</td></tr>
+                    <tr><td><span class="v-son">ご<ruby>覧<rt>らん</rt></ruby>ください</span></td><td>Silakan lihat</td></tr>
+                    <tr><td><span class="v-son">ご<ruby>確認<rt>かくにん</rt></ruby>ください</span></td><td>Mohon dikonfirmasi</td></tr>
+                    <tr><td><span class="v-son">ご<ruby>注意<rt>ちゅうい</rt></ruby>ください</span></td><td>Harap berhati-hati</td></tr>
                 </tbody>
             </table>
         </div>
@@ -552,43 +549,35 @@ HOME
         <h2><span class="tag">CONTOH</span> Contoh Kalimat Sonkeigo</h2>
 
         <div class="example"><span class="pt">お＋V＋になる</span>
-            <div class="jp">社長は毎朝、新聞をお読みになります。</div>
-            <div class="yomi">しゃちょうはまいあさ、しんぶんをおよみになります。</div>
+            <div class="jp"><ruby>社長<rt>しゃちょう</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>新聞<rt>しんぶん</rt></ruby>をお<ruby>読<rt>よ</rt></ruby>みになります。</div>
             <div class="id">Direktur membaca koran setiap pagi.</div></div>
 
         <div class="example"><span class="pt">いらっしゃる</span>
-            <div class="jp">先生は何時に学校へいらっしゃいますか。</div>
-            <div class="yomi">せんせいはなんじにがっこうへいらっしゃいますか。</div>
+            <div class="jp"><ruby>先生<rt>せんせい</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>に<ruby>学校<rt>がっこう</rt></ruby>へいらっしゃいますか。</div>
             <div class="id">Guru datang ke sekolah jam berapa?</div></div>
 
         <div class="example"><span class="pt">いらっしゃる（ada）</span>
-            <div class="jp">部長は今、会議室にいらっしゃいます。</div>
-            <div class="yomi">ぶちょうはいま、かいぎしつにいらっしゃいます。</div>
+            <div class="jp"><ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>今<rt>いま</rt></ruby>、<ruby>会議室<rt>かいぎしつ</rt></ruby>にいらっしゃいます。</div>
             <div class="id">Kepala bagian sekarang ada di ruang rapat.</div></div>
 
         <div class="example"><span class="pt">Vれる／Vられる</span>
-            <div class="jp">先生がこの本を書かれました。</div>
-            <div class="yomi">せんせいがこのほんをかかれました。</div>
+            <div class="jp"><ruby>先生<rt>せんせい</rt></ruby>がこの<ruby>本<rt>ほん</rt></ruby>を<ruby>書<rt>か</rt></ruby>かれました。</div>
             <div class="id">Guru yang menulis buku ini.</div></div>
 
         <div class="example"><span class="pt">ご覧になる／ください</span>
-            <div class="jp">お客様、こちらの資料をご覧ください。</div>
-            <div class="yomi">おきゃくさま、こちらのしりょうをごらんください。</div>
+            <div class="jp">お<ruby>客様<rt>きゃくさま</rt></ruby>、こちらの<ruby>資料<rt>しりょう</rt></ruby>をご<ruby>覧<rt>らん</rt></ruby>ください。</div>
             <div class="id">Tuan／Nyonya, silakan lihat dokumen ini.</div></div>
 
         <div class="example"><span class="pt">召し上がる</span>
-            <div class="jp">どうぞ、お菓子を召し上がってください。</div>
-            <div class="yomi">どうぞ、おかしをめしあがってください。</div>
+            <div class="jp">どうぞ、お<ruby>菓子<rt>かし</rt></ruby>を<ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がってください。</div>
             <div class="id">Silakan dimakan kuenya.</div></div>
 
         <div class="example"><span class="pt">お／ご＋N</span>
-            <div class="jp">社長のご家族は、お元気ですか。</div>
-            <div class="yomi">しゃちょうのごかぞくは、おげんきですか。</div>
+            <div class="jp"><ruby>社長<rt>しゃちょう</rt></ruby>のご<ruby>家族<rt>かぞく</rt></ruby>は、お<ruby>元気<rt>げんき</rt></ruby>ですか。</div>
             <div class="id">Apakah keluarga Direktur sehat?</div></div>
 
         <div class="example"><span class="pt">ご存じ</span>
-            <div class="jp">先生はもう、そのことをご存じですか。</div>
-            <div class="yomi">せんせいはもう、そのことをごぞんじですか。</div>
+            <div class="jp"><ruby>先生<rt>せんせい</rt></ruby>はもう、そのことをご<ruby>存<rt>ぞん</rt></ruby>じですか。</div>
             <div class="id">Apakah guru sudah tahu hal itu?</div></div>
     </div>
 
@@ -597,7 +586,7 @@ HOME
 
         <div class="kaiwa" id="kaiwaS1">
             <div class="k-head">
-                <div class="k-title">会話 1　お昼ご飯</div>
+                <div class="k-title">会話 1　お<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby></div>
                 <div class="k-tools">
                     <button onclick="toggleKaiwa('kaiwaS1','hide-yomi',this)">Sembunyikan furigana</button>
                     <button onclick="toggleKaiwa('kaiwaS1','hide-id',this)">Sembunyikan arti</button>
@@ -606,31 +595,27 @@ HOME
             <div class="k-scene">Situasi: Ali (karyawan) mengajak Pak Sato (kepala bagian) makan siang di kantor.</div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">部長、お昼ご飯はもう<mark>召し上がりました</mark>か。</div>
-                <div class="yomi">ぶちょう、おひるごはんはもうめしあがりましたか。</div>
+                <div class="jp"><ruby>部長<rt>ぶちょう</rt></ruby>、お<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>はもう<mark><ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がりました</mark>か。</div>
                 <div class="id">Pak, apakah Bapak sudah makan siang?</div></div></div>
 
             <div class="k-line b"><div class="k-who"><div class="av">佐</div>Sato</div><div class="k-bubble">
                 <div class="jp">いいえ、まだです。</div>
-                <div class="yomi">いいえ、まだです。</div>
                 <div class="id">Belum.</div></div></div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">では、近くのレストランへ<mark>いらっしゃいません</mark>か。</div>
-                <div class="yomi">では、ちかくのレストランへいらっしゃいませんか。</div>
+                <div class="jp">では、<ruby>近<rt>ちか</rt></ruby>くのレストランへ<mark>いらっしゃいません</mark>か。</div>
                 <div class="id">Kalau begitu, maukah Bapak pergi ke restoran di dekat sini?</div></div></div>
 
             <div class="k-line b"><div class="k-who"><div class="av">佐</div>Sato</div><div class="k-bubble">
-                <div class="jp">いいですね。行きましょう。</div>
-                <div class="yomi">いいですね。いきましょう。</div>
+                <div class="jp">いいですね。<ruby>行<rt>い</rt></ruby>きましょう。</div>
                 <div class="id">Boleh juga. Ayo pergi.</div></div></div>
 
-            <div class="k-note"><b>Poin:</b> 召し上がる (makan) dan いらっしゃる (pergi) dipakai karena pelakunya adalah Pak Sato, bukan Ali.</div>
+            <div class="k-note"><b>Poin:</b> <ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がる (makan) dan いらっしゃる (pergi) dipakai karena pelakunya adalah Pak Sato, bukan Ali.</div>
         </div>
 
         <div class="kaiwa" id="kaiwaS2">
             <div class="k-head">
-                <div class="k-title">会話 2　先生と週末</div>
+                <div class="k-title">会話 2　<ruby>先生<rt>せんせい</rt></ruby>と<ruby>週末<rt>しゅうまつ</rt></ruby></div>
                 <div class="k-tools">
                     <button onclick="toggleKaiwa('kaiwaS2','hide-yomi',this)">Sembunyikan furigana</button>
                     <button onclick="toggleKaiwa('kaiwaS2','hide-id',this)">Sembunyikan arti</button>
@@ -639,26 +624,22 @@ HOME
             <div class="k-scene">Situasi: Ali bertanya kepada gurunya tentang akhir pekan.</div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">先生、日曜日はどこかへ<mark>いらっしゃいました</mark>か。</div>
-                <div class="yomi">せんせい、にちようびはどこかへいらっしゃいましたか。</div>
+                <div class="jp"><ruby>先生<rt>せんせい</rt></ruby>、<ruby>日曜日<rt>にちようび</rt></ruby>はどこかへ<mark>いらっしゃいました</mark>か。</div>
                 <div class="id">Bu guru, hari Minggu apakah Ibu pergi ke suatu tempat?</div></div></div>
 
             <div class="k-line b"><div class="k-who"><div class="av">先</div>Guru</div><div class="k-bubble">
-                <div class="jp">ええ、家族と京都へ行きましたよ。</div>
-                <div class="yomi">ええ、かぞくときょうとへいきましたよ。</div>
+                <div class="jp">ええ、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きましたよ。</div>
                 <div class="id">Ya, saya pergi ke Kyoto bersama keluarga.</div></div></div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">いいですね。先生は写真をたくさん<mark>お撮りになりました</mark>か。</div>
-                <div class="yomi">いいですね。せんせいはしゃしんをたくさんおとりになりましたか。</div>
+                <div class="jp">いいですね。<ruby>先生<rt>せんせい</rt></ruby>は<ruby>写真<rt>しゃしん</rt></ruby>をたくさん<mark>お<ruby>撮<rt>と</rt></ruby>りになりました</mark>か。</div>
                 <div class="id">Wah menyenangkan. Apakah Ibu banyak mengambil foto?</div></div></div>
 
             <div class="k-line b"><div class="k-who"><div class="av">先</div>Guru</div><div class="k-bubble">
-                <div class="jp">ええ、たくさん撮りましたよ。今度見せますね。</div>
-                <div class="yomi">ええ、たくさんとりましたよ。こんどみせますね。</div>
+                <div class="jp">ええ、たくさん<ruby>撮<rt>と</rt></ruby>りましたよ。<ruby>今度<rt>こんど</rt></ruby><ruby>見<rt>み</rt></ruby>せますね。</div>
                 <div class="id">Ya, banyak sekali. Lain kali saya tunjukkan.</div></div></div>
 
-            <div class="k-note"><b>Poin:</b> Guru memakai bentuk biasa (行きました) untuk dirinya sendiri, sedangkan Ali memakai sonkeigo untuk perbuatan guru.</div>
+            <div class="k-note"><b>Poin:</b> Guru memakai bentuk biasa (<ruby>行<rt>い</rt></ruby>きました) untuk dirinya sendiri, sedangkan Ali memakai sonkeigo untuk perbuatan guru.</div>
         </div>
     </div>
 
@@ -666,16 +647,16 @@ HOME
         <h2><span class="tag">CATATAN</span> Kesalahan Umum Sonkeigo</h2>
         <div class="note-box bad">
             <b>1. Sonkeigo untuk diri sendiri.</b><br>
-            <span class="wrong">私は先生とおっしゃいます。✗</span> → <span class="right">私は先生と申します。✓</span>
+            <span class="wrong"><ruby>私<rt>わたし</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>とおっしゃいます。✗</span> → <span class="right"><ruby>私<rt>わたし</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します。✓</span>
         </div>
         <div class="note-box bad">
             <b>2. Keigo ganda (二重敬語).</b> Jangan menumpuk dua bentuk sonkeigo sekaligus.<br>
             <span class="wrong">おっしゃられる ✗</span> → <span class="right">おっしゃる ✓</span>　
-            <span class="wrong">お読みになられる ✗</span> → <span class="right">お読みになる ✓</span>
+            <span class="wrong">お<ruby>読<rt>よ</rt></ruby>みになられる ✗</span> → <span class="right">お<ruby>読<rt>よ</rt></ruby>みになる ✓</span>
         </div>
         <div class="note-box bad">
-            <b>3. Sapaan "ご苦労様です" kepada atasan.</b> Kalimat ini terdengar seperti dari atas ke bawah. Kepada atasan,
-            pakai <span class="right">お疲れ様です</span>.
+            <b>3. Sapaan "ご<ruby>苦労様<rt>くろうさま</rt></ruby>です" kepada atasan.</b> Kalimat ini terdengar seperti dari atas ke bawah. Kepada atasan,
+            pakai <span class="right">お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>です</span>.
         </div>
     </div>
 
@@ -685,9 +666,7 @@ HOME
     </div>
 </div>
 
-<!-- ======================================================= -->
 <!-- ====================== KENJOGO ======================== -->
-<!-- ======================================================= -->
 <div class="panel p-ken" id="panel-ken">
 
     <div class="section-block">
@@ -709,18 +688,18 @@ HOME
             <table class="konjugasi-table">
                 <thead><tr><th>Kata Kerja</th><th></th><th>Kenjōgo</th><th>Artinya</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="kamus">持つ</span><span class="yomi-small">もつ</span></td><td class="arrow">→</td><td><span class="v-ken">お持ちする</span><span class="yomi-small">おもちする</span></td><td>saya membawakan</td></tr>
-                    <tr><td><span class="kamus">送る</span><span class="yomi-small">おくる</span></td><td class="arrow">→</td><td><span class="v-ken">お送りする</span><span class="yomi-small">おおくりする</span></td><td>saya mengirimkan／mengantar</td></tr>
-                    <tr><td><span class="kamus">届ける</span><span class="yomi-small">とどける</span></td><td class="arrow">→</td><td><span class="v-ken">お届けする</span><span class="yomi-small">おとどけする</span></td><td>saya mengantarkan (barang)</td></tr>
-                    <tr><td><span class="kamus">貸す</span><span class="yomi-small">かす</span></td><td class="arrow">→</td><td><span class="v-ken">お貸しする</span><span class="yomi-small">おかしする</span></td><td>saya meminjamkan</td></tr>
-                    <tr><td><span class="kamus">渡す</span><span class="yomi-small">わたす</span></td><td class="arrow">→</td><td><span class="v-ken">お渡しする</span><span class="yomi-small">おわたしする</span></td><td>saya menyerahkan</td></tr>
-                    <tr><td><span class="kamus">手伝う</span><span class="yomi-small">てつだう</span></td><td class="arrow">→</td><td><span class="v-ken">お手伝いする</span><span class="yomi-small">おてつだいする</span></td><td>saya membantu</td></tr>
-                    <tr><td><span class="kamus">待つ</span><span class="yomi-small">まつ</span></td><td class="arrow">→</td><td><span class="v-ken">お待ちする</span><span class="yomi-small">おまちする</span></td><td>saya menunggu (Anda)</td></tr>
+                    <tr><td><span class="kamus"><ruby>持<rt>も</rt></ruby>つ</span></td><td class="arrow">→</td><td><span class="v-ken">お<ruby>持<rt>も</rt></ruby>ちする</span></td><td>saya membawakan</td></tr>
+                    <tr><td><span class="kamus"><ruby>送<rt>おく</rt></ruby>る</span></td><td class="arrow">→</td><td><span class="v-ken">お<ruby>送<rt>おく</rt></ruby>りする</span></td><td>saya mengirimkan／mengantar</td></tr>
+                    <tr><td><span class="kamus"><ruby>届<rt>とど</rt></ruby>ける</span></td><td class="arrow">→</td><td><span class="v-ken">お<ruby>届<rt>とど</rt></ruby>けする</span></td><td>saya mengantarkan (barang)</td></tr>
+                    <tr><td><span class="kamus"><ruby>貸<rt>か</rt></ruby>す</span></td><td class="arrow">→</td><td><span class="v-ken">お<ruby>貸<rt>か</rt></ruby>しする</span></td><td>saya meminjamkan</td></tr>
+                    <tr><td><span class="kamus"><ruby>渡<rt>わた</rt></ruby>す</span></td><td class="arrow">→</td><td><span class="v-ken">お<ruby>渡<rt>わた</rt></ruby>しする</span></td><td>saya menyerahkan</td></tr>
+                    <tr><td><span class="kamus"><ruby>手伝<rt>てつだ</rt></ruby>う</span></td><td class="arrow">→</td><td><span class="v-ken">お<ruby>手伝<rt>てつだ</rt></ruby>いする</span></td><td>saya membantu</td></tr>
+                    <tr><td><span class="kamus"><ruby>待<rt>ま</rt></ruby>つ</span></td><td class="arrow">→</td><td><span class="v-ken">お<ruby>待<rt>ま</rt></ruby>ちする</span></td><td>saya menunggu (Anda)</td></tr>
                 </tbody>
             </table>
         </div>
         <div class="note-box" style="margin-top:14px;">
-            <b>する</b> dan <b>いたす</b> sama-sama kenjōgo. いたす (お持ちいたします) <b>lebih sopan</b> dan umum dipakai
+            <b>する</b> dan <b>いたす</b> sama-sama kenjōgo. いたす (お<ruby>持<rt>も</rt></ruby>ちいたします) <b>lebih sopan</b> dan umum dipakai
             kepada pelanggan atau dalam surat／telepon bisnis.
         </div>
     </div>
@@ -735,17 +714,17 @@ HOME
             <table class="konjugasi-table">
                 <thead><tr><th>Kata Benda</th><th></th><th>Kenjōgo</th><th>Artinya</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="kamus">説明</span><span class="yomi-small">せつめい</span></td><td class="arrow">→</td><td><span class="v-ken">ご説明する</span><span class="yomi-small">ごせつめいする</span></td><td>saya menjelaskan</td></tr>
-                    <tr><td><span class="kamus">案内</span><span class="yomi-small">あんない</span></td><td class="arrow">→</td><td><span class="v-ken">ご案内する</span><span class="yomi-small">ごあんないする</span></td><td>saya memandu</td></tr>
-                    <tr><td><span class="kamus">連絡</span><span class="yomi-small">れんらく</span></td><td class="arrow">→</td><td><span class="v-ken">ご連絡する</span><span class="yomi-small">ごれんらくする</span></td><td>saya menghubungi</td></tr>
-                    <tr><td><span class="kamus">紹介</span><span class="yomi-small">しょうかい</span></td><td class="arrow">→</td><td><span class="v-ken">ご紹介する</span><span class="yomi-small">ごしょうかいする</span></td><td>saya memperkenalkan</td></tr>
-                    <tr><td><span class="kamus">報告</span><span class="yomi-small">ほうこく</span></td><td class="arrow">→</td><td><span class="v-ken">ご報告する</span><span class="yomi-small">ごほうこくする</span></td><td>saya melaporkan</td></tr>
-                    <tr><td><span class="kamus">相談</span><span class="yomi-small">そうだん</span></td><td class="arrow">→</td><td><span class="v-ken">ご相談する</span><span class="yomi-small">ごそうだんする</span></td><td>saya berkonsultasi</td></tr>
+                    <tr><td><span class="kamus"><ruby>説明<rt>せつめい</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-ken">ご<ruby>説明<rt>せつめい</rt></ruby>する</span></td><td>saya menjelaskan</td></tr>
+                    <tr><td><span class="kamus"><ruby>案内<rt>あんない</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-ken">ご<ruby>案内<rt>あんない</rt></ruby>する</span></td><td>saya memandu</td></tr>
+                    <tr><td><span class="kamus"><ruby>連絡<rt>れんらく</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-ken">ご<ruby>連絡<rt>れんらく</rt></ruby>する</span></td><td>saya menghubungi</td></tr>
+                    <tr><td><span class="kamus"><ruby>紹介<rt>しょうかい</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-ken">ご<ruby>紹介<rt>しょうかい</rt></ruby>する</span></td><td>saya memperkenalkan</td></tr>
+                    <tr><td><span class="kamus"><ruby>報告<rt>ほうこく</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-ken">ご<ruby>報告<rt>ほうこく</rt></ruby>する</span></td><td>saya melaporkan</td></tr>
+                    <tr><td><span class="kamus"><ruby>相談<rt>そうだん</rt></ruby></span></td><td class="arrow">→</td><td><span class="v-ken">ご<ruby>相談<rt>そうだん</rt></ruby>する</span></td><td>saya berkonsultasi</td></tr>
                 </tbody>
             </table>
         </div>
         <div class="note-box" style="margin-top:14px;">
-            Beberapa kata benda memakai <b>お</b>, bukan ご: <b>お電話する</b>, <b>お約束する</b>.
+            Beberapa kata benda memakai <b>お</b>, bukan ご: <b>お<ruby>電話<rt>でんわ</rt></ruby>する</b>, <b>お<ruby>約束<rt>やくそく</rt></ruby>する</b>.
         </div>
     </div>
 
@@ -755,19 +734,19 @@ HOME
             <table class="konjugasi-table">
                 <thead><tr><th>Kata Kerja Biasa</th><th></th><th>Kenjōgo</th><th>Keterangan</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="kamus">行く・来る</span><span class="yomi-small">pergi／datang</span></td><td class="arrow">→</td><td><span class="v-ken">参る</span><span class="yomi-small">まいる</span></td><td>Sopan ke lawan bicara</td></tr>
-                    <tr><td><span class="kamus">行く（訪問）</span><span class="yomi-small">berkunjung</span></td><td class="arrow">→</td><td><span class="v-ken">伺う</span><span class="yomi-small">うかがう</span></td><td>Tempat orang yang dihormati</td></tr>
+                    <tr><td><span class="kamus"><ruby>行<rt>い</rt></ruby>く・<ruby>来<rt>く</rt></ruby>る</span><span class="yomi-small">pergi／datang</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>参<rt>まい</rt></ruby>る</span></td><td>Sopan ke lawan bicara</td></tr>
+                    <tr><td><span class="kamus"><ruby>行<rt>い</rt></ruby>く（<ruby>訪問<rt>ほうもん</rt></ruby>）</span><span class="yomi-small">berkunjung</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>伺<rt>うかが</rt></ruby>う</span></td><td>Tempat orang yang dihormati</td></tr>
                     <tr><td><span class="kamus">いる</span><span class="yomi-small">ada／berada</span></td><td class="arrow">→</td><td><span class="v-ken">おる</span></td><td>おります</td></tr>
-                    <tr><td><span class="kamus">言う</span><span class="yomi-small">berkata</span></td><td class="arrow">→</td><td><span class="v-ken">申す</span><span class="yomi-small">もうす</span></td><td>申し上げる: kepada orang tinggi</td></tr>
-                    <tr><td><span class="kamus">食べる・飲む・もらう</span><span class="yomi-small">makan／minum／menerima</span></td><td class="arrow">→</td><td><span class="v-ken">いただく</span></td><td>Juga untuk "menerima"</td></tr>
-                    <tr><td><span class="kamus">見る</span><span class="yomi-small">melihat</span></td><td class="arrow">→</td><td><span class="v-ken">拝見する</span><span class="yomi-small">はいけんする</span></td><td>Saya melihat</td></tr>
+                    <tr><td><span class="kamus"><ruby>言<rt>い</rt></ruby>う</span><span class="yomi-small">berkata</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>申<rt>もう</rt></ruby>す</span></td><td><ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げる: kepada orang tinggi</td></tr>
+                    <tr><td><span class="kamus"><ruby>食<rt>た</rt></ruby>べる・<ruby>飲<rt>の</rt></ruby>む・もらう</span><span class="yomi-small">makan／minum／menerima</span></td><td class="arrow">→</td><td><span class="v-ken">いただく</span></td><td>Juga untuk "menerima"</td></tr>
+                    <tr><td><span class="kamus"><ruby>見<rt>み</rt></ruby>る</span><span class="yomi-small">melihat</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>拝見<rt>はいけん</rt></ruby>する</span></td><td>Saya melihat</td></tr>
                     <tr><td><span class="kamus">する</span><span class="yomi-small">melakukan</span></td><td class="arrow">→</td><td><span class="v-ken">いたす</span></td><td>いたします</td></tr>
-                    <tr><td><span class="kamus">あげる</span><span class="yomi-small">memberi</span></td><td class="arrow">→</td><td><span class="v-ken">差し上げる</span><span class="yomi-small">さしあげる</span></td><td>Kepada orang tinggi</td></tr>
-                    <tr><td><span class="kamus">会う</span><span class="yomi-small">bertemu</span></td><td class="arrow">→</td><td><span class="v-ken">お目にかかる</span><span class="yomi-small">おめにかかる</span></td><td>Bertemu beliau</td></tr>
-                    <tr><td><span class="kamus">聞く</span><span class="yomi-small">bertanya／mendengar</span></td><td class="arrow">→</td><td><span class="v-ken">伺う</span><span class="yomi-small">うかがう</span></td><td>承る (うけたまわる): menerima pesanan</td></tr>
-                    <tr><td><span class="kamus">知る・思う</span><span class="yomi-small">tahu／berpikir</span></td><td class="arrow">→</td><td><span class="v-ken">存じる</span><span class="yomi-small">ぞんじる</span></td><td>存じております</td></tr>
-                    <tr><td><span class="kamus">わかる</span><span class="yomi-small">mengerti</span></td><td class="arrow">→</td><td><span class="v-ken">承知する</span><span class="yomi-small">しょうちする</span></td><td>承知しました／かしこまりました</td></tr>
-                    <tr><td><span class="kamus">借りる</span><span class="yomi-small">meminjam</span></td><td class="arrow">→</td><td><span class="v-ken">拝借する</span><span class="yomi-small">はいしゃくする</span></td><td>Saya meminjam</td></tr>
+                    <tr><td><span class="kamus">あげる</span><span class="yomi-small">memberi</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>差<rt>さ</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げる</span></td><td>Kepada orang tinggi</td></tr>
+                    <tr><td><span class="kamus"><ruby>会<rt>あ</rt></ruby>う</span><span class="yomi-small">bertemu</span></td><td class="arrow">→</td><td><span class="v-ken">お<ruby>目<rt>め</rt></ruby>にかかる</span></td><td>Bertemu beliau</td></tr>
+                    <tr><td><span class="kamus"><ruby>聞<rt>き</rt></ruby>く</span><span class="yomi-small">bertanya／mendengar</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>伺<rt>うかが</rt></ruby>う</span></td><td><ruby>承<rt>うけたまわ</rt></ruby>る: menerima pesanan</td></tr>
+                    <tr><td><span class="kamus"><ruby>知<rt>し</rt></ruby>る・<ruby>思<rt>おも</rt></ruby>う</span><span class="yomi-small">tahu／berpikir</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>存<rt>ぞん</rt></ruby>じる</span></td><td><ruby>存<rt>ぞん</rt></ruby>じております</td></tr>
+                    <tr><td><span class="kamus">わかる</span><span class="yomi-small">mengerti</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>承知<rt>しょうち</rt></ruby>する</span></td><td><ruby>承知<rt>しょうち</rt></ruby>しました／かしこまりました</td></tr>
+                    <tr><td><span class="kamus"><ruby>借<rt>か</rt></ruby>りる</span><span class="yomi-small">meminjam</span></td><td class="arrow">→</td><td><span class="v-ken"><ruby>拝借<rt>はいしゃく</rt></ruby>する</span></td><td>Saya meminjam</td></tr>
                 </tbody>
             </table>
         </div>
@@ -783,10 +762,10 @@ HOME
             <table class="konjugasi-table">
                 <thead><tr><th>Bentuk</th><th>Artinya</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="v-ken">教えていただく</span><span class="yomi-small">おしえていただく</span></td><td>Saya diajari (oleh Bapak／Ibu)</td></tr>
-                    <tr><td><span class="v-ken">見ていただく</span><span class="yomi-small">みていただく</span></td><td>Saya dimintai tolong untuk melihat (oleh Bapak／Ibu)</td></tr>
-                    <tr><td><span class="v-ken">説明させていただく</span><span class="yomi-small">せつめいさせていただく</span></td><td>Izinkan saya menjelaskan</td></tr>
-                    <tr><td><span class="v-ken">休ませていただく</span><span class="yomi-small">やすませていただく</span></td><td>Izinkan saya libur／istirahat</td></tr>
+                    <tr><td><span class="v-ken"><ruby>教<rt>おし</rt></ruby>えていただく</span></td><td>Saya diajari (oleh Bapak／Ibu)</td></tr>
+                    <tr><td><span class="v-ken"><ruby>見<rt>み</rt></ruby>ていただく</span></td><td>Saya dimintai tolong untuk melihat (oleh Bapak／Ibu)</td></tr>
+                    <tr><td><span class="v-ken"><ruby>説明<rt>せつめい</rt></ruby>させていただく</span></td><td>Izinkan saya menjelaskan</td></tr>
+                    <tr><td><span class="v-ken"><ruby>休<rt>やす</rt></ruby>ませていただく</span></td><td>Izinkan saya libur／istirahat</td></tr>
                 </tbody>
             </table>
         </div>
@@ -817,48 +796,39 @@ HOME
         <h2><span class="tag">CONTOH</span> Contoh Kalimat Kenjōgo</h2>
 
         <div class="example"><span class="pt">お＋V＋する</span>
-            <div class="jp">重いので、私がお持ちします。</div>
-            <div class="yomi">おもいので、わたしがおもちします。</div>
+            <div class="jp"><ruby>重<rt>おも</rt></ruby>いので、<ruby>私<rt>わたし</rt></ruby>がお<ruby>持<rt>も</rt></ruby>ちします。</div>
             <div class="id">Karena berat, saya yang akan membawakannya.</div></div>
 
         <div class="example"><span class="pt">お＋V＋する</span>
-            <div class="jp">資料は、明日メールでお送りします。</div>
-            <div class="yomi">しりょうは、あしたメールでおおくりします。</div>
+            <div class="jp"><ruby>資料<rt>しりょう</rt></ruby>は、<ruby>明日<rt>あした</rt></ruby>メールでお<ruby>送<rt>おく</rt></ruby>りします。</div>
             <div class="id">Dokumennya akan saya kirimkan lewat email besok.</div></div>
 
         <div class="example"><span class="pt">ご＋N＋いたす</span>
-            <div class="jp">駅まで、ご案内いたします。</div>
-            <div class="yomi">えきまで、ごあんないいたします。</div>
+            <div class="jp"><ruby>駅<rt>えき</rt></ruby>まで、ご<ruby>案内<rt>あんない</rt></ruby>いたします。</div>
             <div class="id">Saya akan memandu Anda sampai stasiun.</div></div>
 
         <div class="example"><span class="pt">伺う</span>
-            <div class="jp">来週、先生のお宅に伺います。</div>
-            <div class="yomi">らいしゅう、せんせいのおたくにうかがいます。</div>
+            <div class="jp"><ruby>来週<rt>らいしゅう</rt></ruby>、<ruby>先生<rt>せんせい</rt></ruby>のお<ruby>宅<rt>たく</rt></ruby>に<ruby>伺<rt>うかが</rt></ruby>います。</div>
             <div class="id">Minggu depan saya akan berkunjung ke rumah guru.</div></div>
 
         <div class="example"><span class="pt">申す</span>
-            <div class="jp">私はアリと申します。どうぞよろしくお願いいたします。</div>
-            <div class="yomi">わたしはアリともうします。どうぞよろしくおねがいいたします。</div>
+            <div class="jp"><ruby>私<rt>わたし</rt></ruby>はアリと<ruby>申<rt>もう</rt></ruby>します。どうぞよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします。</div>
             <div class="id">Nama saya Ali. Mohon bantuannya.</div></div>
 
         <div class="example"><span class="pt">拝見する</span>
-            <div class="jp">先生の作品を拝見しました。</div>
-            <div class="yomi">せんせいのさくひんをはいけんしました。</div>
+            <div class="jp"><ruby>先生<rt>せんせい</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>を<ruby>拝見<rt>はいけん</rt></ruby>しました。</div>
             <div class="id">Saya sudah melihat karya guru.</div></div>
 
         <div class="example"><span class="pt">いただく</span>
-            <div class="jp">先生からいただいた本を、大切に読んでいます。</div>
-            <div class="yomi">せんせいからいただいたほんを、たいせつによんでいます。</div>
+            <div class="jp"><ruby>先生<rt>せんせい</rt></ruby>からいただいた<ruby>本<rt>ほん</rt></ruby>を、<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>んでいます。</div>
             <div class="id">Saya membaca dengan hati-hati buku yang diberikan guru.</div></div>
 
         <div class="example"><span class="pt">させていただく</span>
-            <div class="jp">私が説明させていただきます。</div>
-            <div class="yomi">わたしがせつめいさせていただきます。</div>
+            <div class="jp"><ruby>私<rt>わたし</rt></ruby>が<ruby>説明<rt>せつめい</rt></ruby>させていただきます。</div>
             <div class="id">Izinkan saya yang menjelaskan.</div></div>
 
         <div class="example"><span class="pt">お目にかかる</span>
-            <div class="jp">社長にお目にかかりたいのですが。</div>
-            <div class="yomi">しゃちょうにおめにかかりたいのですが。</div>
+            <div class="jp"><ruby>社長<rt>しゃちょう</rt></ruby>にお<ruby>目<rt>め</rt></ruby>にかかりたいのですが。</div>
             <div class="id">Saya ingin bertemu dengan Direktur.</div></div>
     </div>
 
@@ -867,7 +837,7 @@ HOME
 
         <div class="kaiwa" id="kaiwaK1">
             <div class="k-head">
-                <div class="k-title">会話 1　受付</div>
+                <div class="k-title">会話 1　<ruby>受付<rt>うけつけ</rt></ruby></div>
                 <div class="k-tools">
                     <button onclick="toggleKaiwa('kaiwaK1','hide-yomi',this)">Sembunyikan furigana</button>
                     <button onclick="toggleKaiwa('kaiwaK1','hide-id',this)">Sembunyikan arti</button>
@@ -876,31 +846,27 @@ HOME
             <div class="k-scene">Situasi: Ali bekerja di resepsionis. Tamu bernama Pak Kimura datang untuk bertemu Pak Yamada.</div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">いらっしゃいませ。ご用件を<mark>伺います</mark>。</div>
-                <div class="yomi">いらっしゃいませ。ごようけんをうかがいます。</div>
+                <div class="jp">いらっしゃいませ。ご<ruby>用件<rt>ようけん</rt></ruby>を<mark><ruby>伺<rt>うかが</rt></ruby>います</mark>。</div>
                 <div class="id">Selamat datang. Boleh saya tahu keperluan Anda?</div></div></div>
 
             <div class="k-line b"><div class="k-who"><div class="av">木</div>Kimura</div><div class="k-bubble">
-                <div class="jp">二時に山田部長とお約束があります。木村です。</div>
-                <div class="yomi">にじにやまだぶちょうとおやくそくがあります。きむらです。</div>
+                <div class="jp"><ruby>二時<rt>にじ</rt></ruby>に<ruby>山田部長<rt>やまだぶちょう</rt></ruby>とお<ruby>約束<rt>やくそく</rt></ruby>があります。<ruby>木村<rt>きむら</rt></ruby>です。</div>
                 <div class="id">Saya ada janji jam dua dengan Kepala Bagian Yamada. Saya Kimura.</div></div></div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">木村様ですね。<mark>承知いたしました</mark>。ただいま山田に<mark>連絡いたします</mark>ので、少々お待ちください。</div>
-                <div class="yomi">きむらさまですね。しょうちいたしました。ただいまやまだにれんらくいたしますので、しょうしょうおまちください。</div>
+                <div class="jp"><ruby>木村様<rt>きむらさま</rt></ruby>ですね。<mark><ruby>承知<rt>しょうち</rt></ruby>いたしました</mark>。ただいま<ruby>山田<rt>やまだ</rt></ruby>に<mark><ruby>連絡<rt>れんらく</rt></ruby>いたします</mark>ので、<ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。</div>
                 <div class="id">Tuan Kimura, ya. Baik, saya mengerti. Saya akan segera menghubungi Yamada, mohon tunggu sebentar.</div></div></div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp"><mark>お待たせいたしました</mark>。山田がすぐ<mark>参ります</mark>。こちらへ<mark>ご案内します</mark>。</div>
-                <div class="yomi">おまたせいたしました。やまだがすぐまいります。こちらへごあんないします。</div>
+                <div class="jp"><mark>お<ruby>待<rt>ま</rt></ruby>たせいたしました</mark>。<ruby>山田<rt>やまだ</rt></ruby>がすぐ<mark><ruby>参<rt>まい</rt></ruby>ります</mark>。こちらへ<mark>ご<ruby>案内<rt>あんない</rt></ruby>します</mark>。</div>
                 <div class="id">Maaf membuat Anda menunggu. Yamada akan segera datang. Mari saya antar ke sini.</div></div></div>
 
-            <div class="k-note"><b>Poin:</b> Kepada tamu luar, Ali menyebut <b>山田</b> tanpa 部長 karena Yamada adalah pihak sendiri (内). Tamu disebut dengan 木村<b>様</b>.</div>
+            <div class="k-note"><b>Poin:</b> Kepada tamu luar, Ali menyebut <b><ruby>山田<rt>やまだ</rt></ruby></b> tanpa <ruby>部長<rt>ぶちょう</rt></ruby> karena Yamada adalah pihak sendiri (内). Tamu disebut dengan <ruby>木村<rt>きむら</rt></ruby><b>様</b>.</div>
         </div>
 
         <div class="kaiwa" id="kaiwaK2">
             <div class="k-head">
-                <div class="k-title">会話 2　先生にお願い</div>
+                <div class="k-title">会話 2　<ruby>先生<rt>せんせい</rt></ruby>にお<ruby>願<rt>ねが</rt></ruby>い</div>
                 <div class="k-tools">
                     <button onclick="toggleKaiwa('kaiwaK2','hide-yomi',this)">Sembunyikan furigana</button>
                     <button onclick="toggleKaiwa('kaiwaK2','hide-id',this)">Sembunyikan arti</button>
@@ -909,31 +875,26 @@ HOME
             <div class="k-scene">Situasi: Ali meminta guru memeriksa karangannya.</div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">先生、お願いがあるのですが。この作文を見ていただけませんか。</div>
-                <div class="yomi">せんせい、おねがいがあるのですが。このさくぶんをみていただけませんか。</div>
+                <div class="jp"><ruby>先生<rt>せんせい</rt></ruby>、お<ruby>願<rt>ねが</rt></ruby>いがあるのですが。この<ruby>作文<rt>さくぶん</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていただけませんか。</div>
                 <div class="id">Bu guru, saya ada permintaan. Bisakah Ibu memeriksa karangan ini?</div></div></div>
 
             <div class="k-line b"><div class="k-who"><div class="av">先</div>Guru</div><div class="k-bubble">
-                <div class="jp">いいですよ。置いていってください。</div>
-                <div class="yomi">いいですよ。おいていってください。</div>
+                <div class="jp">いいですよ。<ruby>置<rt>お</rt></ruby>いていってください。</div>
                 <div class="id">Boleh. Silakan tinggalkan di sini.</div></div></div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">ありがとうございます。明日の朝、もう一度<mark>伺います</mark>。</div>
-                <div class="yomi">ありがとうございます。あしたのあさ、もういちどうかがいます。</div>
+                <div class="jp">ありがとうございます。<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、もう<ruby>一度<rt>いちど</rt></ruby><mark><ruby>伺<rt>うかが</rt></ruby>います</mark>。</div>
                 <div class="id">Terima kasih banyak. Besok pagi saya akan datang lagi.</div></div></div>
 
             <div class="k-line b"><div class="k-who"><div class="av">先</div>Guru</div><div class="k-bubble">
                 <div class="jp">わかりました。</div>
-                <div class="yomi">わかりました。</div>
                 <div class="id">Baik.</div></div></div>
 
             <div class="k-line a"><div class="k-who"><div class="av">ア</div>Ali</div><div class="k-bubble">
-                <div class="jp">では、<mark>失礼いたします</mark>。</div>
-                <div class="yomi">では、しつれいいたします。</div>
+                <div class="jp">では、<mark><ruby>失礼<rt>しつれい</rt></ruby>いたします</mark>。</div>
                 <div class="id">Kalau begitu, saya permisi.</div></div></div>
 
-            <div class="k-note"><b>Poin:</b> 見ていただけませんか adalah permintaan sopan memakai いただく. Datang kembali ke tempat guru memakai 伺います.</div>
+            <div class="k-note"><b>Poin:</b> <ruby>見<rt>み</rt></ruby>ていただけませんか adalah permintaan sopan memakai いただく. Datang kembali ke tempat guru memakai <ruby>伺<rt>うかが</rt></ruby>います.</div>
         </div>
     </div>
 
@@ -941,19 +902,19 @@ HOME
         <h2><span class="tag">CATATAN</span> Kesalahan Umum Kenjōgo</h2>
         <div class="note-box bad">
             <b>1. Kenjōgo untuk orang yang dihormati.</b><br>
-            <span class="wrong">社長が申しました。✗</span> → <span class="right">社長がおっしゃいました。✓</span>
+            <span class="wrong"><ruby>社長<rt>しゃちょう</rt></ruby>が<ruby>申<rt>もう</rt></ruby>しました。✗</span> → <span class="right"><ruby>社長<rt>しゃちょう</rt></ruby>がおっしゃいました。✓</span>
         </div>
         <div class="note-box bad">
             <b>2. お～する untuk kata kerja yang tidak ditujukan kepada siapa pun.</b><br>
-            <span class="wrong">私は毎朝、お走りします。✗</span> (tidak ada penerima) → <span class="right">私は毎朝、走っています。✓</span>
+            <span class="wrong"><ruby>私<rt>わたし</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby>、お<ruby>走<rt>はし</rt></ruby>りします。✗</span> (tidak ada penerima) → <span class="right"><ruby>私<rt>わたし</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>走<rt>はし</rt></ruby>っています。✓</span>
         </div>
         <div class="note-box bad">
-            <b>3. 拝見する dipakai untuk permintaan kepada orang lain.</b><br>
-            <span class="wrong">どうぞ拝見してください。✗</span> → <span class="right">どうぞご覧ください。✓</span>
+            <b>3. <ruby>拝見<rt>はいけん</rt></ruby>する dipakai untuk permintaan kepada orang lain.</b><br>
+            <span class="wrong">どうぞ<ruby>拝見<rt>はいけん</rt></ruby>してください。✗</span> → <span class="right">どうぞご<ruby>覧<rt>らん</rt></ruby>ください。✓</span>
         </div>
         <div class="note-box bad">
-            <b>4. 了解しました kepada atasan.</b> Terdengar kurang sopan. Gunakan
-            <span class="right">承知しました</span> atau <span class="right">かしこまりました</span>.
+            <b>4. <ruby>了解<rt>りょうかい</rt></ruby>しました kepada atasan.</b> Terdengar kurang sopan. Gunakan
+            <span class="right"><ruby>承知<rt>しょうち</rt></ruby>しました</span> atau <span class="right">かしこまりました</span>.
         </div>
     </div>
 
@@ -963,9 +924,7 @@ HOME
     </div>
 </div>
 
-<!-- ======================================================= -->
 <!-- ======================= LATIHAN ======================= -->
-<!-- ======================================================= -->
 <div class="panel" id="panel-quiz">
     <div class="section-block">
         <h2><span class="tag">LATIHAN</span> Soal Susun Kalimat</h2>
