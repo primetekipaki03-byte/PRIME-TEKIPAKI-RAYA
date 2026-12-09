@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contoh Pertanyaan JFT A2</title>
+<title>Daftar Kosakata JFT A2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,940 +16,1541 @@ html{scroll-behavior:smooth;}
 body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
 #navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
 .navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;gap:8px;flex-wrap:wrap;}
-.nav-btn{display:inline-block;text-decoration:none;padding:8px 14px;border:2px solid var(--gold-bright);background:var(--gold-bright);color:var(--navy-deep);border-radius:8px;font-weight:bold;font-size:13px;}
-.nav-btn:hover{background:transparent;color:var(--gold-bright);}
-.nav-right{display:flex;gap:8px;flex-wrap:wrap;}
+.home-btn,.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;background:var(--gold-bright);color:var(--navy-deep);border:2px solid var(--gold-bright);}
+.nav-link-btn{border-radius:8px;}
+.home-btn:hover,.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
 header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:46px 20px 36px;text-align:center;overflow:hidden;}
 .wm{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;white-space:nowrap;}
 .hi{position:relative;z-index:2;}
-.eyebrow{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:16px;}
+.eyebrow{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px;}
 header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;}
 header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-height:1.7;}
-.search-wrap{max-width:520px;margin:22px auto 0;position:relative;z-index:2;}
-.search-wrap input{width:100%;padding:13px 18px 13px 42px;border-radius:12px;border:none;font-size:14.5px;color:var(--navy);background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);}
-.search-wrap input:focus{outline:2px solid var(--gold-bright);}
-.search-wrap::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;z-index:3;}
-.search-count{text-align:center;color:#cdd8ea;font-size:12.5px;margin-top:10px;min-height:18px;}
-.tabs{max-width:1000px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:10px;}
-@media(max-width:700px){.tabs{grid-template-columns:repeat(5,1fr);gap:8px;}}
-.tab{padding:10px 2px;text-align:center;white-space:nowrap;border-radius:999px;border:2px solid rgba(0,31,63,.15);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;}
-.tab:hover{border-color:var(--gold);}
-.tab.on{background:var(--navy);border-color:var(--navy);color:var(--gold-bright);}
-.tab.soon{opacity:.55;}
-.toolbar{display:flex;justify-content:center;margin:18px 20px 0;}
-.tool-btn{padding:10px 18px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:var(--gold-bright);font-weight:700;font-size:13.5px;cursor:pointer;transition:.15s;}
-.tool-btn:hover{background:transparent;color:var(--navy);}
-.tool-btn.off{background:var(--gold-bright);border-color:var(--gold-bright);color:var(--navy-deep);}
-.table-wrap{max-width:1200px;margin:20px auto;padding:0 20px;}
+.hero-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px;}
+.hero-btn{display:inline-block;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700;font-size:14px;border:2px solid var(--gold-bright);transition:.15s;}
+.hero-btn.b1{background:var(--gold-bright);color:var(--navy-deep);}
+.hero-btn.b2{background:transparent;color:var(--gold-bright);}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.3);}
+.hero-btn.b2:hover{background:var(--gold-bright);color:var(--navy-deep);}
+.container{max-width:900px;margin:auto;padding:10px 20px 20px;}
+.sak{margin-top:30px;scroll-margin-top:130px;}
 .sak-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy-deep),var(--navy2));color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:14px;border-left:6px solid var(--gold-bright);}
 .sak-num{font-weight:800;color:var(--gold-bright);}
 .sak-title{font-size:.95rem;color:#cdd8ea;}
 .sak-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-deep);background:var(--gold-bright);border-radius:999px;padding:4px 12px;}
-.scroll{overflow-x:auto;border-radius:14px;box-shadow:0 6px 18px rgba(0,31,63,.1);}
-table{width:100%;border-collapse:collapse;background:var(--paper);min-width:640px;}
-th{background:var(--navy-deep);color:var(--gold-bright);text-align:left;padding:14px 16px;font-size:13px;letter-spacing:.06em;}
-td{padding:14px 16px;border-top:1px solid rgba(0,31,63,.08);vertical-align:top;}
-tr:hover td{background:#fff8dc;}
-.c-no{width:56px;color:#b8bfcb;font-weight:700;font-size:12px;}
-.c-word{width:260px;}
-.t-kanji{font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1.3;}
-.t-read{font-size:12.5px;color:#a4780a;font-weight:600;}
-.t-mean{font-size:12px;color:var(--muted);margin-top:2px;}
-.s-jp{font-size:1.05rem;color:var(--navy);line-height:2;}
-rt{font-size:.55em;color:#a4780a;font-weight:600;}
-.s-id{font-size:12.5px;color:var(--muted);margin-top:4px;}
-body.hide-sent .c-sent{display:none;}
-body.hide-sent .c-word{width:auto;}
-.empty{text-align:center;color:var(--muted);padding:50px 20px;font-size:14px;background:var(--paper);border-radius:14px;}
-@media(max-width:600px){.t-kanji{font-size:1.25rem;}}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px;}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.chip{background:var(--paper);border:2px solid rgba(0,31,63,.1);border-radius:12px;padding:12px 8px;text-align:center;line-height:1.35;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:86px;}
+.chip b{display:block;font-size:1.2rem;color:var(--navy);}
+.chip i{display:block;font-style:normal;font-size:11px;color:#a4780a;font-weight:600;}
+.chip span{font-size:11px;color:var(--muted);}
+.tabs{max-width:900px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;}
+@media(max-width:700px){.tabs{grid-template-columns:repeat(5,1fr);}}
+.tab{padding:8px 2px;text-align:center;white-space:nowrap;border-radius:999px;border:2px solid rgba(0,31,63,.15);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;}
+.tab:hover{border-color:var(--gold);}
+.tab.on{background:var(--navy);border-color:var(--navy);color:var(--gold-bright);}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;}
+@media(max-width:900px){.chips{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:700px){.chips{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:420px){.chips{grid-template-columns:repeat(2,1fr);}.hero-btn{width:100%;}}
 </style>
 </head>
 <body>
 
 <nav id="navbar"><div class="navbar-inner">
-<a href="index.html" class="nav-btn">HOME</a>
-<div class="nav-right">
-<a href="kosakatajfta2.html" class="nav-btn">DAFTAR KOSAKATA</a>
-<a href="latihansoaljfta2.html" class="nav-btn">LATIHAN SOAL</a>
-</div>
+<a href="index.html" class="home-btn">HOME</a>
+<a href="contohkosakatajfta2.html" class="nav-link-btn">CONTOH KOSAKATA</a>
 </div></nav>
 
 <header>
-<div class="wm jp">質問</div>
+<div class="wm jp">言葉</div>
 <div class="hi">
-<div class="eyebrow">✏️ CONTOH PERTANYAAN · JFT A2</div>
-<h1>Contoh Kalimat Tanya JFT A2</h1>
-<p>Pilih hari di bawah untuk melihat contoh kalimat tanya dari setiap kosakata, lengkap dengan furigana dan terjemahannya.</p>
-<div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kosakata, cara baca, arti, atau kalimat..." oninput="render()"></div>
-<div class="search-count" id="searchCount"></div>
+<div class="eyebrow">📚 MATERI · KOSAKATA JFT A2</div>
+<h1>Daftar Kosakata JFT A2</h1>
+<p id="sub"></p>
+<div class="hero-btns">
+<a id="btnKosakata" class="hero-btn b1" href="contohkosakatajfta2.html">📖 CONTOH KOSAKATA</a>
+<a id="btnPertanyaan" class="hero-btn b2" href="contohpertanyaanjfta2.html">✏️ CONTOH PERTANYAAN</a>
+</div>
 </div>
 </header>
 
 <div class="tabs" id="tabs"></div>
-<div class="toolbar"><button class="tool-btn" id="toggleBtn" onclick="toggleSent()">🙈 Sembunyikan Contoh Kalimat</button></div>
-<div class="table-wrap" id="app"></div>
-<footer>© 2026 Tekipaki Japanese Learning | Contoh Pertanyaan JFT A2</footer>
+<div class="container" id="app"></div>
+<footer>© 2026 Tekipaki Japanese Learning | Daftar Kosakata JFT A2</footer>
 
 <script>
-/* Format: kata | cara baca | arti | kalimat tanya (furigana: 漢字[かんじ]) | terjemahan
-   Setiap 20 baris = 1 hari. Tambah baris baru di bawah untuk Hari 21 dst (otomatis aktif). */
-const TOTAL_HARI=60,PER_HARI=20;
-const HARI_JUDUL=["Orang & Keluarga","Waktu","Tempat","Kata Kerja Dasar","Kata Sifat","Angka","Hitungan & Satuan","Makanan & Minuman","Benda Sehari-hari","Transportasi & Jalan","Arah & Posisi","Alam, Hewan & Musim","Tubuh & Kesehatan","Kata Kerja 2","Kata Kerja 3","Kata Sifat 2","Kata Sifat 3 & Warna","Sekolah & Pekerjaan","Kata Tanya & Penunjuk","Kata Keterangan","Perabot Rumah","Hobi & Kegiatan","Kata Kerja & Tempat Umum","Kata Sifat & Persiapan","Kegiatan & Kejadian","Kata Kerja & Olahraga","Alam & Pekerjaan","Perasaan & Alam","Kerja & Administrasi","Orang & Fasilitas","Perasaan & Lingkungan","Kesempatan & Kondisi","Pendidikan & Masa Depan","Dunia & Perkotaan","Belanja & Kesehatan","Kata Sifat 4","Ungkapan & Media","Kata Kerja Perubahan","Kata Kerja Gerak","Kata Kerja Hubungan Sosial"];
-const DATA=`
-私|わたし|saya|私[わたし]のかばんはどれですか。|Tas saya yang mana?
-あなた|あなた|kamu|あなたは学生[がくせい]ですか。|Apakah kamu pelajar?
-先生|せんせい|guru|先生[せんせい]は何歳[なんさい]ですか。|Guru berumur berapa?
-学生|がくせい|pelajar / mahasiswa|教室[きょうしつ]に学生[がくせい]は何人[なんにん]いますか。|Ada berapa pelajar di ruang kelas?
-会社員|かいしゃいん|karyawan|お父[とう]さんは会社員[かいしゃいん]ですか。|Apakah ayah Anda karyawan perusahaan?
-友達|ともだち|teman|友達[ともだち]は何人[なんにん]いますか。|Kamu punya berapa teman?
-家族|かぞく|keluarga|ご家族[かぞく]は何人[なんにん]ですか。|Keluarga Anda berapa orang?
-父|ちち|ayah (milik sendiri)|父[ちち]は何[なに]をしていますか。|Apa yang sedang dilakukan ayah?
-母|はは|ibu (milik sendiri)|母[はは]はどこにいますか。|Ibu ada di mana?
-兄|あに|kakak laki-laki (milik sendiri)|兄[あに]は何歳[なんさい]ですか。|Kakak laki-laki berumur berapa?
-姉|あね|kakak perempuan (milik sendiri)|姉[あね]の仕事[しごと]は何[なん]ですか。|Apa pekerjaan kakak perempuan?
-弟|おとうと|adik laki-laki|弟[おとうと]は何年生[なんねんせい]ですか。|Adik laki-laki kelas berapa?
-妹|いもうと|adik perempuan|妹[いもうと]は何[なに]が好[す]きですか。|Apa yang disukai adik perempuan?
-子供|こども|anak|子供[こども]は何人[なんにん]いますか。|Anda punya berapa anak?
-男の人|おとこのひと|laki-laki|あの男[おとこ]の人[ひと]は誰[だれ]ですか。|Siapa laki-laki itu?
-女の人|おんなのひと|perempuan|あの女[おんな]の人[ひと]は誰[だれ]ですか。|Siapa perempuan itu?
-医者|いしゃ|dokter|あの人[ひと]は医者[いしゃ]ですか。|Apakah orang itu dokter?
-警察|けいさつ|polisi|警察[けいさつ]はどこですか。|Kantor polisi di mana?
-銀行員|ぎんこういん|pegawai bank|銀行員[ぎんこういん]は何時[なんじ]に仕事[しごと]が終[お]わりますか。|Jam berapa pegawai bank selesai bekerja?
-店員|てんいん|pelayan toko|あの店員[てんいん]は誰[だれ]ですか。|Siapa pelayan toko itu?
-朝|あさ|pagi|朝[あさ]は何時[なんじ]に起[お]きますか。|Jam berapa Anda bangun di pagi hari?
-昼|ひる|siang|昼[ひる]は何[なに]を食[た]べますか。|Apa yang Anda makan siang hari?
-夜|よる|malam|夜[よる]は何[なに]をしますか。|Apa yang Anda lakukan di malam hari?
-今日|きょう|hari ini|今日[きょう]は何曜日[なんようび]ですか。|Hari ini hari apa?
-昨日|きのう|kemarin|昨日[きのう]は何[なに]をしましたか。|Apa yang Anda lakukan kemarin?
-明日|あした|besok|明日[あした]は何[なに]をしますか。|Apa yang akan Anda lakukan besok?
-今朝|けさ|pagi ini|今朝[けさ]は何[なに]を食[た]べましたか。|Apa yang Anda makan pagi ini?
-今晩|こんばん|malam ini|今晩[こんばん]は暇[ひま]ですか。|Apakah malam ini Anda senggang?
-毎日|まいにち|setiap hari|毎日[まいにち]何時間[なんじかん]勉強[べんきょう]しますか。|Setiap hari Anda belajar berapa jam?
-毎朝|まいあさ|setiap pagi|毎朝[まいあさ]何[なに]を飲[の]みますか。|Setiap pagi Anda minum apa?
-今週|こんしゅう|minggu ini|今週[こんしゅう]は忙[いそが]しいですか。|Apakah minggu ini Anda sibuk?
-来週|らいしゅう|minggu depan|来週[らいしゅう]は何[なに]をしますか。|Apa yang akan Anda lakukan minggu depan?
-先週|せんしゅう|minggu lalu|先週[せんしゅう]はどこへ行[い]きましたか。|Ke mana Anda pergi minggu lalu?
-今月|こんげつ|bulan ini|今月[こんげつ]は何月[なんがつ]ですか。|Bulan ini bulan apa?
-来月|らいげつ|bulan depan|来月[らいげつ]は何[なに]がありますか。|Ada acara apa bulan depan?
-先月|せんげつ|bulan lalu|先月[せんげつ]は忙[いそが]しかったですか。|Apakah bulan lalu Anda sibuk?
-今年|ことし|tahun ini|今年[ことし]は何年[なんねん]ですか。|Tahun ini tahun berapa?
-来年|らいねん|tahun depan|来年[らいねん]は何[なに]をしたいですか。|Apa yang ingin Anda lakukan tahun depan?
-去年|きょねん|tahun lalu|去年[きょねん]はどこにいましたか。|Tahun lalu Anda ada di mana?
-誕生日|たんじょうび|hari ulang tahun|誕生日[たんじょうび]はいつですか。|Kapan ulang tahun Anda?
-家|いえ|rumah|家[いえ]はどこですか。|Rumah Anda di mana?
-学校|がっこう|sekolah|学校[がっこう]は何時[なんじ]に始[はじ]まりますか。|Jam berapa sekolah dimulai?
-会社|かいしゃ|perusahaan|会社[かいしゃ]はどこにありますか。|Perusahaan Anda ada di mana?
-病院|びょういん|rumah sakit|病院[びょういん]はどこですか。|Rumah sakit di mana?
-銀行|ぎんこう|bank|銀行[ぎんこう]は何時[なんじ]に開[あ]きますか。|Jam berapa bank buka?
-郵便局|ゆうびんきょく|kantor pos|郵便局[ゆうびんきょく]は駅[えき]の近[ちか]くにありますか。|Apakah kantor pos ada dekat stasiun?
-図書館|としょかん|perpustakaan|図書館[としょかん]は何時[なんじ]まで開[あ]いていますか。|Perpustakaan buka sampai jam berapa?
-駅|えき|stasiun|駅[えき]はどこですか。|Stasiun di mana?
-空港|くうこう|bandara|空港[くうこう]まで何分[なんぷん]かかりますか。|Berapa menit sampai ke bandara?
-公園|こうえん|taman|公園[こうえん]に何[なに]がありますか。|Ada apa di taman?
-店|みせ|toko|あの店[みせ]は何[なに]を売[う]っていますか。|Toko itu menjual apa?
-スーパー|スーパー|supermarket|スーパーで何[なに]を買[か]いましたか。|Apa yang Anda beli di supermarket?
-レストラン|レストラン|restoran|どのレストランが好[す]きですか。|Restoran mana yang Anda suka?
-喫茶店|きっさてん|kafe|喫茶店[きっさてん]で何[なに]を飲[の]みますか。|Anda minum apa di kafe?
-教室|きょうしつ|ruang kelas|教室[きょうしつ]に誰[だれ]がいますか。|Siapa yang ada di ruang kelas?
-部屋|へや|kamar / ruangan|あなたの部屋[へや]は何階[なんがい]ですか。|Kamar Anda di lantai berapa?
-トイレ|トイレ|toilet|トイレはどこですか。|Toilet di mana?
-台所|だいどころ|dapur|台所[だいどころ]に何[なに]がありますか。|Ada apa di dapur?
-玄関|げんかん|pintu masuk|玄関[げんかん]に誰[だれ]がいますか。|Siapa yang ada di pintu masuk?
-庭|にわ|halaman / kebun|庭[にわ]に何[なに]がありますか。|Ada apa di halaman?
-行く|いく|pergi|明日[あした]どこへ行[い]きますか。|Besok Anda pergi ke mana?
-来る|くる|datang|誰[だれ]が来[き]ましたか。|Siapa yang datang?
-帰る|かえる|pulang|何時[なんじ]に家[いえ]へ帰[かえ]りますか。|Jam berapa Anda pulang ke rumah?
-食べる|たべる|makan|朝[あさ]ご飯[はん]に何[なに]を食[た]べますか。|Anda makan apa untuk sarapan?
-飲む|のむ|minum|何[なに]を飲[の]みますか。|Anda mau minum apa?
-見る|みる|melihat|昨日[きのう]、何[なに]を見[み]ましたか。|Apa yang Anda lihat kemarin?
-聞く|きく|mendengar / bertanya|どんな音楽[おんがく]を聞[き]きますか。|Musik seperti apa yang Anda dengarkan?
-読む|よむ|membaca|何[なに]を読[よ]んでいますか。|Anda sedang membaca apa?
-書く|かく|menulis|何[なに]を書[か]いていますか。|Anda sedang menulis apa?
-話す|はなす|berbicara|誰[だれ]と話[はな]していますか。|Anda sedang berbicara dengan siapa?
-買う|かう|membeli|何[なに]を買[か]いましたか。|Anda membeli apa?
-会う|あう|bertemu|いつ友達[ともだち]に会[あ]いますか。|Kapan Anda bertemu teman?
-起きる|おきる|bangun|毎朝[まいあさ]何時[なんじ]に起[お]きますか。|Jam berapa Anda bangun setiap pagi?
-寝る|ねる|tidur|夜[よる]何時[なんじ]に寝[ね]ますか。|Jam berapa Anda tidur di malam hari?
-働く|はたらく|bekerja|どこで働[はたら]いていますか。|Anda bekerja di mana?
-休む|やすむ|istirahat / libur|いつ会社[かいしゃ]を休[やす]みますか。|Kapan Anda libur dari kantor?
-勉強する|べんきょうする|belajar|どこで勉強[べんきょう]しますか。|Anda belajar di mana?
-住む|すむ|tinggal|どこに住[す]んでいますか。|Anda tinggal di mana?
-待つ|まつ|menunggu|誰[だれ]を待[ま]っていますか。|Anda sedang menunggu siapa?
-歩く|あるく|berjalan|駅[えき]まで歩[ある]いて何分[なんぷん]ですか。|Berapa menit berjalan kaki ke stasiun?
-大きい|おおきい|besar|この部屋[へや]は大[おお]きいですか。|Apakah kamar ini besar?
-小さい|ちいさい|kecil|その犬[いぬ]は小[ちい]さいですか。|Apakah anjing itu kecil?
-新しい|あたらしい|baru|それは新[あたら]しいですか。|Apakah itu baru?
-古い|ふるい|lama|この本[ほん]は古[ふる]いですか。|Apakah buku ini lama?
-高い|たかい|tinggi / mahal|この時計[とけい]は高[たか]いですか。|Apakah jam ini mahal?
-安い|やすい|murah|どこの店[みせ]が安[やす]いですか。|Toko mana yang murah?
-長い|ながい|panjang|その川[かわ]は長[なが]いですか。|Apakah sungai itu panjang?
-短い|みじかい|pendek|髪[かみ]は短[みじか]いですか。|Apakah rambutnya pendek?
-多い|おおい|banyak|この町[まち]は人[ひと]が多[おお]いですか。|Apakah di kota ini banyak orang?
-少ない|すくない|sedikit|水[みず]は少[すく]ないですか。|Apakah airnya sedikit?
-暑い|あつい|panas (cuaca)|今日[きょう]は暑[あつ]いですか。|Apakah hari ini panas?
-寒い|さむい|dingin (cuaca)|そちらは寒[さむ]いですか。|Apakah di sana dingin?
-美味しい|おいしい|enak|この料理[りょうり]は美味[おい]しいですか。|Apakah masakan ini enak?
-忙しい|いそがしい|sibuk|今日[きょう]は忙[いそが]しいですか。|Apakah hari ini Anda sibuk?
-楽しい|たのしい|menyenangkan|旅行[りょこう]は楽[たの]しかったですか。|Apakah perjalanannya menyenangkan?
-難しい|むずかしい|sulit|日本語[にほんご]は難[むずか]しいですか。|Apakah bahasa Jepang sulit?
-易しい|やさしい|mudah|この問題[もんだい]は易[やさ]しいですか。|Apakah soal ini mudah?
-元気(な)|げんき|sehat / bersemangat|お元気[げんき]ですか。|Apa kabar? (Apakah Anda sehat?)
-静か(な)|しずか|tenang|ここは静[しず]かですか。|Apakah di sini tenang?
-きれい(な)|きれい|cantik / bersih|この公園[こうえん]はきれいですか。|Apakah taman ini bersih dan indah?
-一|いち|satu|一[いち]の次[つぎ]は何[なん]ですか。|Setelah satu itu angka berapa?
-二|に|dua|一[いち]に一[いち]を足[た]すといくつですか。|Satu ditambah satu hasilnya berapa?
-三|さん|tiga|二[に]に一[いち]を足[た]すといくつですか。|Dua ditambah satu hasilnya berapa?
-四|よん／し|empat|三[さん]に一[いち]を足[た]すといくつですか。|Tiga ditambah satu hasilnya berapa?
-五|ご|lima|四[よん]に一[いち]を足[た]すといくつですか。|Empat ditambah satu hasilnya berapa?
-六|ろく|enam|五[ご]に一[いち]を足[た]すといくつですか。|Lima ditambah satu hasilnya berapa?
-七|なな／しち|tujuh|六[ろく]に一[いち]を足[た]すといくつですか。|Enam ditambah satu hasilnya berapa?
-八|はち|delapan|七[なな]に一[いち]を足[た]すといくつですか。|Tujuh ditambah satu hasilnya berapa?
-九|きゅう／く|sembilan|八[はち]に一[いち]を足[た]すといくつですか。|Delapan ditambah satu hasilnya berapa?
-十|じゅう|sepuluh|九[きゅう]に一[いち]を足[た]すといくつですか。|Sembilan ditambah satu hasilnya berapa?
-百|ひゃく|seratus|このペンは百円[ひゃくえん]ですか。|Apakah pulpen ini seratus yen?
-千|せん|seribu|千円[せんえん]でお茶[ちゃ]が買[か]えますか。|Apakah dengan seribu yen bisa membeli teh?
-万|まん|sepuluh ribu|この時計[とけい]は一万円[いちまんえん]ですか。|Apakah jam ini sepuluh ribu yen?
-一つ|ひとつ|satu (benda)|りんごを一[ひと]ついかがですか。|Mau satu apel?
-二つ|ふたつ|dua (benda)|みかんを二[ふた]つ食[た]べますか。|Apakah Anda makan dua jeruk mandarin?
-三つ|みっつ|tiga (benda)|ケーキを三[みっ]つ買[か]いますか。|Apakah Anda membeli tiga kue?
-四つ|よっつ|empat (benda)|コップは四[よっ]つありますか。|Apakah ada empat gelas?
-五つ|いつつ|lima (benda)|机[つくえ]の上[うえ]にりんごは五[いつ]つありますか。|Apakah ada lima apel di atas meja?
-六つ|むっつ|enam (benda)|パンを六[むっ]つ食[た]べましたか。|Apakah Anda makan enam roti?
-七つ|ななつ|tujuh (benda)|あめを七[なな]つもらいましたか。|Apakah Anda menerima tujuh permen?
-八つ|やっつ|delapan (benda)|箱[はこ]の中[なか]に卵[たまご]は八[やっ]つありますか。|Apakah ada delapan telur di dalam kotak?
-九つ|ここのつ|sembilan (benda)|石[いし]は九[ここの]つありますか。|Apakah ada sembilan batu?
-一人|ひとり|satu orang|教室[きょうしつ]に先生[せんせい]は一人[ひとり]いますか。|Apakah ada satu guru di ruang kelas?
-二人|ふたり|dua orang|二人[ふたり]で行[い]きますか。|Apakah kalian pergi berdua?
-何人|なんにん|berapa orang|家族[かぞく]は何人[なんにん]ですか。|Keluarga Anda berapa orang?
-一枚|いちまい|satu lembar (benda tipis)|切手[きって]は一枚[いちまい]いくらですか。|Satu lembar prangko berapa harganya?
-一本|いっぽん|satu batang (benda panjang)|ペンを一本[いっぽん]貸[か]してくれますか。|Bisakah Anda meminjamkan satu pulpen?
-一冊|いっさつ|satu buah (buku)|本[ほん]を一冊[いっさつ]買[か]いましたか。|Apakah Anda membeli satu buku?
-一台|いちだい|satu unit (mesin / kendaraan)|会社[かいしゃ]に車[くるま]は一台[いちだい]ありますか。|Apakah di perusahaan ada satu mobil?
-一個|いっこ|satu buah (benda kecil)|りんごを一個[いっこ]食[た]べましたか。|Apakah Anda makan satu buah apel?
-一杯|いっぱい|satu gelas / cangkir|水[みず]を一杯[いっぱい]飲[の]みますか。|Apakah Anda mau minum segelas air?
-一匹|いっぴき|satu ekor (hewan kecil)|庭[にわ]に猫[ねこ]は一匹[いっぴき]いますか。|Apakah ada seekor kucing di halaman?
-一回|いっかい|satu kali|週[しゅう]に一回[いっかい]プールへ行[い]きますか。|Apakah Anda pergi ke kolam renang seminggu sekali?
-一階|いっかい|lantai satu|トイレは一階[いっかい]にありますか。|Apakah toilet ada di lantai satu?
-円|えん|yen|このパンは何円[なんえん]ですか。|Roti ini berapa yen?
-何時|なんじ|jam berapa|今[いま]、何時[なんじ]ですか。|Sekarang jam berapa?
-半|はん|setengah|会議[かいぎ]は九時半[くじはん]ですか。|Apakah rapat jam setengah sepuluh?
-いくつ|いくつ|berapa banyak / berapa umur|りんごはいくつありますか。|Ada berapa apel?
-いくら|いくら|berapa harga|この靴[くつ]はいくらですか。|Berapa harga sepatu ini?
-何歳|なんさい|umur berapa|お子[こ]さんは何歳[なんさい]ですか。|Anak Anda berumur berapa?
-ご飯|ごはん|nasi / makan|毎日[まいにち]ご飯[はん]を食[た]べますか。|Apakah Anda makan nasi setiap hari?
-パン|パン|roti|朝[あさ]はパンを食[た]べますか。|Apakah Anda makan roti di pagi hari?
-卵|たまご|telur|冷蔵庫[れいぞうこ]に卵[たまご]がありますか。|Apakah ada telur di dalam kulkas?
-肉|にく|daging|肉[にく]は好[す]きですか。|Apakah Anda suka daging?
-魚|さかな|ikan|魚[さかな]は好[す]きですか。|Apakah Anda suka ikan?
-野菜|やさい|sayur|野菜[やさい]を毎日[まいにち]食[た]べますか。|Apakah Anda makan sayur setiap hari?
-果物|くだもの|buah|どんな果物[くだもの]が好[す]きですか。|Buah apa yang Anda suka?
-りんご|りんご|apel|りんごはいくつありますか。|Ada berapa apel?
-みかん|みかん|jeruk mandarin|みかんは冬[ふゆ]に食[た]べますか。|Apakah Anda makan jeruk mandarin di musim dingin?
-牛乳|ぎゅうにゅう|susu|牛乳[ぎゅうにゅう]を飲[の]みますか。|Apakah Anda minum susu?
-お茶|おちゃ|teh|お茶[ちゃ]を飲[の]みませんか。|Mau minum teh?
-水|みず|air|水[みず]はどこにありますか。|Air ada di mana?
-コーヒー|コーヒー|kopi|コーヒーは好[す]きですか。|Apakah Anda suka kopi?
-ジュース|ジュース|jus|どんなジュースが好[す]きですか。|Jus apa yang Anda suka?
-ビール|ビール|bir|ビールを飲[の]みますか。|Apakah Anda minum bir?
-お酒|おさけ|minuman beralkohol / sake|お酒[さけ]は飲[の]みますか。|Apakah Anda minum minuman beralkohol?
-朝ご飯|あさごはん|sarapan|朝[あさ]ご飯[はん]は何[なに]を食[た]べましたか。|Apa yang Anda makan untuk sarapan?
-昼ご飯|ひるごはん|makan siang|昼[ひる]ご飯[はん]はどこで食[た]べますか。|Anda makan siang di mana?
-晩ご飯|ばんごはん|makan malam|晩[ばん]ご飯[はん]は何[なに]を食[た]べますか。|Anda makan apa untuk makan malam?
-料理|りょうり|masakan|誰[だれ]が料理[りょうり]をしますか。|Siapa yang memasak?
-本|ほん|buku|この本[ほん]は誰[だれ]のですか。|Buku ini milik siapa?
-鉛筆|えんぴつ|pensil|鉛筆[えんぴつ]を持[も]っていますか。|Apakah Anda punya pensil?
-ペン|ペン|pulpen|ペンはどこにありますか。|Pulpen ada di mana?
-ノート|ノート|buku catatan|ノートは何冊[なんさつ]ありますか。|Ada berapa buku catatan?
-辞書|じしょ|kamus|辞書[じしょ]を持[も]っていますか。|Apakah Anda punya kamus?
-鞄|かばん|tas|鞄[かばん]の中[なか]に何[なに]がありますか。|Ada apa di dalam tas?
-傘|かさ|payung|傘[かさ]はどこにありますか。|Payung ada di mana?
-時計|とけい|jam|その時計[とけい]はいくらですか。|Berapa harga jam itu?
-眼鏡|めがね|kacamata|眼鏡[めがね]はどこにありますか。|Kacamata ada di mana?
-靴|くつ|sepatu|その靴[くつ]はどこで買[か]いましたか。|Di mana Anda membeli sepatu itu?
-帽子|ぼうし|topi|どの帽子[ぼうし]が好[す]きですか。|Topi yang mana yang Anda suka?
-服|ふく|pakaian|この服[ふく]はいくらですか。|Berapa harga baju ini?
-財布|さいふ|dompet|財布[さいふ]はどこにありますか。|Dompet ada di mana?
-鍵|かぎ|kunci|鍵[かぎ]はどこにありますか。|Kunci ada di mana?
-携帯電話|けいたいでんわ|ponsel|携帯電話[けいたいでんわ]を持[も]っていますか。|Apakah Anda punya ponsel?
-テレビ|テレビ|televisi|テレビを見[み]ますか。|Apakah Anda menonton TV?
-カメラ|カメラ|kamera|このカメラは誰[だれ]のですか。|Kamera ini milik siapa?
-机|つくえ|meja|机[つくえ]の上[うえ]に何[なに]がありますか。|Ada apa di atas meja?
-椅子|いす|kursi|椅子[いす]はどこにありますか。|Kursi ada di mana?
-写真|しゃしん|foto|どこで写真[しゃしん]を撮[と]りましたか。|Di mana Anda memotret?
-電車|でんしゃ|kereta listrik|電車[でんしゃ]は何時[なんじ]に来[き]ますか。|Jam berapa keretanya datang?
-車|くるま|mobil|車[くるま]で行[い]きますか。|Apakah Anda pergi naik mobil?
-自転車|じてんしゃ|sepeda|自転車[じてんしゃ]を持[も]っていますか。|Apakah Anda punya sepeda?
-バス|バス|bus|バスは何時[なんじ]に来[き]ますか。|Jam berapa busnya datang?
-タクシー|タクシー|taksi|タクシーで行[い]きますか。|Apakah Anda pergi naik taksi?
-飛行機|ひこうき|pesawat|飛行機[ひこうき]は何時[なんじ]に出[で]ますか。|Jam berapa pesawatnya berangkat?
-船|ふね|kapal|船[ふね]で行[い]きますか。|Apakah Anda pergi naik kapal?
-地下鉄|ちかてつ|kereta bawah tanah|地下鉄[ちかてつ]の駅[えき]はどこですか。|Stasiun kereta bawah tanah di mana?
-バス停|バスてい|halte bus|バス停[てい]はどこですか。|Halte bus di mana?
-切符|きっぷ|tiket|切符[きっぷ]はいくらですか。|Berapa harga tiketnya?
-道|みち|jalan|この道[みち]をまっすぐ行[い]きますか。|Apakah kita lurus terus di jalan ini?
-信号|しんごう|lampu lalu lintas|信号[しんごう]は何色[なにいろ]ですか。|Lampu lalu lintasnya warna apa?
-橋|はし|jembatan|橋[はし]はどこですか。|Jembatan di mana?
-交差点|こうさてん|persimpangan|交差点[こうさてん]はどこですか。|Persimpangan di mana?
-角|かど|sudut / tikungan|その角[かど]を右[みぎ]に曲[ま]がりますか。|Apakah kita belok kanan di tikungan itu?
-地図|ちず|peta|地図[ちず]を持[も]っていますか。|Apakah Anda membawa peta?
-乗る|のる|naik (kendaraan)|何[なに]に乗[の]りますか。|Anda naik apa?
-降りる|おりる|turun (dari kendaraan)|どこで降[お]りますか。|Anda turun di mana?
-止まる|とまる|berhenti|この電車[でんしゃ]は大阪[おおさか]に止[と]まりますか。|Apakah kereta ini berhenti di Osaka?
-渡る|わたる|menyeberang|この道[みち]を渡[わた]りますか。|Apakah Anda menyeberangi jalan ini?
-上|うえ|atas|テーブルの上[うえ]に何[なに]がありますか。|Ada apa di atas meja?
-下|した|bawah|ベッドの下[した]に何[なに]がありますか。|Ada apa di bawah tempat tidur?
-中|なか|dalam|かばんの中[なか]に何[なに]がありますか。|Ada apa di dalam tas?
-外|そと|luar|外[そと]は寒[さむ]いですか。|Apakah di luar dingin?
-前|まえ|depan|駅[えき]の前[まえ]に何[なに]がありますか。|Ada apa di depan stasiun?
-後ろ|うしろ|belakang|あなたの後[うし]ろに誰[だれ]がいますか。|Siapa yang ada di belakang Anda?
-右|みぎ|kanan|トイレは右[みぎ]にありますか。|Apakah toilet ada di sebelah kanan?
-左|ひだり|kiri|銀行[ぎんこう]は左[ひだり]にありますか。|Apakah bank ada di sebelah kiri?
-横|よこ|samping|銀行[ぎんこう]の横[よこ]に何[なに]がありますか。|Ada apa di samping bank?
-隣|となり|sebelah|隣[となり]に誰[だれ]が座[すわ]っていますか。|Siapa yang duduk di sebelah Anda?
-近く|ちかく|dekat / sekitar|この近[ちか]くに駅[えき]がありますか。|Apakah ada stasiun di dekat sini?
-間|あいだ|antara|学校[がっこう]と駅[えき]の間[あいだ]に何[なに]がありますか。|Ada apa di antara sekolah dan stasiun?
-東|ひがし|timur|東[ひがし]はどちらですか。|Timur ke arah mana?
-西|にし|barat|西[にし]はどちらですか。|Barat ke arah mana?
-南|みなみ|selatan|南[みなみ]へ旅行[りょこう]に行[い]きたいですか。|Apakah Anda ingin bepergian ke selatan?
-北|きた|utara|北[きた]は寒[さむ]いですか。|Apakah di utara dingin?
-ここ|ここ|di sini|ここはどこですか。|Di sini di mana?
-そこ|そこ|di situ|そこに何[なに]がありますか。|Ada apa di situ?
-あそこ|あそこ|di sana|あそこにいる人[ひと]は誰[だれ]ですか。|Siapa orang yang ada di sana?
-どこ|どこ|di mana|トイレはどこですか。|Toilet di mana?
-天気|てんき|cuaca|明日[あした]の天気[てんき]はどうですか。|Bagaimana cuaca besok?
-雨|あめ|hujan|今日[きょう]は雨[あめ]ですか。|Apakah hari ini hujan?
-雪|ゆき|salju|ここは冬[ふゆ]に雪[ゆき]が降[ふ]りますか。|Apakah di sini salju turun di musim dingin?
-風|かぜ|angin|今日[きょう]は風[かぜ]が強[つよ]いですか。|Apakah hari ini anginnya kencang?
-空|そら|langit|空[そら]は何色[なにいろ]ですか。|Langit berwarna apa?
-山|やま|gunung|どの山[やま]に登[のぼ]りましたか。|Gunung mana yang Anda daki?
-川|かわ|sungai|あの川[かわ]の名前[なまえ]は何[なん]ですか。|Siapa nama sungai itu?
-海|うみ|laut|夏[なつ]は海[うみ]へ行[い]きますか。|Apakah Anda pergi ke laut di musim panas?
-花|はな|bunga|どんな花[はな]が好[す]きですか。|Bunga seperti apa yang Anda suka?
-木|き|pohon|公園[こうえん]に木[き]が何本[なんぼん]ありますか。|Ada berapa pohon di taman?
-犬|いぬ|anjing|犬[いぬ]を飼[か]っていますか。|Apakah Anda memelihara anjing?
-猫|ねこ|kucing|猫[ねこ]は好[す]きですか。|Apakah Anda suka kucing?
-鳥|とり|burung|空[そら]に鳥[とり]がいますか。|Apakah ada burung di langit?
-春|はる|musim semi|春[はる]は好[す]きですか。|Apakah Anda suka musim semi?
-夏|なつ|musim panas|夏[なつ]はどこへ行[い]きたいですか。|Ke mana Anda ingin pergi di musim panas?
-秋|あき|musim gugur|秋[あき]は涼[すず]しいですか。|Apakah musim gugur itu sejuk?
-冬|ふゆ|musim dingin|冬[ふゆ]は寒[さむ]いですか。|Apakah musim dingin itu dingin?
-曇り|くもり|berawan|今日[きょう]は曇[くも]りですか。|Apakah hari ini berawan?
-晴れ|はれ|cerah|明日[あした]は晴[は]れですか。|Apakah besok cerah?
-池|いけ|kolam|公園[こうえん]の池[いけ]に魚[さかな]がいますか。|Apakah ada ikan di kolam taman?
-体|からだ|tubuh|体[からだ]は元気[げんき]ですか。|Apakah tubuh Anda sehat?
-頭|あたま|kepala|頭[あたま]が痛[いた]いですか。|Apakah kepala Anda sakit?
-顔|かお|wajah|顔[かお]を洗[あら]いましたか。|Apakah Anda sudah mencuci muka?
-目|め|mata|目[め]が痛[いた]いですか。|Apakah mata Anda sakit?
-耳|みみ|telinga|耳[みみ]は大丈夫[だいじょうぶ]ですか。|Apakah telinga Anda baik-baik saja?
-鼻|はな|hidung|鼻[はな]が痛[いた]いですか。|Apakah hidung Anda sakit?
-口|くち|mulut|口[くち]を開[あ]けましたか。|Apakah Anda sudah membuka mulut?
-歯|は|gigi|歯[は]が痛[いた]いですか。|Apakah gigi Anda sakit?
-手|て|tangan|手[て]を洗[あら]いましたか。|Apakah Anda sudah mencuci tangan?
-足|あし|kaki|足[あし]は痛[いた]いですか。|Apakah kaki Anda sakit?
-お腹|おなか|perut|お腹[なか]がすきましたか。|Apakah Anda lapar?
-背|せ|punggung / tinggi badan|背[せ]は何[なん]センチですか。|Tinggi badan Anda berapa sentimeter?
-声|こえ|suara|大[おお]きい声[こえ]で話[はな]せますか。|Bisakah Anda berbicara dengan suara keras?
-髪|かみ|rambut|髪[かみ]は長[なが]いですか。|Apakah rambut Anda panjang?
-病気|びょうき|sakit (penyakit)|どこが病気[びょうき]ですか。|Bagian mana yang sakit?
-薬|くすり|obat|薬[くすり]を飲[の]みましたか。|Apakah Anda sudah minum obat?
-風邪|かぜ|masuk angin / flu|風邪[かぜ]をひきましたか。|Apakah Anda masuk angin?
-熱|ねつ|demam|熱[ねつ]がありますか。|Apakah Anda demam?
-痛い|いたい|sakit / nyeri|どこが痛[いた]いですか。|Bagian mana yang sakit?
-指|ゆび|jari|指[ゆび]は何本[なんぼん]ありますか。|Ada berapa jari?
-立つ|たつ|berdiri|どこに立[た]っていますか。|Anda berdiri di mana?
-座る|すわる|duduk|どこに座[すわ]りますか。|Anda duduk di mana?
-開ける|あける|membuka|窓[まど]を開[あ]けてもいいですか。|Bolehkah saya membuka jendela?
-閉める|しめる|menutup|ドアを閉[し]めましたか。|Apakah Anda sudah menutup pintu?
-着る|きる|memakai (baju)|何[なに]を着[き]ますか。|Anda akan memakai apa?
-脱ぐ|ぬぐ|melepas (baju / sepatu)|靴[くつ]はどこで脱[ぬ]ぎますか。|Di mana melepas sepatu?
-洗う|あらう|mencuci|いつ手[て]を洗[あら]いますか。|Kapan Anda mencuci tangan?
-使う|つかう|menggunakan|このペンを使[つか]ってもいいですか。|Bolehkah saya memakai pulpen ini?
-作る|つくる|membuat|晩[ばん]ご飯[はん]は誰[だれ]が作[つく]りますか。|Siapa yang membuat makan malam?
-教える|おしえる|mengajar / memberi tahu|誰[だれ]が日本語[にほんご]を教[おし]えますか。|Siapa yang mengajar bahasa Jepang?
-習う|ならう|belajar (dari guru)|何[なに]を習[なら]っていますか。|Apa yang sedang Anda pelajari?
-貸す|かす|meminjamkan|辞書[じしょ]を貸[か]してくれますか。|Bisakah Anda meminjamkan kamus?
-借りる|かりる|meminjam|誰[だれ]に本[ほん]を借[か]りましたか。|Dari siapa Anda meminjam buku?
-持つ|もつ|membawa / memegang|何[なに]を持[も]っていますか。|Apa yang Anda bawa?
-取る|とる|mengambil|その本[ほん]を取[と]ってくれますか。|Bisakah Anda mengambilkan buku itu?
-切る|きる|memotong|何[なに]で肉[にく]を切[き]りますか。|Anda memotong daging dengan apa?
-送る|おくる|mengirim|誰[だれ]に手紙[てがみ]を送[おく]りますか。|Anda mengirim surat kepada siapa?
-出す|だす|mengeluarkan|いつ手紙[てがみ]を出[だ]しますか。|Kapan Anda mengirim surat?
-入る|はいる|masuk|部屋[へや]に入[はい]ってもいいですか。|Bolehkah saya masuk ke kamar?
-出る|でる|keluar|何時[なんじ]に家[いえ]を出[で]ますか。|Jam berapa Anda keluar rumah?
-遊ぶ|あそぶ|bermain|日曜日[にちようび]は誰[だれ]と遊[あそ]びますか。|Dengan siapa Anda bermain hari Minggu?
-泳ぐ|およぐ|berenang|海[うみ]で泳[およ]げますか。|Bisakah Anda berenang di laut?
-歌う|うたう|menyanyi|どんな歌[うた]を歌[うた]いますか。|Lagu seperti apa yang Anda nyanyikan?
-走る|はしる|berlari|毎朝[まいあさ]どこを走[はし]りますか。|Di mana Anda berlari setiap pagi?
-飛ぶ|とぶ|terbang|鳥[とり]は空[そら]を飛[と]びますか。|Apakah burung terbang di langit?
-笑う|わらう|tertawa|なぜ笑[わら]っていますか。|Mengapa Anda tertawa?
-泣く|なく|menangis|どうして泣[な]いていますか。|Kenapa Anda menangis?
-思う|おもう|berpikir / mengira|明日[あした]は晴[は]れだと思[おも]いますか。|Apakah Anda kira besok cerah?
-知る|しる|mengetahui|あの人[ひと]を知[し]っていますか。|Apakah Anda mengenal orang itu?
-分かる|わかる|mengerti|この言葉[ことば]の意味[いみ]が分[わ]かりますか。|Apakah Anda mengerti arti kata ini?
-忘れる|わすれる|lupa|何[なに]を忘[わす]れましたか。|Apa yang Anda lupakan?
-覚える|おぼえる|menghafal / mengingat|新[あたら]しい言葉[ことば]を覚[おぼ]えましたか。|Apakah Anda sudah menghafal kata baru?
-呼ぶ|よぶ|memanggil|誰[だれ]を呼[よ]びましたか。|Siapa yang Anda panggil?
-答える|こたえる|menjawab|この質問[しつもん]に答[こた]えられますか。|Bisakah Anda menjawab pertanyaan ini?
-始まる|はじまる|dimulai|授業[じゅぎょう]は何時[なんじ]に始[はじ]まりますか。|Jam berapa pelajaran dimulai?
-終わる|おわる|selesai|仕事[しごと]は何時[なんじ]に終[お]わりますか。|Jam berapa pekerjaan selesai?
-疲れる|つかれる|lelah|疲[つか]れましたか。|Apakah Anda lelah?
-遅れる|おくれる|terlambat|どうして遅[おく]れましたか。|Kenapa Anda terlambat?
-急ぐ|いそぐ|bergegas|急[いそ]ぎますか。|Apakah Anda terburu-buru?
-かける|かける|menelepon / menggantung|誰[だれ]に電話[でんわ]をかけますか。|Anda menelepon siapa?
-明るい|あかるい|terang|この部屋[へや]は明[あか]るいですか。|Apakah kamar ini terang?
-暗い|くらい|gelap|外[そと]は暗[くら]いですか。|Apakah di luar gelap?
-重い|おもい|berat|その荷物[にもつ]は重[おも]いですか。|Apakah barang itu berat?
-軽い|かるい|ringan|このかばんは軽[かる]いですか。|Apakah tas ini ringan?
-早い|はやい|cepat / awal (waktu)|明日[あした]の朝[あさ]は早[はや]いですか。|Apakah besok pagi Anda harus berangkat awal?
-速い|はやい|cepat (kecepatan)|新幹線[しんかんせん]は速[はや]いですか。|Apakah shinkansen itu cepat?
-遅い|おそい|lambat / terlambat|バスは遅[おそ]いですか。|Apakah busnya lambat?
-近い|ちかい|dekat|駅[えき]は近[ちか]いですか。|Apakah stasiun dekat?
-遠い|とおい|jauh|学校[がっこう]は遠[とお]いですか。|Apakah sekolah jauh?
-強い|つよい|kuat|この犬[いぬ]は強[つよ]いですか。|Apakah anjing ini kuat?
-弱い|よわい|lemah|寒[さむ]さに弱[よわ]いですか。|Apakah Anda lemah terhadap dingin?
-太い|ふとい|tebal / gemuk|この木[き]は太[ふと]いですか。|Apakah pohon ini besar?
-細い|ほそい|ramping / tipis|この道[みち]は細[ほそ]いですか。|Apakah jalan ini sempit?
-広い|ひろい|luas|その部屋[へや]は広[ひろ]いですか。|Apakah ruangan itu luas?
-狭い|せまい|sempit|あなたの部屋[へや]は狭[せま]いですか。|Apakah kamar Anda sempit?
-面白い|おもしろい|menarik / lucu|その映画[えいが]は面白[おもしろ]いですか。|Apakah film itu menarik?
-つまらない|つまらない|membosankan|その本[ほん]はつまらないですか。|Apakah buku itu membosankan?
-悪い|わるい|buruk|天気[てんき]は悪[わる]いですか。|Apakah cuacanya buruk?
-いい|いい|baik / bagus|どれがいいですか。|Yang mana yang bagus?
-甘い|あまい|manis|このケーキは甘[あま]いですか。|Apakah kue ini manis?
-辛い|からい|pedas|このカレーは辛[から]いですか。|Apakah kari ini pedas?
-冷たい|つめたい|dingin (benda)|冷[つめ]たい水[みず]を飲[の]みますか。|Apakah Anda mau minum air dingin?
-温かい|あたたかい|hangat|温[あたた]かいお茶[ちゃ]はいかがですか。|Mau teh hangat?
-涼しい|すずしい|sejuk|そちらは涼[すず]しいですか。|Apakah di sana sejuk?
-赤い|あかい|merah|赤[あか]いかばんは誰[だれ]のですか。|Tas merah itu milik siapa?
-青い|あおい|biru|空[そら]は青[あお]いですか。|Apakah langit biru?
-白い|しろい|putih|白[しろ]い服[ふく]を持[も]っていますか。|Apakah Anda punya baju putih?
-黒い|くろい|hitam|黒[くろ]い猫[ねこ]は誰[だれ]のですか。|Kucing hitam itu milik siapa?
-黄色い|きいろい|kuning|黄色[きいろ]い花[はな]が好[す]きですか。|Apakah Anda suka bunga kuning?
-茶色|ちゃいろ|cokelat|茶色[ちゃいろ]のかばんはいくらですか。|Berapa harga tas cokelat itu?
-色|いろ|warna|好[す]きな色[いろ]は何[なん]ですか。|Apa warna kesukaan Anda?
-若い|わかい|muda|あの先生[せんせい]は若[わか]いですか。|Apakah guru itu masih muda?
-有名(な)|ゆうめい|terkenal|その店[みせ]は有名[ゆうめい]ですか。|Apakah toko itu terkenal?
-便利(な)|べんり|praktis / nyaman|この辞書[じしょ]は便利[べんり]ですか。|Apakah kamus ini praktis?
-親切(な)|しんせつ|baik hati|店員[てんいん]は親切[しんせつ]でしたか。|Apakah pelayan tokonya baik hati?
-大変(な)|たいへん|berat / repot|仕事[しごと]は大変[たいへん]ですか。|Apakah pekerjaan Anda berat?
-好き(な)|すき|suka|どんなスポーツが好[す]きですか。|Olahraga seperti apa yang Anda suka?
-嫌い(な)|きらい|tidak suka|嫌[きら]いな食[た]べ物[もの]は何[なん]ですか。|Apa makanan yang tidak Anda suka?
-上手(な)|じょうず|pandai|誰[だれ]が歌[うた]が上手[じょうず]ですか。|Siapa yang pandai bernyanyi?
-下手(な)|へた|kurang pandai|絵[え]は下手[へた]ですか。|Apakah Anda kurang pandai menggambar?
-授業|じゅぎょう|pelajaran / kelas|今日[きょう]の授業[じゅぎょう]は何時[なんじ]からですか。|Pelajaran hari ini mulai jam berapa?
-宿題|しゅくだい|PR|宿題[しゅくだい]はもう終[お]わりましたか。|Apakah PR sudah selesai?
-試験|しけん|ujian|試験[しけん]はいつですか。|Kapan ujiannya?
-質問|しつもん|pertanyaan|質問[しつもん]がありますか。|Apakah ada pertanyaan?
-問題|もんだい|soal / masalah|この問題[もんだい]は難[むずか]しいですか。|Apakah soal ini sulit?
-答え|こたえ|jawaban|この問題[もんだい]の答[こた]えは何[なん]ですか。|Apa jawaban soal ini?
-意味|いみ|arti|この言葉[ことば]の意味[いみ]は何[なん]ですか。|Apa arti kata ini?
-言葉|ことば|kata / bahasa|新[あたら]しい言葉[ことば]を覚[おぼ]えましたか。|Apakah Anda sudah menghafal kata baru?
-日本語|にほんご|bahasa Jepang|日本語[にほんご]は難[むずか]しいですか。|Apakah bahasa Jepang sulit?
-英語|えいご|bahasa Inggris|英語[えいご]が話[はな]せますか。|Apakah Anda bisa berbicara bahasa Inggris?
-外国|がいこく|luar negeri|どの外国[がいこく]へ行[い]きたいですか。|Ke negara luar mana Anda ingin pergi?
-外国人|がいこくじん|orang asing|ここに外国人[がいこくじん]が多[おお]いですか。|Apakah di sini banyak orang asing?
-仕事|しごと|pekerjaan|仕事[しごと]は何時[なんじ]に終[お]わりますか。|Jam berapa pekerjaan Anda selesai?
-休み|やすみ|libur / istirahat|休[やす]みはいつですか。|Kapan liburnya?
-会議|かいぎ|rapat|会議[かいぎ]は何時[なんじ]からですか。|Rapat mulai jam berapa?
-電話|でんわ|telepon|電話[でんわ]は誰[だれ]からですか。|Telepon ini dari siapa?
-手紙|てがみ|surat|誰[だれ]に手紙[てがみ]を書[か]きますか。|Anda menulis surat untuk siapa?
-荷物|にもつ|barang bawaan|荷物[にもつ]はいくつありますか。|Ada berapa barang bawaan?
-名前|なまえ|nama|お名前[なまえ]は何[なん]ですか。|Siapa nama Anda?
-住所|じゅうしょ|alamat|住所[じゅうしょ]はどこですか。|Di mana alamat Anda?
-誰|だれ|siapa|あの人[ひと]は誰[だれ]ですか。|Siapa orang itu?
-いつ|いつ|kapan|いつ日本[にほん]へ行[い]きますか。|Kapan Anda pergi ke Jepang?
-どう|どう|bagaimana|試験[しけん]はどうでしたか。|Bagaimana ujiannya?
-どれ|どれ|yang mana|あなたの傘[かさ]はどれですか。|Payung Anda yang mana?
-どの|どの|... yang mana|どの本[ほん]が好[す]きですか。|Buku yang mana yang Anda suka?
-どちら|どちら|yang mana (dua pilihan)|コーヒーと紅茶[こうちゃ]とどちらが好[す]きですか。|Lebih suka kopi atau teh hitam?
-なぜ|なぜ|mengapa|なぜ学校[がっこう]を休[やす]みましたか。|Mengapa Anda tidak masuk sekolah?
-どうして|どうして|kenapa|どうして遅[おく]れましたか。|Kenapa Anda terlambat?
-これ|これ|ini|これは何[なん]ですか。|Ini apa?
-それ|それ|itu|それは誰[だれ]のかばんですか。|Itu tas milik siapa?
-あれ|あれ|itu (jauh)|あれは何[なん]の建物[たてもの]ですか。|Itu gedung apa?
-この|この|... ini|この靴[くつ]はいくらですか。|Berapa harga sepatu ini?
-その|その|... itu|その本[ほん]は誰[だれ]のですか。|Buku itu milik siapa?
-あの|あの|... itu (jauh)|あの人[ひと]は誰[だれ]ですか。|Siapa orang itu?
-こちら|こちら|sebelah sini / ini (sopan)|こちらはどなたですか。|Siapakah beliau ini?
-そちら|そちら|sebelah situ / itu (sopan)|そちらの天気[てんき]はどうですか。|Bagaimana cuaca di sana?
-あちら|あちら|sebelah sana / itu (sopan)|トイレはあちらですか。|Apakah toilet ada di sebelah sana?
-何か|なにか|sesuatu|何[なに]か飲[の]みませんか。|Mau minum sesuatu?
-誰か|だれか|seseorang|誰[だれ]か来[き]ましたか。|Apakah ada seseorang yang datang?
-みんな|みんな|semuanya|みんな来[き]ましたか。|Apakah semuanya sudah datang?
-とても|とても|sangat|この料理[りょうり]はとても美味[おい]しいですか。|Apakah masakan ini sangat enak?
-少し|すこし|sedikit|少[すこ]し休[やす]みませんか。|Mau istirahat sebentar?
-全然|ぜんぜん|sama sekali (tidak)|全然[ぜんぜん]分[わ]かりませんか。|Apakah Anda sama sekali tidak mengerti?
-もう|もう|sudah / lagi|もう宿題[しゅくだい]をしましたか。|Apakah Anda sudah mengerjakan PR?
-まだ|まだ|belum / masih|まだ食[た]べていませんか。|Apakah Anda belum makan?
-よく|よく|sering / baik-baik|よく映画[えいが]を見[み]ますか。|Apakah Anda sering menonton film?
-時々|ときどき|kadang-kadang|時々[ときどき]友達[ともだち]に会[あ]いますか。|Apakah Anda kadang-kadang bertemu teman?
-いつも|いつも|selalu|いつも何時[なんじ]に起[お]きますか。|Biasanya Anda bangun jam berapa?
-一緒に|いっしょに|bersama-sama|一緒[いっしょ]に行[い]きませんか。|Mau pergi bersama?
-一番|いちばん|paling|何[なに]が一番[いちばん]好[す]きですか。|Apa yang paling Anda suka?
-もっと|もっと|lebih|もっと食[た]べますか。|Mau makan lebih banyak?
-ちょっと|ちょっと|sebentar / sedikit|ちょっと待[ま]ってもらえますか。|Bisakah Anda menunggu sebentar?
-たくさん|たくさん|banyak|昨日[きのう]、たくさん食[た]べましたか。|Apakah kemarin Anda makan banyak?
-全部|ぜんぶ|semua|宿題[しゅくだい]は全部[ぜんぶ]終[お]わりましたか。|Apakah semua PR sudah selesai?
-すぐ|すぐ|segera|すぐ来[き]ますか。|Apakah Anda akan segera datang?
-ゆっくり|ゆっくり|pelan-pelan|ゆっくり話[はな]してもらえますか。|Bisakah Anda berbicara pelan-pelan?
-一人で|ひとりで|sendirian|一人[ひとり]で行[い]きますか。|Apakah Anda pergi sendirian?
-それから|それから|setelah itu|それから何[なに]をしましたか。|Setelah itu Anda melakukan apa?
-でも|でも|tetapi|でも、どうしてですか。|Tetapi, mengapa?
-だから|だから|karena itu|だから、どうしたのですか。|Karena itu, apa yang terjadi?
-窓|まど|jendela|窓[まど]は開[あ]いていますか。|Apakah jendelanya terbuka?
-ドア|ドア|pintu|ドアはどこですか。|Pintunya di mana?
-階段|かいだん|tangga|階段[かいだん]はどこですか。|Tangganya di mana?
-電気|でんき|listrik / lampu|電気[でんき]をつけましょうか。|Mau saya nyalakan lampunya?
-冷蔵庫|れいぞうこ|kulkas|冷蔵庫[れいぞうこ]に何[なに]が入[はい]っていますか。|Apa isi kulkas?
-洗濯機|せんたくき|mesin cuci|洗濯機[せんたくき]は使[つか]えますか。|Apakah mesin cuci bisa dipakai?
-エアコン|エアコン|AC|エアコンをつけてもいいですか。|Bolehkah saya menyalakan AC?
-風呂|ふろ|bak mandi|お風呂[ふろ]は何時[なんじ]に入[はい]りますか。|Jam berapa Anda mandi berendam?
-シャワー|シャワー|shower|朝[あさ]、シャワーを浴[あ]びますか。|Apakah Anda mandi shower di pagi hari?
-ベッド|ベッド|tempat tidur|ベッドはどこにありますか。|Tempat tidur ada di mana?
-本棚|ほんだな|rak buku|本棚[ほんだな]に本[ほん]が何冊[なんさつ]ありますか。|Ada berapa buku di rak buku?
-箱|はこ|kotak|この箱[はこ]の中[なか]に何[なに]がありますか。|Ada apa di dalam kotak ini?
-皿|さら|piring|皿[さら]は何枚[なんまい]ありますか。|Ada berapa piring?
-コップ|コップ|gelas|コップはどこにありますか。|Gelas ada di mana?
-箸|はし|sumpit|箸[はし]を使[つか]えますか。|Apakah Anda bisa memakai sumpit?
-スプーン|スプーン|sendok|スプーンはありますか。|Apakah ada sendok?
-フォーク|フォーク|garpu|フォークはどこにありますか。|Garpu ada di mana?
-ナイフ|ナイフ|pisau|ナイフを使[つか]いますか。|Apakah Anda memakai pisau?
-石鹸|せっけん|sabun|石鹸[せっけん]はどこにありますか。|Sabun ada di mana?
-タオル|タオル|handuk|タオルを持[も]っていますか。|Apakah Anda punya handuk?
-趣味|しゅみ|hobi|趣味[しゅみ]は何[なん]ですか。|Apa hobi Anda?
-音楽|おんがく|musik|どんな音楽[おんがく]が好[す]きですか。|Musik seperti apa yang Anda suka?
-映画|えいが|film|昨日[きのう]、映画[えいが]を見[み]ましたか。|Apakah Anda menonton film kemarin?
-旅行|りょこう|perjalanan / wisata|どこへ旅行[りょこう]に行[い]きたいですか。|Ke mana Anda ingin bepergian?
-散歩|さんぽ|jalan-jalan|毎朝[まいあさ]散歩[さんぽ]しますか。|Apakah Anda jalan-jalan setiap pagi?
-買い物|かいもの|belanja|いつ買[か]い物[もの]に行[い]きますか。|Kapan Anda pergi berbelanja?
-掃除|そうじ|bersih-bersih|誰[だれ]が部屋[へや]を掃除[そうじ]しますか。|Siapa yang membersihkan kamar?
-洗濯|せんたく|mencuci pakaian|洗濯[せんたく]はもう終[お]わりましたか。|Apakah mencuci pakaian sudah selesai?
-スポーツ|スポーツ|olahraga|どんなスポーツが好[す]きですか。|Olahraga seperti apa yang Anda suka?
-テニス|テニス|tenis|テニスはできますか。|Apakah Anda bisa bermain tenis?
-サッカー|サッカー|sepak bola|サッカーが好[す]きですか。|Apakah Anda suka sepak bola?
-野球|やきゅう|bisbol|野球[やきゅう]を見[み]ますか。|Apakah Anda menonton bisbol?
-歌|うた|lagu|どんな歌[うた]が好[す]きですか。|Lagu seperti apa yang Anda suka?
-絵|え|gambar / lukisan|絵[え]をかくのが好[す]きですか。|Apakah Anda suka menggambar?
-切手|きって|prangko|切手[きって]を集[あつ]めていますか。|Apakah Anda mengumpulkan prangko?
-プレゼント|プレゼント|hadiah|誕生日[たんじょうび]にプレゼントをもらいましたか。|Apakah Anda menerima hadiah saat ulang tahun?
-約束|やくそく|janji|今日[きょう]は約束[やくそく]がありますか。|Apakah hari ini Anda punya janji?
-結婚|けっこん|pernikahan|結婚[けっこん]していますか。|Apakah Anda sudah menikah?
-パーティー|パーティー|pesta|パーティーはいつですか。|Kapan pestanya?
-運動|うんどう|olahraga / gerak badan|毎日[まいにち]運動[うんどう]しますか。|Apakah Anda berolahraga setiap hari?
-消火|しょうか|pemadaman api|消火[しょうか]器[き]はどこにありますか。|Pemadam api ringan ada di mana?
-食事|しょくじ|makan / santapan|食事[しょくじ]は何時[なんじ]ですか。|Jam berapa waktu makan?
-曲がる|まがる|berbelok|次[つぎ]の角[かど]を右[みぎ]に曲[ま]がりますか。|Apakah kita belok kanan di tikungan berikutnya?
-迷う|まよう|tersesat / bimbang|道[みち]に迷[まよ]いましたか。|Apakah Anda tersesat?
-入口|いりぐち|pintu masuk|入口[いりぐち]はどこですか。|Pintu masuknya di mana?
-直す|なおす|memperbaiki|誰[だれ]が時計[とけい]を直[なお]しますか。|Siapa yang memperbaiki jam?
-痛む|いたむ|terasa sakit / nyeri|どこが痛[いた]みますか。|Bagian mana yang terasa sakit?
-生活|せいかつ|kehidupan|日本[にほん]の生活[せいかつ]はどうですか。|Bagaimana kehidupan di Jepang?
-予定|よてい|rencana / jadwal|明日[あした]の予定[よてい]は何[なん]ですか。|Apa rencana Anda besok?
-社員|しゃいん|karyawan|この会社[かいしゃ]の社員[しゃいん]は何人[なんにん]ですか。|Berapa karyawan di perusahaan ini?
-最近|さいきん|baru-baru ini|最近[さいきん]、忙[いそが]しいですか。|Apakah belakangan ini Anda sibuk?
-困る|こまる|kesulitan / bingung|何[なに]に困[こま]っていますか。|Apa yang membuat Anda kesulitan?
-建物|たてもの|bangunan|あの建物[たてもの]は何[なん]ですか。|Bangunan itu apa?
-探す|さがす|mencari|何[なに]を探[さが]していますか。|Anda sedang mencari apa?
-周り|まわり|sekitar|家[いえ]の周[まわ]りに何[なに]がありますか。|Ada apa di sekitar rumah Anda?
-窓口|まどぐち|loket|窓口[まどぐち]はどこですか。|Loketnya di mana?
-広場|ひろば|lapangan / alun-alun|広場[ひろば]で何[なに]をしていますか。|Apa yang sedang dilakukan di alun-alun?
-食堂|しょくどう|kantin / rumah makan|食堂[しょくどう]は何時[なんじ]から開[あ]いていますか。|Jam berapa kantin buka?
-見つける|みつける|menemukan|鍵[かぎ]を見[み]つけましたか。|Apakah Anda sudah menemukan kuncinya?
-選ぶ|えらぶ|memilih|どれを選[えら]びますか。|Anda memilih yang mana?
-必要|ひつよう|perlu|何[なに]が必要[ひつよう]ですか。|Apa yang diperlukan?
-注意|ちゅうい|perhatian / hati-hati|何[なに]に注意[ちゅうい]しますか。|Apa yang harus diwaspadai?
-必ず|かならず|pasti|必[かなら]ず来[き]ますか。|Apakah Anda pasti datang?
-戻る|もどる|kembali|何時[なんじ]に戻[もど]りますか。|Jam berapa Anda kembali?
-時間|じかん|waktu|今[いま]、時間[じかん]がありますか。|Apakah Anda punya waktu sekarang?
-便利|べんり|praktis / nyaman|この地図[ちず]は便利[べんり]ですか。|Apakah peta ini praktis?
-有名|ゆうめい|terkenal|あの店[みせ]は有名[ゆうめい]ですか。|Apakah toko itu terkenal?
-元気|げんき|sehat / semangat|お母[かあ]さんは元気[げんき]ですか。|Apakah ibu Anda sehat?
-好き|すき|suka|何[なに]が好[す]きですか。|Anda suka apa?
-簡単|かんたん|mudah / sederhana|この問題[もんだい]は簡単[かんたん]ですか。|Apakah soal ini mudah?
-手伝う|てつだう|membantu|手伝[てつだ]いましょうか。|Perlu saya bantu?
-説明|せつめい|penjelasan|もう一度[いちど]説明[せつめい]してもらえますか。|Bisakah Anda menjelaskan sekali lagi?
-運転|うんてん|mengemudi|運転[うんてん]できますか。|Apakah Anda bisa mengemudi?
-安全|あんぜん|aman|この道[みち]は安全[あんぜん]ですか。|Apakah jalan ini aman?
-連絡|れんらく|kontak / hubungan|誰[だれ]に連絡[れんらく]しますか。|Siapa yang akan Anda hubungi?
-予約|よやく|reservasi|何時[なんじ]に予約[よやく]しましたか。|Jam berapa Anda melakukan reservasi?
-心配|しんぱい|khawatir|何[なに]を心配[しんぱい]していますか。|Apa yang Anda khawatirkan?
-安心|あんしん|tenang / lega|もう安心[あんしん]ですか。|Apakah Anda sudah merasa lega?
-大変|たいへん|berat / sulit|仕事[しごと]は大変[たいへん]でしたか。|Apakah pekerjaannya berat?
-準備|じゅんび|persiapan|準備[じゅんび]はできましたか。|Apakah persiapannya sudah siap?
-案内|あんない|panduan / pemandu|誰[だれ]が案内[あんない]してくれますか。|Siapa yang akan memandu kita?
-反対|はんたい|lawan / menentang|反対[はんたい]の意見[いけん]はありますか。|Apakah ada pendapat yang menentang?
-交番|こうばん|pos polisi|交番[こうばん]はどこですか。|Pos polisi di mana?
-並ぶ|ならぶ|berbaris / mengantre|どこに並[なら]びますか。|Di mana kita mengantre?
-集まる|あつまる|berkumpul|何時[なんじ]に集[あつ]まりますか。|Jam berapa kita berkumpul?
-決める|きめる|memutuskan|何[なに]を決[き]めましたか。|Apa yang sudah Anda putuskan?
-地震|じしん|gempa bumi|昨日[きのう]、地震[じしん]がありましたか。|Apakah kemarin ada gempa bumi?
-景色|けしき|pemandangan|ここの景色[けしき]はどうですか。|Bagaimana pemandangan di sini?
-返す|かえす|mengembalikan|いつ本[ほん]を返[かえ]しますか。|Kapan Anda mengembalikan buku?
-沸かす|わかす|merebus / memanaskan air|お湯[ゆ]を沸[わ]かしましたか。|Apakah Anda sudah merebus air?
-間に合う|まにあう|keburu / tepat waktu|電車[でんしゃ]に間[ま]に合[あ]いますか。|Apakah kita keburu naik kereta?
-届く|とどく|sampai / terkirim|荷物[にもつ]は届[とど]きましたか。|Apakah barangnya sudah sampai?
-汚れる|よごれる|menjadi kotor|服[ふく]が汚[よご]れましたか。|Apakah bajunya menjadi kotor?
-動物|どうぶつ|hewan|どんな動物[どうぶつ]が好[す]きですか。|Hewan seperti apa yang Anda suka?
-無料|むりょう|gratis|このお茶[ちゃ]は無料[むりょう]ですか。|Apakah teh ini gratis?
-首|くび|leher|首[くび]が痛[いた]いですか。|Apakah leher Anda sakit?
-観光|かんこう|wisata|どこを観光[かんこう]しましたか。|Anda berwisata ke mana saja?
-台風|たいふう|topan|台風[たいふう]は来[き]ますか。|Apakah topan akan datang?
-気温|きおん|suhu udara|今日[きょう]の気温[きおん]は何度[なんど]ですか。|Berapa derajat suhu udara hari ini?
-勉強|べんきょう|belajar|毎日[まいにち]何時間[なんじかん]勉強[べんきょう]しますか。|Berapa jam Anda belajar setiap hari?
-思い出す|おもいだす|mengingat kembali|名前[なまえ]を思[おも]い出[だ]しましたか。|Apakah Anda sudah ingat namanya?
-練習する|れんしゅうする|berlatih|毎日[まいにち]練習[れんしゅう]しますか。|Apakah Anda berlatih setiap hari?
-売る|うる|menjual|この店[みせ]では何[なに]を売[う]っていますか。|Toko ini menjual apa?
-落ちる|おちる|jatuh|何[なに]が落[お]ちましたか。|Apa yang jatuh?
-調べる|しらべる|memeriksa / meneliti|何[なに]を調[しら]べていますか。|Apa yang sedang Anda periksa?
-無理|むり|tidak mungkin / memaksakan|今日[きょう]は無理[むり]ですか。|Apakah hari ini tidak memungkinkan?
-彼|かれ|dia (laki-laki)|彼[かれ]は誰[だれ]ですか。|Siapa dia (laki-laki)?
-彼女|かのじょ|dia (perempuan) / pacar|彼女[かのじょ]は何[なに]をしていますか。|Apa yang sedang dilakukan dia (perempuan)?
-上手|じょうず|pandai / mahir|誰[だれ]が一番[いちばん]上手[じょうず]ですか。|Siapa yang paling pandai?
-下手|へた|tidak mahir|料理[りょうり]は下手[へた]ですか。|Apakah Anda kurang mahir memasak?
-自信|じしん|percaya diri|日本語[にほんご]に自信[じしん]がありますか。|Apakah Anda percaya diri dengan bahasa Jepang?
-雷|かみなり|petir|昨日[きのう]の夜[よる]、雷[かみなり]が鳴[な]りましたか。|Apakah semalam ada petir?
-中止|ちゅうし|pembatalan|試合[しあい]は中止[ちゅうし]ですか。|Apakah pertandingannya dibatalkan?
-出発|しゅっぱつ|keberangkatan|何時[なんじ]に出発[しゅっぱつ]しますか。|Jam berapa Anda berangkat?
-選手|せんしゅ|atlet / pemain|あの選手[せんしゅ]は誰[だれ]ですか。|Siapa atlet itu?
-歌手|かしゅ|penyanyi|好[す]きな歌手[かしゅ]は誰[だれ]ですか。|Siapa penyanyi favorit Anda?
-捨てる|すてる|membuang|このごみはどこに捨[す]てますか。|Di mana sampah ini dibuang?
-電池|でんち|baterai|電池[でんち]はどこにありますか。|Baterai ada di mana?
-降る|ふる|turun (hujan/salju)|明日[あした]、雨[あめ]が降[ふ]りますか。|Apakah besok akan turun hujan?
-比べる|くらべる|membandingkan|二[ふた]つを比[くら]べましたか。|Apakah Anda sudah membandingkan keduanya?
-伝える|つたえる|menyampaikan|田中[たなか]さんに伝[つた]えましたか。|Apakah Anda sudah menyampaikan kepada Tanaka-san?
-点ける|つける|menyalakan|電気[でんき]を点[つ]けましょうか。|Mau saya nyalakan lampunya?
-消す|けす|mematikan / menghapus|テレビを消[け]しましたか。|Apakah Anda sudah mematikan TV?
-動き|うごき|gerakan|この動[うご]きは何[なん]の運動[うんどう]ですか。|Gerakan ini olahraga apa?
-雲|くも|awan|空[そら]に雲[くも]がありますか。|Apakah ada awan di langit?
-用事|ようじ|urusan / keperluan|明日[あした]は用事[ようじ]がありますか。|Apakah besok Anda ada urusan?
-理由|りゆう|alasan|遅[おく]れた理由[りゆう]は何[なん]ですか。|Apa alasan Anda terlambat?
-途中|とちゅう|di tengah jalan|途中[とちゅう]でどこに寄[よ]りましたか。|Anda mampir ke mana di tengah jalan?
-使い方|つかいかた|cara pakai|この機械[きかい]の使[つか]い方[かた]を知[し]っていますか。|Apakah Anda tahu cara memakai mesin ini?
-量|りょう|jumlah / kuantitas|水[みず]の量[りょう]はどのくらいですか。|Berapa banyak jumlah airnya?
-都会|とかい|kota besar|都会[とかい]は好[す]きですか。|Apakah Anda suka kota besar?
-文化|ぶんか|budaya|日本[にほん]の文化[ぶんか]に興味[きょうみ]がありますか。|Apakah Anda tertarik pada budaya Jepang?
-夕方|ゆうがた|sore hari|夕方[ゆうがた]は何[なに]をしますか。|Apa yang Anda lakukan di sore hari?
-給料|きゅうりょう|gaji|給料[きゅうりょう]はいくらですか。|Berapa gajinya?
-吹く|ふく|bertiup / meniup|今日[きょう]は風[かぜ]が吹[ふ]いていますか。|Apakah hari ini angin bertiup?
-運ぶ|はこぶ|membawa / mengangkut|誰[だれ]が荷物[にもつ]を運[はこ]びますか。|Siapa yang mengangkut barang?
-確認する|かくにんする|memastikan / mengonfirmasi|時間[じかん]を確認[かくにん]しましたか。|Apakah Anda sudah memastikan waktunya?
-報告する|ほうこくする|melaporkan|誰[だれ]に報告[ほうこく]しますか。|Anda melapor kepada siapa?
-残業|ざんぎょう|lembur|今日[きょう]は残業[ざんぎょう]ですか。|Apakah hari ini Anda lembur?
-面接|めんせつ|wawancara|面接[めんせつ]はいつですか。|Kapan wawancaranya?
-面談|めんだん|konsultasi / wawancara|面談[めんだん]は何時[なんじ]からですか。|Jam berapa konsultasinya dimulai?
-津波|つなみ|tsunami|津波[つなみ]の心配[しんぱい]はありますか。|Apakah ada kekhawatiran akan tsunami?
-掃除する|そうじする|membersihkan|誰[だれ]が教室[きょうしつ]を掃除[そうじ]しますか。|Siapa yang membersihkan ruang kelas?
-相談する|そうだんする|berkonsultasi|誰[だれ]に相談[そうだん]しますか。|Anda berkonsultasi dengan siapa?
-到着する|とうちゃくする|tiba|何時[なんじ]に到着[とうちゃく]しますか。|Jam berapa Anda tiba?
-不便|ふべん|tidak praktis|この町[まち]は不便[ふべん]ですか。|Apakah kota ini tidak praktis?
-登る|のぼる|mendaki / naik|どの山[やま]に登[のぼ]りますか。|Gunung mana yang akan Anda daki?
-申し込む|もうしこむ|mendaftar / mengajukan|いつまでに申[もう]し込[こ]みますか。|Sampai kapan pendaftarannya?
-苦手|にがて|kurang jago / kurang suka|苦手[にがて]な食[た]べ物[もの]はありますか。|Apakah ada makanan yang kurang Anda suka?
-悲しい|かなしい|sedih|何[なに]が悲[かな]しいですか。|Apa yang membuat Anda sedih?
-寂しい|さびしい|kesepian|一人[ひとり]で寂[さび]しいですか。|Apakah Anda kesepian sendirian?
-室|しつ|ruangan|会議[かいぎ]室[しつ]はどこですか。|Ruang rapat di mana?
-自然|しぜん|alam|日本[にほん]の自然[しぜん]は好[す]きですか。|Apakah Anda suka alam Jepang?
-豊か|ゆたか|kaya / melimpah|この町[まち]は自然[しぜん]が豊[ゆた]かですか。|Apakah alam di kota ini melimpah?
-静か|しずか|tenang / sunyi|この町[まち]は静[しず]かですか。|Apakah kota ini tenang?
-暖かい|あたたかい|hangat|そちらは暖[あたた]かいですか。|Apakah di sana hangat?
-空気|くうき|udara|ここの空気[くうき]はきれいですか。|Apakah udara di sini bersih?
-気持ち|きもち|perasaan|今[いま]の気持[きも]ちはどうですか。|Bagaimana perasaan Anda sekarang?
-今度|こんど|lain kali / kali ini|今度[こんど]いつ会[あ]いますか。|Kapan kita bertemu lagi?
-事故|じこ|kecelakaan|事故[じこ]はどこでありましたか。|Di mana kecelakaan itu terjadi?
-修理|しゅうり|perbaikan|いつ修理[しゅうり]しますか。|Kapan akan diperbaiki?
-危険|きけん|bahaya|ここは危険[きけん]ですか。|Apakah di sini berbahaya?
-作業|さぎょう|pekerjaan / kerja|作業[さぎょう]は何時[なんじ]に終[お]わりますか。|Jam berapa pekerjaannya selesai?
-動く|うごく|bergerak|この機械[きかい]は動[うご]きますか。|Apakah mesin ini bisa bergerak (berjalan)?
-お菓子|おかし|kue / camilan|どんなお菓子[かし]が好[す]きですか。|Kue atau camilan seperti apa yang Anda suka?
-弁当|べんとう|bekal makan|お弁当[べんとう]を持[も]ってきましたか。|Apakah Anda membawa bekal?
-片付ける|かたづける|membereskan|いつ部屋[へや]を片付[かたづ]けますか。|Kapan Anda membereskan kamar?
-払う|はらう|membayar|いくら払[はら]いましたか。|Berapa yang Anda bayar?
-書類|しょるい|dokumen|書類[しょるい]はどこですか。|Dokumennya di mana?
-料金|りょうきん|biaya / tarif|料金[りょうきん]はいくらですか。|Berapa tarifnya?
-現金|げんきん|uang tunai|現金[げんきん]で払[はら]いますか。|Apakah Anda membayar dengan uang tunai?
-方法|ほうほう|cara / metode|いい方法[ほうほう]はありますか。|Apakah ada cara yang bagus?
-結果|けっか|hasil|試験[しけん]の結果[けっか]はどうでしたか。|Bagaimana hasil ujiannya?
-道具|どうぐ|alat|どんな道具[どうぐ]が必要[ひつよう]ですか。|Alat apa yang diperlukan?
-返事|へんじ|balasan / jawaban|返事[へんじ]は来[き]ましたか。|Apakah balasannya sudah datang?
-会話|かいわ|percakapan|日本語[にほんご]で会話[かいわ]ができますか。|Apakah Anda bisa bercakap-cakap dalam bahasa Jepang?
-参加する|さんかする|berpartisipasi|パーティーに参加[さんか]しますか。|Apakah Anda ikut pesta?
-大人|おとな|orang dewasa|大人[おとな]は何人[なんにん]ですか。|Ada berapa orang dewasa?
-米|こめ|beras|米[こめ]は好[す]きですか。|Apakah Anda suka nasi (beras)?
-全員|ぜんいん|semua orang|全員[ぜんいん]来[き]ましたか。|Apakah semua orang sudah datang?
-女性|じょせい|wanita|あの女性[じょせい]は誰[だれ]ですか。|Siapa wanita itu?
-男性|だんせい|pria|あの男性[だんせい]は誰[だれ]ですか。|Siapa pria itu?
-利用する|りようする|menggunakan / memanfaatkan|この駅[えき]を利用[りよう]しますか。|Apakah Anda menggunakan stasiun ini?
-油|あぶら|minyak|この油[あぶら]はいくらですか。|Berapa harga minyak ini?
-知ります|しります|mengetahui|どうやって知[し]りましたか。|Bagaimana Anda mengetahuinya?
-拾う|ひろう|memungut|何[なに]を拾[ひろ]いましたか。|Apa yang Anda pungut?
-特別|とくべつ|istimewa|今日[きょう]は特別[とくべつ]な日[ひ]ですか。|Apakah hari ini hari yang istimewa?
-起こす|おこす|membangunkan|何時[なんじ]に起[お]こしましょうか。|Jam berapa saya bangunkan?
-最初|さいしょ|pertama / awal|最初[さいしょ]は誰[だれ]ですか。|Siapa yang pertama?
-最後|さいご|terakhir|最後[さいご]は誰[だれ]ですか。|Siapa yang terakhir?
-建てる|たてる|membangun|どこに家[いえ]を建[た]てますか。|Di mana Anda akan membangun rumah?
-自由|じゆう|bebas|明日[あした]は自由[じゆう]ですか。|Apakah besok Anda bebas?
-温度|おんど|suhu|部屋[へや]の温度[おんど]は何度[なんど]ですか。|Berapa derajat suhu ruangan?
-設定|せってい|pengaturan|温度[おんど]の設定[せってい]は何度[なんど]ですか。|Pengaturan suhunya berapa derajat?
-変わる|かわる|berubah|予定[よてい]は変[か]わりましたか。|Apakah rencananya berubah?
-教科書|きょうかしょ|buku pelajaran|教科書[きょうかしょ]を持[も]っていますか。|Apakah Anda membawa buku pelajaran?
-博物館|はくぶつかん|museum|博物館[はくぶつかん]はどこですか。|Museum di mana?
-事務所|じむしょ|kantor|事務所[じむしょ]は何階[なんかい]ですか。|Kantornya di lantai berapa?
-市役所|しやくしょ|balai kota|市役所[しやくしょ]は何時[なんじ]まで開[あ]いていますか。|Balai kota buka sampai jam berapa?
-打ち合わせ|うちあわせ|pertemuan / rapat kecil|打[う]ち合[あ]わせは何時[なんじ]からですか。|Jam berapa rapat kecilnya dimulai?
-待ち合わせ|まちあわせ|janji bertemu|待[ま]ち合[あ]わせは何時[なんじ]ですか。|Jam berapa janji bertemunya?
-苦い|にがい|pahit|このコーヒーは苦[にが]いですか。|Apakah kopi ini pahit?
-幸せ|しあわせ|bahagia|今[いま]、幸[しあわ]せですか。|Apakah Anda bahagia sekarang?
-吸う|すう|menghisap / menghirup|ここでタバコを吸[す]ってもいいですか。|Bolehkah merokok di sini?
-親切|しんせつ|baik hati|隣[となり]の人[ひと]は親切[しんせつ]ですか。|Apakah tetangga sebelah baik hati?
-嫌い|きらい|benci / tidak suka|嫌[きら]いな色[いろ]は何[なん]ですか。|Apa warna yang tidak Anda suka?
-嬉しい|うれしい|senang / gembira|何[なに]が嬉[うれ]しかったですか。|Apa yang membuat Anda senang?
-詳しい|くわしい|detail / paham betul|この町[まち]に詳[くわ]しいですか。|Apakah Anda paham betul tentang kota ini?
-悔しい|くやしい|menyesal / kesal|負[ま]けて悔[くや]しいですか。|Apakah Anda kesal karena kalah?
-列|れつ|baris / antrean|列[れつ]の最後[さいご]は誰[だれ]ですか。|Siapa yang paling belakang di antrean?
-向かい|むかい|seberang / depan|銀行[ぎんこう]の向[む]かいに何[なに]がありますか。|Ada apa di seberang bank?
-分別する|ふんべつする|memilah (sampah)|ごみをどう分別[ふんべつ]しますか。|Bagaimana cara memilah sampah?
-分析します|ぶんせきします|menganalisis|誰[だれ]がデータを分析[ぶんせき]しますか。|Siapa yang menganalisis data?
-節約します|せつやくします|menghemat|どうやって電気代[でんきだい]を節約[せつやく]しますか。|Bagaimana cara menghemat biaya listrik?
-要約する|ようやくする|meringkas|この文章[ぶんしょう]を要約[ようやく]できますか。|Bisakah Anda meringkas tulisan ini?
-停電|ていでん|mati listrik|昨日[きのう]、停電[ていでん]がありましたか。|Apakah kemarin ada mati listrik?
-割れる|われる|pecah|コップが割[わ]れましたか。|Apakah gelasnya pecah?
-増える|ふえる|bertambah|人[ひと]が増[ふ]えましたか。|Apakah jumlah orang bertambah?
-減らす|へらす|mengurangi|どうやってごみを減[へ]らしますか。|Bagaimana cara mengurangi sampah?
-不足|ふそく|kekurangan|何[なに]が不足[ふそく]していますか。|Apa yang kekurangan?
-機会|きかい|kesempatan|日本[にほん]へ行[い]く機会[きかい]がありますか。|Apakah Anda punya kesempatan pergi ke Jepang?
-残念|ざんねん|sayang sekali|試合[しあい]に負[ま]けて残念[ざんねん]でしたか。|Apakah Anda kecewa karena kalah dalam pertandingan?
-調子|ちょうし|kondisi|今日[きょう]は調子[ちょうし]はどうですか。|Bagaimana kondisi Anda hari ini?
-体調|たいちょう|kondisi tubuh|体調[たいちょう]はどうですか。|Bagaimana kondisi tubuh Anda?
-考える|かんがえる|berpikir|何[なに]を考[かんが]えていますか。|Apa yang sedang Anda pikirkan?
-引く|ひく|menarik|ドアを引[ひ]きますか、押[お]しますか。|Apakah pintunya ditarik atau didorong?
-押す|おす|mendorong / menekan|ボタンを押[お]しましたか。|Apakah Anda sudah menekan tombolnya?
-開く|ひらく|terbuka / membuka|店[みせ]は何時[なんじ]に開[ひら]きますか。|Jam berapa tokonya buka?
-始める|はじめる|memulai|何時[なんじ]に勉強[べんきょう]を始[はじ]めますか。|Jam berapa Anda mulai belajar?
-続ける|つづける|melanjutkan|日本語[にほんご]の勉強[べんきょう]を続[つづ]けますか。|Apakah Anda akan melanjutkan belajar bahasa Jepang?
-続く|つづく|berlanjut|この道[みち]はどこまで続[つづ]きますか。|Jalan ini berlanjut sampai mana?
-止める|とめる|menghentikan / memarkir|車[くるま]をどこに止[と]めますか。|Di mana Anda memarkir mobil?
-集める|あつめる|mengumpulkan|何[なに]を集[あつ]めていますか。|Apa yang Anda kumpulkan?
-見える|みえる|terlihat|ここから山[やま]が見[み]えますか。|Apakah gunung terlihat dari sini?
-聞こえる|きこえる|terdengar|私[わたし]の声[こえ]が聞[き]こえますか。|Apakah suara saya terdengar?
-怒る|おこる|marah|先生[せんせい]は怒[おこ]っていますか。|Apakah guru sedang marah?
-驚く|おどろく|terkejut|何[なに]に驚[おどろ]きましたか。|Apa yang membuat Anda terkejut?
-喜ぶ|よろこぶ|bergembira|誰[だれ]が喜[よろこ]びましたか。|Siapa yang bergembira?
-眠る|ねむる|tidur|昨日[きのう]はよく眠[ねむ]れましたか。|Apakah Anda tidur nyenyak semalam?
-踊る|おどる|menari|ダンスを踊[おど]れますか。|Apakah Anda bisa menari?
-笑顔|えがお|wajah tersenyum|誰[だれ]の笑顔[えがお]が好[す]きですか。|Senyuman siapa yang Anda suka?
-育てる|そだてる|membesarkan / merawat|どんな花[はな]を育[そだ]てていますか。|Bunga apa yang Anda rawat?
-生まれる|うまれる|lahir|どこで生[う]まれましたか。|Anda lahir di mana?
-死ぬ|しぬ|meninggal|この花[はな]は水[みず]がないと死[し]にますか。|Apakah bunga ini mati kalau tidak ada air?
-卒業|そつぎょう|kelulusan|いつ卒業[そつぎょう]しますか。|Kapan Anda lulus?
-入学|にゅうがく|masuk sekolah|いつ入学[にゅうがく]しましたか。|Kapan Anda masuk sekolah?
-研究|けんきゅう|penelitian|何[なに]を研究[けんきゅう]していますか。|Apa yang sedang Anda teliti?
-留学|りゅうがく|studi di luar negeri|どこへ留学[りゅうがく]したいですか。|Ke mana Anda ingin studi di luar negeri?
-大学|だいがく|universitas|どこの大学[だいがく]に行[い]っていますか。|Anda kuliah di universitas mana?
-経験|けいけん|pengalaman|日本[にほん]で働[はたら]いた経験[けいけん]がありますか。|Apakah Anda punya pengalaman bekerja di Jepang?
-将来|しょうらい|masa depan|将来[しょうらい]、何[なに]になりたいですか。|Di masa depan Anda ingin menjadi apa?
-目的|もくてき|tujuan|日本[にほん]へ行[い]く目的[もくてき]は何[なん]ですか。|Apa tujuan Anda pergi ke Jepang?
-夢|ゆめ|mimpi / cita-cita|あなたの夢[ゆめ]は何[なん]ですか。|Apa cita-cita Anda?
-計画|けいかく|rencana|旅行[りょこう]の計画[けいかく]はありますか。|Apakah Anda punya rencana perjalanan?
-会場|かいじょう|lokasi acara|会場[かいじょう]はどこですか。|Lokasi acaranya di mana?
-受付|うけつけ|resepsionis / penerimaan|受付[うけつけ]は何時[なんじ]からですか。|Jam berapa penerimaan dimulai?
-招待|しょうたい|undangan|誰[だれ]を招待[しょうたい]しますか。|Siapa yang akan Anda undang?
-お祝い|おいわい|perayaan / hadiah selamat|誰[だれ]にお祝[いわ]いをあげますか。|Anda memberi hadiah selamat kepada siapa?
-お礼|おれい|ucapan terima kasih|誰[だれ]にお礼[れい]を言[い]いますか。|Kepada siapa Anda mengucapkan terima kasih?
-お土産|おみやげ|oleh-oleh|お土産[みやげ]は何[なに]を買[か]いましたか。|Oleh-oleh apa yang Anda beli?
-贈り物|おくりもの|hadiah|贈[おく]り物[もの]は何[なに]にしますか。|Hadiah apa yang akan Anda pilih?
-習慣|しゅうかん|kebiasaan|日本[にほん]の習慣[しゅうかん]を知[し]っていますか。|Apakah Anda tahu kebiasaan di Jepang?
-季節|きせつ|musim|どの季節[きせつ]が好[す]きですか。|Musim apa yang Anda suka?
-森|もり|hutan|森[もり]に何[なに]がいますか。|Ada apa di hutan?
-林|はやし|hutan kecil|林[はやし]の中[なか]に何[なに]がありますか。|Ada apa di dalam hutan kecil?
-島|しま|pulau|どの島[しま]へ行[い]きますか。|Anda pergi ke pulau mana?
-町|まち|kota kecil|あなたの町[まち]はどんな町[まち]ですか。|Kota Anda seperti apa?
-村|むら|desa|この村[むら]に何人[なんにん]住[す]んでいますか。|Berapa orang yang tinggal di desa ini?
-国|くに|negara|どこの国[くに]から来[き]ましたか。|Anda berasal dari negara mana?
-世界|せかい|dunia|世界[せかい]で一番[いちばん]高[たか]い山[やま]は何[なん]ですか。|Apa gunung tertinggi di dunia?
-自動車|じどうしゃ|mobil|自動車[じどうしゃ]を持[も]っていますか。|Apakah Anda punya mobil?
-乗り換える|のりかえる|berpindah kendaraan|どこで乗[の]り換[か]えますか。|Di mana Anda berpindah kendaraan?
-踏切|ふみきり|perlintasan kereta|踏切[ふみきり]はどこですか。|Perlintasan kereta di mana?
-歩道|ほどう|trotoar|歩道[ほどう]を歩[ある]いていますか。|Apakah Anda berjalan di trotoar?
-駐車場|ちゅうしゃじょう|tempat parkir|駐車場[ちゅうしゃじょう]はどこですか。|Tempat parkir di mana?
-工場|こうじょう|pabrik|工場[こうじょう]で何[なに]を作[つく]っていますか。|Apa yang dibuat di pabrik?
-売り場|うりば|tempat penjualan|靴[くつ]の売[う]り場[ば]は何階[なんがい]ですか。|Bagian penjualan sepatu ada di lantai berapa?
-値段|ねだん|harga|値段[ねだん]はいくらですか。|Berapa harganya?
-税金|ぜいきん|pajak|税金[ぜいきん]はいくらですか。|Berapa pajaknya?
-お金|おかね|uang|お金[かね]はいくらありますか。|Berapa banyak uang yang Anda punya?
-安売り|やすうり|obral|今日[きょう]は安売[やすう]りですか。|Apakah hari ini ada obral?
-割引|わりびき|diskon|割引[わりびき]はありますか。|Apakah ada diskon?
-袋|ふくろ|kantong|袋[ふくろ]はいりますか。|Apakah Anda perlu kantong?
-紙|かみ|kertas|紙[かみ]はどこにありますか。|Kertas ada di mana?
-棚|たな|rak|本[ほん]は棚[たな]のどこにありますか。|Di bagian rak mana buku itu?
-壁|かべ|dinding|壁[かべ]に何[なに]がかけてありますか。|Apa yang tergantung di dinding?
-屋根|やね|atap|屋根[やね]は何色[なにいろ]ですか。|Atapnya berwarna apa?
-茶碗|ちゃわん|mangkuk nasi|茶碗[ちゃわん]はどこにありますか。|Mangkuk nasi ada di mana?
-砂糖|さとう|gula|砂糖[さとう]を入[い]れますか。|Apakah Anda mau memasukkan gula?
-塩|しお|garam|塩[しお]はどこにありますか。|Garam ada di mana?
-味|あじ|rasa|この料理[りょうり]の味[あじ]はどうですか。|Bagaimana rasa masakan ini?
-飲み物|のみもの|minuman|飲[の]み物[もの]は何[なに]にしますか。|Anda mau minuman apa?
-食べ物|たべもの|makanan|好[す]きな食[た]べ物[もの]は何[なん]ですか。|Apa makanan kesukaan Anda?
-怪我|けが|luka / cedera|怪我[けが]はありませんか。|Apakah Anda tidak terluka?
-健康|けんこう|kesehatan|健康[けんこう]ですか。|Apakah Anda sehat?
-看護師|かんごし|perawat|あの看護師[かんごし]は誰[だれ]ですか。|Siapa perawat itu?
-入院|にゅういん|rawat inap|いつ入院[にゅういん]しましたか。|Kapan Anda dirawat inap?
-退院|たいいん|keluar dari rumah sakit|いつ退院[たいいん]しますか。|Kapan Anda keluar dari rumah sakit?
-お見舞い|おみまい|menjenguk orang sakit|誰[だれ]のお見舞[みま]いに行[い]きますか。|Anda menjenguk siapa?
-眠い|ねむい|mengantuk|眠[ねむ]いですか。|Apakah Anda mengantuk?
-暇|ひま|waktu luang|明日[あした]は暇[ひま]ですか。|Apakah besok Anda senggang?
-汚い|きたない|kotor|部屋[へや]は汚[きたな]いですか。|Apakah kamarnya kotor?
-綺麗|きれい|cantik / bersih|この花[はな]は綺麗[きれい]ですか。|Apakah bunga ini cantik?
-厚い|あつい|tebal|この本[ほん]は厚[あつ]いですか。|Apakah buku ini tebal?
-薄い|うすい|tipis|この紙[かみ]は薄[うす]いですか。|Apakah kertas ini tipis?
-深い|ふかい|dalam|この川[かわ]は深[ふか]いですか。|Apakah sungai ini dalam?
-浅い|あさい|dangkal|この池[いけ]は浅[あさ]いですか。|Apakah kolam ini dangkal?
-怖い|こわい|menakutkan|犬[いぬ]は怖[こわ]いですか。|Apakah Anda takut anjing?
-恥ずかしい|はずかしい|malu|恥[は]ずかしいですか。|Apakah Anda malu?
-欲しい|ほしい|ingin (benda)|何[なに]が欲[ほ]しいですか。|Anda ingin apa?
-珍しい|めずらしい|langka / jarang|これは珍[めずら]しいですか。|Apakah ini langka?
-優しい|やさしい|lembut / baik hati|あの先生[せんせい]は優[やさ]しいですか。|Apakah guru itu baik hati?
-厳しい|きびしい|ketat / keras|先生[せんせい]は厳[きび]しいですか。|Apakah gurunya ketat?
-正しい|ただしい|benar|この答[こた]えは正[ただ]しいですか。|Apakah jawaban ini benar?
-丈夫|じょうぶ|kuat / awet|このかばんは丈夫[じょうぶ]ですか。|Apakah tas ini awet?
-盛ん|さかん|giat / berkembang|この町[まち]ではサッカーが盛[さか]んですか。|Apakah sepak bola berkembang di kota ini?
-真面目|まじめ|serius / rajin|あの学生[がくせい]は真面目[まじめ]ですか。|Apakah pelajar itu rajin?
-大切|たいせつ|penting / berharga|あなたにとって大切[たいせつ]なものは何[なん]ですか。|Apa yang paling berharga bagi Anda?
-大事|だいじ|penting|何[なに]が大事[だいじ]ですか。|Apa yang penting?
-十分|じゅうぶん|cukup|時間[じかん]は十分[じゅうぶん]ありますか。|Apakah waktunya cukup?
-色々|いろいろ|bermacam-macam|色々[いろいろ]な国[くに]へ行[い]きましたか。|Apakah Anda sudah pergi ke berbagai negara?
-特に|とくに|terutama|特[とく]に好[す]きなものはありますか。|Apakah ada yang paling Anda suka?
-例えば|たとえば|misalnya|例[たと]えばどんなものですか。|Misalnya yang seperti apa?
-同じ|おなじ|sama|私[わたし]と同[おな]じですか。|Apakah sama dengan saya?
-違う|ちがう|berbeda / salah|これは違[ちが]いますか。|Apakah ini berbeda (salah)?
-普通|ふつう|biasa|普通[ふつう]は何時[なんじ]に寝[ね]ますか。|Biasanya Anda tidur jam berapa?
-急に|きゅうに|tiba-tiba|どうして急[きゅう]に帰[かえ]りましたか。|Kenapa Anda tiba-tiba pulang?
-突然|とつぜん|mendadak|突然[とつぜん]、何[なに]がありましたか。|Apa yang terjadi secara mendadak?
-偶然|ぐうぜん|kebetulan|偶然[ぐうぜん]ですか。|Apakah itu kebetulan?
-以外|いがい|selain|日曜日[にちようび]以外[いがい]は忙[いそが]しいですか。|Apakah Anda sibuk selain hari Minggu?
-以上|いじょう|lebih dari|二十歳[はたち]以上[いじょう]ですか。|Apakah usia Anda dua puluh tahun ke atas?
-以下|いか|kurang dari|千円[せんえん]以下[いか]ですか。|Apakah harganya seribu yen ke bawah?
-以内|いない|dalam batas|一時間[いちじかん]以内[いない]に来[こ]られますか。|Bisakah Anda datang dalam satu jam?
-場合|ばあい|dalam hal / kasus|雨[あめ]の場合[ばあい]はどうしますか。|Bagaimana kalau hujan?
-場所|ばしょ|tempat|会議[かいぎ]の場所[ばしょ]はどこですか。|Di mana tempat rapatnya?
-所|ところ|tempat / bagian|どんな所[ところ]に住[す]みたいですか。|Anda ingin tinggal di tempat seperti apa?
-番号|ばんごう|nomor|電話[でんわ]番号[ばんごう]は何番[なんばん]ですか。|Berapa nomor telepon Anda?
-番組|ばんぐみ|acara (TV)|好[す]きなテレビ番組[ばんぐみ]は何[なん]ですか。|Apa acara TV kesukaan Anda?
-新聞|しんぶん|koran|毎日[まいにち]新聞[しんぶん]を読[よ]みますか。|Apakah Anda membaca koran setiap hari?
-雑誌|ざっし|majalah|どんな雑誌[ざっし]を読[よ]みますか。|Majalah apa yang Anda baca?
-並べる|ならべる|menyusun / menata|本[ほん]をどう並[なら]べますか。|Bagaimana Anda menata buku?
-掛ける|かける|menggantung / menelepon|壁[かべ]に何[なに]を掛[か]けますか。|Apa yang Anda gantung di dinding?
-掛かる|かかる|memakan (waktu/biaya)|駅[えき]まで何分[なんぷん]掛[か]かりますか。|Berapa menit sampai ke stasiun?
-付く|つく|menempel / menyala|電気[でんき]は付[つ]いていますか。|Apakah lampunya menyala?
-消える|きえる|padam / menghilang|電気[でんき]が消[き]えましたか。|Apakah lampunya padam?
-壊す|こわす|merusak|誰[だれ]が窓[まど]を壊[こわ]しましたか。|Siapa yang merusak jendela?
-壊れる|こわれる|rusak|時計[とけい]が壊[こわ]れましたか。|Apakah jamnya rusak?
-折る|おる|mematahkan / melipat|紙[かみ]を折[お]れますか。|Apakah Anda bisa melipat kertas?
-切れる|きれる|terputus / habis|電話[でんわ]が切[き]れましたか。|Apakah teleponnya terputus?
-曲げる|まげる|membengkokkan|足[あし]を曲[ま]げられますか。|Bisakah Anda menekuk kaki?
-倒れる|たおれる|roboh / pingsan|木[き]が倒[たお]れましたか。|Apakah pohonnya roboh?
-乾く|かわく|kering|洗濯物[せんたくもの]は乾[かわ]きましたか。|Apakah cucian sudah kering?
-濡れる|ぬれる|basah|服[ふく]が濡[ぬ]れましたか。|Apakah bajunya basah?
-光る|ひかる|bersinar|あの星[ほし]は光[ひか]っていますか。|Apakah bintang itu bersinar?
-鳴る|なる|berbunyi|電話[でんわ]が鳴[な]っていますか。|Apakah teleponnya berbunyi?
-鳴く|なく|berkicau / bersuara (hewan)|あの鳥[とり]はどう鳴[な]きますか。|Bagaimana burung itu berkicau?
-咲く|さく|mekar|桜[さくら]はいつ咲[さ]きますか。|Kapan sakura mekar?
-枯れる|かれる|layu|花[はな]が枯[か]れましたか。|Apakah bunganya layu?
-流れる|ながれる|mengalir|この川[かわ]はどこへ流[なが]れますか。|Sungai ini mengalir ke mana?
-下がる|さがる|turun|気温[きおん]は下[さ]がりましたか。|Apakah suhunya turun?
-上がる|あがる|naik|気温[きおん]は上[あ]がりましたか。|Apakah suhunya naik?
-上げる|あげる|menaikkan|手[て]を上[あ]げてもいいですか。|Bolehkah saya mengangkat tangan?
-下げる|さげる|menurunkan|音[おと]を下[さ]げましょうか。|Mau saya kecilkan suaranya?
-進む|すすむ|maju|この道[みち]を進[すす]みますか。|Apakah kita maju lewat jalan ini?
-越える|こえる|melewati / melampaui|あの山[やま]を越[こ]えますか。|Apakah kita melewati gunung itu?
-通る|とおる|melewati|この道[みち]を通[とお]りますか。|Apakah Anda lewat jalan ini?
-通う|かよう|bolak-balik / ulang-alik|どこの学校[がっこう]に通[かよ]っていますか。|Anda bersekolah di sekolah mana?
-回る|まわる|berputar|地球[ちきゅう]は回[まわ]っていますか。|Apakah bumi berputar?
-回す|まわす|memutar|このねじをどちらへ回[まわ]しますか。|Ke arah mana memutar sekrup ini?
-向く|むく|menghadap|どちらを向[む]いていますか。|Anda menghadap ke arah mana?
-向かう|むかう|menuju|今[いま]、どこへ向[む]かっていますか。|Sekarang Anda menuju ke mana?
-近づく|ちかづく|mendekat|試験[しけん]が近[ちか]づきましたか。|Apakah ujiannya sudah dekat?
-離れる|はなれる|menjauh|席[せき]を離[はな]れましたか。|Apakah Anda meninggalkan tempat duduk?
-別れる|わかれる|berpisah|どこで友達[ともだち]と別[わか]れましたか。|Di mana Anda berpisah dengan teman?
-分ける|わける|membagi|ケーキを何個[なんこ]に分[わ]けますか。|Kue dibagi menjadi berapa potong?
-足す|たす|menambah|砂糖[さとう]を足[た]しますか。|Apakah Anda mau menambah gula?
-数える|かぞえる|menghitung|人[ひと]を数[かぞ]えましたか。|Apakah Anda sudah menghitung orangnya?
-計る|はかる|mengukur (waktu/jumlah)|時間[じかん]を計[はか]りましたか。|Apakah Anda sudah mengukur waktunya?
-測る|はかる|mengukur (panjang/suhu)|体温[たいおん]を測[はか]りましたか。|Apakah Anda sudah mengukur suhu badan?
-決まる|きまる|diputuskan / ditetapkan|会議[かいぎ]の日[ひ]は決[き]まりましたか。|Apakah hari rapatnya sudah ditetapkan?
-変える|かえる|mengubah|予定[よてい]を変[か]えますか。|Apakah Anda akan mengubah rencana?
-替える|かえる|mengganti / menukar|お金[かね]を替[か]えますか。|Apakah Anda akan menukar uang?
-代わる|かわる|menggantikan|誰[だれ]が代[か]わりますか。|Siapa yang menggantikan?
-治る|なおる|sembuh|風邪[かぜ]は治[なお]りましたか。|Apakah flunya sudah sembuh?
-直る|なおる|diperbaiki / pulih|時計[とけい]は直[なお]りましたか。|Apakah jamnya sudah diperbaiki?
-慣れる|なれる|terbiasa|日本[にほん]の生活[せいかつ]に慣[な]れましたか。|Apakah Anda sudah terbiasa dengan kehidupan di Jepang?
-酔う|よう|mabuk|お酒[さけ]に酔[よ]いましたか。|Apakah Anda mabuk karena minuman keras?
-太る|ふとる|menjadi gemuk|最近[さいきん]、太[ふと]りましたか。|Apakah belakangan ini Anda bertambah gemuk?
-痩せる|やせる|menjadi kurus|痩[や]せましたか。|Apakah Anda menjadi kurus?
-似る|にる|mirip|お父[とう]さんに似[に]ていますか。|Apakah Anda mirip dengan ayah?
-勝つ|かつ|menang|どちらのチームが勝[か]ちましたか。|Tim mana yang menang?
-負ける|まける|kalah|どちらのチームが負[ま]けましたか。|Tim mana yang kalah?
-守る|まもる|menjaga / menaati|約束[やくそく]を守[まも]りますか。|Apakah Anda menepati janji?
-謝る|あやまる|meminta maaf|誰[だれ]に謝[あやま]りましたか。|Kepada siapa Anda meminta maaf?
-褒める|ほめる|memuji|誰[だれ]を褒[ほ]めましたか。|Siapa yang Anda puji?
-叱る|しかる|memarahi|先生[せんせい]は誰[だれ]を叱[しか]りましたか。|Siapa yang dimarahi guru?
-頼む|たのむ|meminta / memesan|何[なに]を頼[たの]みますか。|Anda memesan apa?
-誘う|さそう|mengajak|誰[だれ]を誘[さそ]いますか。|Siapa yang akan Anda ajak?
-断る|ことわる|menolak|どうして断[ことわ]りましたか。|Kenapa Anda menolak?
-許す|ゆるす|memaafkan / mengizinkan|彼[かれ]を許[ゆる]しますか。|Apakah Anda memaafkan dia?
+/* DATA: kata|cara baca|arti. Tambah baris baru di DATA_N5 / DATA_N4.
+   Setiap 20 kata otomatis jadi 1 hari. Kata yang sama persis hanya ditampilkan sekali. Judul per hari opsional di HARI_JUDUL. */
+const PER_HARI=20;
+const HARI_JUDUL=["Orang & Keluarga","Waktu","Tempat","Kata Kerja Dasar","Kata Sifat","Angka","Hitungan & Satuan","Makanan & Minuman","Benda Sehari-hari","Transportasi & Jalan","Arah & Posisi","Alam, Hewan & Musim","Tubuh & Kesehatan","Kata Kerja 2","Kata Kerja 3","Kata Sifat 2","Kata Sifat 3 & Warna","Sekolah & Pekerjaan","Kata Tanya & Penunjuk","Kata Keterangan","Perabot Rumah","Hobi & Kegiatan"];
+
+const DATA_N5=`
+私|わたし|saya
+あなた|あなた|kamu
+先生|せんせい|guru
+学生|がくせい|pelajar / mahasiswa
+会社員|かいしゃいん|karyawan
+友達|ともだち|teman
+家族|かぞく|keluarga
+父|ちち|ayah (milik sendiri)
+母|はは|ibu (milik sendiri)
+兄|あに|kakak laki-laki (milik sendiri)
+姉|あね|kakak perempuan (milik sendiri)
+弟|おとうと|adik laki-laki
+妹|いもうと|adik perempuan
+子供|こども|anak
+男の人|おとこのひと|laki-laki
+女の人|おんなのひと|perempuan
+医者|いしゃ|dokter
+警察|けいさつ|polisi
+銀行員|ぎんこういん|pegawai bank
+店員|てんいん|pelayan toko
+朝|あさ|pagi
+昼|ひる|siang
+夜|よる|malam
+今日|きょう|hari ini
+昨日|きのう|kemarin
+明日|あした|besok
+今朝|けさ|pagi ini
+今晩|こんばん|malam ini
+毎日|まいにち|setiap hari
+毎朝|まいあさ|setiap pagi
+今週|こんしゅう|minggu ini
+来週|らいしゅう|minggu depan
+先週|せんしゅう|minggu lalu
+今月|こんげつ|bulan ini
+来月|らいげつ|bulan depan
+先月|せんげつ|bulan lalu
+今年|ことし|tahun ini
+来年|らいねん|tahun depan
+去年|きょねん|tahun lalu
+誕生日|たんじょうび|hari ulang tahun
+家|いえ|rumah
+学校|がっこう|sekolah
+会社|かいしゃ|perusahaan
+病院|びょういん|rumah sakit
+銀行|ぎんこう|bank
+郵便局|ゆうびんきょく|kantor pos
+図書館|としょかん|perpustakaan
+駅|えき|stasiun
+空港|くうこう|bandara
+公園|こうえん|taman
+店|みせ|toko
+スーパー|スーパー|supermarket
+レストラン|レストラン|restoran
+喫茶店|きっさてん|kafe
+教室|きょうしつ|ruang kelas
+部屋|へや|kamar / ruangan
+トイレ|トイレ|toilet
+台所|だいどころ|dapur
+玄関|げんかん|pintu masuk
+庭|にわ|halaman / kebun
+行く|いく|pergi
+来る|くる|datang
+帰る|かえる|pulang
+食べる|たべる|makan
+飲む|のむ|minum
+見る|みる|melihat
+聞く|きく|mendengar / bertanya
+読む|よむ|membaca
+書く|かく|menulis
+話す|はなす|berbicara
+買う|かう|membeli
+会う|あう|bertemu
+起きる|おきる|bangun
+寝る|ねる|tidur
+働く|はたらく|bekerja
+休む|やすむ|istirahat / libur
+勉強する|べんきょうする|belajar
+住む|すむ|tinggal
+待つ|まつ|menunggu
+歩く|あるく|berjalan
+大きい|おおきい|besar
+小さい|ちいさい|kecil
+新しい|あたらしい|baru
+古い|ふるい|lama
+高い|たかい|tinggi / mahal
+安い|やすい|murah
+長い|ながい|panjang
+短い|みじかい|pendek
+多い|おおい|banyak
+少ない|すくない|sedikit
+暑い|あつい|panas (cuaca)
+寒い|さむい|dingin (cuaca)
+美味しい|おいしい|enak
+忙しい|いそがしい|sibuk
+楽しい|たのしい|menyenangkan
+難しい|むずかしい|sulit
+易しい|やさしい|mudah
+元気(な)|げんき|sehat / bersemangat
+静か(な)|しずか|tenang
+きれい(な)|きれい|cantik / bersih
+一|いち|satu
+二|に|dua
+三|さん|tiga
+四|よん／し|empat
+五|ご|lima
+六|ろく|enam
+七|なな／しち|tujuh
+八|はち|delapan
+九|きゅう／く|sembilan
+十|じゅう|sepuluh
+百|ひゃく|seratus
+千|せん|seribu
+万|まん|sepuluh ribu
+一つ|ひとつ|satu (benda)
+二つ|ふたつ|dua (benda)
+三つ|みっつ|tiga (benda)
+四つ|よっつ|empat (benda)
+五つ|いつつ|lima (benda)
+六つ|むっつ|enam (benda)
+七つ|ななつ|tujuh (benda)
+八つ|やっつ|delapan (benda)
+九つ|ここのつ|sembilan (benda)
+一人|ひとり|satu orang
+二人|ふたり|dua orang
+何人|なんにん|berapa orang
+一枚|いちまい|satu lembar (benda tipis)
+一本|いっぽん|satu batang (benda panjang)
+一冊|いっさつ|satu buah (buku)
+一台|いちだい|satu unit (mesin / kendaraan)
+一個|いっこ|satu buah (benda kecil)
+一杯|いっぱい|satu gelas / cangkir
+一匹|いっぴき|satu ekor (hewan kecil)
+一回|いっかい|satu kali
+一階|いっかい|lantai satu
+円|えん|yen
+何時|なんじ|jam berapa
+半|はん|setengah
+いくつ|いくつ|berapa banyak / berapa umur
+いくら|いくら|berapa harga
+何歳|なんさい|umur berapa
+ご飯|ごはん|nasi / makan
+パン|パン|roti
+卵|たまご|telur
+肉|にく|daging
+魚|さかな|ikan
+野菜|やさい|sayur
+果物|くだもの|buah
+りんご|りんご|apel
+みかん|みかん|jeruk mandarin
+牛乳|ぎゅうにゅう|susu
+お茶|おちゃ|teh
+水|みず|air
+コーヒー|コーヒー|kopi
+ジュース|ジュース|jus
+ビール|ビール|bir
+お酒|おさけ|minuman beralkohol / sake
+朝ご飯|あさごはん|sarapan
+昼ご飯|ひるごはん|makan siang
+晩ご飯|ばんごはん|makan malam
+料理|りょうり|masakan
+本|ほん|buku
+鉛筆|えんぴつ|pensil
+ペン|ペン|pulpen
+ノート|ノート|buku catatan
+辞書|じしょ|kamus
+鞄|かばん|tas
+傘|かさ|payung
+時計|とけい|jam
+眼鏡|めがね|kacamata
+靴|くつ|sepatu
+帽子|ぼうし|topi
+服|ふく|pakaian
+財布|さいふ|dompet
+鍵|かぎ|kunci
+携帯電話|けいたいでんわ|ponsel
+テレビ|テレビ|televisi
+カメラ|カメラ|kamera
+机|つくえ|meja
+椅子|いす|kursi
+写真|しゃしん|foto
+電車|でんしゃ|kereta listrik
+車|くるま|mobil
+自転車|じてんしゃ|sepeda
+バス|バス|bus
+タクシー|タクシー|taksi
+飛行機|ひこうき|pesawat
+船|ふね|kapal
+地下鉄|ちかてつ|kereta bawah tanah
+バス停|バスてい|halte bus
+切符|きっぷ|tiket
+道|みち|jalan
+信号|しんごう|lampu lalu lintas
+橋|はし|jembatan
+交差点|こうさてん|persimpangan
+角|かど|sudut / tikungan
+地図|ちず|peta
+乗る|のる|naik (kendaraan)
+降りる|おりる|turun (dari kendaraan)
+止まる|とまる|berhenti
+渡る|わたる|menyeberang
+上|うえ|atas
+下|した|bawah
+中|なか|dalam
+外|そと|luar
+前|まえ|depan
+後ろ|うしろ|belakang
+右|みぎ|kanan
+左|ひだり|kiri
+横|よこ|samping
+隣|となり|sebelah
+近く|ちかく|dekat / sekitar
+間|あいだ|antara
+東|ひがし|timur
+西|にし|barat
+南|みなみ|selatan
+北|きた|utara
+ここ|ここ|di sini
+そこ|そこ|di situ
+あそこ|あそこ|di sana
+どこ|どこ|di mana
+天気|てんき|cuaca
+雨|あめ|hujan
+雪|ゆき|salju
+風|かぜ|angin
+空|そら|langit
+山|やま|gunung
+川|かわ|sungai
+海|うみ|laut
+花|はな|bunga
+木|き|pohon
+犬|いぬ|anjing
+猫|ねこ|kucing
+鳥|とり|burung
+春|はる|musim semi
+夏|なつ|musim panas
+秋|あき|musim gugur
+冬|ふゆ|musim dingin
+曇り|くもり|berawan
+晴れ|はれ|cerah
+池|いけ|kolam
+体|からだ|tubuh
+頭|あたま|kepala
+顔|かお|wajah
+目|め|mata
+耳|みみ|telinga
+鼻|はな|hidung
+口|くち|mulut
+歯|は|gigi
+手|て|tangan
+足|あし|kaki
+お腹|おなか|perut
+背|せ|punggung / tinggi badan
+声|こえ|suara
+髪|かみ|rambut
+病気|びょうき|sakit (penyakit)
+薬|くすり|obat
+風邪|かぜ|masuk angin / flu
+熱|ねつ|demam
+痛い|いたい|sakit / nyeri
+指|ゆび|jari
+立つ|たつ|berdiri
+座る|すわる|duduk
+開ける|あける|membuka
+閉める|しめる|menutup
+着る|きる|memakai (baju)
+脱ぐ|ぬぐ|melepas (baju / sepatu)
+洗う|あらう|mencuci
+使う|つかう|menggunakan
+作る|つくる|membuat
+教える|おしえる|mengajar / memberi tahu
+習う|ならう|belajar (dari guru)
+貸す|かす|meminjamkan
+借りる|かりる|meminjam
+持つ|もつ|membawa / memegang
+取る|とる|mengambil
+切る|きる|memotong
+送る|おくる|mengirim
+出す|だす|mengeluarkan
+入る|はいる|masuk
+出る|でる|keluar
+遊ぶ|あそぶ|bermain
+泳ぐ|およぐ|berenang
+歌う|うたう|menyanyi
+走る|はしる|berlari
+飛ぶ|とぶ|terbang
+笑う|わらう|tertawa
+泣く|なく|menangis
+思う|おもう|berpikir / mengira
+知る|しる|mengetahui
+分かる|わかる|mengerti
+忘れる|わすれる|lupa
+覚える|おぼえる|menghafal / mengingat
+呼ぶ|よぶ|memanggil
+答える|こたえる|menjawab
+始まる|はじまる|dimulai
+終わる|おわる|selesai
+疲れる|つかれる|lelah
+遅れる|おくれる|terlambat
+急ぐ|いそぐ|bergegas
+かける|かける|menelepon / menggantung
+明るい|あかるい|terang
+暗い|くらい|gelap
+重い|おもい|berat
+軽い|かるい|ringan
+早い|はやい|cepat / awal (waktu)
+速い|はやい|cepat (kecepatan)
+遅い|おそい|lambat / terlambat
+近い|ちかい|dekat
+遠い|とおい|jauh
+強い|つよい|kuat
+弱い|よわい|lemah
+太い|ふとい|tebal / gemuk
+細い|ほそい|ramping / tipis
+広い|ひろい|luas
+狭い|せまい|sempit
+面白い|おもしろい|menarik / lucu
+つまらない|つまらない|membosankan
+悪い|わるい|buruk
+いい|いい|baik / bagus
+甘い|あまい|manis
+辛い|からい|pedas
+冷たい|つめたい|dingin (benda)
+温かい|あたたかい|hangat
+涼しい|すずしい|sejuk
+赤い|あかい|merah
+青い|あおい|biru
+白い|しろい|putih
+黒い|くろい|hitam
+黄色い|きいろい|kuning
+茶色|ちゃいろ|cokelat
+色|いろ|warna
+若い|わかい|muda
+有名(な)|ゆうめい|terkenal
+便利(な)|べんり|praktis / nyaman
+親切(な)|しんせつ|baik hati
+大変(な)|たいへん|berat / repot
+好き(な)|すき|suka
+嫌い(な)|きらい|tidak suka
+上手(な)|じょうず|pandai
+下手(な)|へた|kurang pandai
+授業|じゅぎょう|pelajaran / kelas
+宿題|しゅくだい|PR
+試験|しけん|ujian
+質問|しつもん|pertanyaan
+問題|もんだい|soal / masalah
+答え|こたえ|jawaban
+意味|いみ|arti
+言葉|ことば|kata / bahasa
+日本語|にほんご|bahasa Jepang
+英語|えいご|bahasa Inggris
+外国|がいこく|luar negeri
+外国人|がいこくじん|orang asing
+仕事|しごと|pekerjaan
+休み|やすみ|libur / istirahat
+会議|かいぎ|rapat
+電話|でんわ|telepon
+手紙|てがみ|surat
+荷物|にもつ|barang bawaan
+名前|なまえ|nama
+住所|じゅうしょ|alamat
+誰|だれ|siapa
+いつ|いつ|kapan
+どう|どう|bagaimana
+どれ|どれ|yang mana
+どの|どの|... yang mana
+どちら|どちら|yang mana (dua pilihan)
+なぜ|なぜ|mengapa
+どうして|どうして|kenapa
+これ|これ|ini
+それ|それ|itu
+あれ|あれ|itu (jauh)
+この|この|... ini
+その|その|... itu
+あの|あの|... itu (jauh)
+こちら|こちら|sebelah sini / ini (sopan)
+そちら|そちら|sebelah situ / itu (sopan)
+あちら|あちら|sebelah sana / itu (sopan)
+何か|なにか|sesuatu
+誰か|だれか|seseorang
+みんな|みんな|semuanya
+とても|とても|sangat
+少し|すこし|sedikit
+全然|ぜんぜん|sama sekali (tidak)
+もう|もう|sudah / lagi
+まだ|まだ|belum / masih
+よく|よく|sering / baik-baik
+時々|ときどき|kadang-kadang
+いつも|いつも|selalu
+一緒に|いっしょに|bersama-sama
+一番|いちばん|paling
+もっと|もっと|lebih
+ちょっと|ちょっと|sebentar / sedikit
+たくさん|たくさん|banyak
+全部|ぜんぶ|semua
+すぐ|すぐ|segera
+ゆっくり|ゆっくり|pelan-pelan
+一人で|ひとりで|sendirian
+それから|それから|setelah itu
+でも|でも|tetapi
+だから|だから|karena itu
+窓|まど|jendela
+ドア|ドア|pintu
+階段|かいだん|tangga
+電気|でんき|listrik / lampu
+冷蔵庫|れいぞうこ|kulkas
+洗濯機|せんたくき|mesin cuci
+エアコン|エアコン|AC
+風呂|ふろ|bak mandi
+シャワー|シャワー|shower
+ベッド|ベッド|tempat tidur
+本棚|ほんだな|rak buku
+箱|はこ|kotak
+皿|さら|piring
+コップ|コップ|gelas
+箸|はし|sumpit
+スプーン|スプーン|sendok
+フォーク|フォーク|garpu
+ナイフ|ナイフ|pisau
+石鹸|せっけん|sabun
+タオル|タオル|handuk
+趣味|しゅみ|hobi
+音楽|おんがく|musik
+映画|えいが|film
+旅行|りょこう|perjalanan / wisata
+散歩|さんぽ|jalan-jalan
+買い物|かいもの|belanja
+掃除|そうじ|bersih-bersih
+洗濯|せんたく|mencuci pakaian
+スポーツ|スポーツ|olahraga
+テニス|テニス|tenis
+サッカー|サッカー|sepak bola
+野球|やきゅう|bisbol
+歌|うた|lagu
+絵|え|gambar / lukisan
+切手|きって|prangko
+プレゼント|プレゼント|hadiah
+約束|やくそく|janji
+結婚|けっこん|pernikahan
+パーティー|パーティー|pesta
+運動|うんどう|olahraga / gerak badan
+`;
+const DATA_N4=`
+消火|しょうか|pemadaman api
+食事|しょくじ|makan / santapan
+曲がる|まがる|berbelok
+渡る|わたる|menyeberang
+迷う|まよう|tersesat / bimbang
+入口|いりぐち|pintu masuk
+直す|なおす|memperbaiki
+病院|びょういん|rumah sakit
+出る|でる|keluar
+痛む|いたむ|terasa sakit / nyeri
+生活|せいかつ|kehidupan
+予定|よてい|rencana / jadwal
+住所|じゅうしょ|alamat
+会社|かいしゃ|perusahaan
+仕事|しごと|pekerjaan
+社員|しゃいん|karyawan
+最近|さいきん|baru-baru ini
+困る|こまる|kesulitan / bingung
+駅|えき|stasiun
+薬|くすり|obat
+建物|たてもの|bangunan
+探す|さがす|mencari
+周り|まわり|sekitar
+窓口|まどぐち|loket
+広場|ひろば|lapangan / alun-alun
+地図|ちず|peta
+食堂|しょくどう|kantin / rumah makan
+見つける|みつける|menemukan
+選ぶ|えらぶ|memilih
+休む|やすむ|istirahat
+必要|ひつよう|perlu
+注意|ちゅうい|perhatian / hati-hati
+必ず|かならず|pasti
+約束|やくそく|janji
+戻る|もどる|kembali
+近く|ちかく|dekat
+遠い|とおい|jauh
+信号|しんごう|lampu lalu lintas
+部屋|へや|kamar
+銀行|ぎんこう|bank
+明るい|あかるい|terang / cerah
+暗い|くらい|gelap
+電車|でんしゃ|kereta listrik
+電話|でんわ|telepon
+長い|ながい|panjang
+短い|みじかい|pendek
+安い|やすい|murah
+高い|たかい|mahal / tinggi
+空|そら|langit
+雨|あめ|hujan
+時間|じかん|waktu
+天気|てんき|cuaca
+便利|べんり|praktis / nyaman
+有名|ゆうめい|terkenal
+元気|げんき|sehat / semangat
+好き|すき|suka
+簡単|かんたん|mudah / sederhana
+使う|つかう|menggunakan
+手伝う|てつだう|membantu
+教える|おしえる|mengajar
+説明|せつめい|penjelasan
+運転|うんてん|mengemudi
+安全|あんぜん|aman
+連絡|れんらく|kontak / hubungan
+予約|よやく|reservasi
+心配|しんぱい|khawatir
+荷物|にもつ|barang bawaan
+急ぐ|いそぐ|buru-buru
+台所|だいどころ|dapur
+家|いえ|rumah
+安心|あんしん|tenang / lega
+左|ひだり|kiri
+右|みぎ|kanan
+大変|たいへん|berat / sulit
+準備|じゅんび|persiapan
+案内|あんない|panduan / pemandu
+反対|はんたい|lawan / menentang
+公園|こうえん|taman
+交番|こうばん|pos polisi
+並ぶ|ならぶ|berbaris / mengantre
+集まる|あつまる|berkumpul
+決める|きめる|memutuskan
+地震|じしん|gempa bumi
+景色|けしき|pemandangan
+店員|てんいん|pelayan toko
+働く|はたらく|bekerja
+忘れる|わすれる|lupa
+借りる|かりる|meminjam
+返す|かえす|mengembalikan
+貸す|かす|meminjamkan
+沸かす|わかす|merebus / memanaskan air
+間に合う|まにあう|keburu / tepat waktu
+届く|とどく|sampai / terkirim
+汚れる|よごれる|menjadi kotor
+動物|どうぶつ|hewan
+無料|むりょう|gratis
+料理|りょうり|masakan
+首|くび|leher
+耳|みみ|telinga
+顔|かお|wajah
+観光|かんこう|wisata
+作る|つくる|membuat
+洗う|あらう|mencuci
+郵便局|ゆうびんきょく|kantor pos
+台風|たいふう|topan
+晴れ|はれ|cerah
+風|かぜ|angin
+終わる|おわる|selesai
+気温|きおん|suhu udara
+写真|しゃしん|foto
+勉強|べんきょう|belajar
+図書館|としょかん|perpustakaan
+病気|びょうき|sakit / penyakit
+体|からだ|tubuh
+声|こえ|suara
+起きる|おきる|bangun
+思い出す|おもいだす|mengingat kembali
+練習する|れんしゅうする|berlatih
+売る|うる|menjual
+落ちる|おちる|jatuh
+送る|おくる|mengirim
+歩く|あるく|berjalan kaki
+走る|はしる|berlari
+調べる|しらべる|memeriksa / meneliti
+無理|むり|tidak mungkin / memaksakan
+庭|にわ|taman / halaman
+彼|かれ|dia (laki-laki)
+彼女|かのじょ|dia (perempuan) / pacar
+野菜|やさい|sayuran
+財布|さいふ|dompet
+友達|ともだち|teman
+上手|じょうず|pandai / mahir
+下手|へた|tidak mahir
+暑い|あつい|panas (cuaca)
+寒い|さむい|dingin (cuaca)
+自信|じしん|percaya diri
+新しい|あたらしい|baru
+旅行|りょこう|perjalanan / wisata
+重い|おもい|berat
+軽い|かるい|ringan
+雷|かみなり|petir
+中止|ちゅうし|pembatalan
+出発|しゅっぱつ|keberangkatan
+選手|せんしゅ|atlet / pemain
+歌手|かしゅ|penyanyi
+捨てる|すてる|membuang
+電池|でんち|baterai
+降る|ふる|turun (hujan/salju)
+比べる|くらべる|membandingkan
+伝える|つたえる|menyampaikan
+点ける|つける|menyalakan
+消す|けす|mematikan / menghapus
+強い|つよい|kuat
+弱い|よわい|lemah
+動き|うごき|gerakan
+雪|ゆき|salju
+雲|くも|awan
+用事|ようじ|urusan / keperluan
+理由|りゆう|alasan
+途中|とちゅう|di tengah jalan
+使い方|つかいかた|cara pakai
+量|りょう|jumlah / kuantitas
+都会|とかい|kota besar
+文化|ぶんか|budaya
+電気|でんき|listrik
+夕方|ゆうがた|sore hari
+給料|きゅうりょう|gaji
+吹く|ふく|bertiup / meniup
+運ぶ|はこぶ|membawa / mengangkut
+確認する|かくにんする|memastikan / mengonfirmasi
+報告する|ほうこくする|melaporkan
+残業|ざんぎょう|lembur
+面接|めんせつ|wawancara
+面談|めんだん|konsultasi / wawancara
+津波|つなみ|tsunami
+掃除する|そうじする|membersihkan
+相談する|そうだんする|berkonsultasi
+難しい|むずかしい|sulit
+到着する|とうちゃくする|tiba
+不便|ふべん|tidak praktis
+美味しい|おいしい|enak
+登る|のぼる|mendaki / naik
+乗る|のる|naik (kendaraan)
+申し込む|もうしこむ|mendaftar / mengajukan
+苦手|にがて|kurang jago / kurang suka
+悲しい|かなしい|sedih
+寂しい|さびしい|kesepian
+古い|ふるい|lama / kuno
+会議|かいぎ|rapat
+室|しつ|ruangan
+試験|しけん|ujian
+自然|しぜん|alam
+豊か|ゆたか|kaya / melimpah
+外|そと|luar
+持つ|もつ|membawa / memegang
+静か|しずか|tenang / sunyi
+暖かい|あたたかい|hangat
+空気|くうき|udara
+気持ち|きもち|perasaan
+涼しい|すずしい|sejuk
+教室|きょうしつ|ruang kelas
+家族|かぞく|keluarga
+今度|こんど|lain kali / kali ini
+昨日|きのう|kemarin
+明日|あした|besok
+事故|じこ|kecelakaan
+修理|しゅうり|perbaikan
+危険|きけん|bahaya
+作業|さぎょう|pekerjaan / kerja
+動く|うごく|bergerak
+お菓子|おかし|kue / camilan
+果物|くだもの|buah-buahan
+弁当|べんとう|bekal makan
+閉める|しめる|menutup
+開ける|あける|membuka
+着る|きる|memakai (baju)
+片付ける|かたづける|membereskan
+払う|はらう|membayar
+書類|しょるい|dokumen
+料金|りょうきん|biaya / tarif
+現金|げんきん|uang tunai
+脱ぐ|ぬぐ|melepas (pakaian)
+方法|ほうほう|cara / metode
+結果|けっか|hasil
+道具|どうぐ|alat
+返事|へんじ|balasan / jawaban
+会話|かいわ|percakapan
+白い|しろい|putih
+黒い|くろい|hitam
+青い|あおい|biru
+参加する|さんかする|berpartisipasi
+大人|おとな|orang dewasa
+米|こめ|beras
+全員|ぜんいん|semua orang
+全部|ぜんぶ|semuanya
+女性|じょせい|wanita
+男性|だんせい|pria
+利用する|りようする|menggunakan / memanfaatkan
+広い|ひろい|luas
+狭い|せまい|sempit
+油|あぶら|minyak
+知ります|しります|mengetahui
+拾う|ひろう|memungut
+特別|とくべつ|istimewa
+起こす|おこす|membangunkan
+最初|さいしょ|pertama / awal
+最後|さいご|terakhir
+建てる|たてる|membangun
+住む|すむ|tinggal / menetap
+自由|じゆう|bebas
+温度|おんど|suhu
+設定|せってい|pengaturan
+変わる|かわる|berubah
+教科書|きょうかしょ|buku pelajaran
+授業|じゅぎょう|pelajaran / kelas
+博物館|はくぶつかん|museum
+事務所|じむしょ|kantor
+市役所|しやくしょ|balai kota
+打ち合わせ|うちあわせ|pertemuan / rapat kecil
+待ち合わせ|まちあわせ|janji bertemu
+趣味|しゅみ|hobi
+ご飯|ごはん|nasi / makanan
+絵|え|gambar / lukisan
+辛い|からい|pedas
+甘い|あまい|manis
+苦い|にがい|pahit
+幸せ|しあわせ|bahagia
+吸う|すう|menghisap / menghirup
+親切|しんせつ|baik hati
+嫌い|きらい|benci / tidak suka
+楽しい|たのしい|menyenangkan
+嬉しい|うれしい|senang / gembira
+詳しい|くわしい|detail / paham betul
+悔しい|くやしい|menyesal / kesal
+横|よこ|samping
+列|れつ|baris / antrean
+後ろ|うしろ|belakang
+隣|となり|sebelah
+向かい|むかい|seberang / depan
+覚える|おぼえる|mengingat / menghafal
+分別する|ふんべつする|memilah (sampah)
+分析します|ぶんせきします|menganalisis
+節約します|せつやくします|menghemat
+要約する|ようやくする|meringkas
+停電|ていでん|mati listrik
+割れる|われる|pecah
+増える|ふえる|bertambah
+減らす|へらす|mengurangi
+不足|ふそく|kekurangan
+機会|きかい|kesempatan
+残念|ざんねん|sayang sekali
+船|ふね|kapal
+調子|ちょうし|kondisi
+体調|たいちょう|kondisi tubuh
+冷たい|つめたい|dingin (benda)
+温かい|あたたかい|hangat
+考える|かんがえる|berpikir
+待つ|まつ|menunggu
+若い|わかい|muda
+手紙|てがみ|surat
+引く|ひく|menarik
+押す|おす|mendorong / menekan
+開く|ひらく|terbuka / membuka
+始まる|はじまる|dimulai
+始める|はじめる|memulai
+続ける|つづける|melanjutkan
+続く|つづく|berlanjut
+止まる|とまる|berhenti
+止める|とめる|menghentikan / memarkir
+集める|あつめる|mengumpulkan
+見える|みえる|terlihat
+聞こえる|きこえる|terdengar
+笑う|わらう|tertawa
+泣く|なく|menangis
+怒る|おこる|marah
+驚く|おどろく|terkejut
+喜ぶ|よろこぶ|bergembira
+眠る|ねむる|tidur
+泳ぐ|およぐ|berenang
+飛ぶ|とぶ|terbang
+歌う|うたう|menyanyi
+踊る|おどる|menari
+遊ぶ|あそぶ|bermain
+笑顔|えがお|wajah tersenyum
+育てる|そだてる|membesarkan / merawat
+生まれる|うまれる|lahir
+死ぬ|しぬ|meninggal
+結婚|けっこん|pernikahan
+卒業|そつぎょう|kelulusan
+入学|にゅうがく|masuk sekolah
+宿題|しゅくだい|pekerjaan rumah
+質問|しつもん|pertanyaan
+答える|こたえる|menjawab
+問題|もんだい|masalah / soal
+意味|いみ|arti
+辞書|じしょ|kamus
+習う|ならう|belajar (dari guru)
+研究|けんきゅう|penelitian
+留学|りゅうがく|studi di luar negeri
+大学|だいがく|universitas
+経験|けいけん|pengalaman
+将来|しょうらい|masa depan
+目的|もくてき|tujuan
+夢|ゆめ|mimpi / cita-cita
+計画|けいかく|rencana
+会場|かいじょう|lokasi acara
+受付|うけつけ|resepsionis / penerimaan
+招待|しょうたい|undangan
+お祝い|おいわい|perayaan / hadiah selamat
+お礼|おれい|ucapan terima kasih
+お土産|おみやげ|oleh-oleh
+贈り物|おくりもの|hadiah
+習慣|しゅうかん|kebiasaan
+季節|きせつ|musim
+春|はる|musim semi
+夏|なつ|musim panas
+秋|あき|musim gugur
+冬|ふゆ|musim dingin
+海|うみ|laut
+山|やま|gunung
+川|かわ|sungai
+池|いけ|kolam
+森|もり|hutan
+林|はやし|hutan kecil
+島|しま|pulau
+町|まち|kota kecil
+村|むら|desa
+国|くに|negara
+世界|せかい|dunia
+外国|がいこく|luar negeri
+空港|くうこう|bandara
+飛行機|ひこうき|pesawat
+自転車|じてんしゃ|sepeda
+自動車|じどうしゃ|mobil
+地下鉄|ちかてつ|kereta bawah tanah
+切符|きっぷ|tiket
+乗り換える|のりかえる|berpindah kendaraan
+降りる|おりる|turun (kendaraan)
+橋|はし|jembatan
+道|みち|jalan
+交差点|こうさてん|persimpangan
+踏切|ふみきり|perlintasan kereta
+歩道|ほどう|trotoar
+駐車場|ちゅうしゃじょう|tempat parkir
+工場|こうじょう|pabrik
+店|みせ|toko
+売り場|うりば|tempat penjualan
+値段|ねだん|harga
+税金|ぜいきん|pajak
+お金|おかね|uang
+安売り|やすうり|obral
+割引|わりびき|diskon
+袋|ふくろ|kantong
+箱|はこ|kotak
+紙|かみ|kertas
+鍵|かぎ|kunci
+傘|かさ|payung
+靴|くつ|sepatu
+服|ふく|pakaian
+帽子|ぼうし|topi
+眼鏡|めがね|kacamata
+時計|とけい|jam
+机|つくえ|meja
+椅子|いす|kursi
+棚|たな|rak
+壁|かべ|dinding
+屋根|やね|atap
+階段|かいだん|tangga
+玄関|げんかん|pintu depan
+冷蔵庫|れいぞうこ|kulkas
+洗濯|せんたく|mencuci pakaian
+掃除|そうじ|bersih-bersih
+皿|さら|piring
+茶碗|ちゃわん|mangkuk nasi
+箸|はし|sumpit
+肉|にく|daging
+魚|さかな|ikan
+卵|たまご|telur
+牛乳|ぎゅうにゅう|susu sapi
+砂糖|さとう|gula
+塩|しお|garam
+味|あじ|rasa
+朝ご飯|あさごはん|sarapan
+昼ご飯|ひるごはん|makan siang
+晩ご飯|ばんごはん|makan malam
+喫茶店|きっさてん|kafe
+飲み物|のみもの|minuman
+食べ物|たべもの|makanan
+お腹|おなか|perut
+頭|あたま|kepala
+目|め|mata
+鼻|はな|hidung
+口|くち|mulut
+歯|は|gigi
+手|て|tangan
+足|あし|kaki
+指|ゆび|jari
+背|せ|punggung / tinggi badan
+髪|かみ|rambut
+熱|ねつ|demam
+風邪|かぜ|flu
+怪我|けが|luka / cedera
+健康|けんこう|kesehatan
+医者|いしゃ|dokter
+看護師|かんごし|perawat
+入院|にゅういん|rawat inap
+退院|たいいん|keluar dari rumah sakit
+お見舞い|おみまい|menjenguk orang sakit
+眠い|ねむい|mengantuk
+忙しい|いそがしい|sibuk
+暇|ひま|waktu luang
+汚い|きたない|kotor
+綺麗|きれい|cantik / bersih
+細い|ほそい|kurus / ramping
+太い|ふとい|tebal / gemuk
+厚い|あつい|tebal
+薄い|うすい|tipis
+深い|ふかい|dalam
+浅い|あさい|dangkal
+速い|はやい|cepat
+遅い|おそい|lambat / terlambat
+早い|はやい|awal / pagi
+多い|おおい|banyak
+少ない|すくない|sedikit
+怖い|こわい|menakutkan
+恥ずかしい|はずかしい|malu
+欲しい|ほしい|ingin (benda)
+珍しい|めずらしい|langka / jarang
+優しい|やさしい|lembut / baik hati
+厳しい|きびしい|ketat / keras
+正しい|ただしい|benar
+丈夫|じょうぶ|kuat / awet
+盛ん|さかん|giat / berkembang
+真面目|まじめ|serius / rajin
+大切|たいせつ|penting / berharga
+大事|だいじ|penting
+十分|じゅうぶん|cukup
+色々|いろいろ|bermacam-macam
+特に|とくに|terutama
+全然|ぜんぜん|sama sekali
+例えば|たとえば|misalnya
+同じ|おなじ|sama
+違う|ちがう|berbeda / salah
+普通|ふつう|biasa
+急に|きゅうに|tiba-tiba
+突然|とつぜん|mendadak
+偶然|ぐうぜん|kebetulan
+以外|いがい|selain
+以上|いじょう|lebih dari
+以下|いか|kurang dari
+以内|いない|dalam batas
+場合|ばあい|dalam hal / kasus
+場所|ばしょ|tempat
+所|ところ|tempat / bagian
+番号|ばんごう|nomor
+番組|ばんぐみ|acara (TV)
+新聞|しんぶん|koran
+雑誌|ざっし|majalah
+映画|えいが|film
+音楽|おんがく|musik
+並べる|ならべる|menyusun / menata
+運動|うんどう|olahraga
+掛ける|かける|menggantung / menelepon
+掛かる|かかる|memakan (waktu/biaya)
+付く|つく|menempel / menyala
+消える|きえる|padam / menghilang
+壊す|こわす|merusak
+壊れる|こわれる|rusak
+折る|おる|mematahkan / melipat
+切る|きる|memotong
+切れる|きれる|terputus / habis
+曲げる|まげる|membengkokkan
+倒れる|たおれる|roboh / pingsan
+乾く|かわく|kering
+濡れる|ぬれる|basah
+光る|ひかる|bersinar
+鳴る|なる|berbunyi
+鳴く|なく|berkicau / bersuara (hewan)
+咲く|さく|mekar
+枯れる|かれる|layu
+流れる|ながれる|mengalir
+下がる|さがる|turun
+上がる|あがる|naik
+上げる|あげる|menaikkan
+下げる|さげる|menurunkan
+進む|すすむ|maju
+越える|こえる|melewati / melampaui
+通る|とおる|melewati
+通う|かよう|bolak-balik / ulang-alik
+回る|まわる|berputar
+回す|まわす|memutar
+向く|むく|menghadap
+向かう|むかう|menuju
+近づく|ちかづく|mendekat
+離れる|はなれる|menjauh
+別れる|わかれる|berpisah
+分かる|わかる|mengerti
+分ける|わける|membagi
+足す|たす|menambah
+数える|かぞえる|menghitung
+計る|はかる|mengukur (waktu/jumlah)
+測る|はかる|mengukur (panjang/suhu)
+決まる|きまる|diputuskan / ditetapkan
+変える|かえる|mengubah
+替える|かえる|mengganti / menukar
+代わる|かわる|menggantikan
+治る|なおる|sembuh
+直る|なおる|diperbaiki / pulih
+慣れる|なれる|terbiasa
+疲れる|つかれる|lelah
+酔う|よう|mabuk
+太る|ふとる|menjadi gemuk
+痩せる|やせる|menjadi kurus
+似る|にる|mirip
+勝つ|かつ|menang
+負ける|まける|kalah
+守る|まもる|menjaga / menaati
+謝る|あやまる|meminta maaf
+褒める|ほめる|memuji
+叱る|しかる|memarahi
+頼む|たのむ|meminta / memesan
+誘う|さそう|mengajak
+断る|ことわる|menolak
+許す|ゆるす|memaafkan / mengizinkan
+信じる|しんじる|percaya
+疑う|うたがう|meragukan
+思う|おもう|berpikir / merasa
+感じる|かんじる|merasakan
+願う|ねがう|berharap / memohon
+祈る|いのる|berdoa
+話す|はなす|berbicara
+語る|かたる|menceritakan
+呼ぶ|よぶ|memanggil
+叫ぶ|さけぶ|berteriak
+尋ねる|たずねる|bertanya
+訪ねる|たずねる|mengunjungi
+伺う|うかがう|berkunjung / bertanya (sopan)
+申す|もうす|berkata (rendah hati)
+参る|まいる|pergi / datang (rendah hati)
+召し上がる|めしあがる|makan / minum (hormat)
+拝見する|はいけんする|melihat (rendah hati)
+存じる|ぞんじる|mengetahui (rendah hati)
+差し上げる|さしあげる|memberi (rendah hati)
+頂く|いただく|menerima (rendah hati)
+下さる|くださる|memberi (hormat)
+会う|あう|bertemu
+付き合う|つきあう|bergaul / berpacaran
+見送る|みおくる|mengantar kepergian
+迎える|むかえる|menyambut / menjemput
+世話|せわ|mengurus / merawat
+心|こころ|hati
+気|き|perasaan / semangat
+気分|きぶん|suasana hati
+性格|せいかく|watak
+友人|ゆうじん|kawan
+先輩|せんぱい|senior
+後輩|こうはい|junior
+先日|せんじつ|beberapa hari lalu
+今夜|こんや|malam ini
+今朝|けさ|pagi ini
+毎週|まいしゅう|setiap minggu
+毎月|まいつき|setiap bulan
+毎年|まいとし|setiap tahun
+来週|らいしゅう|minggu depan
+先週|せんしゅう|minggu lalu
+来月|らいげつ|bulan depan
+先月|せんげつ|bulan lalu
+来年|らいねん|tahun depan
+去年|きょねん|tahun lalu
+今年|ことし|tahun ini
+昔|むかし|dahulu
+今|いま|sekarang
+午前|ごぜん|pagi (AM)
+午後|ごご|siang / sore (PM)
+正午|しょうご|tengah hari
+夜中|よなか|tengah malam
+週末|しゅうまつ|akhir pekan
+平日|へいじつ|hari kerja
+祝日|しゅくじつ|hari libur nasional
+休日|きゅうじつ|hari libur
+休暇|きゅうか|cuti
+予習|よしゅう|persiapan pelajaran
+復習|ふくしゅう|mengulang pelajaran
+発表|はっぴょう|presentasi / pengumuman
+発音|はつおん|pelafalan
+文法|ぶんぽう|tata bahasa
+文章|ぶんしょう|kalimat / tulisan
+作文|さくぶん|karangan
+漢字|かんじ|kanji
+言葉|ことば|kata / bahasa
+日本語|にほんご|bahasa Jepang
+英語|えいご|bahasa Inggris
+通訳|つうやく|penerjemah lisan
+翻訳|ほんやく|terjemahan
+担当|たんとう|penanggung jawab
+責任|せきにん|tanggung jawab
+部長|ぶちょう|kepala bagian
+課長|かちょう|kepala seksi
+社長|しゃちょう|direktur utama
+同僚|どうりょう|rekan kerja
+上司|じょうし|atasan
+客|きゃく|tamu / pelanggan
+お客様|おきゃくさま|tamu terhormat
+店長|てんちょう|manajer toko
+営業|えいぎょう|penjualan / operasional
+出張|しゅっちょう|perjalanan dinas
+就職|しゅうしょく|mendapat pekerjaan
+退職|たいしょく|berhenti kerja
+履歴書|りれきしょ|CV / riwayat hidup
+休憩|きゅうけい|istirahat
+遅刻|ちこく|terlambat
+欠席|けっせき|tidak hadir
+出席|しゅっせき|hadir
+締め切り|しめきり|tenggat
+期間|きかん|jangka waktu
+期限|きげん|batas waktu
+規則|きそく|peraturan
+禁止|きんし|larangan
+許可|きょか|izin
+無駄|むだ|sia-sia
+迷惑|めいわく|gangguan / merepotkan
+邪魔|じゃま|gangguan / penghalang
+失敗|しっぱい|kegagalan
+成功|せいこう|keberhasilan
+努力|どりょく|usaha
+協力|きょうりょく|kerja sama
+原因|げんいん|penyebab
+影響|えいきょう|pengaruh
+関係|かんけい|hubungan
+情報|じょうほう|informasi
+内容|ないよう|isi
+資料|しりょう|materi / data
+部分|ぶぶん|bagian
+全体|ぜんたい|keseluruhan
+中心|ちゅうしん|pusat
+北|きた|utara
+南|みなみ|selatan
+東|ひがし|timur
+西|にし|barat
+方向|ほうこう|arah
+角|かど|sudut / tikungan
+隅|すみ|pojok
+真ん中|まんなか|tengah
+間|あいだ|di antara / selama
+内|うち|dalam
+表|おもて|depan / permukaan
+裏|うら|belakang / sisi lain
+上|うえ|atas
+下|した|bawah
+前|まえ|depan / sebelum
+次|つぎ|berikutnya
+他|ほか|lainnya
+皆|みんな|semuanya
+誰|だれ|siapa
+何|なに|apa
+直接|ちょくせつ|langsung
+相手|あいて|lawan bicara
+自分|じぶん|diri sendiri
+一人|ひとり|satu orang
+一緒|いっしょ|bersama
+暮らす|くらす|hidup / tinggal
+育つ|そだつ|tumbuh / dibesarkan
+伸びる|のびる|memanjang / berkembang
+組む|くむ|menyusun / bergabung
+結ぶ|むすぶ|mengikat / menghubungkan
+繰り返す|くりかえす|mengulang
+離す|はなす|memisahkan / melepaskan
+隠す|かくす|menyembunyikan
+隠れる|かくれる|bersembunyi
+現れる|あらわれる|muncul
+表す|あらわす|menyatakan / menunjukkan
+示す|しめす|menunjukkan
+取る|とる|mengambil
+乗せる|のせる|menaikkan / menaruh di atas
+積む|つむ|menumpuk / memuat
+包む|つつむ|membungkus
+巻く|まく|menggulung / melilit
+縛る|しばる|mengikat
+掘る|ほる|menggali
+埋める|うめる|mengubur / menimbun
+注ぐ|そそぐ|menuang
+混ぜる|まぜる|mencampur
+溶ける|とける|larut / mencair
+溶かす|とかす|melarutkan / melelehkan
+焼く|やく|membakar / memanggang
+焼ける|やける|terbakar / matang
+炒める|いためる|menumis
+煮る|にる|merebus (dengan bumbu)
+茹でる|ゆでる|merebus (dengan air)
+揚げる|あげる|menggoreng (banyak minyak)
+蒸す|むす|mengukus
+冷やす|ひやす|mendinginkan
+冷える|ひえる|menjadi dingin
+温める|あたためる|menghangatkan
+沸く|わく|mendidih
+凍る|こおる|membeku
+燃える|もえる|terbakar
+燃やす|もやす|membakar
+焦げる|こげる|gosong
+落とす|おとす|menjatuhkan
+掴む|つかむ|menggenggam / menangkap
+握る|にぎる|mengepal / memegang erat
+叩く|たたく|memukul / mengetuk
+蹴る|ける|menendang
+投げる|なげる|melempar
+打つ|うつ|memukul / mengetik
+撮る|とる|memotret / merekam
+描く|えがく|menggambar
+塗る|ぬる|mengoles / mengecat
+貼る|はる|menempel
+破る|やぶる|merobek
+破れる|やぶれる|sobek
+干す|ほす|menjemur
+揺れる|ゆれる|bergoyang
+震える|ふるえる|gemetar
+跳ぶ|とぶ|melompat
+転ぶ|ころぶ|terjatuh / tersandung
+滑る|すべる|tergelincir / meluncur
+沈む|しずむ|tenggelam
+浮かぶ|うかぶ|mengapung / terlintas
+昇る|のぼる|terbit / naik
+眺める|ながめる|memandang
+見つめる|みつめる|menatap
+狙う|ねらう|membidik / mengincar
+逃げる|にげる|melarikan diri
+追う|おう|mengejar
+追いかける|おいかける|mengejar
+捕まえる|つかまえる|menangkap
+盗む|ぬすむ|mencuri
+騙す|だます|menipu
+奪う|うばう|merampas
+与える|あたえる|memberikan
+受ける|うける|menerima / mengikuti (ujian)
+受け取る|うけとる|menerima (barang)
+得る|える|memperoleh
+失う|うしなう|kehilangan
+招く|まねく|mengundang
+争う|あらそう|bertengkar / bersaing
+戦う|たたかう|bertarung / berperang
+助ける|たすける|menolong
+救う|すくう|menyelamatkan
+避ける|さける|menghindari
+防ぐ|ふせぐ|mencegah / melindungi
+備える|そなえる|bersiap / melengkapi
+支える|ささえる|menopang / mendukung
+保つ|たもつ|mempertahankan / menjaga
+加える|くわえる|menambahkan
+加わる|くわわる|bergabung / bertambah
+経済|けいざい|ekonomi
+政治|せいじ|politik
+社会|しゃかい|masyarakat
+歴史|れきし|sejarah
+地理|ちり|geografi
+科学|かがく|sains
+数学|すうがく|matematika
+技術|ぎじゅつ|teknologi
+産業|さんぎょう|industri
+農業|のうぎょう|pertanian
+環境|かんきょう|lingkungan
+資源|しげん|sumber daya
+植物|しょくぶつ|tumbuhan
+花|はな|bunga
+草|くさ|rumput
+木|き|pohon / kayu
+葉|は|daun
+石|いし|batu
+土|つち|tanah
+砂|すな|pasir
+火|ひ|api
+水|みず|air
+湯|ゆ|air panas
+氷|こおり|es
+港|みなと|pelabuhan
+畑|はたけ|ladang
+虫|むし|serangga
+鳥|とり|burung
+犬|いぬ|anjing
+猫|ねこ|kucing
+馬|うま|kuda
+牛|うし|sapi
+豚|ぶた|babi
+腕|うで|lengan
+肩|かた|bahu
+胸|むね|dada
+腰|こし|pinggang
+膝|ひざ|lutut
+爪|つめ|kuku
+皮膚|ひふ|kulit
+骨|ほね|tulang
+血|ち|darah
+汗|あせ|keringat
+涙|なみだ|air mata
+息|いき|napas
+命|いのち|nyawa
+人生|じんせい|kehidupan manusia
+祖父|そふ|kakek
+祖母|そぼ|nenek
+両親|りょうしん|orang tua
+兄弟|きょうだい|saudara
+姉妹|しまい|saudari
+親戚|しんせき|kerabat
+子供|こども|anak
+赤ちゃん|あかちゃん|bayi
+夫婦|ふうふ|suami istri
+主人|しゅじん|suami / tuan
+奥さん|おくさん|istri (orang lain)
+恋人|こいびと|kekasih
+布団|ふとん|kasur lipat
+毛布|もうふ|selimut
+枕|まくら|bantal
+鏡|かがみ|cermin
+浴室|よくしつ|kamar mandi
+風呂|ふろ|bak mandi
+引き出し|ひきだし|laci
+扉|とびら|pintu
+床|ゆか|lantai
+天井|てんじょう|langit-langit
+畳|たたみ|tatami
+包丁|ほうちょう|pisau dapur
+鍋|なべ|panci
+瓶|びん|botol
+豆腐|とうふ|tahu
+味噌|みそ|miso
+醤油|しょうゆ|kecap asin
+紅茶|こうちゃ|teh hitam
+緑茶|りょくちゃ|teh hijau
+酒|さけ|minuman keras / sake
+寿司|すし|sushi
+刺身|さしみ|sashimi
+鶏肉|とりにく|daging ayam
+豚肉|ぶたにく|daging babi
+牛肉|ぎゅうにく|daging sapi
+桜|さくら|bunga sakura
+警察|けいさつ|polisi
+消防|しょうぼう|pemadam kebakaran
+裁判|さいばん|pengadilan
+法律|ほうりつ|hukum
+犯人|はんにん|pelaku kejahatan
+泥棒|どろぼう|pencuri
+火事|かじ|kebakaran
+災害|さいがい|bencana
+洪水|こうずい|banjir
+地域|ちいき|wilayah
+住民|じゅうみん|penduduk
+市|し|kota
+県|けん|prefektur
+区|く|distrik
+首都|しゅと|ibu kota
+政府|せいふ|pemerintah
+大臣|だいじん|menteri
+選挙|せんきょ|pemilihan umum
+戦争|せんそう|perang
+平和|へいわ|perdamaian
+宗教|しゅうきょう|agama
+神社|じんじゃ|kuil Shinto
+寺|てら|kuil Buddha
+祭り|まつり|festival
+花火|はなび|kembang api
+行事|ぎょうじ|acara / perayaan
+正月|しょうがつ|tahun baru
+誕生日|たんじょうび|ulang tahun
+記念|きねん|peringatan
+伝統|でんとう|tradisi
+条件|じょうけん|syarat
+状態|じょうたい|keadaan
+状況|じょうきょう|situasi
+事情|じじょう|keadaan / alasan
+事実|じじつ|fakta
+目標|もくひょう|target
+希望|きぼう|harapan
+意見|いけん|pendapat
+考え|かんがえ|pemikiran
+感想|かんそう|kesan
+印象|いんしょう|impresi
+感動|かんどう|terharu
+興味|きょうみ|minat
+関心|かんしん|perhatian / ketertarikan
+才能|さいのう|bakat
+能力|のうりょく|kemampuan
+力|ちから|tenaga
+勇気|ゆうき|keberanian
+最高|さいこう|terbaik / tertinggi
+最低|さいてい|terendah / terburuk
+平均|へいきん|rata-rata
+合計|ごうけい|total
+割合|わりあい|proporsi
+程度|ていど|tingkat / kadar
+年齢|ねんれい|usia
+身長|しんちょう|tinggi badan
+体重|たいじゅう|berat badan
+国籍|こくせき|kewarganegaraan
+職業|しょくぎょう|profesi
+生徒|せいと|murid
+学生|がくせい|mahasiswa / pelajar
+学校|がっこう|sekolah
+小学校|しょうがっこう|sekolah dasar
+中学校|ちゅうがっこう|sekolah menengah pertama
+高校|こうこう|sekolah menengah atas
+教師|きょうし|guru
+校長|こうちょう|kepala sekolah
+運動会|うんどうかい|hari olahraga
+試合|しあい|pertandingan
+練習|れんしゅう|latihan
+応援|おうえん|dukungan
+優勝|ゆうしょう|juara
+細かい|こまかい|rinci / halus
+正確|せいかく|akurat
+確か|たしか|pasti / seingatku
+明らか|あきらか|jelas
+無事|ぶじ|selamat
+平気|へいき|tidak apa-apa
+夢中|むちゅう|asyik / tergila-gila
+熱心|ねっしん|antusias
+一生懸命|いっしょうけんめい|sungguh-sungguh
+立派|りっぱ|hebat / megah
+素敵|すてき|indah / keren
+派手|はで|mencolok
+地味|じみ|sederhana / kalem
+複雑|ふくざつ|rumit
+単純|たんじゅん|sederhana
+不思議|ふしぎ|aneh / ajaib
+当然|とうぜん|tentu saja
+確実|かくじつ|pasti
+必死|ひっし|mati-matian
+沢山|たくさん|banyak
+少し|すこし|sedikit
+一杯|いっぱい|penuh / segelas
+随分|ずいぶん|cukup / sangat
+結構|けっこう|lumayan / cukup
+非常に|ひじょうに|sangat
+相当|そうとう|cukup banyak / lumayan
+大体|だいたい|kira-kira / umumnya
+殆ど|ほとんど|hampir semua
+次第に|しだいに|lambat laun
+段々|だんだん|semakin / berangsur
+初めて|はじめて|untuk pertama kali
+再び|ふたたび|sekali lagi
+絶対|ぜったい|mutlak / pasti
+決して|けっして|sama sekali tidak
+是非|ぜひ|pasti / harap
+本当|ほんとう|sungguh / benar
+実は|じつは|sebenarnya
+実際|じっさい|kenyataannya
+確かに|たしかに|memang / tentu
+少なくとも|すくなくとも|setidaknya
+最も|もっとも|paling
+一番|いちばん|nomor satu / paling
+互い|たがい|satu sama lain
+別|べつ|lain / terpisah
+別々|べつべつ|masing-masing
+既に|すでに|sudah
+先ず|まず|pertama-tama
+後で|あとで|nanti
+直ぐ|すぐ|segera
+時々|ときどき|kadang-kadang
+時|とき|waktu / saat
+度々|たびたび|berulang kali
+常に|つねに|selalu
+普段|ふだん|sehari-hari
+日常|にちじょう|keseharian
 `;
 
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const ruby=t=>esc(t).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
-const plain=t=>t.replace(/\[[^\]]*\]/g,"");
-const WORDS=DATA.split("\n").map(l=>l.trim()).filter(l=>l.includes("|")).map((l,i)=>{
-  const [w,r,m,j,t]=l.split("|").map(s=>s.trim());
-  return {n:i+1,w,r,m,j,t,s:(w+" "+r+" "+m+" "+plain(j||"")+" "+(t||"")).toLowerCase()};
-});
-const AKTIF=Math.ceil(WORDS.length/PER_HARI);
-let cur=0;
+const parse=t=>t.split("\n").map(l=>l.trim().split("|").map(x=>x.trim())).filter(p=>p.length===3&&p[0]&&p[1]&&p[2]);
+const seen=new Set(),WORDS=[];
+[DATA_N5,DATA_N4].forEach(t=>parse(t).forEach(p=>{const k=p[0]+"|"+p[1];if(!seen.has(k)){seen.add(k);WORDS.push(p);}}));
+const SAK=[];
+for(let i=0;i<WORDS.length;i+=PER_HARI)SAK.push({day:"HARI "+(SAK.length+1),title:HARI_JUDUL[SAK.length]||"Kosakata Lanjutan",words:WORDS.slice(i,i+PER_HARI)});
 
-function rowHtml(it){
-  return `<tr><td class="c-no">${it.n}</td>
-  <td class="c-word"><div class="t-kanji jp">${esc(it.w)}</div><div class="t-read jp">${esc(it.r)}</div><div class="t-mean">${esc(it.m)}</div></td>
-  <td class="c-sent"><div class="s-jp jp">${ruby(it.j)}</div><div class="s-id">${esc(it.t)}</div></td></tr>`;
-}
-function tableHtml(list){
-  return `<div class="scroll"><table><thead><tr><th>NO</th><th>KOSAKATA</th><th class="c-sent">CONTOH KALIMAT TANYA</th></tr></thead><tbody>${list.map(rowHtml).join("")}</tbody></table></div>`;
-}
-function render(){
-  const q=document.getElementById("searchInput").value.trim().toLowerCase();
-  const app=document.getElementById("app"),cnt=document.getElementById("searchCount");
-  if(q){
-    const f=WORDS.filter(x=>x.s.includes(q));
-    cnt.textContent=f.length+" dari "+WORDS.length+" kata ditemukan (semua hari)";
-    app.innerHTML=`<div class="sak-head"><span class="sak-num">HASIL PENCARIAN</span><span class="sak-count">${f.length} kosakata</span></div>`+(f.length?tableHtml(f):`<div class="empty">Tidak ada kosakata yang cocok dengan pencarianmu.</div>`);
-    return;
-  }
-  cnt.textContent="";
-  const list=WORDS.slice(cur*PER_HARI,(cur+1)*PER_HARI);
-  const title=HARI_JUDUL[cur]||"Kosakata Lanjutan";
-  app.innerHTML=`<div class="sak-head"><span class="sak-num">HARI ${cur+1}</span><span class="sak-title">${esc(title)}</span><span class="sak-count">${list.length} kalimat tanya</span></div>`+
-    (list.length?tableHtml(list):`<div class="empty">Contoh pertanyaan Hari ${cur+1} belum tersedia.</div>`);
-  document.querySelectorAll(".tab").forEach((b,k)=>b.classList.toggle("on",k===cur));
-}
 function show(i){
-  cur=i;
-  document.getElementById("searchInput").value="";
-  history.replaceState(null,"","#hari"+(i+1));
-  render();
-  window.scrollTo({top:document.querySelector(".tabs").offsetTop-70,behavior:"smooth"});
+  const s=SAK[i];
+  const chips=s.words.map(([w,r,m])=>`<div class="chip"><i class="jp">${esc(r)}</i><b class="jp">${esc(w)}</b><span>${esc(m)}</span></div>`).join("");
+  document.getElementById("app").innerHTML=`<section class="sak" id="sak${i+1}">
+  <div class="sak-head"><span class="sak-num">${s.day}</span><span class="sak-title">${esc(s.title)}</span><span class="sak-count">${s.words.length} kosakata</span></div>
+  <div class="label">KOSAKATA</div><div class="chips">${chips}</div>
+  </section>`;
+  document.querySelectorAll(".tab").forEach((b,k)=>b.classList.toggle("on",k===i));
+  document.getElementById("btnKosakata").href="contohkosakatajfta2.html#hari"+(i+1);
+  document.getElementById("btnPertanyaan").href="contohpertanyaanjfta2.html#hari"+(i+1);
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function toggleSent(){
-  const h=document.body.classList.toggle("hide-sent");
-  const b=document.getElementById("toggleBtn");
-  b.classList.toggle("off",h);
-  b.textContent=h?"👁️ Tampilkan Contoh Kalimat":"🙈 Sembunyikan Contoh Kalimat";
-}
-document.getElementById("tabs").innerHTML=Array.from({length:TOTAL_HARI},(_,i)=>`<button class="tab${i>=AKTIF?" soon":""}" onclick="show(${i})">HARI ${i+1}</button>`).join("");
-const m=/^#hari(\d+)$/.exec(location.hash);
-if(m&&m[1]>=1&&m[1]<=TOTAL_HARI)cur=m[1]-1;
-render();
+document.getElementById("sub").textContent="Kosakata JFT A2 per hari, Hari 1 sampai Hari "+SAK.length+".";
+document.getElementById("tabs").innerHTML=SAK.map((s,i)=>`<button class="tab" onclick="show(${i})">${s.day}</button>`).join("");
+show(0);
 </script>
 </body>
 </html>
