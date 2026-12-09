@@ -386,13 +386,6 @@ D("HARI 10","山登りの日曜日 (Minggu Mendaki Gunung)",`美味しい|おい
 ["試験のために、どこで勉強しますか。",["会議室です","図書館です","公園です"]]])
 ];
 
-const first=SAK.slice(0,10);
-SAK.push({day:"HARI 1–10",title:"十日間の日記 (Diari Sepuluh Hari)",
- words:first.map(x=>x.words).join("\n"),
- groups:first.map(x=>x.words),
- text:first.map((x,k)=>"【"+"一二三四五六七八九十"[k]+"日目】"+(Array.isArray(x.text)?x.text.map(a=>a[0]).join(""):x.text).replace(/\[[^\]]*\]/g,"")).join("\n"),
- qs:first.map(x=>x.qs[1])});
-
 SAK.push(
 D("HARI 11","教室の事故 (Kecelakaan di Kelas)",`教室|きょうしつ|ruang kelas
 家族|かぞく|keluarga
@@ -1492,7 +1485,7 @@ function show(i){
   const raw=(Array.isArray(s.text)?s.text.map(a=>a[0]).join(""):s.text).replace(/\[[^\]]*\]/g,"");
   const chip=g=>g.split("\n").map(l=>l.split("|")).filter(a=>a.length>2).map(([w,r,m])=>
     `<div class="chip"><i class="jp">${esc(r)}</i><b class="jp">${esc(w)}</b><span>${esc(m)}</span></div>`).join("");
-  const chips=s.groups?s.groups.map((g,k)=>`<div class="glabel">HARI ${(s.gstart||1)+k}</div><div class="chips">${chip(g)}</div>`).join(""):`<div class="chips">${chip(s.words)}</div>`;
+  const chips=`<div class="chips">${chip(s.words)}</div>`;
   const qs=s.qs.map((q,qi)=>`<div class="q"><div class="q-text jp">${qi+1}. ${hl(q[0])}</div>`+
     q[1].map(o=>`<button class="opt jp" onclick="pick(this)">${esc(o)}</button>`).join("")+`</div>`).join("");
   document.getElementById("app").innerHTML=`<section class="sak" id="sak${i+1}">
