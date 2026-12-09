@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>会話 Kaiwa JLPT N5 | Percakapan per Minggu</title>
+<title>会話 Kaiwa JLPT N5 | Studio Percakapan</title>
 <style>
-:root{--navy:#001f3f;--navy2:#002a54;--navy3:#022655;--gold:#facc15;--gold2:#ffd700;--text:#001f3f;--w:#5b8bb0;--furi:#d97706}
+:root{--navy:#001f3f;--navy3:#022655;--gold:#facc15;--gold2:#ffd700;--furi:#d97706}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
-body{background:#fff;color:var(--text)}
+body{background:#f4f6fa;color:var(--navy)}
 ruby rt{font-size:10px;color:var(--furi);font-weight:700}
+button{font-family:inherit}
 /* NAVBAR */
 #navbar{position:sticky;top:0;z-index:999;background:#001530;border-bottom:2px solid rgba(224,181,42,.3);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
@@ -30,136 +31,142 @@ ruby rt{font-size:10px;color:var(--furi);font-weight:700}
 .hamburger-btn.open span:nth-child(2){opacity:0}
 .hamburger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:600px){.navbar-inner{flex-wrap:wrap}.hamburger-btn{display:flex}.nav-right{display:none;width:100%;flex-direction:column;align-items:stretch;margin-top:12px}.nav-right.show-mobile{display:flex}.dropdown{width:100%}.dropdown-btn{width:100%;text-align:left}.dropdown-menu{position:static;width:100%;max-width:none;box-shadow:none;margin-top:6px}}
-.breadcrumb{margin:20px 0 0;padding-left:20px;font-size:14px;color:#8892a3}
-.breadcrumb a{color:var(--navy);text-decoration:none;font-weight:600}
-/* HERO */
-.pattern-hero{max-width:900px;margin:20px auto 0;padding:40px 30px;background:linear-gradient(135deg,var(--navy),#062a52);border-radius:22px;position:relative;overflow:hidden;text-align:center}
-.pattern-hero::before{content:"話";position:absolute;font-size:260px;font-weight:900;color:rgba(250,204,21,.06);top:-60px;right:-30px;pointer-events:none}
-.no-badge{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:1px;padding:6px 16px;border-radius:999px;margin-bottom:18px;position:relative}
-.pattern-hero h1{font-size:44px;color:#fff;position:relative;margin-bottom:8px}
-.romaji{font-size:20px;color:var(--gold2);font-weight:600;position:relative;margin-bottom:14px}
-.mean{font-size:17px;color:#c9d6e8;position:relative;line-height:1.7}
-/* TABS */
-.tabs{max-width:900px;margin:24px auto 0;padding:0 30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.tab-btn{padding:12px 20px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;transition:.2s;font-family:inherit}
-.tab-btn small{display:block;font-size:11px;font-weight:600;opacity:.75}
-.tab-btn:hover{background:#f5f8fc}
-.tab-btn.on{background:var(--navy);color:var(--gold)}
-.panel{display:none}.panel.on{display:block}
-/* CONTENT */
-.content{max-width:900px;margin:30px auto;padding:0 30px 60px}
-.section-block{margin-bottom:38px}
-.section-block h2{display:flex;align-items:center;gap:12px;font-size:22px;color:var(--navy);margin-bottom:14px;flex-wrap:wrap}
-.tag{background:var(--navy);color:var(--gold);font-size:13px;font-weight:bold;padding:5px 12px;border-radius:8px;white-space:nowrap}
-.section-block p{font-size:16px;line-height:1.9;color:#333}
-.cards3{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
-.info-card{border:2px solid var(--navy);border-radius:16px;padding:16px 18px;background:#fff;cursor:pointer;transition:.2s;text-align:left;font-family:inherit;color:var(--navy)}
-.info-card:hover,.info-card.on{background:var(--navy3);color:#fff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,31,63,.2)}
-.info-card .em{font-size:30px;margin-right:6px}
-.info-card h4{font-size:17px;display:inline}
-.info-card .ro{font-size:12.5px;opacity:.75;margin-top:4px}
-.note-box{background:#fffbe6;border-left:5px solid var(--gold);border-radius:10px;padding:16px 20px;font-size:15px;line-height:2;color:#4a4020}
-.note-box b{color:var(--navy)}
-.formula-box{background:#f5f8fc;border:2px dashed var(--navy);border-radius:16px;padding:16px 22px;font-size:16px;text-align:center;color:var(--navy);font-weight:600;line-height:1.8;margin-bottom:14px}
-.formula-box small{display:block;font-size:13px;font-weight:400;color:#8892a3}
-/* KAIWA */
-.kaiwa{display:none;border:2px solid var(--navy);border-radius:18px;padding:20px 22px;margin-bottom:22px;background:#fafcff}
-.kaiwa.on{display:block}
-.k-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.k-title{font-size:18px;font-weight:bold;color:var(--navy)}
-.k-tools{display:flex;gap:8px;flex-wrap:wrap}
-.k-tools button{font-size:12px;font-weight:bold;border:2px solid var(--gold);background:#fff;color:var(--navy);border-radius:8px;padding:5px 10px;cursor:pointer;font-family:inherit}
-.k-tools button.on{background:var(--gold)}
-.k-scene{font-size:14px;color:#666;background:#fffbe6;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0 16px;line-height:1.7}
-.k-line{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
+
+/* LAYOUT */
+.wrapx{max-width:1180px;margin:0 auto;padding:0 20px}
+.crumb{margin:18px 0 12px;font-size:14px}
+.crumb a{color:var(--navy);text-decoration:none;font-weight:600}
+.app{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start;margin-bottom:60px}
+.side{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;border:2px solid var(--navy);border-radius:18px;background:#fff}
+.side-h{background:var(--navy);color:var(--gold);padding:14px 16px;position:sticky;top:0;z-index:2}
+.sh-t{font-size:20px;font-weight:800}
+.sh-s{font-size:12.5px;color:#c9d6e8;margin:2px 0 8px}
+.bar-bg{height:6px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar-bg i{display:block;height:100%;width:0;background:var(--gold);transition:.4s}
+.wk-h{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:none;border-bottom:1px solid #e3e9f2;padding:12px 14px;cursor:pointer;text-align:left;color:var(--navy)}
+.wk-h:hover{background:#f5f8fc}
+.wn{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center}
+.wt{flex:1;line-height:1.3}.wt b{display:block;font-size:14px}.wt small{font-size:12px;color:#5b6b7d}
+.wc{font-size:12px;font-weight:700;color:#a4780a}
+.chev{transition:.25s;color:#8892a3}
+.wk.open .chev{transform:rotate(180deg)}
+.wk-l{display:none;background:#fafcff;border-bottom:1px solid #e3e9f2}
+.wk.open .wk-l{display:block}
+.di{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:10px 14px 10px 20px;cursor:pointer;text-align:left;color:var(--navy);border-left:4px solid transparent}
+.di:hover{background:#eef2f8}
+.di.on{background:#fff7d6;border-left-color:var(--gold)}
+.dn{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:2px solid var(--navy);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dtx{flex:1;line-height:1.3}.dtx b{display:block;font-size:13.5px}.dtx small{font-size:11.5px;color:#5b6b7d}
+.di.done .dn{background:#16a34a;border-color:#16a34a;color:#fff;font-size:0}
+.di.done .dn::after{content:"✓";font-size:13px}
+.soon{padding:12px 20px;font-size:13px;color:#8892a3}
+.side-f{padding:12px 16px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+.side-f a{color:var(--navy);font-weight:700}
+
+/* MAIN */
+.pick{display:none;width:100%;text-align:left;border:2px solid var(--navy);background:#fff;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:12px;cursor:pointer}
+.head{background:linear-gradient(135deg,var(--navy),#062a52);color:#fff;border-radius:18px;padding:20px 24px;position:relative;overflow:hidden}
+.head::before{content:"話";position:absolute;right:-6px;top:-40px;font-size:170px;font-weight:900;color:rgba(250,204,21,.07);pointer-events:none}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;position:relative}
+.tag{background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;padding:4px 10px;border-radius:7px}
+.tag2{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:12px;font-weight:700;padding:3px 10px;border-radius:7px}
+.head h1{font-size:28px;position:relative}
+.head p{color:#c9d6e8;font-size:14.5px;margin-top:4px;position:relative}
+.ctl{position:sticky;top:62px;z-index:50;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 12px;margin:12px 0;box-shadow:0 6px 14px rgba(0,31,63,.08)}
+.c-play{background:var(--navy);color:var(--gold);border:2px solid var(--navy);border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:14px}
+.c-play.on{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.seg{display:flex;align-items:center;gap:4px;font-size:12px;color:#5b6b7d;font-weight:600}
+.seg button,.sw{border:2px solid var(--gold);background:#fff;color:var(--navy);border-radius:8px;padding:5px 10px;font-weight:700;font-size:12.5px;cursor:pointer}
+.seg span{margin-right:2px}
+.seg button.on,.sw.on{background:var(--gold)}
+.chat{display:flex;flex-direction:column;gap:12px;background:#fff;border:2px solid #dbe4f0;border-radius:18px;padding:18px 16px}
+.k-line{display:flex;gap:10px;align-items:flex-start;transition:.2s}
 .k-line.b{flex-direction:row-reverse}
-.k-who{flex-shrink:0;width:64px;text-align:center;font-size:12px;font-weight:bold;color:var(--navy)}
+.k-who{flex-shrink:0;width:54px;text-align:center;font-size:12px;font-weight:bold}
 .k-who .av{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 3px;font-size:22px}
 .k-line.b .k-who .av{background:var(--gold)}
-.k-bubble{background:#fff;border:2px solid #dbe4f0;border-radius:14px;padding:10px 14px;max-width:calc(100% - 80px);transition:.2s}
+.k-line.mine .k-who::after{content:"kamu";display:block;font-size:10px;color:#a4780a}
+.k-bubble{background:#f5f8fc;border:2px solid #dbe4f0;border-radius:14px;padding:10px 14px;max-width:calc(100% - 70px);transition:.2s}
 .k-line.a .k-bubble{border-top-left-radius:4px}
-.k-line.b .k-bubble{border-top-right-radius:4px;background:#f5f8fc}
-.k-bubble.say{outline:3px solid var(--gold)}
-.k-bubble .jp{font-size:17px;font-weight:bold;color:var(--navy);line-height:2.1}
-.k-bubble .id{font-size:14px;color:#333;font-style:italic;margin-top:4px}
+.k-line.b .k-bubble{border-top-right-radius:4px;background:#fffbe6;border-color:#f3e29a}
+.k-line.say .k-bubble{outline:3px solid var(--gold)}
+.k-line.turn .k-bubble{outline:3px dashed #16a34a;background:#e6f7ec}
+.jp{font-size:18px;font-weight:bold;line-height:2.1}
+.id{font-size:14px;color:#333;font-style:italic;margin-top:2px}
 .sp{margin-left:8px;border:none;background:none;cursor:pointer;font-size:16px;vertical-align:middle}
 .sp:hover{transform:scale(1.2)}
-.kaiwa.hide-yomi rt{display:none}
-.kaiwa.hide-id .id{filter:blur(7px);user-select:none;cursor:pointer}
-.kaiwa.hide-id .id:hover{filter:none}
-.info{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:16px;align-items:start}
-.ib{border:2px solid var(--navy);border-radius:14px;background:#fff;overflow:hidden}
-.ib h4{background:var(--navy);color:var(--gold);font-size:13px;letter-spacing:.5px;padding:10px 14px}
-.vt{width:100%;border-collapse:collapse;font-size:14px}
-.vt th{text-align:left;font-size:11.5px;color:#8892a3;font-weight:600;padding:8px 14px 4px}
-.vt td{padding:8px 14px;border-top:1px solid #e3e9f2;color:#333}
+.jp.mask{filter:blur(8px);cursor:pointer;user-select:none}
+.jp.mask .sp{visibility:hidden}
+.chat.hide-yomi rt{display:none}
+.chat.hide-id .id{filter:blur(7px);user-select:none;cursor:pointer}
+.chat.hide-id .id:hover{filter:none}
+.ptabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.ptabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px 10px 0 0;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.ptabs button.on{background:var(--navy);color:var(--gold)}
+.pp{display:none;border:2px solid var(--navy);border-radius:0 14px 14px 14px;background:#fff;padding:6px 0}
+.pp.on{display:block}
+.vt{width:100%;border-collapse:collapse;font-size:14.5px}
+.vt th{text-align:left;font-size:11.5px;color:#8892a3;font-weight:600;padding:8px 16px 4px}
+.vt td{padding:9px 16px;border-top:1px solid #e3e9f2;color:#333}
 .vt tbody tr:nth-child(even){background:#f5f8fc}
-.vt .w{font-weight:bold;color:var(--navy);font-size:15px;white-space:nowrap}
+.vt .w{font-weight:bold;color:var(--navy);font-size:16px;white-space:nowrap}
 .vt .r{color:#a4780a;font-weight:600;white-space:nowrap}
-.gl{list-style:none;counter-reset:g;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.gl li{counter-increment:g;display:flex;gap:10px;align-items:center;background:#f5f8fc;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;line-height:1.5;color:var(--navy)}
+.gl{list-style:none;counter-reset:g;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.gl li{counter-increment:g;display:flex;gap:10px;align-items:center;background:#f5f8fc;border-radius:10px;padding:10px 12px;font-size:14.5px;font-weight:600;color:var(--navy)}
 .gl li::before{content:counter(g);flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center}
-.nav-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:40px;flex-wrap:wrap}
-.nav-bottom button{flex:1;min-width:200px;border:2px solid var(--navy);background:#fff;border-radius:14px;padding:16px 20px;color:var(--navy);font-weight:600;cursor:pointer;font-size:15px;font-family:inherit;text-align:left}
-.nav-bottom button:hover{background:var(--navy);color:var(--gold)}
-.nav-bottom .dir{display:block;font-size:12px;color:#8892a3;margin-bottom:4px}
-.nav-bottom button:hover .dir{color:#c9d6e8}
-.nav-bottom .next{text-align:right}
-.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-.res a{display:flex;align-items:center;gap:14px;text-decoration:none;border:2px solid var(--navy);border-radius:16px;padding:14px 16px;background:#fff;color:var(--navy);transition:.25s}
-.res a:hover{background:var(--navy3);color:#fff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,31,63,.2)}
-.res .k{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex-shrink:0;transition:.25s}
-.res a:hover .k{background:var(--gold);color:var(--navy)}
-.res b{display:block;font-size:16px}
-.res small{font-size:12.5px;opacity:.75}
-.res .ar{margin-left:auto;font-weight:900;font-size:18px;color:#a4780a}
-.res a:hover .ar{color:var(--gold)}
-.quiz{display:none;margin-top:16px;border:2px dashed var(--navy);border-radius:14px;padding:14px 16px;background:#fffdf5}
-.quiz.on{display:block}
-.quiz .qt{font-weight:bold;color:var(--navy);margin-bottom:4px}
+.quiz{padding:14px 18px}
+.qt{font-weight:bold;margin-bottom:2px}
+.qh{font-size:14px;font-weight:600}
 .qz{margin-top:14px}
-.qh{font-size:14px;font-weight:600;color:var(--navy)}
-.qo{display:block;width:100%;text-align:left;border:2px solid #dbe4f0;background:#fff;border-radius:10px;padding:9px 12px;margin-top:8px;font:inherit;font-size:14px;cursor:pointer}
+.qo{display:block;width:100%;text-align:left;border:2px solid #dbe4f0;background:#fff;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px;cursor:pointer}
 .qo:hover{border-color:var(--navy)}
 .qo.ok{background:#e6f7ec;border-color:#86efac;color:#166534;font-weight:600}
 .qo.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
 .qo.dis{opacity:.5}
-.qs{margin-top:14px;font-weight:bold;color:var(--navy)}
-.qa{margin-top:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;font-weight:bold;font-size:12.5px;cursor:pointer;font-family:inherit}
+.qs{margin-top:14px;font-weight:bold}
+.qa{margin-top:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;font-weight:bold;font-size:12.5px;cursor:pointer}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:20px}
+.donebtn{border:2px solid #16a34a;background:#fff;color:#166534;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer}
+.donebtn.on{background:#16a34a;color:#fff}
+.pn{display:flex;gap:10px;flex-wrap:wrap}
+.pn button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.pn button:hover{background:var(--navy);color:var(--gold)}
+.pn button:disabled{opacity:.35;pointer-events:none}
+.hint{font-size:12.5px;color:#5b6b7d;margin-top:10px}
 footer{text-align:center;padding:30px;color:#666;font-size:14px}
-@media(max-width:700px){.cards3,.info,.res{grid-template-columns:1fr}}
-@media(max-width:600px){.pattern-hero h1{font-size:30px}.pattern-hero::before{font-size:160px}.content,.tabs{padding-left:18px;padding-right:18px}.tab-btn{flex:1 1 45%;padding:10px 8px;font-size:14px}.nav-bottom .next{text-align:left}}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .side{display:none;position:static;max-height:60vh;margin-bottom:12px}
+ .side.open{display:block}
+ .pick{display:block}
+ .ctl{top:58px}
+}
+@media(max-width:600px){.wrapx{padding:0 12px}.head h1{font-size:22px}.k-who{width:44px}.k-who .av{width:34px;height:34px;font-size:18px}.jp{font-size:16px}.seg span{display:none}}
 </style>
 </head>
 <body>
-
 <nav id="navbar"><div class="navbar-inner">
 <div><a href="index.html" class="home-btn"><svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME</a></div>
 <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
 <div class="nav-right" id="navRight">
 <div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
-<div class="dropdown-menu" id="materi"><a href="daftarkosakata.html">Kosakata JFT</a><a href="kosakatan5.html">Kosakata JLPT N5</a><a href="materitatabahasa.html">Tata Bahasa</a><a href="dokkain5.html">Dokkai N5 読解</a><a href="kaiwan5.html">Kaiwa N5 会話</a><a href="kanjidasar.html">Kanji Flash Card</a></div></div>
+<div class="dropdown-menu" id="materi"><a href="daftarkosakata.html">Kosakata JFT</a><a href="kosakatan5.html">Kosakata JLPT N5</a><a href="materitatabahasa.html">Tata Bahasa</a><a href="dokkai.html">Dokkai 読解</a><a href="kaiwa.html">Kaiwa 会話</a><a href="kanjidasar.html">Kanji Flash Card</a></div></div>
 <div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button>
 <div class="dropdown-menu" id="quiz"><a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a><a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a><a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a><a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a><a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a></div></div>
 <div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button>
 <div class="dropdown-menu" id="kanjiquiz"><a href="quizkanji1.html">QUIZ KANJI 1</a><a href="quizkanji2.html">QUIZ KANJI 2</a><a href="quizkanji3.html">QUIZ KANJI 3</a><a href="quizkanji4.html">QUIZ KANJI 4</a><a href="quizkanji5.html">QUIZ KANJI 5</a></div></div>
 </div></div></nav>
 
-<div class="breadcrumb"><a href="index.html">← Beranda</a></div>
-
-<div class="pattern-hero">
-<span class="no-badge">JLPT N5 · 会話（かいわ）</span>
-<h1>会話 N5</h1>
-<div class="romaji">kaiwa N5 — latihan percakapan</div>
-<div class="mean">Dialog singkat dari 100 kosakata dan 12 pola tata bahasa tiap minggu.<br>Dengarkan 🔊, baca, lalu tirukan!</div>
+<div class="wrapx">
+<div class="crumb"><a href="kaiwa.html">← Pilih level</a></div>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main id="main"></main>
 </div>
-
-<div class="tabs" id="tabs"></div>
-<div class="content" id="app"></div>
+</div>
 <footer>© Tekipaki Japanese Learning</footer>
 
 <script>
-const VOCAB_PAGE="kosakatan5.html",GRAM_PAGE="materitatabahasa.html",DOKKAI_PAGE="dokkain5.html";
 const W=[
 {e:"🌸",t:"Perkenalan & Kehidupan Sehari-hari",j:"自己紹介・家族・学校",hari:"Hari 1–5 · Orang, Waktu, Tempat, Kata Kerja, Kata Sifat",gram:"Pola 1–12 (〜は〜です … 〜や〜など)"},
 {e:"🍜",t:"Belanja, Makan & Bepergian",j:"買い物・食事・乗り物",hari:"Hari 6–10 · Angka, Hitungan, Makanan, Benda, Transportasi",gram:"Pola 13–24 (〜から〜まで … 〜前に)"},
@@ -347,95 +354,146 @@ const K={
 ]
 };
 
+
+const VOCAB_PAGE="kosakatan5.html",GRAM_PAGE="materitatabahasa.html",DOKKAI_PAGE="dokkain5.html";
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
 const plain=s=>s.replace(/\[[^\]]*\]/g,"");
-const D={};
-const tabs=document.getElementById("tabs"),app=document.getElementById("app");
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let tb="",html="";
-W.forEach((w,i)=>{
-  const n=i+1,list=K[n];
-  tb+='<button class="tab-btn'+(n===1?' on':'')+'" data-tab="w'+n+'">Minggu '+n+'<small>'+(w.j.split("・")[0])+'</small></button>';
-  let body="";
-  if(!list){
-    body='<div class="note-box">🚧 Dialog minggu ini sedang disiapkan. Pelajari dulu materi minggu ini, lalu kembali lagi.</div>';
-  }else{
-    let cards="",dl="";
-    list.forEach((d,k)=>{
-      const id="d"+n+"_"+(k+1);D[id]=d;
-      cards+='<button class="info-card" data-dl="'+id+'"><span class="em">'+d.e+'</span><h4>'+d.t+'</h4><div class="ro">'+d.d+'</div></button>';
-      dl+='<div class="kaiwa" id="'+id+'"><div class="k-head"><div class="k-title">会話 '+(k+1)+'　'+d.e+' '+d.t+'</div><div class="k-tools"><button data-a="play">▶ Putar semua</button><button data-a="yomi">Sembunyikan furigana</button><button data-a="id">Sembunyikan arti</button><button data-a="quiz">Latihan dengar</button></div></div>'+
-      '<div class="k-scene">Situasi: '+d.d+'.</div>'+
-      d.l.map(x=>'<div class="k-line '+(x[0]?'b':'a')+'"><div class="k-who"><div class="av">'+d.a[x[0]]+'</div>'+(x[0]?'B':'A')+'</div><div class="k-bubble"><div class="jp">'+F(x[1])+'<button class="sp" data-say="'+esc(plain(x[1]))+'" aria-label="Putar suara">🔊</button></div><div class="id">'+esc(x[2])+'</div></div></div>').join("")+
-      '<div class="info"><div class="ib"><h4>KATA PENTING</h4><table class="vt"><thead><tr><th>Kata</th><th>Baca</th><th>Arti</th></tr></thead><tbody>'+d.v.map(v=>'<tr><td class="w">'+esc(v[0])+'</td><td class="r">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</tbody></table></div><div class="ib"><h4>POLA YANG DIPAKAI</h4><ol class="gl">'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div></div><div class="quiz"></div></div>';
-    });
-    body='<div class="cards3">'+cards+'</div><div style="margin-top:20px">'+dl+'</div>';
-  }
-  html+='<div class="panel'+(n===1?' on':'')+'" id="panel-w'+n+'">'+
-  '<div class="section-block"><h2><span class="tag">MINGGU '+n+'</span> '+w.t+'</h2><p>'+w.hari+'<br>'+w.gram+'</p>'+
-  '<div class="res"><a href="'+VOCAB_PAGE+'"><span class="k">語</span><span><b>Kosakata</b><small>Kata minggu '+n+'</small></span><span class="ar">→</span></a><a href="'+GRAM_PAGE+'"><span class="k">文</span><span><b>Tata Bahasa</b><small>Pola minggu '+n+'</small></span><span class="ar">→</span></a><a href="'+DOKKAI_PAGE+'#w'+n+'"><span class="k">読</span><span><b>Dokkai</b><small>Bacaan minggu '+n+'</small></span><span class="ar">→</span></a></div></div>'+
-  '<div class="section-block"><h2><span class="tag">会話</span> Pilih Situasi</h2>'+body+'</div>'+
-  '<div class="nav-bottom">'+(n>1?'<button data-tab="w'+(n-1)+'"><span class="dir">← Sebelumnya</span>Minggu '+(n-1)+'</button>':'')+(n<W.length?'<button class="next" data-tab="w'+(n+1)+'"><span class="dir">Berikutnya →</span>Minggu '+(n+1)+'</button>':'')+'</div></div>';
-});
-tabs.innerHTML=tb;app.innerHTML=html;
+const FLAT=[];Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
+const BY={};FLAT.forEach(x=>BY[x.id]=x);
+let cur=FLAT[0].id,rate=.85,role=null,playing=false,done=[];
+try{done=JSON.parse(localStorage.getItem("kaiwaN5_done")||"[]")}catch(e){}
+const saveDone=()=>{try{localStorage.setItem("kaiwaN5_done",JSON.stringify(done))}catch(e){}};
 
-function showTab(name){
-  stopSpeech();
-  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+name));
-  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
-  history.replaceState(null,"","#"+name);
-  tabs.scrollIntoView({behavior:"smooth",block:"start"});
+/* ---------- SIDEBAR ---------- */
+function buildSide(){
+  let h='<div class="side-h"><div class="sh-t">会話 N5</div><div class="sh-s" id="prog"></div><div class="bar-bg"><i id="progbar"></i></div></div>';
+  W.forEach((w,i)=>{
+    const n=i+1,list=FLAT.filter(x=>x.n===n);
+    h+='<div class="wk" data-wk="'+n+'"><button class="wk-h" data-wk-toggle="'+n+'"><span class="wn">'+n+'</span><span class="wt"><b>Minggu '+n+'</b><small>'+esc(w.t)+'</small></span><span class="wc" id="wc'+n+'"></span><span class="chev">▾</span></button><div class="wk-l">'+
+    (list.length?list.map(x=>'<button class="di" data-open="'+x.id+'"><span class="dn">'+x.k+'</span><span class="dtx"><b>'+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></span></button>').join(""):'<div class="soon">Segera hadir</div>')+'</div></div>';
+  });
+  h+='<div class="side-f"><a href="'+VOCAB_PAGE+'">Kosakata</a><a href="'+GRAM_PAGE+'">Tata Bahasa</a><a href="'+DOKKAI_PAGE+'">Dokkai</a></div>';
+  $("#side").innerHTML=h;
 }
-// SUARA
+function updateSide(){
+  document.querySelectorAll(".di").forEach(b=>{b.classList.toggle("on",b.dataset.open===cur);b.classList.toggle("done",done.includes(b.dataset.open))});
+  const dn=done.filter(x=>BY[x]).length;
+  $("#prog").textContent=dn+" / "+FLAT.length+" dialog selesai";$("#progbar").style.width=(dn/FLAT.length*100)+"%";
+  W.forEach((w,i)=>{const n=i+1,l=FLAT.filter(x=>x.n===n),c=$("#wc"+n);if(c)c.textContent=l.filter(x=>done.includes(x.id)).length+"/"+l.length});
+  document.querySelector('.wk[data-wk="'+BY[cur].n+'"]').classList.add("open");
+}
+
+/* ---------- DIALOG ---------- */
+function render(id,fromUser){
+  stopSpeech();cur=id;
+  const x=BY[id],d=x.d,w=W[x.n-1],inWeek=FLAT.filter(y=>y.n===x.n).length,idx=FLAT.indexOf(x);
+  $("#main").innerHTML=
+  '<button class="pick" data-a="side">☰ Daftar dialog · Minggu '+x.n+' · '+esc(d.t)+'</button>'+
+  '<section class="head"><div class="tags"><span class="tag">MINGGU '+x.n+'</span><span class="tag2">Dialog '+x.k+' / '+inWeek+'</span></div><h1>'+esc(d.t)+'</h1><p>'+esc(d.d)+' · '+esc(w.t)+'</p></section>'+
+  '<div class="ctl"><button class="c-play" data-a="play" id="playbtn">▶ Putar semua</button>'+
+  '<div class="seg"><span>Kecepatan</span><button data-rate=".7">0.7×</button><button data-rate=".85">0.85×</button><button data-rate="1">1×</button></div>'+
+  '<div class="seg"><span>Mode</span><button data-role="">Baca</button><button data-role="0">Jadi A</button><button data-role="1">Jadi B</button></div>'+
+  '<button class="sw on" data-a="yomi">Furigana</button><button class="sw on" data-a="id">Arti</button></div>'+
+  '<div class="chat" id="chat">'+d.l.map(l=>'<div class="k-line '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="k-who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="k-bubble"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'" aria-label="Putar suara">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
+  '<div class="hint">Mode <b>Jadi A／B</b>: kalimat perananmu diburamkan. Tekan Putar semua, ucapkan kalimatmu saat giliranmu (jeda 4 detik), lalu dengar contohnya. Pintasan: ← → ganti dialog, Spasi putar.</div>'+
+  '<div class="ptabs"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button></div>'+
+  '<div class="pp on" id="pp-v"><table class="vt"><thead><tr><th>Kata</th><th>Baca</th><th>Arti</th></tr></thead><tbody>'+d.v.map(v=>'<tr><td class="w">'+esc(v[0])+'</td><td class="r">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</tbody></table></div>'+
+  '<div class="pp" id="pp-g"><ol class="gl">'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div>'+
+  '<div class="pp" id="pp-q"><div class="quiz" id="quiz"></div></div>'+
+  '<div class="foot"><button class="donebtn" data-a="done" id="donebtn"></button><div class="pn"><button data-open="'+(idx>0?FLAT[idx-1].id:'')+'"'+(idx>0?'':' disabled')+'>← Sebelumnya</button><button data-open="'+(idx<FLAT.length-1?FLAT[idx+1].id:'')+'"'+(idx<FLAT.length-1?'':' disabled')+'>Berikutnya →</button></div></div>';
+  applyRole();setDoneBtn();updateSide();
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+  if(fromUser)window.scrollTo({top:0,behavior:"smooth"});
+}
+function applyRole(){
+  document.querySelectorAll("#chat .k-line").forEach(L=>{const mine=role!==null&&+L.dataset.sp===role;L.classList.toggle("mine",mine);L.querySelector(".jp").classList.toggle("mask",mine)});
+  document.querySelectorAll("[data-rate]").forEach(b=>b.classList.toggle("on",+b.dataset.rate===rate));
+  document.querySelectorAll("[data-role]").forEach(b=>b.classList.toggle("on",b.dataset.role===""?role===null:+b.dataset.role===role));
+}
+function setDoneBtn(){const b=$("#donebtn"),on=done.includes(cur);b.classList.toggle("on",on);b.textContent=on?"Selesai ✓":"Tandai selesai"}
+
+/* ---------- SUARA ---------- */
 let queueId=0;
-function stopSpeech(){queueId++;if("speechSynthesis" in window)speechSynthesis.cancel()}
+function setPlayBtn(){const b=$("#playbtn");if(b){b.classList.toggle("on",playing);b.textContent=playing?"■ Berhenti":"▶ Putar semua"}}
+function stopSpeech(){queueId++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".k-line.say,.k-line.turn").forEach(l=>l.classList.remove("say","turn"));setPlayBtn()}
 function say(t,done){
   if(!("speechSynthesis" in window)){alert("Browser ini belum mendukung suara.");return}
-  const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;if(done)u.onend=done;speechSynthesis.speak(u);
+  const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=rate;if(done)u.onend=done;speechSynthesis.speak(u);
 }
-function playAll(dlg){
-  stopSpeech();const my=queueId,items=[...dlg.querySelectorAll(".k-bubble [data-say]")];let i=0;
-  const next=()=>{if(my!==queueId||i>=items.length)return;const b=items[i++],bub=b.closest(".k-bubble");bub.classList.add("say");say(b.dataset.say,()=>{bub.classList.remove("say");next()})};
+function playAll(){
+  if(playing){stopSpeech();return}
+  stopSpeech();const my=queueId,lines=[...document.querySelectorAll("#chat .k-line")];let i=0;
+  playing=true;setPlayBtn();
+  const next=()=>{
+    if(my!==queueId)return;
+    lines.forEach(l=>l.classList.remove("say","turn"));
+    if(i>=lines.length){playing=false;setPlayBtn();return}
+    const L=lines[i++],txt=L.querySelector("[data-say]").dataset.say;
+    const speak=()=>{if(my!==queueId)return;L.classList.remove("turn");L.querySelector(".jp").classList.remove("mask");L.classList.add("say");say(txt,()=>{if(my===queueId)next()})};
+    L.scrollIntoView({behavior:"smooth",block:"center"});
+    if(L.classList.contains("mine")){L.classList.add("turn");setTimeout(speak,4000)}else speak();
+  };
   next();
 }
 
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function buildQuiz(dlg){
-  const d=D[dlg.id],box=dlg.querySelector(".quiz"),pick=shuf(d.l.map((_,i)=>i)).slice(0,4);
+/* ---------- LATIHAN DENGAR ---------- */
+function buildQuiz(){
+  const d=BY[cur].d,box=$("#quiz"),pick=shuf(d.l.map((_,i)=>i)).slice(0,4);
   box.dataset.n=pick.length;box.dataset.done=0;box.dataset.s=0;
   box.innerHTML='<div class="qt">聴解 Latihan Dengar</div><div class="qh" style="font-weight:400">Tekan 🔊, dengarkan kalimatnya, lalu pilih arti yang tepat.</div>'+
   pick.map((i,q)=>'<div class="qz"><div class="qh">Soal '+(q+1)+'<button class="sp" data-say="'+esc(plain(d.l[i][1]))+'" aria-label="Putar suara">🔊</button></div>'+
   shuf([i].concat(shuf(d.l.map((_,k)=>k).filter(k=>k!==i)).slice(0,2))).map(k=>'<button class="qo" data-ok="'+(k===i?1:0)+'">'+esc(d.l[k][2])+'</button>').join("")+'</div>').join("")+
   '<div class="qs"></div><button class="qa" data-a="newquiz">Acak soal baru</button>';
 }
+
+/* ---------- EVENTS ---------- */
+const go=id=>{if(id){render(id,true);$("#side").classList.remove("open")}};
 document.addEventListener("click",e=>{
-  const t=e.target;let b=t.closest("[data-tab]");
-  if(b){showTab(b.dataset.tab);return}
-  b=t.closest("[data-dl]");
-  if(b){const pn=b.closest(".panel"),open=b.classList.contains("on");stopSpeech();
-    pn.querySelectorAll(".info-card").forEach(x=>x.classList.toggle("on",x===b&&!open));
-    pn.querySelectorAll(".kaiwa").forEach(x=>x.classList.toggle("on",!open&&x.id===b.dataset.dl));
-    if(!open)setTimeout(()=>document.getElementById(b.dataset.dl).scrollIntoView({behavior:"smooth",block:"start"}),50);return}
+  const t=e.target;let b=t.closest("[data-open]");
+  if(b){go(b.dataset.open);return}
+  b=t.closest("[data-wk-toggle]");
+  if(b){b.parentElement.classList.toggle("open");return}
+  b=t.closest("[data-say]");
+  if(b){stopSpeech();say(b.dataset.say);return}
+  b=t.closest(".jp.mask");
+  if(b){b.classList.remove("mask");return}
+  b=t.closest("[data-rate]");
+  if(b){rate=+b.dataset.rate;applyRole();return}
+  b=t.closest("[data-role]");
+  if(b){role=b.dataset.role===""?null:+b.dataset.role;stopSpeech();applyRole();return}
+  b=t.closest("[data-pt]");
+  if(b){document.querySelectorAll(".ptabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pp").forEach(p=>p.classList.toggle("on",p.id==="pp-"+b.dataset.pt));if(b.dataset.pt==="q"&&!$("#quiz").innerHTML)buildQuiz();return}
   b=t.closest(".qo");
   if(b){const q=b.closest(".qz");if(q.dataset.done)return;q.dataset.done=1;
     q.querySelectorAll(".qo").forEach(o=>o.classList.add(o.dataset.ok==="1"?"ok":(o===b?"no":"dis")));
     const box=b.closest(".quiz");if(b.dataset.ok==="1")box.dataset.s++;box.dataset.done++;
     if(+box.dataset.done===+box.dataset.n)box.querySelector(".qs").textContent="Skor: "+box.dataset.s+" / "+box.dataset.n;return}
-  b=t.closest(".qa");
-  if(b){buildQuiz(b.closest(".kaiwa"));return}
-  b=t.closest("[data-say]");
-  if(b){stopSpeech();say(b.dataset.say);return}
-  b=t.closest(".k-tools button");
-  if(b){const d=b.closest(".kaiwa"),a=b.dataset.a;
-    if(a==="play"){playAll(d);return}
-    if(a==="quiz"){const q=d.querySelector(".quiz");if(!q.classList.contains("on")&&!q.innerHTML)buildQuiz(d);const on=q.classList.toggle("on");b.classList.toggle("on",on);return}
-    const cls=a==="yomi"?"hide-yomi":"hide-id",h=d.classList.toggle(cls);b.classList.toggle("on",h);
-    const nm=a==="yomi"?"furigana":"arti";b.textContent=(h?"Tampilkan ":"Sembunyikan ")+nm}
+  b=t.closest("[data-a]");
+  if(b){const a=b.dataset.a;
+    if(a==="play")playAll();
+    else if(a==="yomi"||a==="id"){const h=$("#chat").classList.toggle(a==="yomi"?"hide-yomi":"hide-id");b.classList.toggle("on",!h)}
+    else if(a==="done"){const i=done.indexOf(cur);i>-1?done.splice(i,1):done.push(cur);saveDone();setDoneBtn();updateSide()}
+    else if(a==="newquiz")buildQuiz();
+    else if(a==="side")$("#side").classList.toggle("open");
+  }
 });
-if(/^#w[1-5]$/.test(location.hash))showTab(location.hash.slice(1));
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("button,a,input,select,textarea")&&e.key===" ")return;
+  const i=FLAT.indexOf(BY[cur]);
+  if(e.key==="ArrowRight"&&i<FLAT.length-1)go(FLAT[i+1].id);
+  else if(e.key==="ArrowLeft"&&i>0)go(FLAT[i-1].id);
+  else if(e.key===" "){e.preventDefault();playAll()}
+});
 
-// NAVBAR
+buildSide();
+const h0=location.hash.slice(1);
+render(BY[h0]?h0:cur,false);
+
+/* NAVBAR */
 function toggleMobileMenu(){document.getElementById('navRight').classList.toggle('show-mobile');document.getElementById('hamburgerBtn').classList.toggle('open')}
 function toggleDropdown(id){
   document.querySelectorAll('.dropdown-menu').forEach(m=>{if(m.id!==id)m.classList.remove('show','align-right')});
