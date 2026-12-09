@@ -114,6 +114,18 @@ ruby rt{font-size:10px;color:var(--furi);font-weight:700}
 .res small{font-size:12.5px;opacity:.75}
 .res .ar{margin-left:auto;font-weight:900;font-size:18px;color:#a4780a}
 .res a:hover .ar{color:var(--gold)}
+.quiz{display:none;margin-top:16px;border:2px dashed var(--navy);border-radius:14px;padding:14px 16px;background:#fffdf5}
+.quiz.on{display:block}
+.quiz .qt{font-weight:bold;color:var(--navy);margin-bottom:4px}
+.qz{margin-top:14px}
+.qh{font-size:14px;font-weight:600;color:var(--navy)}
+.qo{display:block;width:100%;text-align:left;border:2px solid #dbe4f0;background:#fff;border-radius:10px;padding:9px 12px;margin-top:8px;font:inherit;font-size:14px;cursor:pointer}
+.qo:hover{border-color:var(--navy)}
+.qo.ok{background:#e6f7ec;border-color:#86efac;color:#166534;font-weight:600}
+.qo.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
+.qo.dis{opacity:.5}
+.qs{margin-top:14px;font-weight:bold;color:var(--navy)}
+.qa{margin-top:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;font-weight:bold;font-size:12.5px;cursor:pointer;font-family:inherit}
 footer{text-align:center;padding:30px;color:#666;font-size:14px}
 @media(max-width:700px){.cards3,.info,.res{grid-template-columns:1fr}}
 @media(max-width:600px){.pattern-hero h1{font-size:30px}.pattern-hero::before{font-size:160px}.content,.tabs{padding-left:18px;padding-right:18px}.tab-btn{flex:1 1 45%;padding:10px 8px;font-size:14px}.nav-bottom .next{text-align:left}}
@@ -207,14 +219,14 @@ const K={
     [1,"じゃあ、あの 店[みせ]に 行[い]きましょう。","Kalau begitu, ayo ke kedai itu."],
     [0,"すみません。魚[さかな]を 一[ひと]つ、お茶[おちゃ]を 二[ふた]つ ください。","Permisi. Satu ikan dan dua teh, tolong."],
     [1,"私[わたし]は 肉[にく]が 食[た]べたいです。","Saya ingin daging."]]},
-{e:"🚌",t:"Ke Bandara",d:"Bertanya cara naik kendaraan",a:["🧳","🧑‍✈️"],g:["〜ことができます","〜てください","〜で（道具）"],
- v:[["空港","くうこう","bandara"],["バス","バス","bus"],["電車","でんしゃ","kereta"],["バス停","バスてい","halte bus"],["切符","きっぷ","tiket"]],
- l:[[0,"すみません、空港[くうこう]へ 行[い]きたいです。何[なに]で 行[い]きますか。","Permisi, saya ingin ke bandara. Naik apa?"],
-    [1,"駅[えき]から バスで 行[い]く ことが できます。","Bisa naik bus dari stasiun."],
-    [0,"電車[でんしゃ]で 行[い]く ことが できますか。","Apakah bisa naik kereta?"],
-    [1,"はい、できます。バスは 安[やす]いですよ。","Bisa. Bus lebih murah lho."],
-    [0,"バス停[てい]は どこですか。","Halte busnya di mana?"],
-    [1,"駅[えき]の 前[まえ]です。切符[きっぷ]は 駅[えき]で 買[か]って ください。","Di depan stasiun. Tolong beli tiket di stasiun."]]},
+{e:"🚃",t:"Naik Kereta ke Sekolah",d:"Memilih kendaraan dan membeli tiket",a:["🧑","🧑‍💼"],g:["AとBと どちらが〜","〜で（手段）","〜て ください"],
+ v:[["学校","がっこう","sekolah"],["バス","バス","bus"],["電車","でんしゃ","kereta"],["駅","えき","stasiun"],["切符","きっぷ","tiket"],["安い","やすい","murah"]],
+ l:[[0,"すみません、学校[がっこう]へ 行[い]きたいです。バスと 電車[でんしゃ]と どちらが いいですか。","Permisi, saya ingin ke sekolah. Mana yang lebih baik, bus atau kereta?"],
+    [1,"バスは 安[やす]いです。電車[でんしゃ]は はやいです。","Bus murah. Kereta cepat."],
+    [0,"じゃあ、電車[でんしゃ]で 行[い]きます。切符[きっぷ]は どこで 買[か]いますか。","Kalau begitu, saya naik kereta. Di mana saya beli tiketnya?"],
+    [1,"駅[えき]の 中[なか]で 買[か]って ください。","Tolong beli di dalam stasiun."],
+    [0,"電車[でんしゃ]は 十時[じゅうじ]に 来[き]ますか。","Apakah keretanya datang jam sepuluh?"],
+    [1,"はい、十時[じゅうじ]に 来[き]ます。","Ya, datang jam sepuluh."]]},
 {e:"🏠",t:"Main ke Rumah",d:"Mengundang teman",a:["🧑","👩"],g:["〜ませんか","〜前に","〜てください"],
  v:[["家","いえ","rumah"],["十時","じゅうじ","jam sepuluh"],["スーパー","スーパー","supermarket"],["ジュース","ジュース","jus"],["パン","パン","roti"]],
  l:[[0,"明日[あした]、私[わたし]の 家[いえ]に 来[き]ませんか。","Besok mau datang ke rumahku?"],
@@ -233,26 +245,26 @@ const K={
     [1,"いいえ、あまり 寒[さむ]くないです。でも、風[かぜ]が 強[つよ]いです。","Tidak, tidak terlalu dingin. Tapi anginnya kencang."],
     [0,"じゃあ、傘[かさ]を 持[も]って 行[い]きます。","Kalau begitu, saya bawa payung."],
     [1,"ええ、そうして ください。","Ya, lakukan begitu."]]},
-{e:"🏥",t:"Di Klinik",d:"Memberitahu keluhan kepada dokter",a:["🧑","🧑‍⚕️"],g:["〜から（起点）","〜も あります","〜て ください"],
- v:[["頭","あたま","kepala"],["痛い","いたい","sakit"],["熱","ねつ","demam"],["薬","くすり","obat"],["飲む","のむ","minum"],["寝る","ねる","tidur"]],
+{e:"🏥",t:"Di Klinik",d:"Memberitahu keluhan kepada dokter",a:["🧑","🧑‍⚕️"],g:["〜から（起点）","〜ましたか／〜て いません","〜てから","〜て ください"],
+ v:[["頭","あたま","kepala"],["痛い","いたい","sakit"],["朝ご飯","あさごはん","sarapan"],["薬","くすり","obat"],["飲む","のむ","minum"],["寝る","ねる","tidur"]],
  l:[[0,"先生[せんせい]、頭[あたま]が 痛[いた]いです。","Dokter, kepala saya sakit."],
     [1,"いつから 痛[いた]いですか。","Sejak kapan sakitnya?"],
-    [0,"昨日[きのう]の 夜[よる]からです。","Sejak tadi malam."],
-    [1,"熱[ねつ]も ありますか。","Apakah juga demam?"],
-    [0,"はい、少[すこ]し あります。","Ya, sedikit."],
-    [1,"薬[くすり]を 飲[の]んで、今日[きょう]は 早[はや]く 寝[ね]て ください。","Minumlah obat, dan hari ini tidurlah lebih awal."]]},
+    [0,"昨日[きのう]の 夜[よる]からです。","Sejak semalam."],
+    [1,"朝[あさ]ご飯[はん]は 食[た]べましたか。","Apakah sudah sarapan?"],
+    [0,"いいえ、食[た]べて いません。","Belum, saya belum makan."],
+    [1,"ご飯[はん]を 食[た]べてから、薬[くすり]を 飲[の]んで ください。そして、今日[きょう]は 早[はや]く 寝[ね]て ください。","Setelah makan, minumlah obat. Lalu hari ini tidurlah lebih awal."]]},
 {e:"🧭",t:"Menanyakan Arah",d:"Bertanya jalan ke stasiun",a:["🧳","🧑"],g:["〜て ください","〜で（手段）","〜の 隣／前"],
- v:[["駅","えき","stasiun"],["信号","しんごう","lampu lalu lintas"],["右","みぎ","kanan"],["曲がる","まがる","belok"],["近い","ちかい","dekat"],["隣","となり","sebelah"]],
+ v:[["駅","えき","stasiun"],["郵便局","ゆうびんきょく","kantor pos"],["右","みぎ","kanan"],["曲がる","まがる","belok"],["近い","ちかい","dekat"],["隣","となり","sebelah"]],
  l:[[0,"すみません、駅[えき]は どこですか。","Permisi, stasiun di mana?"],
-    [1,"まっすぐ 行[い]って、あの 信号[しんごう]を 右[みぎ]に 曲[ま]がって ください。","Lurus saja, lalu belok kanan di lampu lalu lintas itu."],
+    [1,"まっすぐ 行[い]って、あの 郵便局[ゆうびんきょく]の 前[まえ]を 右[みぎ]に 曲[ま]がって ください。","Lurus saja, lalu belok kanan di depan kantor pos itu."],
     [0,"右[みぎ]ですね。遠[とお]いですか。","Kanan ya. Apakah jauh?"],
     [1,"いいえ、近[ちか]いです。歩[ある]いて 五分[ごふん]です。","Tidak, dekat. Jalan kaki lima menit."],
     [0,"駅[えき]の 隣[となり]に 銀行[ぎんこう]が ありますか。","Apakah di sebelah stasiun ada bank?"],
-    [1,"はい、銀行[ぎんこう]の 前[まえ]に 郵便局[ゆうびんきょく]も あります。","Ya, di depan bank juga ada kantor pos."]]},
+    [1,"はい、銀行[ぎんこう]の 前[まえ]に 喫茶店[きっさてん]も あります。","Ya, di depan bank juga ada kafe."]]},
 {e:"🏞️",t:"Rencana Hari Minggu",d:"Bercerita tentang urutan kegiatan",a:["🧑","👩"],g:["〜てから","何を〜","それから"],
- v:[["日曜日","にちようび","hari Minggu"],["洗濯","せんたく","mencuci"],["公園","こうえん","taman"],["散歩","さんぽ","jalan-jalan"],["それから","それから","setelah itu"]],
+ v:[["日曜日","にちようび","hari Minggu"],["洗濯","せんたく","mencuci"],["公園","こうえん","taman"],["写真","しゃしん","foto"],["それから","それから","setelah itu"]],
  l:[[0,"日曜日[にちようび]は 何[なに]を しますか。","Hari Minggu kamu melakukan apa?"],
-    [1,"朝[あさ]、洗濯[せんたく]してから、公園[こうえん]を 散歩[さんぽ]します。","Pagi hari, setelah mencuci, saya jalan-jalan di taman."],
+    [1,"朝[あさ]、洗濯[せんたく]してから、公園[こうえん]で 写真[しゃしん]を とります。","Pagi hari, setelah mencuci, saya memotret di taman."],
     [0,"いいですね。それから 何[なに]を しますか。","Bagus ya. Setelah itu melakukan apa?"],
     [1,"昼[ひる]ご飯[はん]を 食[た]べてから、友達[ともだち]に 会[あ]います。","Setelah makan siang, saya bertemu teman."],
     [0,"どこで 会[あ]いますか。","Bertemu di mana?"],
@@ -260,11 +272,11 @@ const K={
 ],
 4:[
 {e:"📚",t:"Pekerjaan Rumah",d:"Membicarakan PR dan ujian",a:["🧑","👩"],g:["何も〜ません","〜が／でも","〜ませんでした"],
- v:[["宿題","しゅくだい","PR"],["テスト","テスト","ujian"],["本当","ほんとう","benar-benar"],["先週","せんしゅう","minggu lalu"],["知る","しる","tahu"]],
+ v:[["宿題","しゅくだい","PR"],["テスト","テスト","ujian"],["言う","いう","berkata"],["先週","せんしゅう","minggu lalu"],["知る","しる","tahu"]],
  l:[[0,"今日[きょう]の 宿題[しゅくだい]は ありますか。","Apakah hari ini ada PR?"],
     [1,"いいえ、何[なに]も ありません。","Tidak, tidak ada apa pun."],
     [0,"よかったです。でも、明日[あした]は テストが あります。","Syukurlah. Tapi besok ada ujian."],
-    [1,"え、本当[ほんとう]ですか。私[わたし]は 何[なに]も 知[し]りませんでした。","Eh, benarkah? Saya tidak tahu apa-apa."],
+    [1,"え、テストですか。私[わたし]は 何[なに]も 知[し]りませんでした。","Eh, ujian? Saya tidak tahu apa-apa."],
     [0,"先生[せんせい]は 先週[せんしゅう]、言[い]いました。","Guru sudah mengatakannya minggu lalu."],
     [1,"じゃあ、今日[きょう]、図書館[としょかん]で 勉強[べんきょう]します。","Kalau begitu, hari ini saya belajar di perpustakaan."]]},
 {e:"💼",t:"Tentang Pekerjaan",d:"Menanyakan pekerjaan dan jam kerja",a:["🧑","👩"],g:["〜から〜まで","〜ています","〜が／でも"],
@@ -275,22 +287,22 @@ const K={
     [1,"月曜日[げつようび]から 金曜日[きんようび]まで 働[はたら]きます。土曜日[どようび]と 日曜日[にちようび]は 休[やす]みです。","Saya bekerja dari Senin sampai Jumat. Sabtu dan Minggu libur."],
     [0,"会社[かいしゃ]は 駅[えき]から 近[ちか]いですか。","Apakah kantornya dekat dari stasiun?"],
     [1,"はい、近[ちか]いです。でも、朝[あさ]は 人[ひと]が 多[おお]いです。","Ya, dekat. Tapi pagi hari banyak orang."]]},
-{e:"📞",t:"Telepon Teman",d:"Mengajak menonton film",a:["🧑","👩"],g:["何か","どこへも〜ません","〜ませんか"],
- v:[["予定","よてい","rencana"],["今度","こんど","kali ini / lain kali"],["映画","えいが","film"],["一緒に","いっしょに","bersama"],["土曜日","どようび","hari Sabtu"]],
+{e:"📞",t:"Telepon Teman",d:"Mengajak menonton film",a:["🧑","👩"],g:["何か／何も","どこへも〜ません","〜ませんか"],
+ v:[["もしもし","もしもし","halo (telepon)"],["土曜日","どようび","hari Sabtu"],["映画","えいが","film"],["一緒に","いっしょに","bersama"],["何時","なんじ","jam berapa"]],
  l:[[0,"もしもし、ケンさんですか。アリです。","Halo, apakah ini Ken? Saya Ali."],
     [1,"あ、アリさん。どうしましたか。","Oh, Ali. Ada apa?"],
-    [0,"今度[こんど]の 土曜日[どようび]、何[なに]か 予定[よてい]が ありますか。","Sabtu ini, apakah ada rencana?"],
-    [1,"いいえ、どこへも 行[い]きません。","Tidak, saya tidak pergi ke mana pun."],
+    [0,"土曜日[どようび]に 何[なに]か しますか。","Hari Sabtu apakah kamu melakukan sesuatu?"],
+    [1,"いいえ、何[なに]も しません。どこへも 行[い]きません。","Tidak, saya tidak melakukan apa pun. Saya tidak pergi ke mana pun."],
     [0,"じゃあ、一緒[いっしょ]に 映画[えいが]を 見[み]ませんか。","Kalau begitu, mau menonton film bersama?"],
     [1,"いいですね。何時[なんじ]に 会[あ]いますか。","Boleh. Jam berapa kita bertemu?"]]},
-{e:"🎂",t:"Hadiah Ulang Tahun",d:"Merencanakan hadiah untuk teman",a:["🧑","👩"],g:["誰も〜ません","〜が 好きです","〜ましょう"],
- v:[["誕生日","たんじょうび","ulang tahun"],["プレゼント","プレゼント","hadiah"],["本屋","ほんや","toko buku"],["好き","すき","suka"],["来週","らいしゅう","minggu depan"]],
- l:[[0,"来週[らいしゅう]の 水曜日[すいようび]は 田中[たなか]さんの 誕生日[たんじょうび]です。","Rabu depan adalah ulang tahun Tanaka."],
-    [1,"そうですか。誰[だれ]も 知[し]りませんでした。","Begitu ya. Tidak ada yang tahu."],
-    [0,"プレゼントを 買[か]いませんか。","Mau membeli hadiah?"],
-    [1,"いいですね。何[なに]が いいですか。","Boleh. Apa yang bagus?"],
-    [0,"田中[たなか]さんは 本[ほん]が 好[す]きです。","Tanaka suka buku."],
-    [1,"じゃあ、本屋[ほんや]で 本[ほん]を 買[か]いましょう。","Kalau begitu, ayo beli buku di toko buku."]]}
+{e:"📖",t:"Ke Toko Buku",d:"Mengajak teman ke toko buku",a:["🧑","👩"],g:["何か／何も","〜が 好きです","〜が（でも）","〜ましょう"],
+ v:[["本屋","ほんや","toko buku"],["日本語","にほんご","bahasa Jepang"],["好き","すき","suka"],["お金","おかね","uang"],["喫茶店","きっさてん","kafe"]],
+ l:[[0,"明日[あした]、本屋[ほんや]へ 行[い]きませんか。","Besok mau pergi ke toko buku?"],
+    [1,"いいですね。何[なに]か 買[か]いますか。","Boleh. Apakah kamu mau membeli sesuatu?"],
+    [0,"はい、日本語[にほんご]の 本[ほん]を 買[か]います。ケンさんは 何[なに]か 買[か]いますか。","Ya, saya membeli buku bahasa Jepang. Apakah Ken membeli sesuatu?"],
+    [1,"いいえ、何[なに]も 買[か]いません。本[ほん]が 好[す]きですが、お金[かね]が ありません。","Tidak, saya tidak membeli apa pun. Saya suka buku, tetapi tidak punya uang."],
+    [0,"じゃあ、一緒[いっしょ]に 見[み]ましょう。","Kalau begitu, ayo kita lihat-lihat bersama."],
+    [1,"はい。それから、喫茶店[きっさてん]で お茶[おちゃ]を 飲[の]みましょう。","Ya. Setelah itu, ayo minum teh di kafe."]]}
 ],
 5:[
 {e:"🤝",t:"Berkenalan dengan Teman Baru",d:"Perkenalan, pekerjaan, keluarga, dan ajakan makan",a:["🧑","👩"],g:["〜は〜です","〜から 来ました","〜ています","〜が います","〜ませんか／〜ましょう"],
@@ -301,7 +313,7 @@ const K={
     [1,"銀行[ぎんこう]で 働[はたら]いて います。母[はは]も 銀行員[ぎんこういん]です。","Saya bekerja di bank. Ibu saya juga pegawai bank."],
     [0,"ご家族[かぞく]は 何人[なんにん]ですか。","Keluargamu berapa orang?"],
     [1,"四人[よにん]です。父[ちち]と 母[はは]と 妹[いもうと]が います。","Empat orang. Ada ayah, ibu, dan adik perempuan."],
-    [0,"そうですか。今度[こんど]の 日曜日[にちようび]、一緒[いっしょ]に 昼[ひる]ご飯[はん]を 食[た]べませんか。","Begitu ya. Hari Minggu ini, mau makan siang bersama?"],
+    [0,"そうですか。日曜日[にちようび]に、一緒[いっしょ]に 昼[ひる]ご飯[はん]を 食[た]べませんか。","Begitu ya. Hari Minggu ini, mau makan siang bersama?"],
     [1,"いいですね。食[た]べましょう。","Boleh. Ayo makan."]]},
 {e:"🍽️",t:"Di Restoran",d:"Memesan makanan dan menanyakan harga",a:["🧑","🧑‍🍳"],g:["〜たいです","〜を 〜つ ください","〜は いくら","〜くないです"],
  v:[["魚","さかな","ikan"],["肉","にく","daging"],["お茶","おちゃ","teh"],["友達","ともだち","teman"],["全部","ぜんぶ","semuanya"],["円","えん","yen"],["高い","たかい","mahal"]],
@@ -313,24 +325,24 @@ const K={
     [0,"はい、お茶[おちゃ]を 二[ふた]つ ください。全部[ぜんぶ]で いくらですか。","Ya, tolong dua teh. Semuanya berapa?"],
     [1,"二千円[にせんえん]です。","Dua ribu yen."],
     [0,"高[たか]くないですね。ありがとうございます。","Tidak mahal ya. Terima kasih banyak."]]},
-{e:"🚶",t:"Ke Taman di Hari Hujan",d:"Menanyakan arah, jarak, dan cuaca",a:["🧳","🧑"],g:["〜ことができます","〜て ください","〜前に","〜で（手段）"],
- v:[["公園","こうえん","taman"],["信号","しんごう","lampu lalu lintas"],["左","ひだり","kiri"],["曲がる","まがる","belok"],["近い","ちかい","dekat"],["天気","てんき","cuaca"],["雨","あめ","hujan"],["傘","かさ","payung"]],
- l:[[0,"すみません、公園[こうえん]へ 行[い]きたいです。歩[ある]いて 行[い]く ことが できますか。","Permisi, saya ingin ke taman. Apakah bisa berjalan kaki?"],
-    [1,"はい、できます。まっすぐ 行[い]って、信号[しんごう]を 左[ひだり]に 曲[ま]がって ください。","Bisa. Lurus saja, lalu belok kiri di lampu lalu lintas."],
-    [0,"遠[とお]いですか。","Apakah jauh?"],
-    [1,"いいえ、近[ちか]いです。歩[ある]いて 十分[じっぷん]です。","Tidak, dekat. Jalan kaki sepuluh menit."],
+{e:"🚶",t:"Ke Taman di Hari Hujan",d:"Menanyakan arah, jarak, dan cuaca",a:["🧳","🧑"],g:["〜たいです","〜て ください","〜てから","〜の 前を 左に"],
+ v:[["公園","こうえん","taman"],["郵便局","ゆうびんきょく","kantor pos"],["左","ひだり","kiri"],["曲がる","まがる","belok"],["近い","ちかい","dekat"],["天気","てんき","cuaca"],["雨","あめ","hujan"],["傘","かさ","payung"]],
+ l:[[0,"すみません、公園[こうえん]へ 行[い]きたいです。ここから 近[ちか]いですか。","Permisi, saya ingin ke taman. Apakah dekat dari sini?"],
+    [1,"はい、近[ちか]いです。まっすぐ 行[い]って、郵便局[ゆうびんきょく]の 前[まえ]を 左[ひだり]に 曲[ま]がって ください。","Ya, dekat. Lurus saja, lalu belok kiri di depan kantor pos."],
+    [0,"歩[ある]いて 何分[なんぷん]ですか。","Berapa menit kalau berjalan kaki?"],
+    [1,"十分[じっぷん]です。","Sepuluh menit."],
     [0,"明日[あした]の 天気[てんき]は どうですか。","Bagaimana cuaca besok?"],
     [1,"明日[あした]は 雨[あめ]です。傘[かさ]を 持[も]って 行[い]って ください。","Besok hujan. Tolong bawa payung."],
-    [0,"ありがとうございます。行[い]く 前[まえ]に、スーパーで 傘[かさ]を 買[か]います。","Terima kasih. Sebelum pergi, saya akan membeli payung di supermarket."]]},
-{e:"📞",t:"Rencana Akhir Pekan",d:"Mengajak teman lewat telepon",a:["🧑","👩"],g:["何か／何も","〜てから","〜ましょう","〜て ください","〜が（けれども）"],
- v:[["予定","よてい","rencana"],["図書館","としょかん","perpustakaan"],["勉強","べんきょう","belajar"],["映画","えいが","film"],["頭","あたま","kepala"],["痛い","いたい","sakit"],["熱","ねつ","demam"],["薬","くすり","obat"],["大丈夫","だいじょうぶ","baik-baik saja"]],
- l:[[0,"もしもし、ケンさん。今度[こんど]の 土曜日[どようび]、何[なに]か 予定[よてい]が ありますか。","Halo, Ken. Sabtu ini, apakah ada rencana?"],
-    [1,"いいえ、何[なに]も ありません。どこへも 行[い]きません。","Tidak, tidak ada apa pun. Saya tidak pergi ke mana pun."],
+    [0,"ありがとうございます。じゃあ、スーパーで 傘[かさ]を 買[か]ってから、行[い]きます。","Terima kasih. Kalau begitu, setelah membeli payung di supermarket, saya akan pergi."]]},
+{e:"📞",t:"Rencana Akhir Pekan",d:"Mengajak teman lewat telepon",a:["🧑","👩"],g:["何か／何も","〜てから","〜ましょう","〜て ください","〜でも"],
+ v:[["図書館","としょかん","perpustakaan"],["勉強","べんきょう","belajar"],["映画","えいが","film"],["頭","あたま","kepala"],["痛い","いたい","sakit"],["薬","くすり","obat"],["早く","はやく","lebih awal"]],
+ l:[[0,"もしもし、ケンさん。土曜日[どようび]に 何[なに]か しますか。","Halo, Ken. Hari Sabtu apakah kamu melakukan sesuatu?"],
+    [1,"いいえ、何[なに]も しません。どこへも 行[い]きません。","Tidak, saya tidak melakukan apa pun. Tidak pergi ke mana pun."],
     [0,"じゃあ、朝[あさ]、図書館[としょかん]で 勉強[べんきょう]してから、映画[えいが]を 見[み]ませんか。","Kalau begitu, pagi belajar di perpustakaan, lalu setelah itu menonton film?"],
     [1,"いいですね。何時[なんじ]に 会[あ]いますか。","Boleh. Jam berapa kita bertemu?"],
     [0,"十時[じゅうじ]に 駅[えき]の 前[まえ]で 会[あ]いましょう。","Ayo bertemu jam sepuluh di depan stasiun."],
-    [1,"はい。あ、でも 頭[あたま]が 少[すこ]し 痛[いた]いです。熱[ねつ]は ありませんが、薬[くすり]を 飲[の]んで 寝[ね]ます。","Ya. Tapi kepala saya agak sakit. Tidak ada demam, tetapi saya akan minum obat lalu tidur."],
-    [0,"大丈夫[だいじょうぶ]ですか。早[はや]く 寝[ね]て ください。","Apakah baik-baik saja? Tolong tidur lebih awal."],
+    [1,"はい。あ、でも 頭[あたま]が 少[すこ]し 痛[いた]いです。薬[くすり]を 飲[の]んで 寝[ね]ます。","Ya. Tapi kepala saya agak sakit. Saya akan minum obat lalu tidur."],
+    [0,"そうですか。早[はや]く 寝[ね]て ください。","Begitu ya. Tolong tidur lebih awal."],
     [1,"ありがとう。土曜日[どようび]に 会[あ]いましょう。","Terima kasih. Sampai bertemu hari Sabtu."]]}
 ]
 };
@@ -338,6 +350,7 @@ const K={
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
 const plain=s=>s.replace(/\[[^\]]*\]/g,"");
+const D={};
 const tabs=document.getElementById("tabs"),app=document.getElementById("app");
 
 let tb="",html="";
@@ -350,12 +363,12 @@ W.forEach((w,i)=>{
   }else{
     let cards="",dl="";
     list.forEach((d,k)=>{
-      const id="d"+n+"_"+(k+1);
+      const id="d"+n+"_"+(k+1);D[id]=d;
       cards+='<button class="info-card" data-dl="'+id+'"><span class="em">'+d.e+'</span><h4>'+d.t+'</h4><div class="ro">'+d.d+'</div></button>';
-      dl+='<div class="kaiwa" id="'+id+'"><div class="k-head"><div class="k-title">会話 '+(k+1)+'　'+d.e+' '+d.t+'</div><div class="k-tools"><button data-a="play">▶ Putar semua</button><button data-a="yomi">Sembunyikan furigana</button><button data-a="id">Sembunyikan arti</button></div></div>'+
+      dl+='<div class="kaiwa" id="'+id+'"><div class="k-head"><div class="k-title">会話 '+(k+1)+'　'+d.e+' '+d.t+'</div><div class="k-tools"><button data-a="play">▶ Putar semua</button><button data-a="yomi">Sembunyikan furigana</button><button data-a="id">Sembunyikan arti</button><button data-a="quiz">Latihan dengar</button></div></div>'+
       '<div class="k-scene">Situasi: '+d.d+'.</div>'+
       d.l.map(x=>'<div class="k-line '+(x[0]?'b':'a')+'"><div class="k-who"><div class="av">'+d.a[x[0]]+'</div>'+(x[0]?'B':'A')+'</div><div class="k-bubble"><div class="jp">'+F(x[1])+'<button class="sp" data-say="'+esc(plain(x[1]))+'" aria-label="Putar suara">🔊</button></div><div class="id">'+esc(x[2])+'</div></div></div>').join("")+
-      '<div class="info"><div class="ib"><h4>KATA PENTING</h4><table class="vt"><thead><tr><th>Kata</th><th>Baca</th><th>Arti</th></tr></thead><tbody>'+d.v.map(v=>'<tr><td class="w">'+esc(v[0])+'</td><td class="r">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</tbody></table></div><div class="ib"><h4>POLA YANG DIPAKAI</h4><ol class="gl">'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div></div></div>';
+      '<div class="info"><div class="ib"><h4>KATA PENTING</h4><table class="vt"><thead><tr><th>Kata</th><th>Baca</th><th>Arti</th></tr></thead><tbody>'+d.v.map(v=>'<tr><td class="w">'+esc(v[0])+'</td><td class="r">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</tbody></table></div><div class="ib"><h4>POLA YANG DIPAKAI</h4><ol class="gl">'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div></div><div class="quiz"></div></div>';
     });
     body='<div class="cards3">'+cards+'</div><div style="margin-top:20px">'+dl+'</div>';
   }
@@ -382,9 +395,19 @@ function say(t,done){
   const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;if(done)u.onend=done;speechSynthesis.speak(u);
 }
 function playAll(dlg){
-  stopSpeech();const my=queueId,items=[...dlg.querySelectorAll("[data-say]")];let i=0;
+  stopSpeech();const my=queueId,items=[...dlg.querySelectorAll(".k-bubble [data-say]")];let i=0;
   const next=()=>{if(my!==queueId||i>=items.length)return;const b=items[i++],bub=b.closest(".k-bubble");bub.classList.add("say");say(b.dataset.say,()=>{bub.classList.remove("say");next()})};
   next();
+}
+
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function buildQuiz(dlg){
+  const d=D[dlg.id],box=dlg.querySelector(".quiz"),pick=shuf(d.l.map((_,i)=>i)).slice(0,4);
+  box.dataset.n=pick.length;box.dataset.done=0;box.dataset.s=0;
+  box.innerHTML='<div class="qt">聴解 Latihan Dengar</div><div class="qh" style="font-weight:400">Tekan 🔊, dengarkan kalimatnya, lalu pilih arti yang tepat.</div>'+
+  pick.map((i,q)=>'<div class="qz"><div class="qh">Soal '+(q+1)+'<button class="sp" data-say="'+esc(plain(d.l[i][1]))+'" aria-label="Putar suara">🔊</button></div>'+
+  shuf([i].concat(shuf(d.l.map((_,k)=>k).filter(k=>k!==i)).slice(0,2))).map(k=>'<button class="qo" data-ok="'+(k===i?1:0)+'">'+esc(d.l[k][2])+'</button>').join("")+'</div>').join("")+
+  '<div class="qs"></div><button class="qa" data-a="newquiz">Acak soal baru</button>';
 }
 document.addEventListener("click",e=>{
   const t=e.target;let b=t.closest("[data-tab]");
@@ -394,11 +417,19 @@ document.addEventListener("click",e=>{
     pn.querySelectorAll(".info-card").forEach(x=>x.classList.toggle("on",x===b&&!open));
     pn.querySelectorAll(".kaiwa").forEach(x=>x.classList.toggle("on",!open&&x.id===b.dataset.dl));
     if(!open)setTimeout(()=>document.getElementById(b.dataset.dl).scrollIntoView({behavior:"smooth",block:"start"}),50);return}
+  b=t.closest(".qo");
+  if(b){const q=b.closest(".qz");if(q.dataset.done)return;q.dataset.done=1;
+    q.querySelectorAll(".qo").forEach(o=>o.classList.add(o.dataset.ok==="1"?"ok":(o===b?"no":"dis")));
+    const box=b.closest(".quiz");if(b.dataset.ok==="1")box.dataset.s++;box.dataset.done++;
+    if(+box.dataset.done===+box.dataset.n)box.querySelector(".qs").textContent="Skor: "+box.dataset.s+" / "+box.dataset.n;return}
+  b=t.closest(".qa");
+  if(b){buildQuiz(b.closest(".kaiwa"));return}
   b=t.closest("[data-say]");
   if(b){stopSpeech();say(b.dataset.say);return}
   b=t.closest(".k-tools button");
   if(b){const d=b.closest(".kaiwa"),a=b.dataset.a;
     if(a==="play"){playAll(d);return}
+    if(a==="quiz"){const q=d.querySelector(".quiz");if(!q.classList.contains("on")&&!q.innerHTML)buildQuiz(d);const on=q.classList.toggle("on");b.classList.toggle("on",on);return}
     const cls=a==="yomi"?"hide-yomi":"hide-id",h=d.classList.toggle(cls);b.classList.toggle("on",h);
     const nm=a==="yomi"?"furigana":"arti";b.textContent=(h?"Tampilkan ":"Sembunyikan ")+nm}
 });
