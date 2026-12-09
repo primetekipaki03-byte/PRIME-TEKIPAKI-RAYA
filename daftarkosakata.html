@@ -25,6 +25,12 @@ header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,v
 .eyebrow{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px;}
 header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;}
 header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-height:1.7;}
+.hero-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px;}
+.hero-btn{display:inline-block;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700;font-size:14px;border:2px solid var(--gold-bright);transition:.15s;}
+.hero-btn.b1{background:var(--gold-bright);color:var(--navy-deep);}
+.hero-btn.b2{background:transparent;color:var(--gold-bright);}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.3);}
+.hero-btn.b2:hover{background:var(--gold-bright);color:var(--navy-deep);}
 .container{max-width:900px;margin:auto;padding:10px 20px 20px;}
 .sak{margin-top:30px;scroll-margin-top:130px;}
 .sak-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy-deep),var(--navy2));color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:14px;border-left:6px solid var(--gold-bright);}
@@ -45,7 +51,7 @@ header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-heigh
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;}
 @media(max-width:900px){.chips{grid-template-columns:repeat(4,1fr);}}
 @media(max-width:700px){.chips{grid-template-columns:repeat(3,1fr);}}
-@media(max-width:420px){.chips{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){.chips{grid-template-columns:repeat(2,1fr);}.hero-btn{width:100%;}}
 </style>
 </head>
 <body>
@@ -61,6 +67,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 <div class="eyebrow">📚 MATERI · KOSAKATA JFT A2</div>
 <h1>Daftar Kosakata JFT A2</h1>
 <p id="sub"></p>
+<div class="hero-btns">
+<a id="btnKosakata" class="hero-btn b1" href="contohkosakatajfta2.html">📖 CONTOH KOSAKATA</a>
+<a id="btnPertanyaan" class="hero-btn b2" href="contohpertanyaanjfta2.html">✏️ CONTOH PERTANYAAN</a>
+</div>
 </div>
 </header>
 
@@ -1534,6 +1544,8 @@ function show(i){
   <div class="label">KOSAKATA</div><div class="chips">${chips}</div>
   </section>`;
   document.querySelectorAll(".tab").forEach((b,k)=>b.classList.toggle("on",k===i));
+  document.getElementById("btnKosakata").href="contohkosakatajfta2.html#hari"+(i+1);
+  document.getElementById("btnPertanyaan").href="contohpertanyaanjfta2.html#hari"+(i+1);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.getElementById("sub").textContent="Kosakata JFT A2 per hari, Hari 1 sampai Hari "+SAK.length+".";
