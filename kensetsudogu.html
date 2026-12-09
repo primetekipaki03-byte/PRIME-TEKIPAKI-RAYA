@@ -57,9 +57,20 @@ header p{font-size:17px;color:#c9d6e8;max-width:620px;margin:0 auto;position:rel
 .section-title .line{flex:1;height:2px;background:linear-gradient(90deg,var(--navy),rgba(0,31,63,.05))}
 footer{text-align:center;padding:30px;color:#666;font-size:14px}
 
-.filters{max-width:1200px;margin:16px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px}
+.filters{max-width:1200px;margin:16px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .f-btn{padding:8px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;font-weight:bold;font-size:13px;cursor:pointer;transition:.2s}
 .f-btn:hover,.f-btn.on{background:var(--navy);color:var(--gold)}
+
+/* ===== MODE TES (sembunyikan kosakata) ===== */
+.tools{max-width:1200px;margin:12px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.t-btn{padding:8px 16px;border:2px solid var(--gold);background:#fff;color:var(--navy);border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer;transition:.2s}
+.t-btn:hover,.t-btn.on{background:var(--gold);color:#001530}
+.hint{text-align:center;font-size:13px;color:#666;margin-top:8px;display:none}
+.hint.show{display:block}
+#cGrid.hide-jp .ccard:not(.reveal) :is(.kj,.nm,.rd,.ex-box .j,.ex-box .y),
+#cGrid.hide-id .ccard:not(.reveal) :is(.mn,.ex-box .i){filter:blur(9px);user-select:none}
+#cGrid.hide-jp .ccard,#cGrid.hide-id .ccard{cursor:pointer}
+
 .note{max-width:1200px;margin:10px auto 0;padding:0 20px;font-size:13px;color:#666}
 .cgrid{max-width:1200px;margin:20px auto 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px}
 .ccard{border:2px solid var(--navy);border-radius:15px;padding:0;background:#fff;transition:.25s;overflow:hidden;display:flex;flex-direction:column}
@@ -211,6 +222,14 @@ HOME
 </div>
 
 <div class="filters" id="filters"></div>
+
+<div class="tools" id="tools">
+  <button class="t-btn on" data-mode="all">👁 Tampilkan Semua</button>
+  <button class="t-btn" data-mode="jp">Sembunyikan Teks Jepang</button>
+  <button class="t-btn" data-mode="id">Sembunyikan Arti Indonesia</button>
+  <button class="t-btn" data-mode="both">Sembunyikan Semua</button>
+</div>
+<p class="hint" id="hint">Klik kartu untuk membuka / menutup jawabannya.</p>
 
 <div class="cgrid" id="cGrid"></div>
 <p class="no-result" id="noResult">Alat tidak ditemukan.</p>
@@ -433,6 +452,8 @@ function render(items){
       '<div class="tags"><span class="tag">' + CATS[g.c] + '</span></div>' +
       '<div class="ex-box"><div class="j">' + jh + '</div><div class="y">' + y + '</div><div class="i">' + i + '</div></div>';
     d.appendChild(body);
+    // klik kartu untuk membuka / menutup jawaban (dipakai di mode tes)
+    d.onclick = () => d.classList.toggle("reveal");
     grid.appendChild(d);
   });
   noResult.style.display = items.length === 0 ? "block" : "none";
@@ -485,6 +506,20 @@ function newQ(){
     box.appendChild(b);
   });
 }
+
+// ---------- MODE TES (sembunyikan kosakata) ----------
+document.querySelectorAll(".t-btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".t-btn").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    const m = b.dataset.mode;
+    grid.classList.remove("hide-jp", "hide-id");
+    if(m === "jp" || m === "both") grid.classList.add("hide-jp");
+    if(m === "id" || m === "both") grid.classList.add("hide-id");
+    grid.querySelectorAll(".ccard").forEach(c => c.classList.remove("reveal"));
+    document.getElementById("hint").classList.toggle("show", m !== "all");
+  };
+});
 
 render(list);
 newQ();
