@@ -14,40 +14,42 @@
 .jp{font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;}
 html{scroll-behavior:smooth;}
 body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
-#navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
-.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;}
-.nav-left{display:flex;align-items:center;}
-.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
-.home-btn{display:flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy-deep);text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;}
-.home-btn:hover{opacity:.85;}
-.home-icon{width:24px;height:24px;border-radius:4px;}
-.dropdown{position:relative;}
-.dropdown-btn{background:none;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;}
-.dropdown-btn:hover{background:var(--gold);color:var(--navy-deep);}
-.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:var(--navy2);border-radius:10px;overflow:hidden;min-width:220px;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.4);}
-.dropdown-menu.align-right{left:auto;right:0;}
-.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none;}
-.dropdown-menu a:hover{background:var(--gold);color:var(--navy-deep);}
-.show{display:block;}
-.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border:2px solid var(--gold-bright);background:var(--gold-bright);color:var(--navy-deep);border-radius:8px;font-weight:bold;}
-.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
-.hamburger-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:2px solid var(--gold);border-radius:8px;cursor:pointer;padding:0;}
-.hamburger-btn span{display:block;width:20px;height:2px;background:var(--gold);margin:0 auto;border-radius:2px;transition:transform .25s ease,opacity .25s ease;}
-.hamburger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger-btn.open span:nth-child(2){opacity:0;}
-.hamburger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.mobile-menu{display:none;background:var(--navy-deep);border-top:1px solid rgba(250,204,21,.2);max-height:0;overflow:hidden;transition:max-height .3s ease;}
-.mobile-menu.open{max-height:80vh;overflow-y:auto;}
-.mobile-section{border-bottom:1px solid rgba(255,255,255,.08);}
-.mobile-section-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:var(--gold-bright);font-weight:700;font-size:14px;letter-spacing:.06em;padding:14px 20px;cursor:pointer;}
-.mobile-section-btn .chevron{transition:transform .2s ease;}
-.mobile-section-btn.open .chevron{transform:rotate(180deg);}
-.mobile-section-links{display:none;flex-direction:column;background:rgba(0,0,0,.15);}
-.mobile-section-links.show{display:flex;}
-.mobile-section-links a{padding:12px 30px;color:#dbe4f0;text-decoration:none;font-size:13.5px;border-top:1px solid rgba(255,255,255,.05);}
-.mobile-section-links a:hover{background:rgba(250,204,21,.12);color:var(--gold-bright);}
-.mobile-link{display:block;padding:14px 20px;color:var(--navy-deep);background:var(--gold-bright);font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;}
-@media(max-width:600px){.nav-right{display:none;}.hamburger-btn{display:flex;}.mobile-menu{display:block;}}
+
+/* NAVBAR (gaya JFT A2) */
+#navbar{--bg:#fff;--alt:#F3F5F9;--ink:#16213E;--navy:#1B3160;--gold:#C9A24B;--gold-d:#9A7418;--line:rgba(22,33,62,.13);--on:#fff;--menu:#fff;position:sticky;top:0;z-index:9999;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--ink)}
+@media(prefers-color-scheme:dark){#navbar{--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--navy:#2A4A86;--gold-d:#E2C27A;--line:rgba(236,238,244,.15);--menu:#171C2B}}
+#navbar,#navbar *{font-family:'Noto Sans JP',-apple-system,sans-serif}
+#navbar a{color:inherit}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-left{display:flex;align-items:center;gap:10px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.home-btn{background:var(--navy);border-color:var(--navy);color:var(--on)!important}
+.home-btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.home-icon{width:16px;height:16px;flex:none}
+.dropdown{position:relative}
+.dropdown-btn:hover,.dropdown.open .dropdown-btn{border-color:var(--gold)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--menu);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;text-decoration:none;font-size:.93rem;white-space:nowrap}
+.dropdown-menu a:hover{background:var(--alt)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--menu);border-top:1px solid var(--line);padding:0 16px 12px}
+.mobile-menu.show{display:flex}
+.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.93rem;font-weight:600;padding:14px 8px;cursor:pointer}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:var(--alt)}
+.mobile-acc-panel.show{display:flex}
+.mobile-acc-panel a{padding:12px 20px;text-decoration:none;font-size:.9rem;border-bottom:1px solid var(--line)}
+@media(min-width:761px){.mobile-menu{display:none!important}}
+@media(max-width:760px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}.home-btn{padding:0 12px}}
+
+.back-link{position:absolute;top:14px;left:24px;z-index:3;color:var(--gold-bright);font-weight:600;font-size:14.5px;text-decoration:none;}
+.back-link:hover{color:#fff;text-decoration:underline;}
+@media(max-width:760px){.back-link{left:16px;}}
 header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:50px 20px 40px;text-align:center;overflow:hidden;}
 header .kanji-watermark{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;user-select:none;white-space:nowrap;}
 .header-inner{position:relative;z-index:2;}
@@ -61,10 +63,12 @@ header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-heigh
 .search-wrap input:focus{outline:2px solid var(--gold-bright);}
 .search-wrap::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;z-index:3;}
 .search-count{text-align:center;color:#cdd8ea;font-size:12.5px;margin-top:10px;min-height:18px;}
-.day-nav{max-width:1200px;margin:0 auto;padding:18px 20px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
-.day-chip{text-decoration:none;font-size:12.5px;font-weight:600;color:var(--navy);background:#fff;border:2px solid rgba(0,31,63,.12);border-radius:999px;padding:6px 14px;transition:.15s;}
-.day-chip:hover{background:var(--gold-bright);border-color:var(--gold-bright);}
-.day-chip.hide{display:none;}
+.tabs{max-width:900px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;}
+@media(max-width:700px){.tabs{grid-template-columns:repeat(5,1fr);}}
+.tab{padding:8px 2px;text-align:center;white-space:nowrap;border-radius:999px;border:2px solid rgba(0,31,63,.15);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;}
+.tab:hover{border-color:var(--gold);}
+.tab.on{background:var(--navy);border-color:var(--navy);color:var(--gold-bright);}
+.tab.hide{display:none;}
 .container{max-width:1200px;margin:auto;padding:20px;}
 .day-section{margin-top:30px;scroll-margin-top:84px;}
 .day-section.hide{display:none;}
@@ -95,15 +99,61 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 <body>
 
 <nav id="navbar">
-<div class="navbar-inner">
-<div class="nav-left"><a href="index.html" class="home-btn"><svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME</a></div>
-<div class="nav-right" id="navRight"></div>
-<button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
-</div>
-<div class="mobile-menu" id="mobileMenu"></div>
+  <div class="navbar-inner">
+    <div class="nav-left">
+      <a href="index.html" class="home-btn">
+        <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+      </a>
+    </div>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
 </nav>
 
 <header>
+<a href="materikosakata.html" class="back-link">← Kembali ke Materi Kosakata</a>
 <div class="kanji-watermark jp">言葉</div>
 <div class="header-inner">
 <div class="eyebrow">📚 MATERI · KOSAKATA N4</div>
@@ -115,7 +165,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 </div>
 </header>
 
-<div class="day-nav" id="dayNav"></div>
+<div class="tabs" id="dayNav"></div>
 <div class="container">
 <div id="daySections"></div>
 <div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
@@ -1132,24 +1182,16 @@ const DATA = `
 日常|にちじょう|keseharian
 `;
 
-const MENUS=[
-["MATERI","materi",[["daftarkosakata.html","Kosakata JFT"],["kosakatan5.html","Kosakata JLPT N5"],["kosakatan4.html","Kosakata JLPT N4"],["materitatabahasa.html","Tata Bahasa"],["daftarkanji.html","Daftar Kanji N5"],["daftarkanjin4.html","Daftar Kanji N4"],["kanjidasar.html","Kanji Flash Card"]]],
-["QUIZ JFT","quiz",[1,2,3,4,5].map(n=>["ujianjfta2test"+n+".html","SOAL JFT A — TEST "+n])],
-["QUIZ KANJI","kanjiquiz",[1,2,3,4,5].map(n=>["quizkanji"+n+".html","QUIZ KANJI "+n])]
-];
-const lk=l=>l.map(a=>'<a href="'+a[0]+'">'+a[1]+'</a>').join('');
-document.getElementById('navRight').innerHTML=MENUS.map(m=>'<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown(\''+m[1]+'\')">'+m[0]+' ▼</button><div class="dropdown-menu" id="'+m[1]+'">'+lk(m[2])+'</div></div>').join('')+'<a href="kanjidasar.html" class="nav-link-btn">FLASH CARD</a>';
-document.getElementById('mobileMenu').innerHTML='<a href="kanjidasar.html" class="mobile-link">🃏 KANJI FLASH CARD</a>'+MENUS.map(m=>'<div class="mobile-section"><button class="mobile-section-btn" onclick="toggleMobileSection(\'m-'+m[1]+'\')">'+m[0]+' <span class="chevron">▼</span></button><div class="mobile-section-links" id="m-'+m[1]+'">'+lk(m[2])+'</div></div>').join('');
-
 const WORDS=DATA.split("\n").map(l=>l.trim()).filter(l=>l&&l.includes("|")).map(l=>{const [w,r,m]=l.split("|").map(s=>s.trim());return {w,r,m};});
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let currentDay=0;
 const navEl=document.getElementById("dayNav");
 const totalDays=Math.ceil(WORDS.length/PER_HARI);
 let htmlSec="",htmlNav="";
 for(let d=0;d<totalDays;d++){
   const start=d*PER_HARI,chunk=WORDS.slice(start,start+PER_HARI);
   const judul=HARI_JUDUL[d]||"";
-  htmlNav+=`<a class="day-chip" href="#hari${d+1}" data-day="${d+1}">Hari ${d+1}</a>`;
+  htmlNav+=`<button class="tab" data-day="${d+1}" onclick="showDay(${d})">HARI ${d+1}</button>`;
   htmlSec+=`<section class="day-section" id="hari${d+1}" data-day="${d+1}"><div class="day-head"><span class="day-num">HARI ${d+1}</span>${judul?`<span class="day-title jp">${esc(judul)}</span>`:""}<span class="day-count" data-total="${chunk.length}">${chunk.length} kata</span></div><div class="vocab-grid">${chunk.map((it,i)=>`<div class="vocab-card"><span class="v-no">${start+i+1}</span><div class="v-word jp">${esc(it.w)}</div><div class="v-reading jp">${esc(it.r)}</div><div class="v-meaning">${esc(it.m)}</div></div>`).join("")}</div></section>`;
 }
 document.getElementById("daySections").innerHTML=htmlSec;
@@ -1165,59 +1207,57 @@ function filterVocab(){
       c.classList.toggle("hide",!ok);
       if(ok)sv++;
     });
-    sec.classList.toggle("hide",sv===0);
+    sec.classList.toggle("hide",sv===0||(!q&&+sec.dataset.day!==currentDay+1));
     const cnt=sec.querySelector(".day-count");
     cnt.textContent=q?(sv+" / "+cnt.dataset.total+" kata"):(cnt.dataset.total+" kata");
     const chip=navEl.querySelector('[data-day="'+sec.dataset.day+'"]');
-    if(chip)chip.classList.toggle("hide",sv===0);
+    if(chip){chip.classList.toggle("hide",sv===0);chip.classList.toggle("on",!q&&+sec.dataset.day===currentDay+1);}
     visible+=sv;
   });
   document.getElementById("emptyMsg").style.display=visible===0?"block":"none";
   document.getElementById("searchCount").textContent=q?(visible+" dari "+WORDS.length+" kata ditemukan"):(WORDS.length+" kata · "+totalDays+" hari");
 }
+function showDay(i){
+  currentDay=i;
+  document.getElementById("searchInput").value="";
+  filterVocab();
+  document.getElementById("hari"+(i+1)).scrollIntoView({behavior:"smooth",block:"start"});
+}
 filterVocab();
 
+/* PERILAKU NAVBAR (gaya JFT A2) */
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));
+}
 function toggleDropdown(id){
-  document.querySelectorAll('.dropdown-menu').forEach(m=>{if(m.id!==id){m.classList.remove('show','align-right');}});
-  const menu=document.getElementById(id),wrap=menu.closest('.dropdown');
-  const willShow=!menu.classList.contains('show');
-  menu.classList.toggle('show');
-  if(willShow){
-    menu.classList.remove('align-right');
-    if(menu.getBoundingClientRect().right>window.innerWidth-8){menu.classList.add('align-right');}
-    const r2=menu.getBoundingClientRect();
-    if(r2.left<8){menu.style.left=(8-wrap.getBoundingClientRect().left)+'px';menu.style.right='auto';}
-  }
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+    if(m.id!==id){m.classList.remove("show","align-right");const p=m.closest(".dropdown");if(p)p.classList.remove("open");}
+  });
+  const menu=document.getElementById(id);if(!menu)return;
+  const parent=menu.closest(".dropdown");
+  if(menu.classList.contains("show")){menu.classList.remove("show","align-right");if(parent)parent.classList.remove("open");return;}
+  menu.classList.add("show");if(parent)parent.classList.add("open");
+  menu.classList.remove("align-right");
+  if(menu.getBoundingClientRect().right>window.innerWidth-10)menu.classList.add("align-right");
 }
-function closeMobileMenu(){
-  document.getElementById('mobileMenu').classList.remove('open');
-  document.getElementById('hamburgerBtn').classList.remove('open');
-  document.querySelectorAll('.mobile-section-links.show').forEach(l=>l.classList.remove('show'));
-  document.querySelectorAll('.mobile-section-btn.open').forEach(b=>b.classList.remove('open'));
+document.addEventListener("click",e=>{if(!e.target.closest(".dropdown"))closeAllDropdowns();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAllDropdowns();});
+function toggleMobileMenu(){document.getElementById("mobileMenu").classList.toggle("show");}
+function toggleMobileAccordion(btn){
+  const panel=btn.nextElementSibling,isOpen=btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b=>{
+    if(b!==btn){b.classList.remove("open");if(b.nextElementSibling)b.nextElementSibling.classList.remove("show");}
+  });
+  btn.classList.toggle("open",!isOpen);
+  if(panel)panel.classList.toggle("show",!isOpen);
 }
-window.addEventListener('resize',()=>{
-  document.querySelectorAll('.dropdown-menu.show').forEach(m=>{m.classList.remove('show','align-right');m.style.left='';m.style.right='';});
-  if(window.innerWidth>600){closeMobileMenu();}
-});
-function toggleMobileMenu(){
-  const menu=document.getElementById('mobileMenu'),btn=document.getElementById('hamburgerBtn');
-  const willOpen=!menu.classList.contains('open');
-  menu.classList.toggle('open');btn.classList.toggle('open');
-  if(!willOpen){closeMobileMenu();}
-}
-function toggleMobileSection(id){
-  const links=document.getElementById(id),btn=links.previousElementSibling;
-  const willShow=!links.classList.contains('show');
-  links.classList.toggle('show');btn.classList.toggle('open');
-  if(willShow){
-    document.querySelectorAll('.mobile-section-links.show').forEach(l=>{
-      if(l.id!==id){l.classList.remove('show');l.previousElementSibling.classList.remove('open');}
-    });
-  }
-}
-document.addEventListener('click',e=>{
-  if(!e.target.closest('.dropdown')){
-    document.querySelectorAll('.dropdown-menu').forEach(m=>{m.classList.remove('show','align-right');m.style.left='';m.style.right='';});
+window.addEventListener("resize",()=>{
+  closeAllDropdowns();
+  if(window.innerWidth>760){
+    document.getElementById("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b=>b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p=>p.classList.remove("show"));
   }
 });
 
