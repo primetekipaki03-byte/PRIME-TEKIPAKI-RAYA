@@ -55,27 +55,16 @@ table{width:100%;border-collapse:collapse}td{padding:8px;border-top:1px solid va
 <nav><a href="index.html">HOME</a></nav>
 <div class="w"><div class="crumb"><a href="kaiwa.html">← Pilih level</a></div><div class="app"><aside class="side" id="side"></aside><main id="main"></main></div></div>
 <script>
-/* Ganti YT_ID dengan ID video YouTube chōkai N4 (Mock Test 3). "s" = detik mulai di video. */
-const YT_ID="GANTI_ID_VIDEO";
-const YT1="GANTI_ID_VIDEO_TES1";/* video Tes 1 (朝会 N4 第1回) untuk Bagian 3-4 */
-const W=["問題1 · Memahami Tugas","問題2 · Memahami Poin","Tes 1 · 問題1 · Memahami Tugas","Tes 1 · 問題2 · Memahami Poin"];
-
-/* ===== TEMPEL DATA LAMA KAMU DI SINI =====
-   Ganti baris "const K=...;" dengan blok asli: const K={1:[ ... ]};
-   Ganti baris "const Q=...;" dengan blok asli: const Q={ ... };  */
-const K=/*TEMPEL_K*/{};
-const Q=/*TEMPEL_Q*/{};
-
-[3,4].forEach(n=>K[n]&&K[n].forEach(d=>d.y=YT1));
+/* NAMA FILE Kaiwa N4 LAMA kamu (sumber data dialog). Biarkan file itu tetap ada di folder yang sama. */
+const DATA_FILE="kaiwan4.html";
+let YT_ID,YT1,W,K,Q,FLAT=[],BY={};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
 const plain=s=>s.replace(/\[[^\]]*\]/g,"");const $=s=>document.querySelector(s);
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);
 /* Nama pembicara: dialog bernomor ganjil = アウレル(Aurel) & アルダ(Alda), genap = ノビ(Novi) & チャチャ(Chacha) */
 const NAMES=k=>k%2?["アウレル","アルダ"]:["ノビ","チャチャ"];
-const FLAT=[];Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
-const BY={};FLAT.forEach(x=>BY[x.id]=x);
-let cur=FLAT.length?FLAT[0].id:"",rate=.85,role=null,playing=false,qid=0,done=[];
+let cur="",rate=.85,role=null,playing=false,qid=0,done=[];
 try{done=JSON.parse(localStorage.getItem("kaiwaN4_done")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("kaiwaN4_done",JSON.stringify(done))}catch(e){}};
 function side(){
@@ -169,5 +158,22 @@ document.addEventListener("keydown",e=>{
  if(e.target.closest("button,a")&&e.key===" ")return;const i=FLAT.indexOf(BY[cur]);
  if(e.key==="ArrowRight"&&i<FLAT.length-1)go(FLAT[i+1].id);else if(e.key==="ArrowLeft"&&i>0)go(FLAT[i-1].id);else if(e.key===" "){e.preventDefault();playAll()}
 });
-side();if(FLAT.length){const h0=location.hash.slice(1);render(BY[h0]?h0:cur,false)}
+async function init(){
+ try{
+  const txt=await (await fetch(DATA_FILE)).text();
+  const i=txt.indexOf("const YT_ID="),j=txt.indexOf("[3,4].forEach");
+  if(i<0||j<0)throw new Error("format");
+  ({YT_ID,YT1,W,K,Q}=new Function(txt.slice(i,j)+";return {YT_ID,YT1,W,K,Q}")());
+ }catch(e){
+  $("#main").innerHTML='<section class="head"><h1>Data dialog tidak ditemukan</h1><p>Pastikan file "'+esc(DATA_FILE)+'" ada di folder yang sama dan halaman dibuka lewat alamat website (bukan klik dua kali dari komputer).</p></section>';
+  return;
+ }
+ [3,4].forEach(n=>K[n]&&K[n].forEach(d=>d.y=YT1));
+ Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
+ FLAT.forEach(x=>BY[x.id]=x);
+ if(!FLAT.length)return;
+ cur=FLAT[0].id;side();
+ const h0=location.hash.slice(1);render(BY[h0]?h0:cur,false);
+}
+init();
 </script></body></html>
