@@ -14,13 +14,10 @@
 .jp{font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;}
 html{scroll-behavior:smooth;}
 body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
-
-/* NAVBAR (warna navy-emas) */
 #navbar{--gold:#e0b52a;--gold-b:#facc15;--navy-d:#001530;--navy2:#022655;position:sticky;top:0;z-index:9999;background:var(--navy-d);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);color:#fff}
 #navbar,#navbar *{font-family:'Noto Sans JP',-apple-system,sans-serif}
 #navbar a{color:inherit}
 .navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
-.nav-left{display:flex;align-items:center;gap:10px}
 .nav-right{display:flex;align-items:center;gap:10px}
 .home-btn,.dropdown-btn,.burger-btn{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;font-size:.9rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
 #navbar .home-btn{background:var(--gold);color:var(--navy-d);border:2px solid var(--gold);border-radius:10px}
@@ -64,7 +61,7 @@ header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-heigh
 .search-wrap input:focus{outline:2px solid var(--gold-bright);}
 .search-wrap::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;z-index:3;}
 .search-count{text-align:center;color:#cdd8ea;font-size:12.5px;margin-top:10px;min-height:18px;}
-.tabs{max-width:900px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;}
+.tabs{max-width:1200px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;}
 @media(max-width:700px){.tabs{grid-template-columns:repeat(5,1fr);}}
 .tab{padding:8px 2px;text-align:center;white-space:nowrap;border-radius:999px;border:2px solid rgba(0,31,63,.15);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;}
 .tab:hover{border-color:var(--gold);}
@@ -178,6 +175,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 const PER_HARI = 20;
 const HARI_JUDUL = [];
 
+/* DATA: kata|cara baca|arti — tinggal tambah baris baru di bawah. Jumlah hari otomatis. */
 const DATA = `
 影響|えいきょう|pengaruh
 環境|かんきょう|lingkungan
@@ -2365,11 +2363,12 @@ const DATA = `
 教室|きょうしつ|ruang kelas
 `;
 
-const WORDS=DATA.split("\n").map(l=>l.trim()).filter(l=>l&&l.includes("|")).map(l=>{const [w,r,m]=l.split("|").map(s=>s.trim());return {w,r,m};});
-const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-let currentDay=0;
+let WORDS=[],totalDays=1,currentDay=0;
 const navEl=document.getElementById("dayNav");
-const totalDays=Math.ceil(WORDS.length/PER_HARI);
+function build(DATA){
+WORDS=DATA.split("\n").map(l=>l.trim()).filter(l=>l&&l.includes("|")).map(l=>{const [w,r,m]=l.split("|").map(s=>s.trim());return {w,r,m};});
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+totalDays=Math.max(1,Math.ceil(WORDS.length/PER_HARI));
 document.getElementById("subtitle").textContent="Kosakata N3 lengkap dengan cara baca dan arti, dibagi per hari belajar, masing-masing "+PER_HARI+" kata. Total "+WORDS.length+" kata dalam "+totalDays+" hari. Gunakan kolom pencarian untuk menemukan kata tertentu.";
 let htmlSec="",htmlNav="";
 for(let d=0;d<totalDays;d++){
@@ -2380,6 +2379,7 @@ for(let d=0;d<totalDays;d++){
 }
 document.getElementById("daySections").innerHTML=htmlSec;
 navEl.innerHTML=htmlNav;
+}
 
 function filterVocab(){
   const q=document.getElementById("searchInput").value.trim().toLowerCase();
@@ -2407,9 +2407,8 @@ function showDay(i){
   filterVocab();
   document.getElementById("hari"+(i+1)).scrollIntoView({behavior:"smooth",block:"start"});
 }
-filterVocab();
+build(DATA);filterVocab();
 
-/* PERILAKU NAVBAR (gaya JFT A2) */
 function closeAllDropdowns(){
   document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
   document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));
