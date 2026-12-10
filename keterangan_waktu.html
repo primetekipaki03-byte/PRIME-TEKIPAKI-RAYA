@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kata Waktu: Gozen, Gogo, Ototoi, Asatte, Tookakan, Kagetsu | PRIME TEKIPAKI RAYA</title>
+<title>Kata Waktu: Gozen, Gogo, Ototoi, Asatte, Tookakan, Kagetsu, Suunen | PRIME TEKIPAKI RAYA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,6 +11,7 @@
   :root{
     --bg:#FFFFFF; --bg-alt:#F5F7FA; --ink:#12182A; --ink-soft:#5B6478;
     --red:#1B3160; --red-deep:#0F1F42; --sakura:#3E6FB5; --sakura-soft:#DCE6F5;
+    --furi:#d97706; --furi-on-dark:#fbbf24;
     --line:rgba(18,24,42,0.14); --line-strong:rgba(18,24,42,0.28); --on-red:#F4F6FA;
     box-sizing:border-box;
     padding-top:env(safe-area-inset-top,0px);
@@ -20,99 +21,151 @@
     :root:not([data-theme="light"]){
       --bg:#10141F; --bg-alt:#161B29; --ink:#ECEEF4; --ink-soft:#A6ADBE;
       --red:#5578B8; --red-deep:#3A5A96; --sakura:#8FB0E6; --sakura-soft:#1E2B45;
+      --furi:#d97706;
       --line:rgba(236,238,244,0.14); --line-strong:rgba(236,238,244,0.28);
     }
   }
   :root[data-theme="dark"]{
     --bg:#10141F; --bg-alt:#161B29; --ink:#ECEEF4; --ink-soft:#A6ADBE;
     --red:#5578B8; --red-deep:#3A5A96; --sakura:#8FB0E6; --sakura-soft:#1E2B45;
+    --furi:#d97706;
     --line:rgba(236,238,244,0.14); --line-strong:rgba(236,238,244,0.28);
   }
   html{scroll-behavior:smooth; scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));}
   *{box-sizing:border-box;}
-  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; line-height:1.6;}
   .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
-  h1,h2,h3{font-family:'Shippori Mincho',serif; font-weight:700; margin:0; line-height:1.3;}
+  h1,h2,h3{font-family:'Shippori Mincho',serif; font-weight:700; margin:0; line-height:1.5;}
   a{color:inherit;}
 
-  /* Header */
-  header{position:sticky; top:0; z-index:50; padding-top:env(safe-area-inset-top,0px); background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
-  .nav{width:100%; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px;}
-  .nav-right{display:flex; align-items:center; gap:16px;}
-  .brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
-  .brand-mark{width:38px; height:38px; border-radius:50%; background:radial-gradient(circle at 34% 30%,var(--red) 0%,var(--red-deep) 72%); flex-shrink:0;}
-  .brand-name{font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.28rem; letter-spacing:.03em;}
-  .brand-sub{display:block; font-size:.66rem; color:var(--ink-soft); letter-spacing:.14em; margin-top:1px;}
-  .menu-dd{position:relative;}
-  .menu-btn,.lang-btn{display:flex; align-items:center; gap:8px; background:none; border:1px solid var(--line-strong); color:var(--ink); padding:10px 16px; border-radius:3px; font-size:.9rem; font-weight:600; cursor:pointer; font-family:inherit;}
-  .menu-btn:hover,.lang-btn:hover{border-color:var(--red);}
-  .menu-btn:focus-visible,.lang-btn:focus-visible,.cta-btn:focus-visible,nav.links a:focus-visible{outline:2px solid var(--sakura); outline-offset:2px;}
-  .chev{width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .2s ease;}
-  .menu-dd.open .chev{transform:rotate(-135deg) translateY(1px);}
-  nav.links{position:absolute; top:calc(100% + 10px); right:0; z-index:60; display:flex; flex-direction:column; min-width:220px; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px; box-shadow:0 14px 34px rgba(18,24,42,0.16); opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .18s ease,transform .18s ease,visibility .18s;}
-  .menu-dd.open nav.links{opacity:1; visibility:visible; transform:translateY(0);}
-  nav.links a{text-decoration:none; font-size:.93rem; padding:11px 14px; border-radius:4px;}
-  nav.links a:hover{background:var(--bg-alt);}
-  .cta-btn{background:var(--red); color:var(--on-red); text-decoration:none; padding:11px 22px; border-radius:3px; font-size:.9rem; font-weight:600; white-space:nowrap; transition:background .2s ease;}
-  .cta-btn:hover{background:var(--red-deep);}
-  .cta-ghost{border:1px solid var(--line-strong); color:var(--ink); text-decoration:none; padding:10px 21px; border-radius:3px; font-size:.9rem; font-weight:600;}
+  /* Furigana */
+  ruby{ruby-align:center; ruby-position:over;}
+  rt{color:var(--furi); font-family:'Noto Sans JP',sans-serif; font-weight:700; font-size:.5em; letter-spacing:.02em; line-height:1;}
+  .no-furi rt{display:none;}
+  .tbl thead th rt,.badge rt,.on-dark rt,.contact-panel rt,.dot rt,.node.sel rt,.day-card.now rt,.opt.on rt{color:var(--furi-on-dark);}
+  .nofuri rt{display:none;}
+
+  /* Navbar (gaya Kosakata N5) */
+  #navbar{--gold:#e0b52a;--gold-b:#facc15;--navy-d:#001530;--navy2:#022655;position:sticky;top:0;z-index:9999;background:var(--navy-d);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);color:#fff}
+  #navbar,#navbar *{font-family:'Noto Sans JP',-apple-system,sans-serif}
+  #navbar a{color:inherit}
+  #progress{position:absolute;left:0;bottom:-2px;height:3px;width:0;background:linear-gradient(90deg,#facc15,#d97706);transition:width .1s linear}
+  .navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+  .nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .tools{display:flex;align-items:center;gap:8px}
+  .home-btn,.dropdown-btn,.burger-btn,.tool-btn{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;font-size:.9rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+  #navbar .home-btn{background:var(--gold);color:var(--navy-d);border:2px solid var(--gold);border-radius:10px}
+  #navbar .home-btn:hover{opacity:.85}
+  .home-icon{width:20px;height:20px;flex:none}
+  #navbar .dropdown-btn,#navbar .burger-btn,#navbar .tool-btn{background:none;color:var(--gold);border:2px solid var(--gold);border-radius:8px}
+  #navbar .tool-btn{padding:0 14px;font-size:.84rem}
+  #navbar .tool-btn.off{opacity:.6}
+  #navbar .dropdown-btn:hover,#navbar .dropdown.open .dropdown-btn,#navbar .burger-btn:hover,#navbar .tool-btn:hover{background:var(--gold);color:var(--navy-d)}
+  .dropdown{position:relative}
+  .dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--navy2);border-radius:10px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  .dropdown-menu.show{display:block}
+  .dropdown-menu.align-right{left:auto;right:0}
+  #navbar .dropdown-menu a{display:block;padding:12px 15px;text-decoration:none;font-size:.93rem;white-space:nowrap;color:#ffd700}
+  #navbar .dropdown-menu a:hover{background:var(--gold);color:var(--navy-d)}
+  .burger-btn{display:none;padding:0 12px}
+  .burger-btn svg{width:20px;height:20px}
+  .mobile-menu{display:none;flex-direction:column;background:var(--navy-d);border-top:1px solid rgba(250,204,21,.2);max-height:80vh;overflow-y:auto}
+  .mobile-menu.show{display:flex}
+  #navbar .mobile-link,#navbar .mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:var(--gold-b);text-decoration:none;font-size:.93rem;font-weight:700;padding:14px 20px;cursor:pointer}
+  #navbar .mobile-link:first-child{background:var(--gold-b);color:var(--navy-d)}
+  .mobile-acc-btn::after{content:'+';font-size:1.1rem}
+  .mobile-acc-btn.open::after{content:'\2212'}
+  .mobile-acc-panel{display:none;flex-direction:column;background:rgba(0,0,0,.15)}
+  .mobile-acc-panel.show{display:flex}
+  #navbar .mobile-acc-panel a{padding:12px 30px;text-decoration:none;font-size:.9rem;color:#dbe4f0;border-bottom:1px solid rgba(255,255,255,.05)}
+  #navbar .mobile-acc-panel a:hover{background:rgba(250,204,21,.12);color:var(--gold-b)}
+  @media(min-width:761px){.mobile-menu{display:none!important}}
+  @media(max-width:760px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}.home-btn{padding:0 12px}.tools{margin-left:auto}#navbar .tool-btn{padding:0 10px}.tool-btn .lbl{display:none}}
+  a:focus-visible,button:focus-visible,.cta-btn:focus-visible,.chip:focus-visible,.node:focus-visible,.opt:focus-visible,.utab:focus-visible{outline:2px solid var(--sakura); outline-offset:2px;}
+
+  .cta-btn{display:inline-block; background:var(--red); color:var(--on-red); text-decoration:none; padding:11px 22px; border-radius:3px; font-size:.9rem; font-weight:600; white-space:nowrap; transition:background .2s ease, transform .2s ease;}
+  .cta-btn:hover{background:var(--red-deep); transform:translateY(-2px);}
+  .cta-ghost{border:1px solid var(--line-strong); color:var(--ink); text-decoration:none; padding:10px 21px; border-radius:3px; font-size:.9rem; font-weight:600; transition:border-color .2s;}
+  .cta-ghost:hover{border-color:var(--red);}
 
   /* Hero */
-  .hero{position:relative; padding:96px 0 90px; overflow:hidden; background:linear-gradient(180deg,var(--bg-alt),var(--bg));}
-  .hero-orb{position:absolute; right:-140px; top:-120px; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle at 38% 32%,var(--sakura) 0%,var(--sakura-soft) 62%,transparent 75%); opacity:.9;}
-  .petal{position:absolute; width:14px; height:18px; background:var(--sakura); border-radius:0 60% 0 60%; opacity:.55; animation:drift 14s linear infinite;}
-  @media (prefers-reduced-motion: reduce){.petal{animation:none;} html{scroll-behavior:auto;}}
-  @keyframes drift{0%{transform:translateY(-40px) rotate(0deg); opacity:0;} 10%{opacity:.55;} 100%{transform:translateY(620px) rotate(200deg); opacity:0;}}
+  .hero{position:relative; padding:90px 0 80px; overflow:hidden; background:linear-gradient(180deg,var(--bg-alt),var(--bg));}
+  .hero-orb{position:absolute; right:-140px; top:-120px; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle at 38% 32%,var(--sakura) 0%,var(--sakura-soft) 62%,transparent 75%); opacity:.9; animation:breathe 9s ease-in-out infinite;}
+  @keyframes breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  .petal{position:absolute; width:14px; height:18px; background:var(--furi); border-radius:0 60% 0 60%; opacity:.45; animation:drift 14s linear infinite;}
+  @media (prefers-reduced-motion: reduce){.petal,.hero-orb,.day-card.now,.node[data-now] .dot::after{animation:none;} html{scroll-behavior:auto;} .reveal{opacity:1!important; transform:none!important;}}
+  @keyframes drift{0%{transform:translateY(-40px) rotate(0deg); opacity:0;} 10%{opacity:.45;} 100%{transform:translateY(760px) rotate(200deg); opacity:0;}}
   .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:end;}
   .hero-eyebrow{color:var(--red); font-weight:600; font-size:.92rem; letter-spacing:.06em; margin-bottom:18px;}
   .hero h1{font-size:clamp(2.2rem,4.4vw,3.4rem); max-width:16ch;}
-  .hero p.lead{margin:22px 0 30px; max-width:48ch; color:var(--ink-soft); font-size:1.05rem; line-height:1.75;}
+  .hero p.lead{margin:22px 0 30px; max-width:50ch; color:var(--ink-soft); font-size:1.05rem; line-height:1.9;}
   .hero-cta{display:flex; gap:14px; flex-wrap:wrap;}
   .hero-side{border-left:1px solid var(--line); padding-left:28px; display:flex; gap:28px;}
-  .hero-side .kanji{font-family:'Shippori Mincho',serif; font-size:2.6rem; line-height:1.2; writing-mode:vertical-rl;}
-  .hero-side p{color:var(--ink-soft); line-height:1.9; font-size:.95rem; margin:0;}
+  .hero-side .kanji{font-family:'Shippori Mincho',serif; font-size:2.6rem; line-height:1.2; writing-mode:vertical-rl; color:var(--red);}
+  .hero-side p{color:var(--ink-soft); line-height:2; font-size:.95rem; margin:0;}
+
+  /* Kalender hidup */
+  .today{position:relative; z-index:2; margin-top:64px; padding-top:34px; border-top:1px solid var(--line);}
+  .today-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:26px;}
+  .today-head .tag{font-size:.8rem; letter-spacing:.1em; color:var(--furi); font-weight:700;}
+  .today-sentence{font-family:'Shippori Mincho',serif; font-weight:700; font-size:clamp(1.4rem,2.8vw,2rem); margin:8px 0 4px; line-height:2;}
+  .today-id{color:var(--ink-soft); font-size:.92rem;}
+  .today-strip{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  .day-card{background:var(--bg); border:1px solid var(--line-strong); border-radius:8px; padding:20px 12px 18px; text-align:center; transition:transform .25s ease, box-shadow .25s ease, border-color .25s;}
+  .day-card:hover{transform:translateY(-6px) rotate(-1deg); box-shadow:0 16px 30px rgba(18,24,42,.14); border-color:var(--sakura);}
+  .day-card .rel{font-size:.72rem; letter-spacing:.08em; color:var(--ink-soft); font-weight:600; text-transform:uppercase;}
+  .day-card .w{font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.55rem; margin:12px 0 4px; line-height:2;}
+  .day-card .ro{font-size:.78rem; color:var(--ink-soft);}
+  .day-card .dt{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line-strong); font-family:'Shippori Mincho',serif; font-weight:700; font-size:1rem; line-height:2.1;}
+  .day-card .wk{font-size:.9rem; font-weight:600; line-height:2;}
+  .day-card.now{background:linear-gradient(160deg,var(--red),var(--red-deep)); color:var(--on-red); border-color:var(--red); transform:translateY(-8px) scale(1.04); animation:glow 2.6s ease-in-out infinite;}
+  .day-card.now .rel,.day-card.now .ro{color:rgba(244,246,250,.78);}
+  .day-card.now .dt{border-color:rgba(244,246,250,.35);}
+  @keyframes glow{0%,100%{box-shadow:0 10px 24px rgba(27,49,96,.35);}50%{box-shadow:0 14px 38px rgba(214,51,108,.45);}}
 
   /* Sections */
   section{padding:96px 0;}
   .alt{background:var(--bg-alt);}
   .section-head{display:grid; grid-template-columns:220px 1fr; gap:40px; margin-bottom:52px; align-items:start; border-top:1px solid var(--line); padding-top:26px;}
-  .section-head .tag{font-size:.8rem; letter-spacing:.1em; color:var(--red); font-weight:600;}
-  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);}
-  .section-head .desc{color:var(--ink-soft); max-width:58ch; line-height:1.8; margin-top:14px;}
+  .section-head .tag{font-size:.8rem; letter-spacing:.1em; color:var(--furi); font-weight:700;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);}
+  .section-head .desc{color:var(--ink-soft); max-width:60ch; line-height:2; margin-top:14px;}
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
 
   /* Jam */
   .clocks{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:28px; margin-bottom:48px;}
   .clock{margin:0; text-align:center; color:var(--ink);}
-  .clock .face svg{width:100%; max-width:210px; height:auto; display:block; margin:0 auto;}
+  .clock .face svg{width:100%; max-width:210px; height:auto; display:block; margin:0 auto; transition:transform .4s ease;}
+  .clock:hover .face svg{transform:rotate(-4deg) scale(1.04);}
   .clock figcaption{display:flex; flex-direction:column; align-items:center; gap:2px; margin-top:14px; font-size:.88rem; color:var(--ink-soft);}
   .clock .badge{background:var(--red); color:var(--on-red); font-size:.72rem; font-weight:600; letter-spacing:.06em; padding:3px 12px; border-radius:20px; margin-bottom:6px;}
   .clock[data-tone="noon"] .badge{background:var(--sakura); color:var(--bg);}
-  .clock .jp{font-size:1.25rem; color:var(--ink);}
+  .clock .jp{font-size:1.25rem; color:var(--ink); line-height:2;}
 
   /* Tabel */
   .pair{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; margin-bottom:40px;}
-  .tbl-wrap{border:1px solid var(--line-strong); border-radius:4px; overflow-x:auto; background:var(--bg);}
+  .tbl-wrap{border:1px solid var(--line-strong); border-radius:6px; overflow-x:auto; background:var(--bg);}
   .tbl{width:100%; border-collapse:collapse;}
-  .tbl thead th{background:var(--red); color:var(--on-red); font-family:'Shippori Mincho',serif; font-size:1.1rem; text-align:left; padding:14px 18px; white-space:nowrap;}
-  .tbl tbody th{width:34%; text-align:left; vertical-align:top; background:var(--bg-alt); font-weight:600; font-size:.9rem; padding:14px 18px; border-top:1px solid var(--line-strong); border-right:1px solid var(--line-strong);}
-  .tbl td{vertical-align:top; padding:14px 18px; font-size:.93rem; line-height:1.7; border-top:1px solid var(--line-strong);}
+  .tbl thead th{background:var(--red); color:var(--on-red); font-family:'Shippori Mincho',serif; font-size:1.05rem; text-align:left; padding:14px 18px; white-space:nowrap; line-height:2;}
+  .tbl tbody th{width:34%; text-align:left; vertical-align:top; background:var(--bg-alt); font-weight:600; font-size:.9rem; padding:14px 18px; border-top:1px solid var(--line-strong); border-right:1px solid var(--line-strong); line-height:2;}
+  .tbl td{vertical-align:top; padding:14px 18px; font-size:.93rem; line-height:2.1; border-top:1px solid var(--line-strong);}
   .tl{min-width:760px;}
   .tl thead th{text-align:center; font-size:.95rem; line-height:1.4;}
   .tl thead th small{display:block; font-family:'Noto Sans JP',sans-serif; font-weight:500; font-size:.72rem; opacity:.8;}
   .tl tbody th{width:90px; vertical-align:middle;}
   .tl td{text-align:center; vertical-align:middle; border-left:1px solid var(--line);}
-  .tl td b{display:block; font-family:'Shippori Mincho',serif; font-size:1.25rem;}
-  .tl td i{display:block; font-style:normal; color:var(--red); font-size:.85rem; margin-top:2px;}
-  .tl td span{display:block; color:var(--ink-soft); font-size:.78rem; margin-top:2px;}
+  .tl td b{display:block; font-family:'Shippori Mincho',serif; font-size:1.25rem; line-height:2;}
+  .tl td span{display:block; color:var(--ink-soft); font-size:.78rem; margin-top:2px; line-height:1.5;}
   .tl .now{background:var(--sakura-soft);}
   .tl thead th.now{background:var(--sakura); color:var(--bg);}
   .jp{font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.1rem;}
-  .yomi{color:var(--red); font-size:.82rem;}
-  .note{margin-top:32px; padding:22px 26px; border-left:3px solid var(--sakura); background:var(--sakura-soft); color:var(--ink); line-height:1.8; font-size:.95rem; max-width:80ch;}
+  .yomi{color:var(--ink-soft); font-size:.82rem;}
+  .alt-r{color:var(--ink-soft); font-size:.8rem; margin-left:6px;}
+  .note{margin-top:32px; padding:22px 26px; border-left:3px solid var(--furi); background:var(--sakura-soft); color:var(--ink); line-height:2.1; font-size:.95rem; max-width:84ch; border-radius:0 6px 6px 0;}
   .scroll-hint{display:none; color:var(--ink-soft); font-size:.8rem; margin:0 0 10px;}
   .row-hint{color:var(--ink-soft); font-size:.8rem; margin:0 0 10px;}
 
-  /* Tabel hitungan (hari & bulan): sorotan baris bisa dipindah */
   .tbl-count{min-width:640px;}
   .tbl-count tbody th{width:80px; text-align:center; vertical-align:middle; font-family:'Shippori Mincho',serif; font-size:1.1rem;}
   .tbl-count td{vertical-align:middle;}
@@ -121,16 +174,78 @@
   .tbl-count tbody tr.hl td,.tbl-count tbody tr.hl th{background:var(--sakura-soft);}
   .tbl-count tbody tr:focus-visible{outline:2px solid var(--sakura); outline-offset:-2px;}
 
-  /* Contoh kalimat */
-  .facts{margin:0; padding:0; list-style:none; border-top:1px solid var(--line);}
-  .facts li{display:grid; grid-template-columns:1.2fr 1fr; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); font-size:.93rem; line-height:1.7;}
-  .facts li .jp{display:block;}
-  .facts li div:last-child{color:var(--ink-soft);}
+  .facts{margin:0; padding:0; list-style:none; border-top:1px solid var(--line); counter-reset:ex;}
+  .facts li{display:grid; grid-template-columns:1.2fr 1fr; gap:20px; padding:14px 0 14px 44px; border-bottom:1px solid var(--line); font-size:.93rem; line-height:1.8; position:relative; counter-increment:ex; transition:background .2s;}
+  .facts li::before{content:counter(ex); position:absolute; left:6px; top:20px; width:26px; height:26px; border-radius:50%; background:var(--sakura-soft); color:var(--red); font-weight:700; font-size:.78rem; display:grid; place-items:center;}
+  .facts li:hover{background:color-mix(in srgb,var(--sakura-soft) 45%,transparent);}
+  .facts li .jp{display:block; line-height:2.2;}
+  .facts li div:last-child{color:var(--ink-soft); align-self:center;}
+
+  /* Garis waktu interaktif */
+  .tlw{margin-bottom:56px; background:var(--bg); border:1px solid var(--line-strong); border-radius:10px; padding:28px 24px 26px;}
+  .tlw-title{font-size:.8rem; letter-spacing:.1em; font-weight:700; color:var(--furi); margin-bottom:14px;}
+  .unit-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;}
+  .utab,.chip{border:1px solid var(--line-strong); background:none; color:var(--ink); font-family:inherit; font-weight:600; font-size:.88rem; padding:9px 18px; border-radius:30px; cursor:pointer; transition:all .2s;}
+  .utab:hover,.chip:hover{border-color:var(--red);}
+  .utab.on,.chip.on{background:var(--red); color:var(--on-red); border-color:var(--red);}
+  .chip{padding:6px 14px 4px; line-height:2.1;}
+  .chip.on rt{color:var(--furi-on-dark);}
+  .track{position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:30px 0 24px;}
+  .track::before{content:""; position:absolute; left:10%; right:10%; top:23px; height:3px; border-radius:3px; background:linear-gradient(90deg,var(--line-strong),var(--sakura),var(--line-strong));}
+  .node{background:none; border:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:10px; color:inherit; font-family:inherit; padding:0 2px;}
+  .dot{width:48px; height:48px; border-radius:50%; background:var(--bg); border:3px solid var(--line-strong); display:grid; place-items:center; font-size:.78rem; font-weight:700; color:var(--ink-soft); position:relative; z-index:1; transition:all .25s ease;}
+  .node:hover .dot{border-color:var(--sakura); transform:scale(1.08);}
+  .node.sel .dot{background:var(--red); border-color:var(--red); color:var(--on-red); transform:scale(1.14);}
+  .node[data-now] .dot{border-color:var(--furi);}
+  .node[data-now] .dot::after{content:""; position:absolute; inset:-9px; border-radius:50%; border:2px solid var(--furi); opacity:0; animation:ping 2s ease-out infinite;}
+  @keyframes ping{0%{transform:scale(.75); opacity:.8;}100%{transform:scale(1.2); opacity:0;}}
+  .node .w{font-family:'Shippori Mincho',serif; font-weight:700; font-size:clamp(.95rem,2.4vw,1.3rem); line-height:2.1;}
+  .node .m{font-size:.72rem; color:var(--ink-soft); line-height:1.3;}
+  .detail{border:1px solid var(--line); border-radius:8px; padding:22px 24px; background:var(--bg-alt); display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center;}
+  .detail .big{font-family:'Shippori Mincho',serif; font-weight:700; font-size:clamp(2rem,6vw,3rem); line-height:2; min-width:130px; text-align:center;}
+  .detail .arti{font-weight:700; font-size:1.05rem;}
+  .detail .ro{color:var(--ink-soft); font-size:.85rem; margin:2px 0 12px;}
+  .detail .ex{border-left:3px solid var(--furi); padding-left:14px;}
+  .detail .ex .jp{display:block; line-height:2.2;}
+  .detail .ex span.id{color:var(--ink-soft); font-size:.88rem;}
+
+  /* Builder 数 */
+  .suu-lab{background:var(--bg); border:1px solid var(--line-strong); border-radius:10px; padding:28px 24px; margin-bottom:44px;}
+  .eq{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin:22px 0 24px;}
+  .tile{min-width:96px; text-align:center; border-radius:10px; padding:10px 18px; font-family:'Shippori Mincho',serif; font-weight:700; font-size:2.2rem; line-height:2.1; border:2px solid var(--line-strong); background:var(--bg-alt);}
+  .tile.res{background:linear-gradient(160deg,var(--red),var(--red-deep)); color:var(--on-red); border-color:var(--red); min-width:150px; transition:transform .25s;}
+  .tile.res rt{color:var(--furi-on-dark);}
+  .tile.pop{transform:scale(1.08);}
+  .op{font-size:1.8rem; color:var(--ink-soft); font-weight:700;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center;}
+
+  .cmp td:first-child{font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.1rem; white-space:nowrap;}
+
+  /* Kuis */
+  .quiz{max-width:720px; margin:0 auto; background:var(--bg); border:1px solid var(--line-strong); border-radius:12px; padding:30px 28px; box-shadow:0 18px 40px rgba(18,24,42,.08);}
+  .q-top{display:flex; align-items:center; gap:14px; margin-bottom:22px; font-size:.82rem; color:var(--ink-soft); font-weight:600;}
+  .q-bar{flex:1; height:6px; border-radius:6px; background:var(--line); overflow:hidden;}
+  .q-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--sakura),var(--furi)); transition:width .4s;}
+  .q-text{font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.25rem; line-height:2.2; margin-bottom:18px;}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .opt{border:1.5px solid var(--line-strong); background:var(--bg); color:var(--ink); border-radius:8px; padding:14px 16px; text-align:left; font-family:inherit; font-size:.95rem; font-weight:500; cursor:pointer; line-height:2; transition:all .2s;}
+  .opt:hover:not(:disabled){border-color:var(--sakura); transform:translateY(-2px);}
+  .opt.ok{background:#1E7B4B; border-color:#1E7B4B; color:#fff;}
+  .opt.ok rt,.opt.bad rt{color:#FFE3EC;}
+  .opt.bad{background:#B3261E; border-color:#B3261E; color:#fff;}
+  .opt:disabled{cursor:default;}
+  .q-exp{margin-top:18px; padding:14px 18px; border-radius:6px; background:var(--sakura-soft); line-height:2.1; font-size:.92rem; display:none;}
+  .q-exp.show{display:block;}
+  .q-next{margin-top:18px; display:none; border:0; cursor:pointer; font-family:inherit;}
+  .q-next.show{display:inline-block;}
+  .score{text-align:center; padding:12px 0;}
+  .score .n{font-family:'Shippori Mincho',serif; font-size:3.4rem; font-weight:700; color:var(--furi);}
+  .score p{color:var(--ink-soft); line-height:1.9; margin:8px 0 20px;}
 
   /* Kontak */
-  .contact-panel{background:var(--ink); color:var(--bg); border-radius:4px; padding:56px; display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:center;}
+  .contact-panel{background:var(--ink); color:var(--bg); border-radius:6px; padding:56px; display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:center;}
   .contact-panel h2{font-size:clamp(1.5rem,3vw,2rem); max-width:18ch;}
-  .contact-panel p{opacity:.72; line-height:1.8; margin:16px 0 26px; max-width:44ch;}
+  .contact-panel p{opacity:.78; line-height:2; margin:16px 0 26px; max-width:46ch;}
   .contact-panel .cta-btn{background:var(--sakura); color:var(--bg);}
   .contact-details div{border-top:1px solid rgba(128,128,128,.4); padding-top:14px; margin-bottom:18px;}
   .contact-details span{display:block; opacity:.6; font-size:.78rem; margin-bottom:4px;}
@@ -148,57 +263,108 @@
     .scroll-hint{display:block;}
     .facts li{grid-template-columns:1fr; gap:4px;}
     .contact-panel{padding:36px 26px;}
+    .today-strip{grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:minmax(150px,1fr); overflow-x:auto; padding:14px 4px 18px; scroll-snap-type:x mandatory;}
+    .day-card{scroll-snap-align:center;}
+    .detail{grid-template-columns:1fr; gap:10px; text-align:center;}
+    .detail .ex{text-align:left;}
+    .opts{grid-template-columns:1fr;}
+    .quiz{padding:24px 18px;}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="nav">
-    <a href="index.html" class="brand">
-      <span class="brand-mark"></span>
-      <span>
-        <span class="brand-name">PRIME TEKIPAKI RAYA</span>
-        <span class="brand-sub">プレム　テキパキ　ラヤ</span>
-      </span>
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
     </a>
     <div class="nav-right">
-      <button id="langToggle" class="lang-btn" type="button" aria-label="Ganti bahasa / 言語を切り替える"><span>🌐</span><span id="langLabel">日本語</span></button>
-      <div class="menu-dd" id="menuDd">
-        <button class="menu-btn" id="menuToggle" aria-haspopup="true" aria-expanded="false"><span data-jp="メニュー">Menu</span> <span class="chev"></span></button>
-        <nav class="links" id="navLinks">
-          <a href="index.html" data-jp="ホーム">Beranda</a>
-          <a href="#gozengogo" data-jp="午前と午後">Gozen &amp; Gogo</a>
-          <a href="#katawaktu" data-jp="時を表す言葉">Kata Waktu</a>
-          <a href="#maeato" data-jp="〜前・〜後">Sebelum &amp; Sesudah</a>
-          <a href="#nichikan" data-jp="〜日間">Hitungan Hari</a>
-          <a href="#kagetsu" data-jp="〜か月・〜か月間">Hitungan Bulan</a>
-          <a href="#kontak" data-jp="お問い合わせ">Kontak</a>
-        </nav>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
       </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <div class="tools">
+      <button id="furiToggle" class="tool-btn nofuri" type="button" aria-pressed="true" aria-label="Tampilkan atau sembunyikan furigana"><span>ふ</span><span class="lbl" id="furiLabel">Furigana</span></button>
+      <button id="langToggle" class="tool-btn nofuri" type="button" aria-label="Ganti bahasa / 言語を切り替える"><span>🌐</span><span class="lbl" id="langLabel">日本語</span></button>
+      <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
     </div>
   </div>
-</header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+  <div id="progress"></div>
+</nav>
 
 <main>
   <section class="hero">
     <div class="hero-orb" aria-hidden="true"></div>
     <div class="petal" style="left:8%; animation-delay:0s;" aria-hidden="true"></div>
     <div class="petal" style="left:30%; animation-delay:4s;" aria-hidden="true"></div>
-    <div class="petal" style="left:62%; animation-delay:7s;" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <div>
-        <div class="hero-eyebrow" data-jp="日本語の基本">Kosakata Dasar Bahasa Jepang</div>
-        <h1 data-jp="時間の言葉を覚えよう">Mengenal Kata Waktu</h1>
-        <p class="lead" data-jp="午前・午後から、一昨日・明後日・再来週、そして「10日間」「6か月間」まで。日常生活と試験によく出る時間の言葉をまとめました。">Dari gozen dan gogo sampai ototoi, asatte, saraishū, dan lamanya waktu seperti tookakan (10 hari) dan rokkagetsukan (6 bulan). Kata waktu yang sering muncul di kehidupan sehari-hari dan di ujian JFT.</p>
-        <div class="hero-cta">
-          <a href="#gozengogo" class="cta-btn" data-jp="午前・午後を見る">Mulai dari Gozen &amp; Gogo</a>
-          <a href="#katawaktu" class="cta-ghost" data-jp="表を見る">Langsung ke Tabel</a>
+    <div class="petal" style="left:52%; animation-delay:9s;" aria-hidden="true"></div>
+    <div class="petal" style="left:78%; animation-delay:7s;" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow" data-jp="日本語の基本">Kosakata Dasar Bahasa Jepang</div>
+          <h1 data-jp="時間の言葉を覚えよう">Mengenal Kata Waktu</h1>
+          <p class="lead" data-jp="午前・午後から、一昨日・明後日・再来週、「十日間」「六か月間」、そして「数年」「数か月」まで。毎日の生活と試験によく出る時間の言葉をまとめました。">Dari gozen dan gogo sampai ototoi, asatte, saraishū, lamanya waktu seperti tookakan (10 hari) dan rokkagetsukan (6 bulan), lalu <b>数年</b> dan <b>数か月</b> (beberapa tahun / beberapa bulan). Semua kanji dilengkapi furigana berwarna merah muda.</p>
+          <div class="hero-cta">
+            <a href="#gozengogo" class="cta-btn" data-jp="午前・午後を見る">Mulai dari Gozen &amp; Gogo</a>
+            <a href="#suu" class="cta-ghost" data-jp="数年・数か月を見る">Langsung ke 数年・数か月</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <span class="kanji nofuri" aria-hidden="true">昨今明</span>
+          <p data-jp="「昨日・今日・明日」のように、時間の言葉は日・週・月・年で同じルールで変化します。">Seperti 昨日・今日・明日, kata waktu mengikuti pola yang sama untuk hari, minggu, bulan, dan tahun. Hafalkan polanya, bukan satu per satu.</p>
         </div>
       </div>
-      <div class="hero-side">
-        <span class="kanji" aria-hidden="true">昨今明</span>
-        <p data-jp="「昨日・今日・明日」のように、時間の言葉は日・週・月・年で同じルールで変化します。">Seperti 昨日・今日・明日, kata waktu mengikuti pola yang sama untuk hari, minggu, bulan, dan tahun. Hafalkan polanya, bukan satu per satu.</p>
+
+      <div class="today reveal">
+        <div class="today-head">
+          <div>
+            <div class="tag">KALENDER HIDUP</div>
+            <div class="today-sentence" id="todaySentence"></div>
+            <div class="today-id" id="todayId"></div>
+          </div>
+          <div class="today-id" data-jp="タップして確認！日付は今日の日付です。">Tanggal di bawah mengikuti jam perangkatmu, jadi selalu berubah setiap hari.</div>
+        </div>
+        <div class="today-strip" id="todayStrip"></div>
       </div>
     </div>
   </section>
@@ -210,22 +376,22 @@
         <div class="tag" data-jp="午前と午後">GOZEN &amp; GOGO</div>
         <div>
           <h2 data-jp="午前と午後の使い方">Cara memakai Gozen dan Gogo</h2>
-          <div class="desc" data-jp="午前は正午まで、午後は正午から夜までです。時刻の前に置きます。">Gozen berarti sebelum tengah hari (AM) dan gogo sesudahnya (PM). Keduanya diletakkan di depan jam, kebalikan dari bahasa Indonesia yang menaruh "pagi" atau "sore" di belakang.</div>
+          <div class="desc" data-jp="午前は正午まで、午後は正午から夜までです。時刻の前に置きます。">Gozen (午前) berarti sebelum tengah hari (AM) dan gogo (午後) sesudahnya (PM). Keduanya diletakkan di depan jam, kebalikan dari bahasa Indonesia yang menaruh "pagi" atau "sore" di belakang.</div>
         </div>
       </div>
 
       <div class="clocks">
         <figure class="clock" data-h="9" data-m="0" data-tone="am">
           <div class="face"></div>
-          <figcaption><span class="badge">午前 · AM</span><b class="jp">午前九時</b><span class="yomi">ごぜん くじ</span><span>Jam 9 pagi</span></figcaption>
+          <figcaption><span class="badge">午前 · AM</span><b class="jp">午前九時</b><span>Jam 9 pagi</span></figcaption>
         </figure>
         <figure class="clock" data-h="12" data-m="0" data-tone="noon">
           <div class="face"></div>
-          <figcaption><span class="badge">正午 · TENGAH HARI</span><b class="jp">正午</b><span class="yomi">しょうご</span><span>Tepat jam 12 siang</span></figcaption>
+          <figcaption><span class="badge">正午 · TENGAH HARI</span><b class="jp">正午</b><span>Tepat jam 12 siang</span></figcaption>
         </figure>
         <figure class="clock" data-h="3" data-m="0" data-tone="pm">
           <div class="face"></div>
-          <figcaption><span class="badge">午後 · PM</span><b class="jp">午後三時</b><span class="yomi">ごご さんじ</span><span>Jam 3 sore</span></figcaption>
+          <figcaption><span class="badge">午後 · PM</span><b class="jp">午後三時</b><span>Jam 3 sore</span></figcaption>
         </figure>
       </div>
 
@@ -234,20 +400,20 @@
 <tr><th scope="row">Bacaan</th><td>ごぜん (gozen)</td></tr>
 <tr><th scope="row">Arti</th><td>Sebelum tengah hari, AM</td></tr>
 <tr><th scope="row">Rentang</th><td>00:00 sampai 12:00 (tengah malam sampai siang)</td></tr>
-<tr><th scope="row">Pola</th><td><span class="jp">午前＋jam</span><br>午前九時 (ごぜん くじ) = jam 9 pagi</td></tr>
-<tr><th scope="row">Contoh</th><td><span class="jp">午前八時に会社へ行きます。</span><br><span class="yomi">ごぜん はちじに かいしゃへ いきます。</span><br>Saya berangkat ke kantor jam 8 pagi.</td></tr>
+<tr><th scope="row">Pola</th><td><span class="jp">午前＋jam</span><br>午前九時 = jam 9 pagi</td></tr>
+<tr><th scope="row">Contoh</th><td><span class="jp">午前八時に会社へ行きます。</span><br>Saya berangkat ke kantor jam 8 pagi.</td></tr>
 </tbody></table></div>
 
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th colspan="2">午後 · Gogo</th></tr></thead><tbody>
 <tr><th scope="row">Bacaan</th><td>ごご (gogo)</td></tr>
 <tr><th scope="row">Arti</th><td>Sesudah tengah hari, PM</td></tr>
 <tr><th scope="row">Rentang</th><td>12:00 sampai 24:00 (siang sampai tengah malam)</td></tr>
-<tr><th scope="row">Pola</th><td><span class="jp">午後＋jam</span><br>午後三時 (ごご さんじ) = jam 3 sore</td></tr>
-<tr><th scope="row">Contoh</th><td><span class="jp">午後六時に仕事が終わります。</span><br><span class="yomi">ごご ろくじに しごとが おわります。</span><br>Pekerjaan selesai jam 6 sore.</td></tr>
+<tr><th scope="row">Pola</th><td><span class="jp">午後＋jam</span><br>午後三時 = jam 3 sore</td></tr>
+<tr><th scope="row">Contoh</th><td><span class="jp">午後六時に仕事が終わります。</span><br>Pekerjaan selesai jam 6 sore.</td></tr>
 </tbody></table></div>
       </div>
 
-      <div class="note" data-jp="メモ：12時ちょうどは「正午（しょうご）」と言います。午前0時は「真夜中」ともいいます。24時間制（15時など）でも言えます。">Catatan: tepat jam 12 siang disebut <b>正午 (shōgo)</b>, sedangkan tengah malam bisa disebut <b>午前0時</b> atau <b>真夜中 (mayonaka)</b>. Selain gozen/gogo, orang Jepang juga memakai jam 24 (15時 = jam 3 sore), terutama di jadwal kerja dan transportasi.</div>
+      <div class="note" data-jp="メモ：十二時ちょうどは「正午」と言います。夜の十二時は「午前0時」や「真夜中」とも言います。24時間制（15時など）でも言えます。">Catatan: tepat jam 12 siang disebut <b>正午 (shōgo)</b>, sedangkan tengah malam bisa disebut <b>午前0時</b> atau <b>真夜中 (mayonaka)</b>. Selain gozen/gogo, orang Jepang juga memakai jam 24 (15時 = jam 3 sore), terutama di jadwal kerja dan transportasi.</div>
     </div>
   </section>
 
@@ -262,6 +428,13 @@
         </div>
       </div>
 
+      <div class="tlw reveal">
+        <div class="tlw-title" data-jp="タップして確認">GARIS WAKTU INTERAKTIF · KLIK TIAP TITIK</div>
+        <div class="unit-tabs" id="unitTabs" role="tablist"></div>
+        <div class="track" id="track"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+
       <p class="scroll-hint">Geser tabel ke samping untuk melihat semua kolom →</p>
       <div class="tbl-wrap"><table class="tbl tl">
         <thead><tr>
@@ -273,30 +446,30 @@
           <th>2 yang depan<small>lusa dst.</small></th>
         </tr></thead>
         <tbody>
-<tr><th scope="row">Hari<br>日</th>
-  <td><b>一昨日</b><i>おととい</i><span>ototoi · kemarin lusa</span></td>
-  <td><b>昨日</b><i>きのう</i><span>kinō · kemarin</span></td>
-  <td class="now"><b>今日</b><i>きょう</i><span>kyō · hari ini</span></td>
-  <td><b>明日</b><i>あした</i><span>ashita · besok</span></td>
-  <td><b>明後日</b><i>あさって</i><span>asatte · lusa</span></td></tr>
-<tr><th scope="row">Minggu<br>週</th>
-  <td><b>先々週</b><i>せんせんしゅう</i><span>sensenshū · 2 minggu lalu</span></td>
-  <td><b>先週</b><i>せんしゅう</i><span>senshū · minggu lalu</span></td>
-  <td class="now"><b>今週</b><i>こんしゅう</i><span>konshū · minggu ini</span></td>
-  <td><b>来週</b><i>らいしゅう</i><span>raishū · minggu depan</span></td>
-  <td><b>再来週</b><i>さらいしゅう</i><span>saraishū · 2 minggu lagi</span></td></tr>
-<tr><th scope="row">Bulan<br>月</th>
-  <td><b>先々月</b><i>せんせんげつ</i><span>sensengetsu · 2 bulan lalu</span></td>
-  <td><b>先月</b><i>せんげつ</i><span>sengetsu · bulan lalu</span></td>
-  <td class="now"><b>今月</b><i>こんげつ</i><span>kongetsu · bulan ini</span></td>
-  <td><b>来月</b><i>らいげつ</i><span>raigetsu · bulan depan</span></td>
-  <td><b>再来月</b><i>さらいげつ</i><span>saraigetsu · 2 bulan lagi</span></td></tr>
-<tr><th scope="row">Tahun<br>年</th>
-  <td><b>一昨年</b><i>おととし</i><span>ototoshi · 2 tahun lalu</span></td>
-  <td><b>去年</b><i>きょねん</i><span>kyonen · tahun lalu</span></td>
-  <td class="now"><b>今年</b><i>ことし</i><span>kotoshi · tahun ini</span></td>
-  <td><b>来年</b><i>らいねん</i><span>rainen · tahun depan</span></td>
-  <td><b>再来年</b><i>さらいねん</i><span>sarainen · 2 tahun lagi</span></td></tr>
+<tr><th scope="row">Hari<br><ruby>日<rt>にち</rt></ruby></th>
+  <td><b>一昨日</b><span>ototoi · kemarin lusa</span></td>
+  <td><b>昨日</b><span>kinō · kemarin</span></td>
+  <td class="now"><b>今日</b><span>kyō · hari ini</span></td>
+  <td><b>明日</b><span>ashita · besok</span></td>
+  <td><b>明後日</b><span>asatte · lusa</span></td></tr>
+<tr><th scope="row">Minggu<br><ruby>週<rt>しゅう</rt></ruby></th>
+  <td><b>先々週</b><span>sensenshū · 2 minggu lalu</span></td>
+  <td><b>先週</b><span>senshū · minggu lalu</span></td>
+  <td class="now"><b>今週</b><span>konshū · minggu ini</span></td>
+  <td><b>来週</b><span>raishū · minggu depan</span></td>
+  <td><b>再来週</b><span>saraishū · 2 minggu lagi</span></td></tr>
+<tr><th scope="row">Bulan<br><ruby>月<rt>げつ</rt></ruby></th>
+  <td><b>先々月</b><span>sensengetsu · 2 bulan lalu</span></td>
+  <td><b>先月</b><span>sengetsu · bulan lalu</span></td>
+  <td class="now"><b>今月</b><span>kongetsu · bulan ini</span></td>
+  <td><b>来月</b><span>raigetsu · bulan depan</span></td>
+  <td><b>再来月</b><span>saraigetsu · 2 bulan lagi</span></td></tr>
+<tr><th scope="row">Tahun<br><ruby>年<rt>ねん</rt></ruby></th>
+  <td><b>一昨年</b><span>ototoshi · 2 tahun lalu</span></td>
+  <td><b>去年</b><span>kyonen · tahun lalu</span></td>
+  <td class="now"><b>今年</b><span>kotoshi · tahun ini</span></td>
+  <td><b>来年</b><span>rainen · tahun depan</span></td>
+  <td><b>再来年</b><span>sarainen · 2 tahun lagi</span></td></tr>
         </tbody>
       </table></div>
 
@@ -310,44 +483,44 @@
       <div class="section-head">
         <div class="tag" data-jp="〜前・〜後">MAE &amp; GO</div>
         <div>
-          <h2 data-jp="「2年前」「3日後」の言い方">Mengatakan "2 tahun lalu" dan "3 hari lagi"</h2>
+          <h2 data-jp="「二年前」「三日後」の言い方">Mengatakan "2 tahun lalu" dan "3 hari lagi"</h2>
           <div class="desc" data-jp="数字と期間のあとに「前」または「後」をつけます。">Tambahkan <b>前 (mae)</b> untuk "yang lalu" dan <b>後 (go)</b> untuk "yang akan datang" setelah angka dan satuan waktu.</div>
         </div>
       </div>
 
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Satuan</th><th>〜前 · yang lalu</th><th>〜後 · lagi / setelah</th></tr></thead><tbody>
-<tr><th scope="row">Hari (〜日)</th><td><span class="jp">二日前</span> <span class="yomi">ふつかまえ</span><br>2 hari lalu<br><span class="jp">三日前</span> <span class="yomi">みっかまえ</span><br>3 hari lalu<br><span class="jp">十日前</span> <span class="yomi">とおかまえ</span><br>10 hari lalu</td><td><span class="jp">二日後</span> <span class="yomi">ふつかご</span><br>2 hari lagi<br><span class="jp">三日後</span> <span class="yomi">みっかご</span><br>3 hari lagi<br><span class="jp">十日後</span> <span class="yomi">とおかご</span><br>10 hari lagi</td></tr>
-<tr><th scope="row">Minggu (〜週間)</th><td><span class="jp">一週間前</span> <span class="yomi">いっしゅうかんまえ</span><br>1 minggu lalu<br><span class="jp">二週間前</span> <span class="yomi">にしゅうかんまえ</span><br>2 minggu lalu</td><td><span class="jp">一週間後</span> <span class="yomi">いっしゅうかんご</span><br>1 minggu lagi<br><span class="jp">二週間後</span> <span class="yomi">にしゅうかんご</span><br>2 minggu lagi</td></tr>
-<tr><th scope="row">Bulan (〜か月)</th><td><span class="jp">一か月前</span> <span class="yomi">いっかげつまえ</span><br>1 bulan lalu<br><span class="jp">三か月前</span> <span class="yomi">さんかげつまえ</span><br>3 bulan lalu</td><td><span class="jp">一か月後</span> <span class="yomi">いっかげつご</span><br>1 bulan lagi<br><span class="jp">三か月後</span> <span class="yomi">さんかげつご</span><br>3 bulan lagi</td></tr>
-<tr><th scope="row">Tahun (〜年)</th><td><span class="jp">一年前</span> <span class="yomi">いちねんまえ</span><br>1 tahun lalu<br><span class="jp">二年前</span> <span class="yomi">にねんまえ</span><br>2 tahun lalu</td><td><span class="jp">一年後</span> <span class="yomi">いちねんご</span><br>1 tahun lagi<br><span class="jp">二年後</span> <span class="yomi">にねんご</span><br>2 tahun lagi</td></tr>
+<tr><th scope="row">Hari (〜日)</th><td><span class="jp">二日前</span> · 2 hari lalu<br><span class="jp">三日前</span> · 3 hari lalu<br><span class="jp">十日前</span> · 10 hari lalu</td><td><span class="jp">二日後</span> · 2 hari lagi<br><span class="jp">三日後</span> · 3 hari lagi<br><span class="jp">十日後</span> · 10 hari lagi</td></tr>
+<tr><th scope="row">Minggu (〜週間)</th><td><span class="jp">一週間前</span> · 1 minggu lalu<br><span class="jp">二週間前</span> · 2 minggu lalu</td><td><span class="jp">一週間後</span> · 1 minggu lagi<br><span class="jp">二週間後</span> · 2 minggu lagi</td></tr>
+<tr><th scope="row">Bulan (〜か月)</th><td><span class="jp">一か月前</span> · 1 bulan lalu<br><span class="jp">三か月前</span> · 3 bulan lalu</td><td><span class="jp">一か月後</span> · 1 bulan lagi<br><span class="jp">三か月後</span> · 3 bulan lagi</td></tr>
+<tr><th scope="row">Tahun (〜年)</th><td><span class="jp">一年前</span> · 1 tahun lalu<br><span class="jp">二年前</span> · 2 tahun lalu</td><td><span class="jp">一年後</span> · 1 tahun lagi<br><span class="jp">二年後</span> · 2 tahun lagi</td></tr>
 </tbody></table></div>
 
-      <div class="note" data-jp="注意：「前」は「〜まえ」、「後」は「〜ご」と読みます。「あと」と読むと意味が少し変わります。">Perhatikan: 前 dibaca <b>mae</b> dan 後 dibaca <b>go</b> pada pola ini. Kata dasar 日 (hari) pada 2 sampai 10 hari memakai bacaan khusus seperti ふつか, みっか, dan とおか.</div>
+      <div class="note" data-jp="注意：この形では「前」は「まえ」、「後」は「ご」と読みます。二日から十日までの「日」は特別な読み方です。">Perhatikan: pada pola ini 前 dibaca <b>mae</b> dan 後 dibaca <b>go</b>. Kata dasar 日 (hari) pada 2 sampai 10 hari memakai bacaan khusus seperti ふつか, みっか, dan とおか.</div>
 
       <div class="section-head" style="margin-top:72px;">
         <div class="tag" data-jp="例文">CONTOH</div>
         <div><h2 data-jp="例文で確認">Contoh kalimat</h2></div>
       </div>
       <ul class="facts">
-        <li><div><span class="jp">昨日、友達に会いました。</span><span class="yomi">きのう、ともだちに あいました。</span></div><div>Kemarin saya bertemu teman.</div></li>
-        <li><div><span class="jp">一昨日は休みでした。</span><span class="yomi">おとといは やすみでした。</span></div><div>Kemarin lusa saya libur.</div></li>
-        <li><div><span class="jp">明後日、日本へ行きます。</span><span class="yomi">あさって、にほんへ いきます。</span></div><div>Lusa saya berangkat ke Jepang.</div></li>
-        <li><div><span class="jp">再来週、試験があります。</span><span class="yomi">さらいしゅう、しけんが あります。</span></div><div>Minggu setelah minggu depan ada ujian.</div></li>
-        <li><div><span class="jp">午前九時から午後五時まで働きます。</span><span class="yomi">ごぜん くじから ごご ごじまで はたらきます。</span></div><div>Saya bekerja dari jam 9 pagi sampai jam 5 sore.</div></li>
-        <li><div><span class="jp">二年前に日本へ来ました。</span><span class="yomi">にねんまえに にほんへ きました。</span></div><div>Saya datang ke Jepang 2 tahun lalu.</div></li>
-        <li><div><span class="jp">十日前に日本へ来ました。</span><span class="yomi">とおかまえに にほんへ きました。</span></div><div>Saya datang ke Jepang 10 hari lalu.</div></li>
-        <li><div><span class="jp">十日後に試験があります。</span><span class="yomi">とおかごに しけんが あります。</span></div><div>Ada ujian 10 hari lagi.</div></li>
+        <li><div><span class="jp">昨日、友達に会いました。</span></div><div>Kemarin saya bertemu teman.</div></li>
+        <li><div><span class="jp">一昨日は休みでした。</span></div><div>Kemarin lusa saya libur.</div></li>
+        <li><div><span class="jp">明後日、日本へ行きます。</span></div><div>Lusa saya berangkat ke Jepang.</div></li>
+        <li><div><span class="jp">再来週、試験があります。</span></div><div>Minggu setelah minggu depan ada ujian.</div></li>
+        <li><div><span class="jp">午前九時から午後五時まで働きます。</span></div><div>Saya bekerja dari jam 9 pagi sampai jam 5 sore.</div></li>
+        <li><div><span class="jp">二年前に日本へ来ました。</span></div><div>Saya datang ke Jepang 2 tahun lalu.</div></li>
+        <li><div><span class="jp">十日前に日本へ来ました。</span></div><div>Saya datang ke Jepang 10 hari lalu.</div></li>
+        <li><div><span class="jp">十日後に試験があります。</span></div><div>Ada ujian 10 hari lagi.</div></li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== 〜日間 (Tookakan dst.) ===== -->
+  <!-- ===== 〜日間 ===== -->
   <section class="alt" id="nichikan">
     <div class="wrap">
       <div class="section-head">
         <div class="tag" data-jp="〜日間">NICHIKAN &amp; TOOKAKAN</div>
         <div>
-          <h2 data-jp="「10日間」「3日間」の言い方">Menghitung hari: 十日間 (tookakan) dan 〜日間</h2>
+          <h2 data-jp="「十日間」「三日間」の言い方">Menghitung hari: 十日間 (tookakan) dan 〜日間</h2>
           <div class="desc" data-jp="「〜日間」は期間の長さ（何日間）を表します。「〜日」だけだと日付（何日）になることがあるので注意しましょう。">Akhiran <b>〜日間 (kan)</b> menyatakan <b>lamanya hari</b> (berapa hari). Tanpa 間, <b>〜日</b> bisa berarti <b>tanggal</b>, jadi jangan tertukar.</div>
         </div>
       </div>
@@ -355,82 +528,82 @@
       <p class="row-hint" data-jp="行をタップすると色が移動します。">Ketuk baris untuk memindahkan sorotan warna.</p>
       <p class="scroll-hint">Geser tabel ke samping untuk melihat semua kolom →</p>
       <div class="tbl-wrap"><table class="tbl tbl-count"><thead><tr><th>Jumlah</th><th>〜日間 · selama</th><th>〜日 · tanggal</th></tr></thead><tbody>
-<tr><th scope="row">1</th><td><span class="jp">一日</span> <span class="yomi">いちにち</span> (一日間 いちにちかん)</td><td>一日 ついたち · tanggal 1</td></tr>
-<tr><th scope="row">2</th><td><span class="jp">二日間</span> <span class="yomi">ふつかかん</span></td><td>二日 ふつか · tanggal 2</td></tr>
-<tr><th scope="row">3</th><td><span class="jp">三日間</span> <span class="yomi">みっかかん</span></td><td>三日 みっか · tanggal 3</td></tr>
-<tr><th scope="row">4</th><td><span class="jp">四日間</span> <span class="yomi">よっかかん</span></td><td>四日 よっか · tanggal 4</td></tr>
-<tr><th scope="row">5</th><td><span class="jp">五日間</span> <span class="yomi">いつかかん</span></td><td>五日 いつか · tanggal 5</td></tr>
-<tr><th scope="row">6</th><td><span class="jp">六日間</span> <span class="yomi">むいかかん</span></td><td>六日 むいか · tanggal 6</td></tr>
-<tr><th scope="row">7</th><td><span class="jp">七日間</span> <span class="yomi">なのかかん</span></td><td>七日 なのか · tanggal 7</td></tr>
-<tr><th scope="row">8</th><td><span class="jp">八日間</span> <span class="yomi">ようかかん</span></td><td>八日 ようか · tanggal 8</td></tr>
-<tr><th scope="row">9</th><td><span class="jp">九日間</span> <span class="yomi">ここのかかん</span></td><td>九日 ここのか · tanggal 9</td></tr>
-<tr class="hl"><th scope="row">10</th><td><span class="jp">十日間</span> <span class="yomi">とおかかん</span></td><td>十日 とおか · tanggal 10</td></tr>
-<tr><th scope="row">11</th><td><span class="jp">十一日間</span> <span class="yomi">じゅういちにちかん</span></td><td>十一日 じゅういちにち · tanggal 11</td></tr>
-<tr><th scope="row">14</th><td><span class="jp">十四日間</span> <span class="yomi">じゅうよっかかん</span></td><td>十四日 じゅうよっか · tanggal 14</td></tr>
-<tr><th scope="row">20</th><td><span class="jp">二十日間</span> <span class="yomi">はつかかん</span></td><td>二十日 はつか · tanggal 20</td></tr>
-<tr><th scope="row">24</th><td><span class="jp">二十四日間</span> <span class="yomi">にじゅうよっかかん</span></td><td>二十四日 にじゅうよっか · tanggal 24</td></tr>
-<tr><th scope="row">?</th><td><span class="jp">何日間</span> <span class="yomi">なんにちかん</span></td><td>何日 なんにち · tanggal berapa</td></tr>
+<tr><th scope="row">1</th><td><span class="jp"><ruby>一日<rt>いちにち</rt></ruby></span> <span class="alt-r">(一日間 = <ruby>一日<rt>いちにち</rt></ruby>間)</span></td><td><span class="jp"><ruby>一日<rt>ついたち</rt></ruby></span> · tanggal 1</td></tr>
+<tr><th scope="row">2</th><td><span class="jp">二日間</span></td><td><span class="jp">二日</span> · tanggal 2</td></tr>
+<tr><th scope="row">3</th><td><span class="jp">三日間</span></td><td><span class="jp">三日</span> · tanggal 3</td></tr>
+<tr><th scope="row">4</th><td><span class="jp">四日間</span></td><td><span class="jp">四日</span> · tanggal 4</td></tr>
+<tr><th scope="row">5</th><td><span class="jp">五日間</span></td><td><span class="jp">五日</span> · tanggal 5</td></tr>
+<tr><th scope="row">6</th><td><span class="jp">六日間</span></td><td><span class="jp">六日</span> · tanggal 6</td></tr>
+<tr><th scope="row">7</th><td><span class="jp">七日間</span></td><td><span class="jp">七日</span> · tanggal 7</td></tr>
+<tr><th scope="row">8</th><td><span class="jp">八日間</span></td><td><span class="jp">八日</span> · tanggal 8</td></tr>
+<tr><th scope="row">9</th><td><span class="jp">九日間</span></td><td><span class="jp">九日</span> · tanggal 9</td></tr>
+<tr class="hl"><th scope="row">10</th><td><span class="jp">十日間</span></td><td><span class="jp">十日</span> · tanggal 10</td></tr>
+<tr><th scope="row">11</th><td><span class="jp">十一日間</span></td><td><span class="jp">十一日</span> · tanggal 11</td></tr>
+<tr><th scope="row">14</th><td><span class="jp">十四日間</span></td><td><span class="jp">十四日</span> · tanggal 14</td></tr>
+<tr><th scope="row">20</th><td><span class="jp">二十日間</span></td><td><span class="jp">二十日</span> · tanggal 20</td></tr>
+<tr><th scope="row">24</th><td><span class="jp">二十四日間</span></td><td><span class="jp">二十四日</span> · tanggal 24</td></tr>
+<tr><th scope="row">?</th><td><span class="jp">何日間</span></td><td><span class="jp">何日</span> · tanggal berapa</td></tr>
 </tbody></table></div>
 
-      <div class="note" data-jp="覚え方：2〜10日、14日、20日、24日は特別な読み方です（ふつか・みっか…とおか・じゅうよっか・はつか・にじゅうよっか）。それ以外は「数字＋にち」（11日＝じゅういちにち）です。1日の日付は「ついたち」、期間は「いちにち」です。">Hafalan: <b>2 sampai 10 hari</b>, serta <b>14, 20, dan 24</b> memakai bacaan khusus (ふつか, みっか … とおか, じゅうよっか, はつか, にじゅうよっか). Selain itu cukup <b>angka + にち</b> (11 = じゅういちにち). Untuk angka 1, tanggal 1 dibaca <b>ついたち</b>, sedangkan "satu hari" dibaca <b>いちにち</b>. Satu minggu sama dengan <b>七日間 (なのかかん)</b> atau <b>一週間</b>.</div>
+      <div class="note" data-jp="覚え方：二日から十日まで、十四日、二十日、二十四日は特別な読み方です。それ以外は「数字＋にち」です。一日の日付は「ついたち」、期間は「いちにち」です。">Hafalan: <b>2 sampai 10 hari</b>, serta <b>14, 20, dan 24</b> memakai bacaan khusus (ふつか, みっか … とおか, じゅうよっか, はつか, にじゅうよっか). Selain itu cukup <b>angka + にち</b> (11 = じゅういちにち). Untuk angka 1, tanggal 1 dibaca <b>ついたち</b>, sedangkan "satu hari" dibaca <b>いちにち</b>. Satu minggu sama dengan <b>七日間</b> atau <b>一週間</b>.</div>
 
       <div class="section-head" style="margin-top:72px;">
         <div class="tag" data-jp="〜間・〜前・〜後">KAN, MAE, GO</div>
         <div>
           <h2 data-jp="「十日間」「十日前」「十日後」の違い">Beda 十日間, 十日前, dan 十日後</h2>
-          <div class="desc" data-jp="「間」は期間の長さ、「前」「後」は今を基準にした時点です。「十日」だけだと日付（10日）になります。">Akhiran <b>間 (kan)</b> menyatakan <b>lamanya</b>. <b>前</b> dan <b>後</b> menyatakan <b>titik waktu</b> dari sekarang. Tanpa akhiran, <b>十日</b> berarti <b>tanggal 10</b>.</div>
+          <div class="desc" data-jp="「間」は期間の長さ、「前」「後」は今を基準にした時点です。「十日」だけだと日付になります。">Akhiran <b>間 (kan)</b> menyatakan <b>lamanya</b>. <b>前</b> dan <b>後</b> menyatakan <b>titik waktu</b> dari sekarang. Tanpa akhiran, <b>十日</b> berarti <b>tanggal 10</b>.</div>
         </div>
       </div>
 
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead><tbody>
-<tr><th scope="row">〜日間</th><td><span class="jp">十日間</span> <span class="yomi">とおかかん</span></td><td>Selama 10 hari (lamanya)</td></tr>
-<tr><th scope="row">〜日前</th><td><span class="jp">十日前</span> <span class="yomi">とおかまえ</span></td><td>10 hari yang lalu (titik waktu di masa lalu)</td></tr>
-<tr><th scope="row">〜日後</th><td><span class="jp">十日後</span> <span class="yomi">とおかご</span></td><td>10 hari lagi (titik waktu di masa depan)</td></tr>
-<tr><th scope="row">〜日</th><td><span class="jp">十日</span> <span class="yomi">とおか</span></td><td>Tanggal 10</td></tr>
+<tr><th scope="row">〜日間</th><td><span class="jp">十日間</span></td><td>Selama 10 hari (lamanya)</td></tr>
+<tr><th scope="row">〜日前</th><td><span class="jp">十日前</span></td><td>10 hari yang lalu (titik waktu di masa lalu)</td></tr>
+<tr><th scope="row">〜日後</th><td><span class="jp">十日後</span></td><td>10 hari lagi (titik waktu di masa depan)</td></tr>
+<tr><th scope="row">〜日</th><td><span class="jp">十日</span></td><td>Tanggal 10</td></tr>
 </tbody></table></div>
 
       <ul class="facts" style="margin-top:32px;">
-        <li><div><span class="jp">十日間休みました。</span><span class="yomi">とおかかん やすみました。</span></div><div>Saya libur selama 10 hari.</div></li>
-        <li><div><span class="jp">三日間、日本にいます。</span><span class="yomi">みっかかん、にほんに います。</span></div><div>Saya berada di Jepang selama 3 hari.</div></li>
-        <li><div><span class="jp">五日間、研修があります。</span><span class="yomi">いつかかん、けんしゅうが あります。</span></div><div>Ada pelatihan selama 5 hari.</div></li>
-        <li><div><span class="jp">十日前に仕事を始めました。</span><span class="yomi">とおかまえに しごとを はじめました。</span></div><div>Saya mulai bekerja 10 hari yang lalu.</div></li>
-        <li><div><span class="jp">十日後に国へ帰ります。</span><span class="yomi">とおかごに くにへ かえります。</span></div><div>Saya pulang ke negara asal 10 hari lagi.</div></li>
-        <li><div><span class="jp">試験は十日です。</span><span class="yomi">しけんは とおかです。</span></div><div>Ujiannya tanggal 10. (tanggal, bukan lamanya)</div></li>
-        <li><div><span class="jp">二十日間、工場で働きました。</span><span class="yomi">はつかかん、こうじょうで はたらきました。</span></div><div>Saya bekerja di pabrik selama 20 hari.</div></li>
+        <li><div><span class="jp">十日間休みました。</span></div><div>Saya libur selama 10 hari.</div></li>
+        <li><div><span class="jp">三日間、日本にいます。</span></div><div>Saya berada di Jepang selama 3 hari.</div></li>
+        <li><div><span class="jp">五日間、研修があります。</span></div><div>Ada pelatihan selama 5 hari.</div></li>
+        <li><div><span class="jp">十日前に仕事を始めました。</span></div><div>Saya mulai bekerja 10 hari yang lalu.</div></li>
+        <li><div><span class="jp">十日後に国へ帰ります。</span></div><div>Saya pulang ke negara asal 10 hari lagi.</div></li>
+        <li><div><span class="jp">試験は十日です。</span></div><div>Ujiannya tanggal 10. (tanggal, bukan lamanya)</div></li>
+        <li><div><span class="jp">二十日間、工場で働きました。</span></div><div>Saya bekerja di pabrik selama 20 hari.</div></li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== 〜か月 / 〜か月間 ===== -->
+  <!-- ===== 〜か月 ===== -->
   <section id="kagetsu">
     <div class="wrap">
       <div class="section-head">
         <div class="tag" data-jp="〜か月・〜か月間">KAGETSU &amp; KAGETSUKAN</div>
         <div>
-          <h2 data-jp="「6か月」「6か月間」の言い方">Menghitung bulan: 6か月 dan 6か月間</h2>
-          <div class="desc" data-jp="「〜か月」は期間（何か月）を表します。「〜月（がつ）」は月の名前です。読み方がまったく違うので注意しましょう。">Satuan <b>〜か月 (kagetsu)</b> untuk <b>jumlah bulan</b>, sedangkan <b>〜月 (gatsu)</b> untuk <b>nama bulan</b>. Bacaannya berbeda, jadi jangan tertukar.</div>
+          <h2 data-jp="「六か月」「六か月間」の言い方">Menghitung bulan: 六か月 dan 六か月間</h2>
+          <div class="desc" data-jp="「〜か月」は期間（何か月）を表します。「〜月」は月の名前です。読み方がまったく違うので注意しましょう。">Satuan <b>〜か月 (kagetsu)</b> untuk <b>jumlah bulan</b>, sedangkan <b><ruby>月<rt>がつ</rt></ruby> (gatsu)</b> untuk <b>nama bulan</b>. Bacaannya berbeda, jadi jangan tertukar.</div>
         </div>
       </div>
 
       <p class="row-hint" data-jp="行をタップすると色が移動します。">Ketuk baris untuk memindahkan sorotan warna.</p>
       <p class="scroll-hint">Geser tabel ke samping untuk melihat semua kolom →</p>
-      <div class="tbl-wrap"><table class="tbl tbl-count"><thead><tr><th>Jumlah</th><th>〜か月 · jumlah bulan</th><th>〜か月間 · selama</th><th>Nama bulan (〜月)</th></tr></thead><tbody>
-<tr><th scope="row">1</th><td><span class="jp">一か月</span> <span class="yomi">いっかげつ</span></td><td><span class="jp">一か月間</span> <span class="yomi">いっかげつかん</span></td><td>一月 いちがつ · Januari</td></tr>
-<tr><th scope="row">2</th><td><span class="jp">二か月</span> <span class="yomi">にかげつ</span></td><td><span class="jp">二か月間</span> <span class="yomi">にかげつかん</span></td><td>二月 にがつ · Februari</td></tr>
-<tr><th scope="row">3</th><td><span class="jp">三か月</span> <span class="yomi">さんかげつ</span></td><td><span class="jp">三か月間</span> <span class="yomi">さんかげつかん</span></td><td>三月 さんがつ · Maret</td></tr>
-<tr><th scope="row">4</th><td><span class="jp">四か月</span> <span class="yomi">よんかげつ</span></td><td><span class="jp">四か月間</span> <span class="yomi">よんかげつかん</span></td><td>四月 しがつ · April</td></tr>
-<tr><th scope="row">5</th><td><span class="jp">五か月</span> <span class="yomi">ごかげつ</span></td><td><span class="jp">五か月間</span> <span class="yomi">ごかげつかん</span></td><td>五月 ごがつ · Mei</td></tr>
-<tr class="hl"><th scope="row">6</th><td><span class="jp">六か月</span> <span class="yomi">ろっかげつ</span></td><td><span class="jp">六か月間</span> <span class="yomi">ろっかげつかん</span></td><td>六月 ろくがつ · Juni</td></tr>
-<tr><th scope="row">7</th><td><span class="jp">七か月</span> <span class="yomi">ななかげつ</span> (しちかげつ)</td><td><span class="jp">七か月間</span> <span class="yomi">ななかげつかん</span></td><td>七月 しちがつ · Juli</td></tr>
-<tr><th scope="row">8</th><td><span class="jp">八か月</span> <span class="yomi">はっかげつ</span> (はちかげつ)</td><td><span class="jp">八か月間</span> <span class="yomi">はっかげつかん</span></td><td>八月 はちがつ · Agustus</td></tr>
-<tr><th scope="row">9</th><td><span class="jp">九か月</span> <span class="yomi">きゅうかげつ</span></td><td><span class="jp">九か月間</span> <span class="yomi">きゅうかげつかん</span></td><td>九月 くがつ · September</td></tr>
-<tr><th scope="row">10</th><td><span class="jp">十か月</span> <span class="yomi">じゅっかげつ</span> (じっかげつ)</td><td><span class="jp">十か月間</span> <span class="yomi">じゅっかげつかん</span></td><td>十月 じゅうがつ · Oktober</td></tr>
-<tr><th scope="row">11</th><td><span class="jp">十一か月</span> <span class="yomi">じゅういっかげつ</span></td><td><span class="jp">十一か月間</span> <span class="yomi">じゅういっかげつかん</span></td><td>十一月 じゅういちがつ · November</td></tr>
-<tr><th scope="row">12</th><td><span class="jp">十二か月</span> <span class="yomi">じゅうにかげつ</span></td><td><span class="jp">十二か月間</span> <span class="yomi">じゅうにかげつかん</span></td><td>十二月 じゅうにがつ · Desember</td></tr>
-<tr><th scope="row">?</th><td><span class="jp">何か月</span> <span class="yomi">なんかげつ</span></td><td><span class="jp">何か月間</span> <span class="yomi">なんかげつかん</span></td><td>何月 なんがつ · bulan apa</td></tr>
+      <div class="tbl-wrap"><table class="tbl tbl-count"><thead><tr><th>Jumlah</th><th>〜か月 · jumlah bulan</th><th>〜か月間 · selama</th><th>Nama bulan (<ruby>月<rt>がつ</rt></ruby>)</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td><span class="jp">一か月</span></td><td><span class="jp">一か月間</span></td><td><span class="jp">一月</span> · Januari</td></tr>
+<tr><th scope="row">2</th><td><span class="jp">二か月</span></td><td><span class="jp">二か月間</span></td><td><span class="jp">二月</span> · Februari</td></tr>
+<tr><th scope="row">3</th><td><span class="jp">三か月</span></td><td><span class="jp">三か月間</span></td><td><span class="jp">三月</span> · Maret</td></tr>
+<tr><th scope="row">4</th><td><span class="jp">四か月</span></td><td><span class="jp">四か月間</span></td><td><span class="jp">四月</span> · April</td></tr>
+<tr><th scope="row">5</th><td><span class="jp">五か月</span></td><td><span class="jp">五か月間</span></td><td><span class="jp">五月</span> · Mei</td></tr>
+<tr class="hl"><th scope="row">6</th><td><span class="jp">六か月</span></td><td><span class="jp">六か月間</span></td><td><span class="jp">六月</span> · Juni</td></tr>
+<tr><th scope="row">7</th><td><span class="jp">七か月</span><span class="alt-r">atau しちかげつ</span></td><td><span class="jp">七か月間</span></td><td><span class="jp">七月</span> · Juli</td></tr>
+<tr><th scope="row">8</th><td><span class="jp">八か月</span><span class="alt-r">atau はちかげつ</span></td><td><span class="jp">八か月間</span></td><td><span class="jp">八月</span> · Agustus</td></tr>
+<tr><th scope="row">9</th><td><span class="jp">九か月</span></td><td><span class="jp">九か月間</span></td><td><span class="jp">九月</span> · September</td></tr>
+<tr><th scope="row">10</th><td><span class="jp">十か月</span><span class="alt-r">atau じっかげつ</span></td><td><span class="jp">十か月間</span></td><td><span class="jp">十月</span> · Oktober</td></tr>
+<tr><th scope="row">11</th><td><span class="jp">十一か月</span></td><td><span class="jp">十一か月間</span></td><td><span class="jp">十一月</span> · November</td></tr>
+<tr><th scope="row">12</th><td><span class="jp">十二か月</span></td><td><span class="jp">十二か月間</span></td><td><span class="jp">十二月</span> · Desember</td></tr>
+<tr><th scope="row">?</th><td><span class="jp">何か月</span></td><td><span class="jp">何か月間</span></td><td><span class="jp">何月</span> · bulan apa</td></tr>
 </tbody></table></div>
 
-      <div class="note" data-jp="覚え方：1・6・8・10か月は「っ」が入ります（いっ・ろっ・はっ・じゅっ）。「か月」は「ヶ月」「カ月」「ケ月」とも書きますが、どれも「かげつ」と読みます。半年は「はんとし」です。">Hafalan: pada <b>1, 6, 8, dan 10</b> bulan ada bunyi kecil <b>っ</b> (<b>いっ・ろっ・はっ・じゅっ</b>). Penulisan 〜か月 bisa juga 〜ヶ月, 〜カ月, atau 〜ケ月, semuanya dibaca <b>kagetsu</b>. Setengah tahun (6 bulan) juga bisa disebut <b>半年 (hantoshi)</b>.</div>
+      <div class="note" data-jp="覚え方：一・六・八・十か月は「っ」が入ります。「か月」は「ヶ月」「カ月」「ケ月」とも書きますが、どれも「かげつ」と読みます。">Hafalan: pada <b>1, 6, 8, dan 10</b> bulan ada bunyi kecil <b>っ</b> (いっ・ろっ・はっ・じゅっ). Penulisan 〜か月 bisa juga 〜ヶ月, 〜カ月, atau 〜ケ月, semuanya dibaca <b>kagetsu</b>. Setengah tahun (6 bulan) juga bisa disebut <b>半年 (hantoshi)</b>.</div>
 
       <div class="section-head" style="margin-top:72px;">
         <div class="tag" data-jp="〜間・〜前・〜後">KAN, MAE, GO</div>
@@ -441,18 +614,101 @@
       </div>
 
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pola</th><th>Contoh</th><th>Arti</th></tr></thead><tbody>
-<tr><th scope="row">〜か月間</th><td><span class="jp">六か月間</span> <span class="yomi">ろっかげつかん</span></td><td>Selama 6 bulan (lamanya)</td></tr>
-<tr><th scope="row">〜か月前</th><td><span class="jp">六か月前</span> <span class="yomi">ろっかげつまえ</span></td><td>6 bulan yang lalu (titik waktu di masa lalu)</td></tr>
-<tr><th scope="row">〜か月後</th><td><span class="jp">六か月後</span> <span class="yomi">ろっかげつご</span></td><td>6 bulan lagi (titik waktu di masa depan)</td></tr>
+<tr><th scope="row">〜か月間</th><td><span class="jp">六か月間</span></td><td>Selama 6 bulan (lamanya)</td></tr>
+<tr><th scope="row">〜か月前</th><td><span class="jp">六か月前</span></td><td>6 bulan yang lalu (titik waktu di masa lalu)</td></tr>
+<tr><th scope="row">〜か月後</th><td><span class="jp">六か月後</span></td><td>6 bulan lagi (titik waktu di masa depan)</td></tr>
 </tbody></table></div>
 
       <ul class="facts" style="margin-top:32px;">
-        <li><div><span class="jp">日本語を六か月間勉強しました。</span><span class="yomi">にほんごを ろっかげつかん べんきょうしました。</span></div><div>Saya belajar bahasa Jepang selama 6 bulan.</div></li>
-        <li><div><span class="jp">六か月前に日本へ来ました。</span><span class="yomi">ろっかげつまえに にほんへ きました。</span></div><div>Saya datang ke Jepang 6 bulan lalu.</div></li>
-        <li><div><span class="jp">六か月後に国へ帰ります。</span><span class="yomi">ろっかげつごに くにへ かえります。</span></div><div>Saya pulang ke negara asal 6 bulan lagi.</div></li>
-        <li><div><span class="jp">八か月間、工場で働いています。</span><span class="yomi">はっかげつかん、こうじょうで はたらいています。</span></div><div>Saya bekerja di pabrik selama 8 bulan.</div></li>
-        <li><div><span class="jp">試験は六月です。</span><span class="yomi">しけんは ろくがつです。</span></div><div>Ujiannya bulan Juni. (nama bulan, bukan lamanya)</div></li>
+        <li><div><span class="jp">日本語を六か月間勉強しました。</span></div><div>Saya belajar bahasa Jepang selama 6 bulan.</div></li>
+        <li><div><span class="jp">六か月前に日本へ来ました。</span></div><div>Saya datang ke Jepang 6 bulan lalu.</div></li>
+        <li><div><span class="jp">六か月後に国へ帰ります。</span></div><div>Saya pulang ke negara asal 6 bulan lagi.</div></li>
+        <li><div><span class="jp">八か月間、工場で働いています。</span></div><div>Saya bekerja di pabrik selama 8 bulan.</div></li>
+        <li><div><span class="jp">試験は六月です。</span></div><div>Ujiannya bulan Juni. (nama bulan, bukan lamanya)</div></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ===== 数年・数か月 ===== -->
+  <section class="alt" id="suu">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="tag" data-jp="数年・数か月">SUU · BEBERAPA</div>
+        <div>
+          <h2 data-jp="「数年」「数か月」の言い方">Beberapa tahun dan beberapa bulan: 数年 dan 数か月</h2>
+          <div class="desc" data-jp="「数」は「すう」と読み、<ruby>数<rt>かず</rt></ruby>がはっきりしないときに使います。だいたい三から九ぐらいの感じです。">Huruf <b>数</b> dibaca <b>すう (suu)</b> dan ditaruh di depan satuan waktu untuk berkata <b>"beberapa"</b>, yaitu jumlah yang tidak disebut pasti. Kesannya kira-kira antara 3 sampai 9, tidak sedikit sekali dan tidak sangat banyak.</div>
+        </div>
+      </div>
+
+      <div class="suu-lab reveal">
+        <div class="tlw-title" data-jp="数＋単位">PEMBUAT KATA · 数 + SATUAN</div>
+        <div class="eq">
+          <div class="tile" id="tSuu"></div>
+          <span class="op">+</span>
+          <div class="tile" id="tUnit"></div>
+          <span class="op">=</span>
+          <div class="tile res" id="tRes"></div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="detail" id="suuDetail" style="margin-top:24px;" aria-live="polite"></div>
+      </div>
+
+      <div class="tbl-wrap"><table class="tbl cmp"><thead><tr><th>Pola</th><th>数年 · beberapa tahun</th><th>数か月 · beberapa bulan</th><th>Arti</th></tr></thead><tbody>
+<tr><th scope="row">数〜</th><td><span class="jp">数年</span></td><td><span class="jp">数か月</span></td><td>Beberapa tahun / beberapa bulan</td></tr>
+<tr><th scope="row">数〜前</th><td><span class="jp">数年前</span></td><td><span class="jp">数か月前</span></td><td>Beberapa tahun / bulan yang lalu</td></tr>
+<tr><th scope="row">数〜後</th><td><span class="jp">数年後</span></td><td><span class="jp">数か月後</span></td><td>Beberapa tahun / bulan lagi</td></tr>
+<tr><th scope="row">数〜間</th><td><span class="jp">数年間</span></td><td><span class="jp">数か月間</span></td><td>Selama beberapa tahun / bulan</td></tr>
+<tr><th scope="row">数〜ぶり</th><td><span class="jp">数年ぶり</span></td><td><span class="jp">数か月ぶり</span></td><td>Setelah beberapa tahun / bulan (baru terjadi lagi)</td></tr>
+</tbody></table></div>
+
+      <div class="note" data-jp="注意：「数」は「かず」ではなく「すう」と読みます。「数か月」は「すうかげつ」、「数年」は「すうねん」です。">Perhatikan: 数 di sini dibaca <b>すう</b>, bukan かず. Jadi 数か月 = <b>すうかげつ</b> dan 数年 = <b>すうねん</b>. Penulisan 数か月 juga bisa 数ヶ月 atau 数カ月 dengan bacaan yang sama.</div>
+
+      <div class="section-head" style="margin-top:72px;">
+        <div class="tag" data-jp="比べてみよう">BANDINGKAN</div>
+        <div>
+          <h2 data-jp="数・何・十数の違い">Beda 数年, 数十年, 十数年, dan 何年も</h2>
+          <div class="desc" data-jp="似ている言葉ですが、<ruby>数<rt>かず</rt></ruby>の感じが違います。">Kata-katanya mirip, tetapi kesan jumlahnya berbeda. Perhatikan urutan <b>数</b> dan <b>十</b>.</div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap"><table class="tbl cmp"><thead><tr><th>Kata</th><th>Arti</th><th>Kesan jumlah</th></tr></thead><tbody>
+<tr><td>数年</td><td>Beberapa tahun</td><td>Sekitar 3 sampai 9 tahun</td></tr>
+<tr><td>数十年</td><td>Puluhan tahun</td><td>Sekitar 20 sampai 90 tahun (angka puluhan, sangat lama)</td></tr>
+<tr><td>十数年</td><td>Belasan tahun</td><td>Lebih dari 10 tahun, sekitar 13 sampai 19</td></tr>
+<tr><td>何年も</td><td>Bertahun-tahun</td><td>Banyak sekali, terasa sangat lama</td></tr>
+<tr><td>何か月も</td><td>Berbulan-bulan</td><td>Banyak sekali, terasa sangat lama</td></tr>
+</tbody></table></div>
+
+      <div class="note" data-jp="覚え方：「数十」は二十から九十ぐらい、「十数」は十三から十九ぐらいです。">Trik ingat: <b>数十</b> = "beberapa puluh" (angka puluhannya yang samar), sedangkan <b>十数</b> = "sepuluh lebih beberapa" (angka satuannya yang samar). Dan <b>何年も</b> memakai partikel も untuk menekankan bahwa waktunya <b>lama sekali</b>.</div>
+
+      <div class="section-head" style="margin-top:72px;">
+        <div class="tag" data-jp="例文">CONTOH</div>
+        <div><h2 data-jp="例文で確認">Contoh kalimat</h2></div>
+      </div>
+      <ul class="facts">
+        <li><div><span class="jp">数年前に日本へ来ました。</span></div><div>Beberapa tahun lalu saya datang ke Jepang.</div></li>
+        <li><div><span class="jp">数年間、工場で働きました。</span></div><div>Saya bekerja di pabrik selama beberapa tahun.</div></li>
+        <li><div><span class="jp">数年後に国へ帰ります。</span></div><div>Beberapa tahun lagi saya pulang ke negara asal.</div></li>
+        <li><div><span class="jp">数か月前に仕事を始めました。</span></div><div>Beberapa bulan lalu saya mulai bekerja.</div></li>
+        <li><div><span class="jp">数か月間、日本語を勉強しています。</span></div><div>Saya belajar bahasa Jepang selama beberapa bulan.</div></li>
+        <li><div><span class="jp">数か月後に試験があります。</span></div><div>Beberapa bulan lagi ada ujian.</div></li>
+        <li><div><span class="jp">数年ぶりに友達に会いました。</span></div><div>Setelah beberapa tahun, saya bertemu teman lagi.</div></li>
+        <li><div><span class="jp">何年も日本語を勉強しています。</span></div><div>Saya sudah belajar bahasa Jepang bertahun-tahun.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Kuis ===== -->
+  <section id="kuis">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="tag" data-jp="クイズ">KUIS</div>
+        <div>
+          <h2 data-jp="力だめし">Uji dirimu</h2>
+          <div class="desc" data-jp="八問のクイズです。答えを選んでください。">Delapan soal singkat dari seluruh materi di halaman ini. Pilih jawabanmu, lalu baca penjelasannya.</div>
+        </div>
+      </div>
+      <div class="quiz reveal" id="quiz"></div>
     </div>
   </section>
 
@@ -481,65 +737,275 @@
 </footer>
 
 <script>
-  // Gambar jam analog
-  document.querySelectorAll('.clock').forEach(c => {
-    const h = +c.dataset.h, m = +c.dataset.m, tone = c.dataset.tone;
-    const fill = tone === 'am' ? 'var(--sakura-soft)' : 'var(--bg-alt)';
-    const pt = (deg, r) => { const a = deg * Math.PI / 180; return [100 + Math.sin(a) * r, 100 - Math.cos(a) * r]; };
-    let s = '<svg viewBox="0 0 200 200" role="img" aria-label="Jam ' + h + ':' + String(m).padStart(2,'0') + '">';
-    s += '<circle cx="100" cy="100" r="96" fill="' + fill + '" stroke="currentColor" stroke-width="4"/>';
-    for(let i = 0; i < 12; i++){
-      const big = i % 3 === 0, p1 = pt(i * 30, big ? 76 : 83), p2 = pt(i * 30, 91);
-      s += '<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="currentColor" stroke-width="' + (big ? 4 : 2) + '" stroke-linecap="round"/>';
-    }
-    [[12,0],[3,90],[6,180],[9,270]].forEach(n => {
-      const p = pt(n[1], 60);
-      s += '<text x="' + p[0] + '" y="' + (p[1] + 7) + '" text-anchor="middle" font-family="Shippori Mincho,serif" font-weight="700" font-size="22" fill="currentColor">' + n[0] + '</text>';
-    });
-    const ha = (h % 12) * 30 + m / 2, ma = m * 6, hp = pt(ha, 44), mp = pt(ma, 68);
-    s += '<line x1="100" y1="100" x2="' + hp[0] + '" y2="' + hp[1] + '" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>';
-    s += '<line x1="100" y1="100" x2="' + mp[0] + '" y2="' + mp[1] + '" stroke="var(--sakura)" stroke-width="4.5" stroke-linecap="round"/>';
-    s += '<circle cx="100" cy="100" r="6" fill="var(--sakura)"/></svg>';
-    c.querySelector('.face').innerHTML = s;
-  });
+(function(){
+  /* ===== Kamus furigana (kata → cara baca). Tambahkan kata baru di sini. ===== */
+  const D={};
+  ('午前 ごぜん|午後 ごご|正午 しょうご|真夜中 まよなか|時刻 じこく|時間 じかん|時 じ|九時 くじ|三時 さんじ|八時 はちじ|六時 ろくじ|五時 ごじ|'+
+  '一昨日 おととい|昨日 きのう|今日 きょう|明日 あした|明後日 あさって|先々週 せんせんしゅう|先週 せんしゅう|今週 こんしゅう|来週 らいしゅう|再来週 さらいしゅう|'+
+  '先々月 せんせんげつ|先月 せんげつ|今月 こんげつ|来月 らいげつ|再来月 さらいげつ|一昨年 おととし|去年 きょねん|今年 ことし|来年 らいねん|再来年 さらいねん|昨年 さくねん|'+
+  '日 にち|週 しゅう|月 げつ|年 ねん|前 まえ|後 ご|間 かん|か月 かげつ|ヶ月 かげつ|カ月 かげつ|ケ月 かげつ|半年 はんとし|'+
+  '二日 ふつか|三日 みっか|四日 よっか|五日 いつか|六日 むいか|七日 なのか|八日 ようか|九日 ここのか|十日 とおか|十一日 じゅういちにち|十四日 じゅうよっか|二十日 はつか|二十四日 にじゅうよっか|何日 なんにち|'+
+  '一週間 いっしゅうかん|二週間 にしゅうかん|'+
+  '一か月 いっかげつ|二か月 にかげつ|三か月 さんかげつ|四か月 よんかげつ|五か月 ごかげつ|六か月 ろっかげつ|七か月 ななかげつ|八か月 はっかげつ|九か月 きゅうかげつ|十か月 じゅっかげつ|十一か月 じゅういっかげつ|十二か月 じゅうにかげつ|何か月 なんかげつ|'+
+  '一月 いちがつ|二月 にがつ|三月 さんがつ|四月 しがつ|五月 ごがつ|六月 ろくがつ|七月 しちがつ|八月 はちがつ|九月 くがつ|十月 じゅうがつ|十一月 じゅういちがつ|十二月 じゅうにがつ|何月 なんがつ|'+
+  '一年 いちねん|二年 にねん|何年 なんねん|'+
+  '数日 すうじつ|数週間 すうしゅうかん|数か月 すうかげつ|数年 すうねん|数時間 すうじかん|数分 すうふん|数回 すうかい|数人 すうにん|数十年 すうじゅうねん|十数年 じゅうすうねん|数十 すうじゅう|十数 じゅうすう|数 すう|'+
+  '日本語 にほんご|日本 にほん|友達 ともだち|会社 かいしゃ|会 あ|休 やす|行 い|来 き|国 くに|帰 かえ|働 はたら|終 お|始 はじ|仕事 しごと|試験 しけん|研修 けんしゅう|工場 こうじょう|勉強 べんきょう|結婚 けっこん|待 ま|'+
+  '言葉 ことば|基本 きほん|覚 おぼ|毎日 まいにち|生活 せいかつ|見 み|出 で|変化 へんか|同 おな|使 つか|方 かた|夜 よる|置 お|言 い|表 あらわ|読 よ|特別 とくべつ|別 べつ|形 かたち|覚え方 おぼえかた|話 はな|改 あらた|'+
+  '数字 すうじ|期間 きかん|長 なが|点 てん|基準 きじゅん|基 もと|準 じゅん|今 いま|違 ちが|意味 いみ|名前 なまえ|名 な|何 なん|注意 ちゅうい|読み方 よみかた|読み よみ|'+
+  '私 わたし|対策 たいさく|問 と|合 あ|電話 でんわ|登録 とうろく|記入 きにゅう|無断 むだん|複写 ふくしゃ|転載 てんさい|禁 きん|戻 もど|'+
+  '日常 にちじょう|比 くら|力 ちから|八問 はちもん|答 こた|選 えら|感 かん|続 つづ|位 くらい|十 じゅう|少 すく|多 おお|'+
+  '一 いち|二 に|三 さん|四 よん|五 ご|六 ろく|七 なな|八 はち|九 きゅう|'+
+  '昨 さく|明 みょう|週間 しゅうかん|曜日 ようび|日付 ひづけ|確認 かくにん|例文 れいぶん|例 れい|文 ぶん|単位 たんい|薄 うす|'+
+  '午 ご|前後 ぜんご|目 め|手 て|時々 ときどき|何 なに|度 ど|年間 ねんかん|家 いえ|友 とも|人 ひと|学 がく|校 こう|分 ふん|回 かい|集 あつ|週末 しゅうまつ|数え かぞ|数える かぞえる|'+
+  '朝 あさ|昼 ひる|晩 ばん|夕 ゆう|半 はん|旅 たび|思 おも|食 た|飲 の|買 か|書 か|聞 き|起 お|寝 ね|作 つく|送 おく|入 はい|取 と|持 も|開 あ|閉 し|歩 ある|走 はし|'+
+  '大 おお|小 ちい|新 あたら|古 ふる|高 たか|安 やす|早 はや|遅 おそ|近 ちか|遠 とお|強 つよ|弱 よわ|広 ひろ|狭 せま|重 おも|軽 かる|楽 たの|忙 いそが|'+
+  '気 き|元 げん|病 びょう|水 みず|火 ひ|木 き|金 きん|土 ど|曜 よう|'+
+  '代 だい|表現 ひょうげん|現 げん|在 ざい|過去 かこ|未来 みらい|将来 しょうらい|今後 こんご|最近 さいきん|以前 いぜん|最初 さいしょ|最後 さいご|'+
+  '終わ おわ|問題 もんだい|質問 しつもん|宿題 しゅくだい|授業 じゅぎょう|'+
+  '解 かい|説 せつ|明 めい|説明 せつめい|練習 れんしゅう|復習 ふくしゅう|予習 よしゅう|習 なら|'+
+  '入 はい|出 で|立 た|座 すわ|'+
+  '全 ぜん|部 ぶ|全部 ぜんぶ|一緒 いっしょ|必 かなら|要 よう|必要 ひつよう|大切 たいせつ|切 せつ|大事 だいじ|事 こと|'+
+  '正 ただ|間違 まちが|答え こたえ|順 じゅん|番 ばん|順番 じゅんばん|次 つぎ|'+
+  '先々 せんせん|再 さ|制 せい|先 さき|色 いろ|移動 いどう|以外 いがい|似 に|一つ ひとつ|半 はん|週 しゅう'
+  ).split('|').forEach(p=>{const i=p.indexOf(' ');D[p.slice(0,i)]=p.slice(i+1);});
+  const KEYS=Object.keys(D).sort((a,b)=>b.length-a.length);
+  const RE=new RegExp(KEYS.join('|'),'g'), RE1=new RegExp(KEYS.join('|'));
+  const KJ=/[\u3005\u30f6\u4e00-\u9fff]/;
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const mk=(k,r)=>'<ruby>'+k+'<rt>'+r+'</rt></ruby>';
+  window.__D=D;
 
-  // Bahasa ID <-> 日本語
-  const langLabel = document.getElementById('langLabel');
-  const i18n = document.querySelectorAll('[data-jp]');
-  i18n.forEach(el => { el.dataset.id = el.innerHTML; });
-  function applyLang(l){
-    document.documentElement.setAttribute('lang', l === 'jp' ? 'ja' : 'id');
-    i18n.forEach(el => { el.innerHTML = l === 'jp' ? el.dataset.jp : el.dataset.id; });
-    langLabel.textContent = l === 'jp' ? 'Indonesia' : '日本語';
-    try{ localStorage.setItem('tekipaki-lang', l); }catch(e){}
+  function furi(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(t){
+      if(!KJ.test(t.nodeValue)) return NodeFilter.FILTER_REJECT;
+      const p=t.parentElement; if(!p||p.closest('ruby,script,style,.nofuri')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;}});
+    const list=[]; while(w.nextNode()) list.push(w.currentNode);
+    list.forEach(t=>{
+      const s=t.nodeValue; if(!RE1.test(s)) return;
+      const tpl=document.createElement('template');
+      tpl.innerHTML=esc(s).replace(RE,m=>mk(m,D[m]));
+      t.replaceWith(tpl.content);
+    });
   }
-  let lang = 'id';
-  try{ lang = localStorage.getItem('tekipaki-lang') || 'id'; }catch(e){}
-  applyLang(lang);
-  document.getElementById('langToggle').addEventListener('click', () => {
-    lang = lang === 'jp' ? 'id' : 'jp'; applyLang(lang);
+  function furiStr(s){const d=document.createElement('div'); d.innerHTML=s; furi(d); return d.innerHTML;}
+  window.__furi=furi;
+
+  /* Furigana pada semua teks statis */
+  document.querySelectorAll('[data-jp]').forEach(el=>{el.dataset.jp=furiStr(el.dataset.jp);});
+  ['#navbar','main','footer'].forEach(s=>furi(document.querySelector(s)));
+
+  /* ===== Kalender hidup ===== */
+  const K=['','一','二','三','四','五','六','七','八','九'];
+  const kn=n=>n<10?K[n]:n===10?'十':n<20?'十'+K[n-10]:(n%10===0?K[n/10]+'十':K[Math.floor(n/10)]+'十'+K[n%10]);
+  const MR=['','いちがつ','にがつ','さんがつ','しがつ','ごがつ','ろくがつ','しちがつ','はちがつ','くがつ','じゅうがつ','じゅういちがつ','じゅうにがつ'];
+  const DR=['','ついたち','ふつか','みっか','よっか','いつか','むいか','なのか','ようか','ここのか','とおか','じゅういちにち','じゅうににち','じゅうさんにち','じゅうよっか','じゅうごにち','じゅうろくにち','じゅうしちにち','じゅうはちにち','じゅうくにち','はつか','にじゅういちにち','にじゅうににち','にじゅうさんにち','にじゅうよっか','にじゅうごにち','にじゅうろくにち','にじゅうしちにち','にじゅうはちにち','にじゅうくにち','さんじゅうにち','さんじゅういちにち'];
+  const WK=['日','月','火','水','木','金','土'], WR=['にち','げつ','か','すい','もく','きん','ど'];
+  const MI=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const WI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const dateRuby=d=>{const m=d.getMonth()+1,n=d.getDate();return mk(kn(m)+'月',MR[m])+mk(kn(n)+'日',DR[n]);};
+  const wkRuby=d=>mk(WK[d.getDay()]+'曜日',WR[d.getDay()]+'ようび');
+  const now=new Date();
+  document.getElementById('todaySentence').innerHTML=mk('今日','きょう')+'は'+dateRuby(now)+'、'+wkRuby(now)+'です。';
+  document.getElementById('todayId').textContent='Hari ini tanggal '+now.getDate()+' '+MI[now.getMonth()+1]+' '+now.getFullYear()+', hari '+WI[now.getDay()]+'.';
+  const REL=[['一昨日','ototoi','Kemarin lusa',-2],['昨日','kinō','Kemarin',-1],['今日','kyō','Hari ini',0],['明日','ashita','Besok',1],['明後日','asatte','Lusa',2]];
+  document.getElementById('todayStrip').innerHTML=REL.map(r=>{
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+r[3]);
+    return '<div class="day-card'+(r[3]===0?' now':'')+'"><div class="rel">'+r[2]+'</div><div class="w">'+mk(r[0],D[r[0]])+'</div><div class="ro">'+r[1]+'</div><div class="dt">'+dateRuby(d)+'<div class="wk">'+wkRuby(d)+'</div></div></div>';
+  }).join('');
+
+  /* ===== Jam analog ===== */
+  document.querySelectorAll('.clock').forEach(c=>{
+    const h=+c.dataset.h,m=+c.dataset.m,tone=c.dataset.tone;
+    const fill=tone==='am'?'var(--sakura-soft)':'var(--bg-alt)';
+    const pt=(deg,r)=>{const a=deg*Math.PI/180;return [100+Math.sin(a)*r,100-Math.cos(a)*r];};
+    let s='<svg viewBox="0 0 200 200" role="img" aria-label="Jam '+h+':'+String(m).padStart(2,'0')+'">';
+    s+='<circle cx="100" cy="100" r="96" fill="'+fill+'" stroke="currentColor" stroke-width="4"/>';
+    for(let i=0;i<12;i++){const big=i%3===0,p1=pt(i*30,big?76:83),p2=pt(i*30,91);
+      s+='<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="currentColor" stroke-width="'+(big?4:2)+'" stroke-linecap="round"/>';}
+    [[12,0],[3,90],[6,180],[9,270]].forEach(n=>{const p=pt(n[1],60);
+      s+='<text x="'+p[0]+'" y="'+(p[1]+7)+'" text-anchor="middle" font-family="Shippori Mincho,serif" font-weight="700" font-size="22" fill="currentColor">'+n[0]+'</text>';});
+    const ha=(h%12)*30+m/2,ma=m*6,hp=pt(ha,44),mp=pt(ma,68);
+    s+='<line x1="100" y1="100" x2="'+hp[0]+'" y2="'+hp[1]+'" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>';
+    s+='<line x1="100" y1="100" x2="'+mp[0]+'" y2="'+mp[1]+'" stroke="var(--furi)" stroke-width="4.5" stroke-linecap="round"/>';
+    s+='<circle cx="100" cy="100" r="6" fill="var(--furi)"/></svg>';
+    c.querySelector('.face').innerHTML=s;
   });
 
-  // Sorotan baris tabel hitungan (hari & bulan) bisa dipindah
-  document.querySelectorAll('.tbl-count').forEach(t => {
-    const rows = [...t.querySelectorAll('tbody tr')];
-    const pick = r => { rows.forEach(x => x.classList.remove('hl')); r.classList.add('hl'); };
-    rows.forEach(r => {
-      r.tabIndex = 0;
-      r.addEventListener('click', () => pick(r));
-      r.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r); }
-      });
+  /* ===== Garis waktu interaktif ===== */
+  const TL={
+    'Hari':[['一昨日','ototoi','Kemarin lusa','一昨日は休みでした。','Kemarin lusa saya libur.'],['昨日','kinō','Kemarin','昨日、友達に会いました。','Kemarin saya bertemu teman.'],['今日','kyō','Hari ini','今日は日本語を勉強します。','Hari ini saya belajar bahasa Jepang.'],['明日','ashita','Besok','明日、会社へ行きます。','Besok saya pergi ke kantor.'],['明後日','asatte','Lusa','明後日、日本へ行きます。','Lusa saya berangkat ke Jepang.']],
+    'Minggu':[['先々週','sensenshū','2 minggu lalu','先々週、試験がありました。','Dua minggu lalu ada ujian.'],['先週','senshū','Minggu lalu','先週、友達に会いました。','Minggu lalu saya bertemu teman.'],['今週','konshū','Minggu ini','今週は休みです。','Minggu ini saya libur.'],['来週','raishū','Minggu depan','来週、試験があります。','Minggu depan ada ujian.'],['再来週','saraishū','2 minggu lagi','再来週、日本へ行きます。','Dua minggu lagi saya berangkat ke Jepang.']],
+    'Bulan':[['先々月','sensengetsu','2 bulan lalu','先々月、日本へ来ました。','Dua bulan lalu saya datang ke Jepang.'],['先月','sengetsu','Bulan lalu','先月、仕事を始めました。','Bulan lalu saya mulai bekerja.'],['今月','kongetsu','Bulan ini','今月、試験があります。','Bulan ini ada ujian.'],['来月','raigetsu','Bulan depan','来月、国へ帰ります。','Bulan depan saya pulang ke negara asal.'],['再来月','saraigetsu','2 bulan lagi','再来月、また日本へ来ます。','Dua bulan lagi saya datang ke Jepang lagi.']],
+    'Tahun':[['一昨年','ototoshi','2 tahun lalu','一昨年、日本へ来ました。','Dua tahun lalu saya datang ke Jepang.'],['去年','kyonen','Tahun lalu','去年、日本語を勉強しました。','Tahun lalu saya belajar bahasa Jepang.'],['今年','kotoshi','Tahun ini','今年、試験があります。','Tahun ini ada ujian.'],['来年','rainen','Tahun depan','来年、国へ帰ります。','Tahun depan saya pulang ke negara asal.'],['再来年','sarainen','2 tahun lagi','再来年、結婚します。','Dua tahun lagi saya menikah.']]
+  };
+  const DOTS=['−2','−1','●','+1','+2'];
+  let unit='Hari',sel=2;
+  const tabsEl=document.getElementById('unitTabs'),trackEl=document.getElementById('track'),detEl=document.getElementById('detail');
+  tabsEl.innerHTML=Object.keys(TL).map(u=>'<button class="utab" role="tab" data-u="'+u+'">'+u+'</button>').join('');
+  function renderTL(){
+    tabsEl.querySelectorAll('.utab').forEach(b=>{const on=b.dataset.u===unit;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+    const L=TL[unit];
+    trackEl.innerHTML=L.map((r,i)=>'<button class="node'+(i===sel?' sel':'')+'"'+(i===2?' data-now':'')+' data-i="'+i+'"><span class="dot">'+DOTS[i]+'</span><span class="w">'+esc(r[0])+'</span><span class="m">'+r[2]+'</span></button>').join('');
+    const r=L[sel];
+    detEl.innerHTML='<div class="big">'+esc(r[0])+'</div><div><div class="arti">'+r[2]+'</div><div class="ro">'+r[1]+'</div><div class="ex"><span class="jp">'+esc(r[3])+'</span><span class="id">'+r[4]+'</span></div></div>';
+    furi(trackEl); furi(detEl);
+  }
+  tabsEl.addEventListener('click',e=>{const b=e.target.closest('.utab');if(!b)return;unit=b.dataset.u;sel=2;renderTL();});
+  trackEl.addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;sel=+b.dataset.i;renderTL();});
+  renderTL();
+
+  /* ===== Pembuat kata 数 + satuan ===== */
+  const SU=[['日','じつ','数日','すうじつ','sūjitsu','Beberapa hari','数日、休みました。','Saya libur beberapa hari.'],
+    ['週間','しゅうかん','数週間','すうしゅうかん','sūshūkan','Beberapa minggu','数週間、日本にいます。','Saya berada di Jepang beberapa minggu.'],
+    ['か月','かげつ','数か月','すうかげつ','sūkagetsu','Beberapa bulan','数か月、日本語を勉強しました。','Saya belajar bahasa Jepang beberapa bulan.'],
+    ['年','ねん','数年','すうねん','sūnen','Beberapa tahun','数年、工場で働きました。','Saya bekerja di pabrik beberapa tahun.'],
+    ['時間','じかん','数時間','すうじかん','sūjikan','Beberapa jam','数時間、待ちました。','Saya menunggu beberapa jam.'],
+    ['分','ふん','数分','すうふん','sūfun','Beberapa menit','数分、待ってください。','Mohon tunggu beberapa menit.'],
+    ['回','かい','数回','すうかい','sūkai','Beberapa kali','数回、日本へ行きました。','Saya pergi ke Jepang beberapa kali.'],
+    ['人','にん','数人','すうにん','sūnin','Beberapa orang','数人の友達が来ました。','Beberapa teman datang.']];
+  let si=3;
+  const chipsEl=document.getElementById('chips');
+  chipsEl.innerHTML=SU.map((r,i)=>'<button class="chip" data-i="'+i+'">'+mk(r[0],r[1])+'</button>').join('');
+  document.getElementById('tSuu').innerHTML=mk('数','すう');
+  function renderSuu(pop){
+    chipsEl.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('on',i===si));
+    const r=SU[si];
+    document.getElementById('tUnit').innerHTML=mk(r[0],r[1]);
+    const res=document.getElementById('tRes'); res.innerHTML=mk(r[2],r[3]);
+    if(pop){res.classList.add('pop');setTimeout(()=>res.classList.remove('pop'),220);}
+    const dv=document.getElementById('suuDetail');
+    dv.innerHTML='<div class="big">'+mk(r[2],r[3])+'</div><div><div class="arti">'+r[5]+'</div><div class="ro">'+r[4]+'</div><div class="ex"><span class="jp">'+esc(r[6])+'</span><span class="id">'+r[7]+'</span></div></div>';
+    furi(dv);
+  }
+  chipsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;si=+b.dataset.i;renderSuu(true);});
+  renderSuu(false);
+
+  /* ===== Kuis ===== */
+  const QZ=[
+    {q:'Bacaan 一昨日 yang benar?',o:['おととい','いちさくじつ','ひとさくび','おとひ'],a:0,e:'一昨日 dibaca おととい (kemarin lusa). Ini bacaan khusus yang harus dihafal.'},
+    {q:'Apa arti 再来週?',o:['Minggu depan','2 minggu lagi','2 minggu lalu','Minggu lalu'],a:1,e:'再 = satu lagi sesudahnya, jadi 再来週 (さらいしゅう) = 2 minggu lagi.'},
+    {q:'Bacaan 十日間 yang benar?',o:['とおかかん','じゅうにちかん','じゅっかかん','とうかかん'],a:0,e:'十日 dibaca とおか, jadi 十日間 = とおかかん (selama 10 hari).'},
+    {q:'Apa arti 三日後?',o:['3 hari lalu','3 hari lagi','Selama 3 hari','Tanggal 3'],a:1,e:'後 menunjuk titik waktu ke depan, jadi 三日後 (みっかご) = 3 hari lagi.'},
+    {q:'Bacaan 六か月 yang benar?',o:['ろっかげつ','ろくかげつ','むっかげつ','ろくがつ'],a:0,e:'Pada 1, 6, 8, dan 10 bulan ada bunyi っ, jadi 六か月 = ろっかげつ. Sedangkan 六月 (ろくがつ) = bulan Juni.'},
+    {q:'Bagaimana mengatakan "selama 8 bulan"?',o:['八か月前','八か月間','八か月後','八月'],a:1,e:'間 menyatakan lamanya, jadi 八か月間 (はっかげつかん) = selama 8 bulan.'},
+    {q:'Apa arti 数年前?',o:['Beberapa tahun lalu','Satu tahun lalu','Selama beberapa tahun','Bertahun-tahun'],a:0,e:'数年 = beberapa tahun, ditambah 前 = yang lalu. Jadi 数年前 (すうねんまえ) = beberapa tahun lalu.'},
+    {q:'Bacaan 数か月 yang benar?',o:['すうかげつ','かずかげつ','すうがつ','すかげつ'],a:0,e:'数 dibaca すう, bukan かず. Jadi 数か月 = すうかげつ (beberapa bulan).'}
+  ];
+  const qz=document.getElementById('quiz');
+  let qi=0,score=0,order=[];
+  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  function renderQ(){
+    if(qi>=QZ.length){
+      const msg=score===QZ.length?'Sempurna! Kamu sudah menguasai kata waktu.':score>=6?'Bagus sekali! Ulangi sedikit bagian yang masih keliru.':'Tidak apa-apa. Baca lagi tabelnya, lalu coba kuis sekali lagi.';
+      qz.innerHTML='<div class="score"><div class="n">'+score+' / '+QZ.length+'</div><p>'+msg+'</p><button class="cta-btn q-again" style="border:0;cursor:pointer;font-family:inherit;">Ulangi Kuis</button></div>';
+      return;
+    }
+    const Q=QZ[qi],ans=Q.o[Q.a]; order=shuffle(Q.o);
+    qz.innerHTML='<div class="q-top"><span>Soal '+(qi+1)+' / '+QZ.length+'</span><div class="q-bar"><i style="width:'+(qi/QZ.length*100)+'%"></i></div><span>Skor '+score+'</span></div>'+
+      '<div class="q-text">'+esc(Q.q)+'</div><div class="opts">'+order.map(o=>'<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>'+
+      '<div class="q-exp" id="qExp"></div><button class="cta-btn q-next" id="qNext">'+(qi===QZ.length-1?'Lihat Skor':'Soal Berikutnya')+'</button>';
+    qz.dataset.ans=ans; furi(qz);
+  }
+  qz.addEventListener('click',e=>{
+    if(e.target.closest('.q-again')){qi=0;score=0;renderQ();return;}
+    if(e.target.closest('.q-next')){qi++;renderQ();return;}
+    const b=e.target.closest('.opt'); if(!b||b.disabled) return;
+    const ans=qz.dataset.ans, picked=b.dataset.v;
+    qz.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(x.dataset.v===ans)x.classList.add('ok');});
+    if(picked===ans) score++; else b.classList.add('bad');
+    const ex=document.getElementById('qExp'); ex.textContent=(picked===ans?'Benar! ':'Belum tepat. ')+QZ[qi].e; ex.classList.add('show');
+    document.getElementById('qNext').classList.add('show'); furi(ex);
+  });
+  renderQ();
+
+  /* ===== Bahasa ID <-> 日本語 ===== */
+  const langLabel=document.getElementById('langLabel');
+  const i18n=document.querySelectorAll('[data-jp]');
+  i18n.forEach(el=>{el.dataset.id=el.innerHTML;});
+  function applyLang(l){
+    document.documentElement.setAttribute('lang',l==='jp'?'ja':'id');
+    i18n.forEach(el=>{el.innerHTML=l==='jp'?el.dataset.jp:el.dataset.id;});
+    langLabel.textContent=l==='jp'?'Indonesia':'日本語';
+    try{localStorage.setItem('tekipaki-lang',l);}catch(e){}
+  }
+  let lang='id'; try{lang=localStorage.getItem('tekipaki-lang')||'id';}catch(e){}
+  applyLang(lang);
+  document.getElementById('langToggle').addEventListener('click',()=>{lang=lang==='jp'?'id':'jp';applyLang(lang);});
+
+  /* ===== Tombol furigana ===== */
+  const ft=document.getElementById('furiToggle'),fl=document.getElementById('furiLabel');
+  function applyFuri(on){
+    document.documentElement.classList.toggle('no-furi',!on);
+    ft.classList.toggle('off',!on); ft.setAttribute('aria-pressed',on);
+    fl.textContent=on?'Furigana ON':'Furigana OFF';
+    try{localStorage.setItem('tekipaki-furi',on?'1':'0');}catch(e){}
+  }
+  let furiOn=true; try{furiOn=localStorage.getItem('tekipaki-furi')!=='0';}catch(e){}
+  applyFuri(furiOn);
+  ft.addEventListener('click',()=>{furiOn=!furiOn;applyFuri(furiOn);});
+
+  /* ===== Sorotan baris tabel hitungan ===== */
+  document.querySelectorAll('.tbl-count').forEach(t=>{
+    const rows=[...t.querySelectorAll('tbody tr')];
+    const pick=r=>{rows.forEach(x=>x.classList.remove('hl'));r.classList.add('hl');};
+    rows.forEach(r=>{
+      r.tabIndex=0;
+      r.addEventListener('click',()=>pick(r));
+      r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(r);}});
     });
   });
 
-  // Menu dropdown
-  const dd = document.getElementById('menuDd'), mt = document.getElementById('menuToggle');
-  const closeMenu = () => { dd.classList.remove('open'); mt.setAttribute('aria-expanded','false'); };
-  mt.addEventListener('click', e => { e.stopPropagation(); mt.setAttribute('aria-expanded', dd.classList.toggle('open') ? 'true':'false'); });
-  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('click', e => { if(!dd.contains(e.target)) closeMenu(); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+  /* ===== Navbar ===== */
+  const $=id=>document.getElementById(id);
+  function closeAllDropdowns(){
+    document.querySelectorAll('.dropdown-menu').forEach(m=>m.classList.remove('show','align-right'));
+    document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open'));
+  }
+  window.toggleDropdown=function(id){
+    document.querySelectorAll('.dropdown-menu').forEach(m=>{
+      if(m.id!==id){m.classList.remove('show','align-right');const p=m.closest('.dropdown');if(p)p.classList.remove('open');}
+    });
+    const menu=$(id);if(!menu)return;
+    const parent=menu.closest('.dropdown');
+    if(menu.classList.contains('show')){menu.classList.remove('show','align-right');if(parent)parent.classList.remove('open');return;}
+    menu.classList.add('show');if(parent)parent.classList.add('open');
+    menu.classList.remove('align-right');
+    if(menu.getBoundingClientRect().right>window.innerWidth-10)menu.classList.add('align-right');
+  };
+  document.addEventListener('click',e=>{if(!e.target.closest('.dropdown'))closeAllDropdowns();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllDropdowns();});
+  window.toggleMobileMenu=function(){$('mobileMenu').classList.toggle('show');};
+  window.toggleMobileAccordion=function(btn){
+    const panel=btn.nextElementSibling,isOpen=btn.classList.contains('open');
+    document.querySelectorAll('.mobile-acc-btn').forEach(b=>{
+      if(b!==btn){b.classList.remove('open');if(b.nextElementSibling)b.nextElementSibling.classList.remove('show');}
+    });
+    btn.classList.toggle('open',!isOpen);
+    if(panel)panel.classList.toggle('show',!isOpen);
+  };
+  window.addEventListener('resize',()=>{
+    closeAllDropdowns();
+    if(window.innerWidth>760){
+      $('mobileMenu').classList.remove('show');
+      document.querySelectorAll('.mobile-acc-btn').forEach(b=>b.classList.remove('open'));
+      document.querySelectorAll('.mobile-acc-panel').forEach(p=>p.classList.remove('show'));
+    }
+  });
+
+  /* ===== Progress bar & animasi muncul ===== */
+  const bar=document.getElementById('progress');
+  const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';};
+  addEventListener('scroll',upd,{passive:true}); upd();
+  const targets=document.querySelectorAll('.section-head,.tbl-wrap,.clock,.note,.facts li,.pair');
+  targets.forEach(t=>t.classList.add('reveal'));
+  const all=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.08});
+    all.forEach(t=>io.observe(t));
+  } else all.forEach(t=>t.classList.add('in'));
+})();
 </script>
 </body>
 </html>
