@@ -44,6 +44,9 @@ table{width:100%;border-collapse:collapse}td{padding:8px;border-top:1px solid va
 .pp li{margin:8px 0 8px 18px;font-weight:600}
 .qz{margin-top:12px}.qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;padding:8px 12px;margin-top:7px;cursor:pointer}
 .qo.ok{background:#e6f7ec;border-color:#86efac;color:#166534}.qo.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
+.po{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;padding:8px 12px;margin-top:7px;cursor:pointer;font-weight:600;line-height:2}
+.po.sel{border-color:var(--gold);background:rgba(250,204,21,.25)}
+.qq{font-size:18px;font-weight:700;line-height:2.1}
 .ytw{position:relative;padding-top:56.25%;margin-top:12px}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
 .pick{display:none}
@@ -58,6 +61,7 @@ const W=["問題1 · Memahami Tugas","問題2 · Memahami Poin","問題3 · Mema
 const K={1:[
 {s:49,e:"🗺️",t:"Tersesat Mencari Kantor",d:"Ke mana perempuan itu pergi?",a:["👩","👨"],
 g:["〜んですが（pembuka penjelasan）","〜ていただく（sopan）","〜ほど（kira-kira）"],
+q:["女[おんな]の人[ひと]はこれからどこへ行[い]きますか。","Ke mana perempuan itu akan pergi sekarang?",["ABC銀行[ぎんこう]","薬局[やっきょく]","薬局[やっきょく]の裏側[うらがわ]の事務所[じむしょ]","花屋[はなや]の2階[かい]の喫茶店[きっさてん]"]],
 v:[["薬局","やっきょく","apotek"],["向かい側","むかいがわ","seberang"],["裏側","うらがわ","bagian belakang"],["喫茶店","きっさてん","kafe"]],
 l:[[0,"もしもし、さっき教[おし]えていただいたABC銀行[ぎんこう]の所[ところ]までは来[き]たんですが、また道[みち]が分[わ]からなくなって。","Halo, saya sudah sampai bank ABC yang tadi Anda tunjukkan, tapi tersesat lagi."],
 [1,"今[いま]ABC銀行[ぎんこう]の前[まえ]ですね。道[みち]の向[む]かい側[がわ]に薬局[やっきょく]がありますが、見[み]えますか。","Sekarang di depan bank ABC ya. Ada apotek di seberang jalan, terlihat?"],
@@ -68,6 +72,7 @@ l:[[0,"もしもし、さっき教[おし]えていただいたABC銀行[ぎん�
 [0,"あ、はい、分[わ]かりました。","Ah, baik, mengerti."]]},
 {s:137,e:"🥤",t:"Telepon dari Minimarket",d:"Apa yang dibeli laki-laki itu?",a:["👨","👩"],
 g:["〜てくる（pergi lalu kembali）","〜なら（kalau soal 〜）","〜だけ（hanya）"],
+q:["男[おとこ]の人[ひと]は何[なに]を買[か]いますか。","Apa yang akan dibeli laki-laki itu?",["小[ちい]さいコーラ2本[ほん]","大[おお]きいコーラ1本[ぽん]","大[おお]きいサイダー1本[ぽん]","大[おお]きいサイダー2本[ほん]"]],
 v:[["大きい","おおきい","besar"],["個","こ","buah (hitungan)"],["飲みたければ","のみたければ","kalau mau minum"]],
 l:[[0,"もしもし、コンビニだけど、ペットボトルのコーラの大[おお]きいのがないんだけど、どうする？","Halo, aku di minimarket, cola botol besar tidak ada. Bagaimana?"],
 [1,"うーん、じゃあ小[ちい]さいの2個[こ]買[か]ってきて。","Hmm, kalau begitu beli 2 yang kecil."],
@@ -78,6 +83,7 @@ l:[[0,"もしもし、コンビニだけど、ペットボトルのコーラの�
 [0,"うん、じゃあ僕[ぼく]のだけ買[か]ってくね。","Ya, kalau begitu aku beli punyaku saja."]]},
 {s:208,e:"🧹",t:"Hari Pertama Gaji Naik",d:"Apa yang harus dikerjakan dulu?",a:["👨","👩"],
 g:["〜てもらう／頼[たの]まれる","〜たら〜ておく","まず／あとで（urutan）"],
+q:["アルバイトの女[おんな]の人[ひと]はこの後[あと]まず何[なに]をしなければなりませんか。","Apa yang harus dikerjakan perempuan paruh waktu itu lebih dulu?",["床[ゆか]を拭[ふ]く","テーブルを拭[ふ]く","窓[まど]を拭[ふ]く","トイレを掃除[そうじ]する"]],
 v:[["時給","じきゅう","gaji per jam"],["拭く","ふく","mengelap"],["張り切る","はりきる","bersemangat"],["掃除","そうじ","bersih-bersih"]],
 l:[[0,"おはよう。早[はや]かったね、今日[きょう]は。","Pagi. Cepat datangnya hari ini."],
 [1,"はい、今日[きょう]からアルバイトの時給[じきゅう]が上[あ]がりますから。","Ya, karena mulai hari ini gaji per jam naik."],
@@ -90,6 +96,7 @@ l:[[0,"おはよう。早[はや]かったね、今日[きょう]は。","Pagi. 
 [0,"そう、じゃあ窓[まど]の方[ほう]が終[お]わったらやっといてね。","Begitu, kalau jendela selesai, kerjakan ya."]]},
 {s:307,e:"🍱",t:"Makan Siang Kantor",d:"Mereka memutuskan makan di mana?",a:["👩","👨"],
 g:["〜ませんか（ajakan）","〜より〜方[ほう]がいい","〜ようか（ajakan）"],
+q:["二人[ふたり]は昼[ひる]ご飯[はん]をどうすることにしましたか。","Mereka memutuskan makan siang bagaimana?",["隣[となり]のビルのカレー屋[や]に行[い]く","事務所[じむしょ]でコンビニ弁当[べんとう]を食[た]べる","公園[こうえん]で弁当[べんとう]を食[た]べる","新宿[しんじゅく]のホテルで食事[しょくじ]する"]],
 v:[["お昼","おひる","makan siang"],["弁当","べんとう","bekal"],["公園","こうえん","taman"],["取引先","とりひきさき","mitra bisnis"]],
 l:[[0,"川口[かわぐち]さん、今日[きょう]のお昼[ひる]どうしますか。","Kawaguchi, makan siang hari ini bagaimana?"],
 [1,"まだ決[き]めてないけど、どうして？","Belum kuputuskan, kenapa?"],
@@ -103,6 +110,7 @@ l:[[0,"川口[かわぐち]さん、今日[きょう]のお昼[ひる]どうし�
 2:[
 {s:611,e:"👔",t:"Obral Jas",d:"Kenapa tidak membeli jas?",a:["👩","👨"],
 g:["〜ちゃった（= てしまった）","〜かと思[おも]って","〜たみたい（sepertinya）"],
+q:["男[おとこ]の人[ひと]はどうしてスーツを買[か]いませんでしたか。","Kenapa laki-laki itu tidak membeli jas?",["サイズが合[あ]わなかったから","値段[ねだん]が高[たか]かったから","売[う]り切[き]れてしまったから","ワイシャツだけ買[か]うつもりだったから"]],
 v:[["売り切れ","うりきれ","habis terjual"],["気に入る","きにいる","menyukai"],["探す","さがす","mencari"]],
 l:[[0,"どうだった、バーゲンセール。スーツ、いいのあった？","Bagaimana obralnya? Ada jas yang bagus?"],
 [1,"うん、ワイシャツは2枚[まい]買[か]ったんだけど。","Ya, kemeja kubeli 2."],
@@ -113,6 +121,7 @@ l:[[0,"どうだった、バーゲンセール。スーツ、いいのあった�
 [0,"バーゲンはね、いいものはすぐなくなっちゃうのよ。","Kalau obral, barang bagus cepat habis."]]},
 {s:812,e:"🍺",t:"Bir Baru Tanpa Alkohol",d:"Kenapa laki-laki tidak mau minum?",a:["👩","👨"],
 g:["〜ても（meskipun）","〜ために（tujuan）","〜なんて（hal seperti 〜）"],
+q:["男[おとこ]の人[ひと]はどうしてこのビールを飲[の]みたくないのですか。","Kenapa laki-laki itu tidak mau minum bir ini?",["今[いま]仕事[しごと]中[ちゅう]だから","味[あじ]がおいしくないから","運転[うんてん]しなければならないから","酔[よ]わないビールは意味[いみ]がないと思[おも]うから"]],
 v:[["勤務中","きんむちゅう","saat jam kerja"],["運転中","うんてんちゅう","saat mengemudi"],["酔う","よう","mabuk"]],
 l:[[0,"ねえ、知[し]ってる？ノンアルコールの新[あたら]しいビールが出[で]たの。","Tahu tidak? Bir tanpa alkohol baru sudah keluar."],
 [1,"いや、知[し]らない。","Tidak tahu."],
@@ -123,6 +132,7 @@ l:[[0,"ねえ、知[し]ってる？ノンアルコールの新[あたら]しい
 [0,"そう、結構[けっこう]おいしいんだけどな。じゃあ私[わたし]だけいきます。","Begitu, padahal cukup enak. Kalau begitu aku saja."]]},
 {s:925,e:"👔",t:"Dasi Hari Ini",d:"Dasi itu hadiah dari siapa?",a:["👩","👨"],
 g:["お〜になる（meninggikan）","〜てくれる","〜と思[おも]う（dugaan）"],
+q:["男[おとこ]の人[ひと]のネクタイは誰[だれ]からのプレゼントですか。","Dasi laki-laki itu hadiah dari siapa?",["奥[おく]さん","息子[むすこ]さん","会社[かいしゃ]の人[ひと]","娘[むすめ]さん"]],
 v:[["素敵","すてき","bagus"],["奥様","おくさま","istri (sopan)"],["父の日","ちちのひ","Hari Ayah"],["似合う","にあう","cocok"]],
 l:[[0,"部長[ぶちょう]、今日[きょう]のネクタイ素敵[すてき]ですね。","Pak, dasi hari ini bagus sekali."],
 [1,"そう？ありがとう。","Oh ya? Terima kasih."],
@@ -134,6 +144,7 @@ l:[[0,"部長[ぶちょう]、今日[きょう]のネクタイ素敵[すてき]�
 3:[
 {s:1287,e:"🏥",t:"Menjenguk di Rumah Sakit",d:"Untuk apa perempuan itu datang?",a:["👩","👨"],
 g:["〜てくれる（minta tolong）","〜でしょう（ya, kan）","〜だけでしょう"],
+q:["女[おんな]の人[ひと]は病院[びょういん]へ何[なに]をしに来[き]ましたか。","Untuk apa perempuan itu datang ke rumah sakit?",["仕事[しごと]を手伝[てつだ]ってもらいに来[き]た","仕事[しごと]の報告[ほうこく]に来[き]た","プレゼントを渡[わた]しに来[き]た","コーヒーを飲[の]みに来[き]た"]],
 v:[["具合","ぐあい","kondisi badan"],["退屈","たいくつ","bosan"],["報告書","ほうこくしょ","laporan"],["骨が折れる","ほねがおれる","patah tulang"]],
 l:[[0,"こんにちは、どう、具合[ぐあい]は？","Halo, bagaimana kondisimu?"],
 [1,"うん、だいぶ良[よ]くなったよ。先週[せんしゅう]も来[き]てくれたのに、また来[き]たの？","Sudah jauh membaik. Minggu lalu sudah datang, datang lagi?"],
@@ -171,9 +182,10 @@ function render(id,u){
  '<button data-role="">Baca</button><button data-role="0">Jadi A</button><button data-role="1">Jadi B</button><button class="on" data-a="yomi">Furigana</button><button class="on" data-a="id">Arti</button></div>'+
  '<div class="chat" id="chat">'+d.l.map(l=>'<div class="ln '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="bub"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
  '<div class="hint">Mode Jadi A/B: kalimat perananmu diburamkan; ucapkan saat giliranmu (jeda 4 detik). Pintasan: ← → dan Spasi.</div>'+
- '<div class="pt"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="a">Audio Asli</button></div>'+
+ '<div class="pt"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="s">Soal</button><button data-pt="a">Audio Asli</button></div>'+
  '<div class="pp on" id="pp-v"><table>'+d.v.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</table></div>'+
  '<div class="pp" id="pp-g"><ol>'+d.g.map(g=>'<li>'+F(g)+'</li>').join("")+'</ol></div><div class="pp" id="pp-q"><div id="quiz"></div></div>'+
+ '<div class="pp" id="pp-s"><p class="qq">'+F(d.q[0])+'<button class="sp" data-say="'+esc(plain(d.q[0]))+'">🔊</button></p><p class="id">'+esc(d.q[1])+'</p>'+d.q[2].map((o,n)=>'<button class="po" data-pick>'+(n+1)+'. '+F(o)+'</button>').join("")+'<p class="hint">Dengarkan dialog dulu, lalu pilih jawabanmu. Tidak ada kunci jawaban.</p></div>'+
  '<div class="pp" id="pp-a"><p>Audio asli mulai menit <b>'+Math.floor(d.s/60)+':'+String(d.s%60).padStart(2,"0")+'</b>.</p><button class="qa" data-a="yt">▶ Muat audio asli</button><div id="yt"></div></div>'+
  '<div class="foot"><button class="qa" data-a="done" id="dn"></button><span><button class="qa" data-open="'+(i>0?FLAT[i-1].id:'')+'"'+(i>0?'':' disabled')+'>← Sebelumnya</button> <button class="qa" data-open="'+(i<FLAT.length-1?FLAT[i+1].id:'')+'"'+(i<FLAT.length-1?'':' disabled')+'>Berikutnya →</button></span></div>';
  mark();$("#dn").textContent=done.includes(cur)?"Selesai ✓":"Tandai selesai";upd();
@@ -212,6 +224,7 @@ document.addEventListener("click",e=>{
  if(b=t.closest(".jp.mask")){b.classList.remove("mask");return}
  if(b=t.closest("[data-rate]")){rate=+b.dataset.rate;mark();return}
  if(b=t.closest("[data-role]")){role=b.dataset.role===""?null:+b.dataset.role;stop();mark();return}
+ if(b=t.closest("[data-pick]")){b.parentElement.querySelectorAll("[data-pick]").forEach(x=>x.classList.toggle("sel",x===b));return}
  if(b=t.closest("[data-pt]")){document.querySelectorAll(".pt button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pp").forEach(p=>p.classList.toggle("on",p.id==="pp-"+b.dataset.pt));if(b.dataset.pt==="q"&&!$("#quiz").innerHTML)quiz();return}
  if(b=t.closest(".qo")){const q=b.closest(".qz");if(q.dataset.x)return;q.dataset.x=1;q.querySelectorAll(".qo").forEach(o=>o.classList.add(o.dataset.ok==="1"?"ok":o===b?"no":"dis"));
   const bx=$("#quiz");if(b.dataset.ok==="1")bx.dataset.s++;bx.dataset.d++;if(+bx.dataset.d===+bx.dataset.n)bx.querySelector(".qs").textContent="Skor: "+bx.dataset.s+" / "+bx.dataset.n;return}
