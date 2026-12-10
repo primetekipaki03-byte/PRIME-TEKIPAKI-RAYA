@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id" translate="no"><head><meta charset="UTF-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>会話 Kaiwa JLPT N3 · Chōkai</title>
+<meta name="claude:search" content="Halaman belajar percakapan dan chōkai (listening) JLPT N3 dalam bahasa Indonesia. Pilih dialog, putar suara Jepang, latihan peran A/B, kosakata, pola kalimat, dan kuis dengar.">
+<style>
+:root{--navy:#001f3f;--gold:#facc15;--furi:#d97706;--bg:#f4f6fa;--card:#fff;--line:#dbe4f0;--mut:#5b6b7d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1624;--card:#12233a;--line:#2a3f5c;--mut:#9fb0c6;--navy:#e8eef7}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--navy)}
+ruby rt{font-size:10px;color:var(--furi);font-weight:700}
+nav{background:#001530;padding:10px 20px;border-bottom:2px solid rgba(224,181,42,.3)}
+nav a{background:#e0b52a;color:#001530;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold}
+.w{max-width:1180px;margin:0 auto;padding:0 16px}
+.crumb{margin:18px 0 0;font-size:14px}.crumb a{color:var(--navy);text-decoration:none;font-weight:700;border:2px solid var(--gold);border-radius:8px;padding:6px 12px;display:inline-block}
+.app{display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start;margin:12px 0 50px}
+.side{position:sticky;top:10px;max-height:92vh;overflow:auto;border:2px solid #001f3f;border-radius:16px;background:var(--card)}
+.sh{background:#001f3f;color:var(--gold);padding:14px 16px}.sh b{font-size:20px}.sh div{font-size:12.5px;color:#c9d6e8}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.wk>button{display:flex;justify-content:space-between;width:100%;text-align:left;background:var(--card);color:var(--navy);border:0;border-bottom:1px solid var(--line);padding:12px 14px;font-weight:800;cursor:pointer}
+.wk .l{display:none}.wk.open .l{display:block}
+.di{display:block;width:100%;text-align:left;border:0;border-left:4px solid transparent;background:none;color:var(--navy);padding:10px 14px 10px 18px;cursor:pointer;font-size:13.5px}
+.di small{display:block;color:var(--mut);font-size:11.5px}.di.on{background:rgba(250,204,21,.25);border-left-color:var(--gold)}.di.done b::after{content:" ✓";color:#16a34a}
+.head{background:linear-gradient(135deg,#001f3f,#062a52);color:#fff;border-radius:16px;padding:18px 22px}
+.tag{background:var(--gold);color:#001f3f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:7px}
+.head h1{font-size:26px;margin-top:8px}.head p{color:#c9d6e8;font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;margin:12px 0}
+.ctl button,.pt button,.qa{border:2px solid var(--gold);background:var(--card);color:var(--navy);border-radius:8px;padding:6px 11px;font-weight:700;font-size:13px;cursor:pointer}
+.ctl .on,.pt .on{background:var(--gold);color:#001f3f}
+#playbtn{background:#001f3f;color:var(--gold);border-color:#001f3f}#playbtn.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.chat{display:flex;flex-direction:column;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.ln{display:flex;gap:10px}.ln.b{flex-direction:row-reverse}
+.who{width:48px;text-align:center;font-size:12px;font-weight:700;flex-shrink:0}
+.av{width:38px;height:38px;border-radius:50%;background:#001f3f;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;font-size:20px}.ln.b .av{background:var(--gold)}
+.bub{background:rgba(120,150,190,.12);border:2px solid var(--line);border-radius:14px;padding:9px 13px;max-width:calc(100% - 60px)}
+.ln.say .bub{outline:3px solid var(--gold)}.ln.turn .bub{outline:3px dashed #16a34a}
+.jp{font-size:18px;font-weight:700;line-height:2.1}.id{font-size:14px;color:var(--mut);font-style:italic}
+.sp{border:0;background:none;cursor:pointer;font-size:16px;margin-left:6px}
+.jp.mask{filter:blur(8px);cursor:pointer}.chat.hy rt{display:none}.chat.hi .id{filter:blur(7px)}
+.pt{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pp{display:none;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;margin-top:10px}.pp.on{display:block}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-top:1px solid var(--line)}td:first-child{font-weight:700}td:nth-child(2){color:var(--furi);font-weight:600}
+.pp li{margin:8px 0 8px 18px;font-weight:600}
+.qz{margin-top:12px}.qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;padding:8px 12px;margin-top:7px;cursor:pointer}
+.qo.ok{background:#e6f7ec;border-color:#86efac;color:#166534}.qo.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
+.ytw{position:relative;padding-top:56.25%;margin-top:12px}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
+.pick{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none;position:static}.side.open{display:block}.pick{display:block;width:100%;margin-bottom:10px;padding:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:10px;font-weight:700}}
+</style></head><body>
+<nav><a href="index.html">HOME</a></nav>
+<div class="w"><div class="crumb"><a href="kaiwa.html">← Pilih level</a></div><div class="app"><aside class="side" id="side"></aside><main id="main"></main></div></div>
+<script>
+/* Ganti YT_ID dengan ID video YouTube chōkai N3. "s" = detik mulai di video. */
+const YT_ID="GANTI_ID_VIDEO";
+const W=["問題1 · Memahami Tugas","問題2 · Memahami Poin","問題3 · Memahami Isi"];
+const K={1:[
+{s:49,e:"🗺️",t:"Tersesat Mencari Kantor",d:"Ke mana perempuan itu pergi?",a:["👩","👨"],
+g:["〜んですが（pembuka penjelasan）","〜ていただく（sopan）","〜ほど（kira-kira）"],
+v:[["薬局","やっきょく","apotek"],["向かい側","むかいがわ","seberang"],["裏側","うらがわ","bagian belakang"],["喫茶店","きっさてん","kafe"]],
+l:[[0,"もしもし、さっき教[おし]えていただいたABC銀行[ぎんこう]の所[ところ]までは来[き]たんですが、また道[みち]が分[わ]からなくなって。","Halo, saya sudah sampai bank ABC yang tadi Anda tunjukkan, tapi tersesat lagi."],
+[1,"今[いま]ABC銀行[ぎんこう]の前[まえ]ですね。道[みち]の向[む]かい側[がわ]に薬局[やっきょく]がありますが、見[み]えますか。","Sekarang di depan bank ABC ya. Ada apotek di seberang jalan, terlihat?"],
+[0,"薬局[やっきょく]ですか。花屋[はなや]は見[み]えますが。","Apotek? Toko bunga terlihat."],
+[1,"その花屋[はなや]から10mほど…","Dari toko bunga itu sekitar 10 m..."],
+[0,"ああ、ありました、ありました。","Ah, ada, ada."],
+[1,"うちの事務所[じむしょ]はその薬局[やっきょく]の裏側[うらがわ]ですが、今[いま]私[わたし]は花屋[はなや]の2階[かい]の喫茶店[きっさてん]にいるんです。事務所[じむしょ]には誰[だれ]もいないので、こっちに来[き]てくれますか。","Kantor kami di belakang apotek itu, tapi saya sedang di kafe lantai 2 toko bunga. Kantor kosong, jadi tolong datang ke sini."],
+[0,"あ、はい、分[わ]かりました。","Ah, baik, mengerti."]]},
+{s:137,e:"🥤",t:"Telepon dari Minimarket",d:"Apa yang dibeli laki-laki itu?",a:["👨","👩"],
+g:["〜てくる（pergi lalu kembali）","〜なら（kalau soal 〜）","〜だけ（hanya）"],
+v:[["大きい","おおきい","besar"],["個","こ","buah (hitungan)"],["飲みたければ","のみたければ","kalau mau minum"]],
+l:[[0,"もしもし、コンビニだけど、ペットボトルのコーラの大[おお]きいのがないんだけど、どうする？","Halo, aku di minimarket, cola botol besar tidak ada. Bagaimana?"],
+[1,"うーん、じゃあ小[ちい]さいの2個[こ]買[か]ってきて。","Hmm, kalau begitu beli 2 yang kecil."],
+[0,"サイダーならペットボトルの大[おお]きいやつがあるけど。","Kalau soda, ada yang botol besar."],
+[1,"そっか、じゃあコーラはやめて、それを1本[ぽん]だけ買[か]ってきて。","Oh, kalau begitu batal cola, beli soda itu 1 botol saja."],
+[0,"うん、わかった。あと、いるものは？","Ya. Ada lagi yang perlu?"],
+[1,"ううん、いらない。私[わたし]はいいから、飲[の]みたければ自分[じぶん]のだけ買[か]ってきて。","Tidak. Aku tak usah, kalau mau minum belilah milikmu saja."],
+[0,"うん、じゃあ僕[ぼく]のだけ買[か]ってくね。","Ya, kalau begitu aku beli punyaku saja."]]},
+{s:208,e:"🧹",t:"Hari Pertama Gaji Naik",d:"Apa yang harus dikerjakan dulu?",a:["👨","👩"],
+g:["〜てもらう／頼[たの]まれる","〜たら〜ておく","まず／あとで（urutan）"],
+v:[["時給","じきゅう","gaji per jam"],["拭く","ふく","mengelap"],["張り切る","はりきる","bersemangat"],["掃除","そうじ","bersih-bersih"]],
+l:[[0,"おはよう。早[はや]かったね、今日[きょう]は。","Pagi. Cepat datangnya hari ini."],
+[1,"はい、今日[きょう]からアルバイトの時給[じきゅう]が上[あ]がりますから。","Ya, karena mulai hari ini gaji per jam naik."],
+[0,"そうか、それで張[は]り切[き]ってるんだ。床[ゆか]ももう拭[ふ]いたみたいだね。","Oh, makanya bersemangat. Lantai sepertinya sudah dipel."],
+[1,"はい、テーブルも拭[ふ]きました。","Ya, mejanya juga sudah dilap."],
+[0,"そう、じゃあ今日[きょう]は窓[まど]も拭[ふ]こうか。","Begitu, hari ini kita lap jendela juga."],
+[1,"はい、わかりました。","Baik."],
+[0,"あ、そうだ。今日[きょう]は太田[おおた]君[くん]が午後[ごご]からしか来[こ]られないんで、悪[わる]いけどトイレの掃除[そうじ]を…","Oh iya, Ota baru bisa datang siang, jadi maaf, bersihkan toilet..."],
+[1,"太田[おおた]さんから電話[でんわ]で頼[たの]まれました。","Saya sudah diminta Ota lewat telepon."],
+[0,"そう、じゃあ窓[まど]の方[ほう]が終[お]わったらやっといてね。","Begitu, kalau jendela selesai, kerjakan ya."]]},
+{s:307,e:"🍱",t:"Makan Siang Kantor",d:"Mereka memutuskan makan di mana?",a:["👩","👨"],
+g:["〜ませんか（ajakan）","〜より〜方[ほう]がいい","〜ようか（ajakan）"],
+v:[["お昼","おひる","makan siang"],["弁当","べんとう","bekal"],["公園","こうえん","taman"],["取引先","とりひきさき","mitra bisnis"]],
+l:[[0,"川口[かわぐち]さん、今日[きょう]のお昼[ひる]どうしますか。","Kawaguchi, makan siang hari ini bagaimana?"],
+[1,"まだ決[き]めてないけど、どうして？","Belum kuputuskan, kenapa?"],
+[0,"隣[となり]のビルのカレー屋[や]に行[い]きませんか。","Mau ke kedai kari di gedung sebelah?"],
+[1,"うーん、あそこあんまり美味[おい]しくないし、それなら事務所[じむしょ]でコンビニ弁当[べんとう]の方[ほう]がいいけど。","Hmm, di sana kurang enak, kalau begitu lebih baik bekal minimarket di kantor."],
+[0,"そうですか、カレー屋[や]はダメですか。","Begitu, kedai kari tidak ya."],
+[1,"ああ、久[ひさ]しぶりに公園[こうえん]に行[い]ってみようか。お弁当[べんとう]買[か]って。","Ah, sudah lama, bagaimana kalau ke taman? Beli bekal."],
+[0,"天気[てんき]もいいし、あったかいし、それいいですね。山下[やました]さんも誘[さそ]いましょうか。","Cuaca bagus dan hangat, itu ide bagus. Ajak Yamashita juga?"],
+[1,"山下[やました]さんはさっき社長[しゃちょう]と出[で]かけたよ。取引先[とりひきさき]の人[ひと]と新宿[しんじゅく]のホテルで食事[しょくじ]するみたい。二人[ふたり]で行[い]こう。","Yamashita tadi pergi dengan direktur, makan dengan mitra di hotel Shinjuku. Kita berdua saja."],
+[0,"ええ、いいですね。","Ya, bagus."]]}],
+2:[
+{s:611,e:"👔",t:"Obral Jas",d:"Kenapa tidak membeli jas?",a:["👩","👨"],
+g:["〜ちゃった（= てしまった）","〜かと思[おも]って","〜たみたい（sepertinya）"],
+v:[["売り切れ","うりきれ","habis terjual"],["気に入る","きにいる","menyukai"],["探す","さがす","mencari"]],
+l:[[0,"どうだった、バーゲンセール。スーツ、いいのあった？","Bagaimana obralnya? Ada jas yang bagus?"],
+[1,"うん、ワイシャツは2枚[まい]買[か]ったんだけど。","Ya, kemeja kubeli 2."],
+[0,"スーツは気[き]に入[い]ったのなかったの？","Jas tidak ada yang cocok?"],
+[1,"いいのがあったんだけど、売[う]り切[き]れちゃって。","Ada yang bagus, tapi sudah habis."],
+[0,"すぐ買[か]わなかったんだ。","Tidak langsung dibeli ya."],
+[1,"そうなんだよ。もっといいのがあるかと思[おも]って探[さが]していたら、他[ほか]の人[ひと]が買[か]ったみたいで。","Iya. Kupikir ada yang lebih bagus, saat mencari, sepertinya dibeli orang lain."],
+[0,"バーゲンはね、いいものはすぐなくなっちゃうのよ。","Kalau obral, barang bagus cepat habis."]]},
+{s:812,e:"🍺",t:"Bir Baru Tanpa Alkohol",d:"Kenapa laki-laki tidak mau minum?",a:["👩","👨"],
+g:["〜ても（meskipun）","〜ために（tujuan）","〜なんて（hal seperti 〜）"],
+v:[["勤務中","きんむちゅう","saat jam kerja"],["運転中","うんてんちゅう","saat mengemudi"],["酔う","よう","mabuk"]],
+l:[[0,"ねえ、知[し]ってる？ノンアルコールの新[あたら]しいビールが出[で]たの。","Tahu tidak? Bir tanpa alkohol baru sudah keluar."],
+[1,"いや、知[し]らない。","Tidak tahu."],
+[0,"でもちゃんとビールの味[あじ]がするのよ。飲[の]んでみる？実[じつ]は今[いま]ここにあるの。","Tapi rasanya benar-benar bir. Mau coba? Sebenarnya ada di sini."],
+[1,"え、でもまだ勤務中[きんむちゅう]だよ。","Eh, tapi masih jam kerja."],
+[0,"だから今度[こんど]のビールは勤務中[きんむちゅう]でも運転中[うんてんちゅう]でもOKなの。アルコールが全然[ぜんぜん]ないからコーラと同[おな]じなのよ。","Makanya bir ini boleh diminum saat kerja atau menyetir. Tanpa alkohol, sama seperti cola."],
+[1,"いいよ。酔[よ]わないビールなんて。酔[よ]っていい気分[きぶん]になるために飲[の]むんでしょ、ビールは。","Tak usah. Bir yang tidak bikin mabuk? Bir kan diminum agar mabuk dan senang."],
+[0,"そう、結構[けっこう]おいしいんだけどな。じゃあ私[わたし]だけいきます。","Begitu, padahal cukup enak. Kalau begitu aku saja."]]},
+{s:925,e:"👔",t:"Dasi Hari Ini",d:"Dasi itu hadiah dari siapa?",a:["👩","👨"],
+g:["お〜になる（meninggikan）","〜てくれる","〜と思[おも]う（dugaan）"],
+v:[["素敵","すてき","bagus"],["奥様","おくさま","istri (sopan)"],["父の日","ちちのひ","Hari Ayah"],["似合う","にあう","cocok"]],
+l:[[0,"部長[ぶちょう]、今日[きょう]のネクタイ素敵[すてき]ですね。","Pak, dasi hari ini bagus sekali."],
+[1,"そう？ありがとう。","Oh ya? Terima kasih."],
+[0,"奥様[おくさま]がお選[えら]びになったんですか。","Apakah istri Bapak yang memilihnya?"],
+[1,"ああ、父[ちち]の日[ひ]のプレゼントなんだよ。","Ini hadiah Hari Ayah."],
+[0,"へえ、じゃあお子[こ]さんが買[か]ってくれたんですか。","Wah, jadi putra Bapak yang membelikan?"],
+[1,"まあそうなんだけど、うちは男[おとこ]の子[こ]でね、まだ中学[ちゅうがく]1年生[ねんせい]だから、選[えら]んだのは家内[かない]だと思[おも]うね。","Ya begitu, tapi anak kami laki-laki, masih kelas 1 SMP, jadi kurasa yang memilih istriku."],
+[0,"そうですか。本当[ほんとう]によくお似合[にあ]いです。","Begitu. Sangat cocok sekali."]]}],
+3:[
+{s:1287,e:"🏥",t:"Menjenguk di Rumah Sakit",d:"Untuk apa perempuan itu datang?",a:["👩","👨"],
+g:["〜てくれる（minta tolong）","〜でしょう（ya, kan）","〜だけでしょう"],
+v:[["具合","ぐあい","kondisi badan"],["退屈","たいくつ","bosan"],["報告書","ほうこくしょ","laporan"],["骨が折れる","ほねがおれる","patah tulang"]],
+l:[[0,"こんにちは、どう、具合[ぐあい]は？","Halo, bagaimana kondisimu?"],
+[1,"うん、だいぶ良[よ]くなったよ。先週[せんしゅう]も来[き]てくれたのに、また来[き]たの？","Sudah jauh membaik. Minggu lalu sudah datang, datang lagi?"],
+[0,"そうよ。退屈[たいくつ]してるだろうと思[おも]って。はい、これ。","Iya. Kupikir kamu bosan. Ini."],
+[1,"何[なに]、これ？","Apa ini?"],
+[0,"プレゼントよ。じっとしてると頭[あたま]悪[わる]くなるでしょう。私[わたし]が書[か]いた報告書[ほうこくしょ]なんだけど、ちょっと見[み]て直[なお]してくれる？","Hadiah. Diam saja membuat otak tumpul. Ini laporan yang kutulis, tolong periksa dan perbaiki ya?"],
+[1,"え、病人[びょうにん]に仕事[しごと]させるの？","Eh, menyuruh orang sakit bekerja?"],
+[0,"だって足[あし]の骨[ほね]が折[お]れただけでしょう。手[て]も動[うご]くし頭[あたま]も動[うご]くし。","Kan hanya tulang kaki yang patah. Tangan dan kepala bisa bergerak."],
+[1,"そりゃまあそうだけどね。","Memang sih begitu."],
+[0,"お願[ねが]い。あ、コーヒー飲[の]むでしょ。私[わたし]買[か]ってくるね。","Tolong ya. Oh, mau kopi kan? Aku belikan."]]}]};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
+const plain=s=>s.replace(/\[[^\]]*\]/g,"");const $=s=>document.querySelector(s);
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const FLAT=[];Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
+const BY={};FLAT.forEach(x=>BY[x.id]=x);
+let cur=FLAT[0].id,rate=.85,role=null,playing=false,qid=0,done=[];
+try{done=JSON.parse(localStorage.getItem("kaiwaN3_done")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("kaiwaN3_done",JSON.stringify(done))}catch(e){}};
+function side(){
+ let h='<div class="sh"><b>聴解 N3</b><div id="prog"></div><div class="bar"><i id="pb"></i></div></div>';
+ W.forEach((w,i)=>{h+='<div class="wk" data-n="'+(i+1)+'"><button data-tg><span>Bagian '+(i+1)+' · '+w+'</span><span>▾</span></button><div class="l">'+FLAT.filter(x=>x.n===i+1).map(x=>'<button class="di" data-open="'+x.id+'"><b>'+x.k+'. '+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></button>').join("")+'</div></div>'});
+ $("#side").innerHTML=h;
+}
+function upd(){
+ document.querySelectorAll(".di").forEach(b=>{b.classList.toggle("on",b.dataset.open===cur);b.classList.toggle("done",done.includes(b.dataset.open))});
+ const n=done.filter(x=>BY[x]).length;$("#prog").textContent=n+" / "+FLAT.length+" dialog selesai";$("#pb").style.width=n/FLAT.length*100+"%";
+ document.querySelectorAll(".wk").forEach(w=>w.classList.toggle("open",+w.dataset.n===BY[cur].n));
+}
+function render(id,u){
+ stop();cur=id;const x=BY[id],d=x.d,i=FLAT.indexOf(x);
+ $("#main").innerHTML='<button class="pick" data-a="side">☰ Daftar dialog</button><section class="head"><span class="tag">BAGIAN '+x.n+' · '+x.k+'</span><h1>'+d.e+' '+esc(d.t)+'</h1><p>'+esc(d.d)+'</p></section>'+
+ '<div class="ctl"><button id="playbtn" data-a="play">▶ Putar semua</button>'+
+ [".7",".85","1"].map(r=>'<button data-rate="'+r+'">'+r+'×</button>').join("")+
+ '<button data-role="">Baca</button><button data-role="0">Jadi A</button><button data-role="1">Jadi B</button><button class="on" data-a="yomi">Furigana</button><button class="on" data-a="id">Arti</button></div>'+
+ '<div class="chat" id="chat">'+d.l.map(l=>'<div class="ln '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="bub"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
+ '<div class="hint">Mode Jadi A/B: kalimat perananmu diburamkan; ucapkan saat giliranmu (jeda 4 detik). Pintasan: ← → dan Spasi.</div>'+
+ '<div class="pt"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="a">Audio Asli</button></div>'+
+ '<div class="pp on" id="pp-v"><table>'+d.v.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</table></div>'+
+ '<div class="pp" id="pp-g"><ol>'+d.g.map(g=>'<li>'+F(g)+'</li>').join("")+'</ol></div><div class="pp" id="pp-q"><div id="quiz"></div></div>'+
+ '<div class="pp" id="pp-a"><p>Audio asli mulai menit <b>'+Math.floor(d.s/60)+':'+String(d.s%60).padStart(2,"0")+'</b>.</p><button class="qa" data-a="yt">▶ Muat audio asli</button><div id="yt"></div></div>'+
+ '<div class="foot"><button class="qa" data-a="done" id="dn"></button><span><button class="qa" data-open="'+(i>0?FLAT[i-1].id:'')+'"'+(i>0?'':' disabled')+'>← Sebelumnya</button> <button class="qa" data-open="'+(i<FLAT.length-1?FLAT[i+1].id:'')+'"'+(i<FLAT.length-1?'':' disabled')+'>Berikutnya →</button></span></div>';
+ mark();$("#dn").textContent=done.includes(cur)?"Selesai ✓":"Tandai selesai";upd();
+ try{history.replaceState(null,"","#"+id)}catch(e){}
+ if(u)scrollTo({top:0,behavior:"smooth"});
+}
+function mark(){
+ document.querySelectorAll("#chat .ln").forEach(L=>{const m=role!==null&&+L.dataset.sp===role;L.classList.toggle("mine",m);L.querySelector(".jp").classList.toggle("mask",m)});
+ document.querySelectorAll("[data-rate]").forEach(b=>b.classList.toggle("on",+b.dataset.rate===rate));
+ document.querySelectorAll("[data-role]").forEach(b=>b.classList.toggle("on",b.dataset.role===""?role===null:+b.dataset.role===role));
+}
+function btn(){const b=$("#playbtn");if(b){b.classList.toggle("on",playing);b.textContent=playing?"■ Berhenti":"▶ Putar semua"}}
+function stop(){qid++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".ln.say,.ln.turn").forEach(l=>l.classList.remove("say","turn"));btn()}
+function say(t,cb){const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=rate;if(cb)u.onend=cb;speechSynthesis.speak(u)}
+function playAll(){
+ if(playing){stop();return}
+ stop();const my=qid,L=[...document.querySelectorAll("#chat .ln")];let i=0;playing=true;btn();
+ const nx=()=>{if(my!==qid)return;L.forEach(l=>l.classList.remove("say","turn"));if(i>=L.length){playing=false;btn();return}
+  const e=L[i++],t=e.querySelector("[data-say]").dataset.say;
+  const go=()=>{if(my!==qid)return;e.classList.remove("turn");e.querySelector(".jp").classList.remove("mask");e.classList.add("say");say(t,()=>{if(my===qid)nx()})};
+  e.scrollIntoView({behavior:"smooth",block:"center"});
+  if(e.classList.contains("mine")){e.classList.add("turn");setTimeout(go,4000)}else go()};
+ nx();
+}
+function quiz(){
+ const L=BY[cur].d.l,all=L.map((_,i)=>i),pool=all.filter(i=>plain(L[i][1]).length>=8),pick=shuf(pool.length>=3?pool:all).slice(0,4);
+ $("#quiz").dataset.n=pick.length;$("#quiz").dataset.d=0;$("#quiz").dataset.s=0;
+ $("#quiz").innerHTML='<p>Tekan 🔊, dengarkan, pilih arti yang tepat.</p>'+pick.map((i,q)=>'<div class="qz"><b>Soal '+(q+1)+'</b><button class="sp" data-say="'+esc(plain(L[i][1]))+'">🔊</button>'+
+  shuf([i].concat(shuf(all.filter(k=>k!==i&&L[k][2]!==L[i][2])).slice(0,2))).map(k=>'<button class="qo" data-ok="'+(k===i?1:0)+'">'+esc(L[k][2])+'</button>').join("")+'</div>').join("")+'<p class="qs"></p><button class="qa" data-a="nq">Acak baru</button>';
+}
+const go=id=>{if(id){render(id,true);$("#side").classList.remove("open")}};
+document.addEventListener("click",e=>{
+ const t=e.target;let b=t.closest("[data-open]");if(b){go(b.dataset.open);return}
+ if(b=t.closest("[data-tg]")){const p=b.parentElement,o=p.classList.contains("open");document.querySelectorAll(".wk").forEach(w=>w.classList.remove("open"));if(!o)p.classList.add("open");return}
+ if(b=t.closest("[data-say]")){stop();say(b.dataset.say);return}
+ if(b=t.closest(".jp.mask")){b.classList.remove("mask");return}
+ if(b=t.closest("[data-rate]")){rate=+b.dataset.rate;mark();return}
+ if(b=t.closest("[data-role]")){role=b.dataset.role===""?null:+b.dataset.role;stop();mark();return}
+ if(b=t.closest("[data-pt]")){document.querySelectorAll(".pt button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pp").forEach(p=>p.classList.toggle("on",p.id==="pp-"+b.dataset.pt));if(b.dataset.pt==="q"&&!$("#quiz").innerHTML)quiz();return}
+ if(b=t.closest(".qo")){const q=b.closest(".qz");if(q.dataset.x)return;q.dataset.x=1;q.querySelectorAll(".qo").forEach(o=>o.classList.add(o.dataset.ok==="1"?"ok":o===b?"no":"dis"));
+  const bx=$("#quiz");if(b.dataset.ok==="1")bx.dataset.s++;bx.dataset.d++;if(+bx.dataset.d===+bx.dataset.n)bx.querySelector(".qs").textContent="Skor: "+bx.dataset.s+" / "+bx.dataset.n;return}
+ if(b=t.closest("[data-a]")){const a=b.dataset.a;
+  if(a==="play")playAll();
+  else if(a==="yomi"||a==="id"){const h=$("#chat").classList.toggle(a==="yomi"?"hy":"hi");b.classList.toggle("on",!h)}
+  else if(a==="done"){const i=done.indexOf(cur);i>-1?done.splice(i,1):done.push(cur);save();$("#dn").textContent=done.includes(cur)?"Selesai ✓":"Tandai selesai";upd()}
+  else if(a==="nq")quiz();
+  else if(a==="yt"){stop();$("#yt").innerHTML='<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/'+YT_ID+'?start='+BY[cur].d.s+'&rel=0" allowfullscreen></iframe></div>'}
+  else if(a==="side")$("#side").classList.toggle("open")}
+});
+document.addEventListener("keydown",e=>{
+ if(e.target.closest("button,a")&&e.key===" ")return;const i=FLAT.indexOf(BY[cur]);
+ if(e.key==="ArrowRight"&&i<FLAT.length-1)go(FLAT[i+1].id);else if(e.key==="ArrowLeft"&&i>0)go(FLAT[i-1].id);else if(e.key===" "){e.preventDefault();playAll()}
+});
+side();const h0=location.hash.slice(1);render(BY[h0]?h0:cur,false);
+</script></body></html>
