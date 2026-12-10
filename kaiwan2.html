@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id" translate="no"><head><meta charset="UTF-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>会話 Kaiwa JLPT N2 · Chōkai</title>
+<meta name="claude:search" content="Halaman belajar percakapan dan chōkai (listening) JLPT N2 dalam bahasa Indonesia. Pilih dialog, putar suara Jepang, latihan peran A/B, kosakata, pola kalimat, dan kuis dengar. ">
+<style>
+:root{--navy:#001f3f;--gold:#facc15;--furi:#d97706;--bg:#f4f6fa;--card:#fff;--line:#dbe4f0;--mut:#5b6b7d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1624;--card:#12233a;--line:#2a3f5c;--mut:#9fb0c6;--navy:#e8eef7}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--navy)}
+ruby rt{font-size:10px;color:var(--furi);font-weight:700}
+nav{background:#001530;padding:10px 20px;border-bottom:2px solid rgba(224,181,42,.3)}
+nav a{background:#e0b52a;color:#001530;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold}
+.w{max-width:1180px;margin:0 auto;padding:0 16px}
+.app{display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start;margin:18px 0 50px}
+.side{position:sticky;top:10px;max-height:92vh;overflow:auto;border:2px solid #001f3f;border-radius:16px;background:var(--card)}
+.sh{background:#001f3f;color:var(--gold);padding:14px 16px}.sh b{font-size:20px}.sh div{font-size:12.5px;color:#c9d6e8}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.wk>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--navy);border:0;border-bottom:1px solid var(--line);padding:12px 14px;font-weight:800;cursor:pointer}
+.wk .l{display:none}.wk.open .l{display:block}
+.di{display:block;width:100%;text-align:left;border:0;border-left:4px solid transparent;background:none;color:var(--navy);padding:10px 14px 10px 18px;cursor:pointer;font-size:13.5px}
+.di small{display:block;color:var(--mut);font-size:11.5px}.di.on{background:rgba(250,204,21,.25);border-left-color:var(--gold)}.di.done b::after{content:" ✓";color:#16a34a}
+.head{background:linear-gradient(135deg,#001f3f,#062a52);color:#fff;border-radius:16px;padding:18px 22px}
+.tag{background:var(--gold);color:#001f3f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:7px}
+.head h1{font-size:26px;margin-top:8px}.head p{color:#c9d6e8;font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;margin:12px 0}
+.ctl button,.pt button,.pn button,.qa{border:2px solid var(--gold);background:var(--card);color:var(--navy);border-radius:8px;padding:6px 11px;font-weight:700;font-size:13px;cursor:pointer}
+.ctl .on,.pt .on{background:var(--gold);color:#001f3f}
+#playbtn{background:#001f3f;color:var(--gold);border-color:#001f3f}#playbtn.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.chat{display:flex;flex-direction:column;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.ln{display:flex;gap:10px}.ln.b{flex-direction:row-reverse}
+.who{width:48px;text-align:center;font-size:12px;font-weight:700;flex-shrink:0}
+.av{width:38px;height:38px;border-radius:50%;background:#001f3f;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;font-size:20px}.ln.b .av{background:var(--gold)}
+.bub{background:rgba(120,150,190,.12);border:2px solid var(--line);border-radius:14px;padding:9px 13px;max-width:calc(100% - 60px)}
+.ln.say .bub{outline:3px solid var(--gold)}.ln.turn .bub{outline:3px dashed #16a34a}
+.jp{font-size:18px;font-weight:700;line-height:2.1}.id{font-size:14px;color:var(--mut);font-style:italic}
+.sp{border:0;background:none;cursor:pointer;font-size:16px;margin-left:6px}
+.jp.mask{filter:blur(8px);cursor:pointer}.chat.hy rt{display:none}.chat.hi .id{filter:blur(7px)}
+.pt{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pp{display:none;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}.pp.on{display:block}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-top:1px solid var(--line)}td:first-child{font-weight:700}td:nth-child(2){color:var(--furi);font-weight:600}
+.pp li{margin:8px 0 8px 18px;font-weight:600}
+.qz{margin-top:12px}.qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;padding:8px 12px;margin-top:7px;cursor:pointer}
+.qo.ok{background:#e6f7ec;border-color:#86efac;color:#166534}.qo.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
+.ytw{position:relative;padding-top:56.25%;margin-top:12px}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
+.pick{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none;position:static}.side.open{display:block}.pick{display:block;width:100%;margin-bottom:10px;padding:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);border-radius:10px;font-weight:700}}
+</style></head><body>
+<nav><a href="index.html">HOME</a></nav>
+<div class="w"><div class="app"><aside class="side" id="side"></aside><main id="main"></main></div></div>
+<script>
+/* Ganti YT_ID dengan ID video YouTube chōkai N2. "s" = detik mulai di video. */
+const YT_ID="GANTI_ID_VIDEO";
+const W=["問題1 · Memahami Tugas","問題2 · Memahami Poin","問題4 · Respons Cepat"];
+const K={1:[
+{s:29,e:"📦",t:"Persiapan Seminar Kerja",d:"Apa yang dimasukkan ke dalam kardus?",a:["👩","👨"],
+g:["〜ばいい（cukup 〜）","〜てもらえない（tidak dipakai orang）","〜ことにする（diputuskan 〜）"],
+v:[["就職説明会","しゅうしょくせつめいかい","seminar rekrutmen"],["配布資料","はいふしりょう","materi yang dibagikan"],["名札","なふだ","papan nama"],["記念品","きねんひん","suvenir"],["アンケート用紙","アンケートようし","lembar kuesioner"]],
+l:[[0,"就職説明会[しゅうしょくせつめいかい]の準備[じゅんび]、手伝[てつだ]おうか。いるものをダンボールに入[い]れればいいのね。","Mau kubantu persiapan seminar rekrutmen? Cukup masukkan yang perlu ke kardus, kan?"],
+[1,"あ、助[たす]かるな。配布資料[はいふしりょう]はもう入[はい]ってるから。","Ah, terbantu sekali. Materi sudah masuk."],
+[0,"分[わ]かった。あと、アンケート用紙[ようし]は？","Mengerti. Lalu lembar kuesioner?"],
+[1,"あ、そうだった。それと、その時[とき]に使[つか]うペンね。受付[うけつけ]で使[つか]う名札[なふだ]もよろしく。","Ah iya. Dan pulpen untuk itu. Papan nama untuk resepsionis juga ya."],
+[0,"今年[ことし]は記念品[きねんひん]配[くば]らないの？去年[きょねん]はシールだったよね。","Tahun ini tidak bagi suvenir? Tahun lalu stiker, kan."],
+[1,"うん。あれはあんまり使[つか]ってもらえないから、今年[ことし]はファイルにするって。それは配布資料[はいふしりょう]と一緒[いっしょ]にしてあるから。","Ya. Itu jarang dipakai, jadi tahun ini katanya map file. Itu sudah disatukan dengan materi."]]},
+{s:90,e:"⚽",t:"Email Klub Sepak Bola",d:"Apa yang ditulis di email hari ini?",a:["👨","👩"],
+g:["〜ついでに（sekalian 〜）","〜ておいた方[ほう]がいい","〜ことになる（jadinya 〜）"],
+v:[["担当者","たんとうしゃ","penanggung jawab"],["練習試合","れんしゅうじあい","pertandingan latihan"],["駐車場","ちゅうしゃじょう","tempat parkir"],["お知らせ","おしらせ","pemberitahuan"],["気の毒","きのどく","kasihan"]],
+l:[[0,"中川[なかがわ]さん、明後日[あさって]の練習[れんしゅう]試合[じあい]のこと、もうメールしてありますか？","Nakagawa, soal pertandingan latihan lusa, sudah dikirim emailnya?"],
+[1,"はい。月曜日[げつようび]にメールしました。あ、でも今度[こんど]の場所[ばしょ]は駐車場[ちゅうしゃじょう]がないんですよね。忘[わす]れてました。","Ya, hari Senin sudah. Tapi tempat kali ini tidak ada parkir ya. Saya lupa."],
+[0,"じゃあ、今日[きょう]それをお知[し]らせするついでに、時間[じかん]ももう一度[いちど]確認[かくにん]した方[ほう]がいいでしょうか？","Kalau begitu, sekalian mengabarkan itu hari ini, perlu konfirmasi jam lagi?"],
+[1,"うーん、開始[かいし]時間[じかん]はそのままだから大丈夫[だいじょうぶ]ですよ。でも試合[しあい]が終[お]わったら新[あたら]しいコーチの紹介[しょうかい]とお疲[つか]れ様会[さまかい]をするから、終[お]わる時間[じかん]が5時[じ]頃[ごろ]になることも先[さき]にお知[し]らせしておいた方[ほう]がいいでしょうね。","Jam mulai tetap, jadi tidak apa. Tapi setelah pertandingan ada perkenalan pelatih baru dan acara syukuran, jadi selesai sekitar jam 5; sebaiknya diberi tahu dulu."]]},
+{s:170,e:"🛍️",t:"Flea Market Pertama",d:"Apa yang perlu disiapkan?",a:["👨","👩"],
+g:["〜ていただけますか（mohon sopan）","ポンと〜（langsung begitu saja）","〜方[ほう]が喜[よろこ]ばれる"],
+v:[["敷く","しく","menghamparkan"],["毛布","もうふ","selimut"],["お釣り","おつり","uang kembalian"],["包む","つつむ","membungkus"],["紙袋","かみぶくろ","kantong kertas"],["レジ袋","レジぶくろ","kantong plastik kasir"]],
+l:[[0,"フリーマーケットで物[もの]を売[う]るの初[はじ]めてなんですが、他[ほか]に必要[ひつよう]なものがあったら教[おし]えていただけますか？","Ini pertama kalinya saya jualan di flea market. Kalau ada yang perlu lagi, tolong beri tahu."],
+[1,"えっと、まず、これ全部[ぜんぶ]並[なら]べるんだから、下[した]に敷[し]く大[おお]きいシートがいるね。毛布[もうふ]ぐらいの大[おお]きさの。値札[ねふだ]はもうつけてあるね。","Pertama, karena semuanya ditata, perlu alas besar seukuran selimut. Label harga sudah dipasang ya."],
+[0,"分[わ]かりました。お金[かね]を入[い]れる袋[ふくろ]と、お釣[つ]りも用意[ようい]してあります。これぐらいで足[た]りるでしょうか？","Baik. Kantong uang dan kembalian sudah siap. Cukupkah segini?"],
+[1,"もっと細[こま]かいお金[かね]がないと。あと、この紙[かみ]は何[なに]？","Perlu uang pecahan lebih kecil. Lalu kertas ini apa?"],
+[0,"ああ、これは包[つつ]む紙[かみ]です。","Oh, ini kertas pembungkus."],
+[1,"どっとお客[きゃく]さんが来[く]ると包[つつ]んでる時間[じかん]ないかもよ。ポンと袋[ふくろ]に入[い]れてすぐ渡[わた]せるようにした方[ほう]がいいんじゃないかな。袋[ふくろ]はできるだけたくさんあった方[ほう]がいいね。","Kalau pembeli datang sekaligus mungkin tak sempat membungkus. Lebih baik langsung masuk kantong. Kantong sebanyak mungkin."],
+[0,"じゃあ、こんなレジ袋[ぶくろ]でいいでしょうか？","Kalau begitu kantong plastik begini bagus?"],
+[1,"うーん、紙袋[かみぶくろ]の方[ほう]が喜[よろこ]ばれると思[おも]うけど。","Hmm, kurasa kantong kertas lebih disukai."],
+[0,"わかりました。","Baik."]]},
+{s:264,e:"🏨",t:"Hari Terakhir Liburan",d:"Apa yang dilakukan sekarang?",a:["👩","👨"],
+g:["〜てから（setelah 〜）","〜より〜たい","預[あず]ける（menitipkan）"],
+v:[["美術館","びじゅつかん","museum seni"],["足を伸ばす","あしをのばす","pergi lebih jauh"],["荷物","にもつ","barang bawaan"],["預ける","あずける","menitipkan"],["閉まる","しまる","tutup"]],
+l:[[0,"今日[きょう]もう帰[かえ]るんだ。旅行[りょこう]楽[たの]しかったね。帰[かえ]りの電車[でんしゃ]まではまだ時間[じかん]あるから、それまで何[なに]しようか。まず公園[こうえん]どうかな。","Hari ini pulang ya. Liburannya seru. Masih ada waktu sebelum kereta pulang, mau apa? Taman dulu bagaimana?"],
+[1,"でも天気[てんき]あんまり良[よ]くないからね。","Tapi cuaca kurang bagus."],
+[0,"確[たし]かに。あ、でも公園[こうえん]の中[なか]に美術館[びじゅつかん]があるよ。ここいいんじゃない？","Benar juga. Tapi di dalam taman ada museum seni. Bagus, kan?"],
+[1,"それより僕[ぼく]はやっぱりあの海[うみ]、最後[さいご]にもう一度[いちど]見[み]たいな。それと昨日[きのう]閉[し]まってた店[みせ]。","Aku lebih ingin melihat laut itu sekali lagi. Dan toko yang kemarin tutup."],
+[0,"海[うみ]は公園[こうえん]の3つ先[さき]のバス停[てい]でしょ。私[わたし]だけ公園前[こうえんまえ]で降[お]りるから、ちょっと足[あし]を伸[の]ばして見[み]てくれば。昨日[きのう]の店[みせ]は駅前[えきまえ]だったから、後[あと]で電車[でんしゃ]に乗[の]る前[まえ]に一緒[いっしょ]に見[み]ようよ。","Laut itu 3 halte setelah taman. Aku turun di depan taman saja, kamu pergi sedikit lebih jauh. Toko kemarin di depan stasiun, kita lihat bersama sebelum naik kereta."],
+[1,"うん。じゃあ、チェックアウトしてフロントに荷物[にもつ]預[あず]けて出[で]かけよう。","Ya. Kalau begitu check out, titip barang di resepsionis, lalu berangkat."],
+[0,"ん？駅[えき]で預[あず]けたら？公園方面[こうえんほうめん]へのバスは駅[えき]からだし。","Hm? Bagaimana kalau dititip di stasiun? Bus ke arah taman berangkat dari stasiun."],
+[1,"そうか。じゃあそうしよう。","Oh begitu. Kalau begitu, begitu saja."]]},
+{s:353,e:"💼",t:"Cara Mencari Kerja",d:"Mahasiswi bertanya pada senior",a:["👩","👨"],
+g:["〜んですが、〜ていただけませんか","〜ば〜ばいい","〜たりする（contoh kegiatan）"],
+v:[["就職活動","しゅうしょくかつどう","pencarian kerja"],["興味","きょうみ","minat"],["案内","あんない","pemandu"],["問い合わせる","といあわせる","menanyakan"],["整理","せいり","merapikan"]],
+l:[[0,"私[わたし]も卒業[そつぎょう]までもう1年[ねん]ちょっとなんで就職活動[しゅうしょくかつどう]を始[はじ]めてるんですけど、どうやったら先輩[せんぱい]みたいにいい仕事[しごと]が見[み]つかるのか教[おし]えていただけませんか？","Saya tinggal sedikit lebih dari setahun sampai lulus dan mulai mencari kerja. Bagaimana caranya menemukan kerja bagus seperti Senior?"],
+[1,"うーん、僕[ぼく]の場合[ばあい]、ちょっとでも興味[きょうみ]があったらその会社[かいしゃ]に行[い]ってみたりしたよ。そこで働[はたら]いている人[ひと]が楽[たの]しんで仕事[しごと]をしているかどうか分[わ]かるし、先輩[せんぱい]がいれば実際[じっさい]に話[はなし]を聞[き]いたりするのがいいよ。","Kalau aku, kalau ada sedikit minat aku datangi perusahaannya. Terlihat apakah karyawannya menikmati kerja, dan kalau ada senior, bagus bertanya langsung."],
+[0,"へえ。先輩[せんぱい]がいなくても会社[かいしゃ]に行[い]ってみてもいいんですか？","Wah. Boleh datang walau tidak punya senior di sana?"],
+[1,"興味[きょうみ]があるなら問[と]い合[あ]わせてみればいいんじゃない？","Kalau berminat, coba tanya saja."],
+[0,"そうですね。そうしてみます。","Benar. Akan saya coba."],
+[1,"あと、やっぱりどんな仕事[しごと]があるか調[しら]べたり、自分[じぶん]がやりたいことをちゃんと整理[せいり]したりした方[ほう]がいいよ。","Selain itu, sebaiknya cari tahu jenis pekerjaan dan rapikan apa yang ingin kamu lakukan."],
+[0,"はい。それは一応[いちおう]やってるんですけど。","Ya. Itu sudah saya lakukan sih."]]}],
+2:[
+{s:465,e:"📖",t:"Novel Baru Sang Penulis",d:"Kenapa dia kecewa?",a:["👨","👩"],
+g:["〜というのを聞[き]いて","〜っていうか","〜ちゃった（terlanjur）","先[さき]がどうなるか分[わ]からない"],
+v:[["小説","しょうせつ","novel"],["サイン","サイン","tanda tangan"],["内容","ないよう","isi"],["結末","けつまつ","akhir cerita"],["ひどい","ひどい","keterlaluan"]],
+l:[[0,"あ、それ川端[かわばた]龍平[りゅうへい]の新[あたら]しい小説[しょうせつ]？","Ah, itu novel baru Kawabata Ryuhei?"],
+[1,"そう。でもがっかりなの。","Ya. Tapi aku kecewa."],
+[0,"え、つまんないの？","Eh, membosankan?"],
+[1,"それがね、昨日[きのう]これを買[か]うと川端[かわばた]龍平[りゅうへい]がサインしてくれるっていうのを聞[き]いて、その本屋[ほんや]に買[か]いに行[い]ったの。","Begini, kemarin kudengar kalau beli ini Kawabata memberi tanda tangan, jadi aku ke toko buku itu."],
+[0,"へえ。じゃあサインもらってきたんだ。なんでがっかりなの？川端[かわばた]さんあんまりかっこよくなかった？","Wah. Jadi dapat tanda tangan. Kenapa kecewa? Kawabata kurang keren?"],
+[1,"彼[かれ]じゃなくてファンの人[ひと]がね、サインを待[ま]ってる間[あいだ]にもう読[よ]んできた2人[ふたり]が小説[しょうせつ]の内容[ないよう]についてあれこれ話[はな]してるの。それが聞[き]こえてきちゃって。","Bukan dia, tapi para penggemar. Saat menunggu tanda tangan, dua orang yang sudah baca membicarakan isi novel. Terdengar olehku."],
+[0,"え、じゃあ最後[さいご]の結末[けつまつ]まで分[わ]かっちゃったの？","Eh, berarti sampai akhir ceritanya ketahuan?"],
+[1,"うん。先[さき]がどうなるか分[わ]からないから面白[おもしろ]いのに。","Ya. Padahal serunya karena tidak tahu kelanjutannya."]]},
+{s:651,e:"🌀",t:"Keputusan Acara Sabtu",d:"Bagaimana menentukan jadi atau tidak?",a:["👩","👨"],
+g:["〜かどうか","〜ていれば（kalau sedang 〜）","直前[ちょくぜん]になってから"],
+v:[["台風","たいふう","topan"],["中止","ちゅうし","pembatalan"],["予報","よほう","prakiraan"],["警報","けいほう","peringatan"],["当日","とうじつ","hari-H"]],
+l:[[0,"部長[ぶちょう]、確認[かくにん]なんですが、土曜日[どようび]のイベントやるということでいいでしょうか？","Pak, konfirmasi: acara hari Sabtu tetap dilaksanakan, ya?"],
+[1,"うーん、台風[たいふう]が近[ちか]づいているんだよね。ちょうど土曜日[どようび]に来[く]るらしいよ。あと3日[みっか]だな。今[いま]はあまり来[こ]そうもないけど、予報[よほう]を見[み]てみないと分[わ]からないな。当日[とうじつ]台風[たいふう]が来[き]てたらもちろん中止[ちゅうし]だけど、やるかどうか明日[あした]の朝[あさ]には決[き]めてしまわないとね。","Topan mendekat dan katanya tepat datang hari Sabtu. Tinggal 3 hari. Belum terlihat, tapi harus lihat prakiraan. Kalau hari-H topan tentu batal, tapi besok pagi harus diputuskan."],
+[0,"明日[あした]ですか？一応[いちおう]雨[あめ]でもできるように準備[じゅんび]してあるので強[つよ]い雨[あめ]じゃなければ大丈夫[だいじょうぶ]だと思[おも]いますが、予報[よほう]通[どお]り強[つよ]い台風[たいふう]が来[く]るかも分[わ]かりませんし、中止[ちゅうし]を決[き]めるのは前[まえ]の日[ひ]ではいけませんか？警報[けいほう]が出[で]ていれば中止[ちゅうし]ということで。","Besok? Kami sudah siap untuk hujan biasa, dan belum pasti topan kuat datang. Tidak bisa memutuskan pembatalan sehari sebelumnya? Kalau ada peringatan, batal."],
+[1,"うーん、警報[けいほう]って直前[ちょくぜん]にならないと出[で]ないんじゃないの？やりたい気持[きも]ちは分[わ]かるけど、直前[ちょくぜん]になってからじゃ連絡[れんらく]なんかも困[こま]るだろうしね。","Hmm, bukankah peringatan baru keluar mendekati hari-H? Aku paham keinginannya, tapi kalau mendadak, pemberitahuan juga repot."],
+[0,"わかりました。","Baik."]]},
+{s:752,e:"📞",t:"Telepon dari Luar Kantor",d:"Kenapa terlambat rapat?",a:["👨","👩"],
+g:["〜わけにはいかない（tidak bisa 〜）","〜そうです（kabarnya）","できるだけ早[はや]く"],
+v:[["営業部","えいぎょうぶ","bagian penjualan"],["不在","ふざい","tidak ada di tempat"],["打ち合わせ","うちあわせ","rapat singkat"],["外出先","がいしゅつさき","tempat bepergian"],["連絡","れんらく","kontak"]],
+l:[[0,"もしもし。営業部[えいぎょうぶ]の鈴木[すずき]です。お疲[つか]れ様[さま]です。","Halo. Suzuki dari bagian penjualan. Selamat bekerja."],
+[1,"あ、鈴木[すずき]さん、上田[うえだ]です。お疲[つか]れ様[さま]です。","Ah, Suzuki, ini Ueda."],
+[0,"あの、3時[じ]からの会議[かいぎ]のことなんですが。実[じつ]は今[いま]お約束[やくそく]があったお客様[きゃくさま]のところに商品[しょうひん]を持[も]って伺[うかが]っているんですけど、担当[たんとう]の方[かた]がご不在[ふざい]なんですよ。","Soal rapat jam 3. Sebenarnya saya sedang membawa barang ke pelanggan yang sudah berjanji, tapi penanggung jawabnya tidak ada."],
+[1,"あ、そうなんですか。約束[やくそく]をお忘[わす]れだったとか。","Oh begitu. Mungkin lupa janji?"],
+[0,"それが、電車[でんしゃ]が止[と]まってるらしくて、外出先[がいしゅつさき]からお戻[もど]りになっていないんです。ちょっと打[う]ち合[あ]わせが必要[ひつよう]なんで、商品[しょうひん]だけ置[お]いて帰[かえ]るわけにもいかないんですよ。","Katanya kereta berhenti, sehingga beliau belum kembali. Perlu rapat singkat, jadi saya tidak bisa hanya meletakkan barang lalu pulang."],
+[1,"分[わ]かりました。そういえば佐藤[さとう]さんからも電車[でんしゃ]が止[と]まって戻[もど]ってこられないって連絡[れんらく]がありました。あと20分[ぷん]ぐらいで動[うご]きそうだってことでしたけど。","Mengerti. Omong-omong, Sato juga mengabari kereta berhenti dan belum bisa kembali. Katanya sekitar 20 menit lagi jalan."],
+[0,"あ、そうですか。じゃあできるだけ早[はや]く戻[もど]りますのでよろしくお願[ねが]いします。","Oh begitu. Saya akan kembali secepatnya, mohon bantuannya."]]},
+{s:945,e:"🩺",t:"Pemeriksaan Kesehatan",d:"Mengapa belum pernah periksa?",a:["👨","👩"],
+g:["〜より〜（lebih daripada 〜）","〜なければならない→なくちゃ","〜ば〜ほど／早[はや]く見[み]つかれば"],
+v:[["健康診断","けんこうしんだん","pemeriksaan kesehatan"],["保健所","ほけんじょ","puskesmas"],["主婦","しゅふ","ibu rumah tangga"],["申し込み","もうしこみ","pendaftaran"],["通知","つうち","pemberitahuan"]],
+l:[[0,"明日[あした]は会社[かいしゃ]の健康診断[けんこうしんだん]か。専業[せんぎょう]主婦[しゅふ]は健康診断[けんこうしんだん]ってないよな。","Besok pemeriksaan kesehatan kantor. Ibu rumah tangga tidak ada ya."],
+[1,"あることはあるみたいよ。保健所[ほけんじょ]とかで成人[せいじん]健康診断[けんこうしんだん]っていうのをやってるようよ。","Ada sih. Di puskesmas ada pemeriksaan kesehatan dewasa."],
+[0,"え、どうして受[う]けないの？受[う]けた方[ほう]がいいよ。そんなに高[たか]いわけじゃないだろ。","Eh, kenapa tidak ikut? Sebaiknya ikut. Tidak semahal itu, kan."],
+[1,"うーん、お金[かね]よりもね。私[わたし]健康[けんこう]そのもので悪[わる]いところないし。","Hmm, bukan soal uang. Aku sehat-sehat saja, tidak ada yang sakit."],
+[0,"何[なに]言[い]ってるんだ。ちゃんと見[み]てもらわなければ健康[けんこう]かどうか分[わ]からないじゃないか。申[もう]し込[こ]み僕[ぼく]がやっておこうか。","Bicara apa. Kalau tidak diperiksa mana tahu sehat atau tidak. Mau kudaftarkan?"],
+[1,"それはね、通知[つうち]が来[き]てたから返事[へんじ]書[か]いて出[だ]せばいいだけなんだけど。","Itu tinggal membalas pemberitahuan yang sudah datang."],
+[0,"じゃ、今年[ことし]からはちゃんと受[う]けなくちゃ。どんな病気[びょうき]も早[はや]く見[み]つかれば治[なお]ることが多[おお]いんだから。安心[あんしん]していたらだめだよ。","Kalau begitu mulai tahun ini harus ikut. Penyakit apa pun sering sembuh jika cepat ditemukan. Jangan lengah."]]}],
+3:[
+{s:1490,e:"💬",t:"Respons Cepat Sopan",d:"Pilih jawaban yang tepat (問題4)",a:["🧑","👩"],
+g:["お構[かま]いなく（tidak perlu repot）→ salah dipakai di sini","ご無沙汰[ぶさた]しています ↔ 相変[あいか]わらずです","〜てもらう／〜てくれる（pemberi)","拝見[はいけん]する（merendah） / ご覧[らん]になる（meninggikan）"],
+v:[["ご相談","ごそうだん","konsultasi (sopan)"],["引き受ける","ひきうける","menerima tugas"],["ご無沙汰","ごぶさた","lama tidak kontak"],["相変わらず","あいかわらず","seperti biasa"],["預かる","あずかる","dititipi"],["ご馳走","ごちそう","traktir"]],
+l:[[0,"お忙[いそが]しいところすみません。ご相談[そうだん]したいことがあるんですが、今[いま]ちょっとよろしいでしょうか？","Maaf mengganggu kesibukan. Ada yang ingin dikonsultasikan, bolehkah sekarang?"],
+[1,"ええ、構[かま]いませんよ。何[なん]でしょう？","Ya, tidak apa-apa. Ada apa?"],
+[0,"最初[さいしょ]は引[ひ]き受[う]けなきゃよかったかなと思[おも]ったんだけど。","Awalnya kupikir sebaiknya tidak kuterima."],
+[1,"やっぱり引[ひ]き受[う]けて良[よ]かったでしょ。","Tuh, benar kan lebih baik diterima."],
+[0,"どうもすっかりご無沙汰[ぶさた]してしまって。お変[か]わりありませんか？","Maaf lama sekali tidak kontak. Apakah baik-baik saja?"],
+[1,"ええ、相変[あいか]わらずです。","Ya, seperti biasa."],
+[0,"あの、できたらこの荷物[にもつ]、ここで夕方[ゆうがた]まで預[あず]かっといて欲[ほ]しいんですけど。","Kalau bisa, tolong titipkan barang ini di sini sampai sore."],
+[1,"分[わ]かりました。何時[なんじ]に取[と]りに行[い]きますか？","Baik. Jam berapa akan diambil?"],
+[0,"あれ？それ持[も]ってっちゃっていいんですか？","Lho? Boleh dibawa begitu saja?"],
+[1,"うん。持[も]ってっていいって言[い]われたんだ。","Ya. Aku disuruh boleh membawanya."],
+[0,"この仕事[しごと]、私[わたし]にやらせていただけないでしょうか？","Bolehkah saya mengerjakan tugas ini?"],
+[1,"わかりました。じゃあお願[ねが]いします。","Baik. Kalau begitu tolong ya."],
+[0,"山田[やまだ]先生[せんせい]とお昼[ひる]をご一緒[いっしょ]したんだけど、今日[きょう]に限[かぎ]って財布[さいふ]忘[わす]れちゃってさ、ご迷惑[めいわく]かけちゃったよ。","Aku makan siang bersama Guru Yamada, tapi hari ini justru lupa dompet. Merepotkan sekali."],
+[1,"ご馳走[ちそう]してもらったんですか？","Jadi ditraktir?"]]}]};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
+const plain=s=>s.replace(/\[[^\]]*\]/g,"");const $=s=>document.querySelector(s);
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const FLAT=[];Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
+const BY={};FLAT.forEach(x=>BY[x.id]=x);
+let cur=FLAT[0].id,rate=.85,role=null,playing=false,qid=0,done=[];
+try{done=JSON.parse(localStorage.getItem("kaiwaN2_done")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("kaiwaN2_done",JSON.stringify(done))}catch(e){}};
+function side(){
+ let h='<div class="sh"><b>聴解 N2</b><div id="prog"></div><div class="bar"><i id="pb"></i></div></div>';
+ W.forEach((w,i)=>{h+='<div class="wk" data-n="'+(i+1)+'"><button data-tg><span>Bagian '+(i+1)+' · '+w+'</span><span>▾</span></button><div class="l">'+FLAT.filter(x=>x.n===i+1).map(x=>'<button class="di" data-open="'+x.id+'"><b>'+x.k+'. '+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></button>').join("")+'</div></div>'});
+ $("#side").innerHTML=h;
+}
+function upd(){
+ document.querySelectorAll(".di").forEach(b=>{b.classList.toggle("on",b.dataset.open===cur);b.classList.toggle("done",done.includes(b.dataset.open))});
+ const n=done.filter(x=>BY[x]).length;$("#prog").textContent=n+" / "+FLAT.length+" dialog selesai";$("#pb").style.width=n/FLAT.length*100+"%";
+ document.querySelectorAll(".wk").forEach(w=>w.classList.toggle("open",+w.dataset.n===BY[cur].n));
+}
+function render(id,u){
+ stop();cur=id;const x=BY[id],d=x.d,i=FLAT.indexOf(x);
+ $("#main").innerHTML='<button class="pick" data-a="side">☰ Daftar dialog</button><section class="head"><span class="tag">BAGIAN '+x.n+' · '+x.k+'</span><h1>'+d.e+' '+esc(d.t)+'</h1><p>'+esc(d.d)+'</p></section>'+
+ '<div class="ctl"><button id="playbtn" data-a="play">▶ Putar semua</button>'+
+ [".7",".85","1"].map(r=>'<button data-rate="'+r+'">'+r+'×</button>').join("")+
+ '<button data-role="">Baca</button><button data-role="0">Jadi A</button><button data-role="1">Jadi B</button><button class="on" data-a="yomi">Furigana</button><button class="on" data-a="id">Arti</button></div>'+
+ '<div class="chat" id="chat">'+d.l.map(l=>'<div class="ln '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="bub"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
+ '<div class="hint">Mode Jadi A/B: kalimat perananmu diburamkan; ucapkan saat giliranmu (jeda 4 detik). Pintasan: ← → dan Spasi.</div>'+
+ '<div class="pt"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="a">Audio Asli</button></div>'+
+ '<div class="pp on" id="pp-v"><table>'+d.v.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</table></div>'+
+ '<div class="pp" id="pp-g"><ol>'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div><div class="pp" id="pp-q"><div id="quiz"></div></div>'+
+ '<div class="pp" id="pp-a"><p>Audio asli mulai menit <b>'+Math.floor(d.s/60)+':'+String(d.s%60).padStart(2,"0")+'</b>.</p><button class="qa" data-a="yt">▶ Muat audio asli</button><div id="yt"></div></div>'+
+ '<div class="foot"><button class="qa" data-a="done" id="dn"></button><span><button class="qa" data-open="'+(i>0?FLAT[i-1].id:'')+'"'+(i>0?'':' disabled')+'>← Sebelumnya</button> <button class="qa" data-open="'+(i<FLAT.length-1?FLAT[i+1].id:'')+'"'+(i<FLAT.length-1?'':' disabled')+'>Berikutnya →</button></span></div>';
+ role=role;mark();$("#dn").textContent=done.includes(cur)?"Selesai ✓":"Tandai selesai";upd();
+ try{history.replaceState(null,"","#"+id)}catch(e){}
+ if(u)scrollTo({top:0,behavior:"smooth"});
+}
+function mark(){
+ document.querySelectorAll("#chat .ln").forEach(L=>{const m=role!==null&&+L.dataset.sp===role;L.classList.toggle("mine",m);L.querySelector(".jp").classList.toggle("mask",m)});
+ document.querySelectorAll("[data-rate]").forEach(b=>b.classList.toggle("on",+b.dataset.rate===rate));
+ document.querySelectorAll("[data-role]").forEach(b=>b.classList.toggle("on",b.dataset.role===""?role===null:+b.dataset.role===role));
+}
+function btn(){const b=$("#playbtn");if(b){b.classList.toggle("on",playing);b.textContent=playing?"■ Berhenti":"▶ Putar semua"}}
+function stop(){qid++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".ln.say,.ln.turn").forEach(l=>l.classList.remove("say","turn"));btn()}
+function say(t,cb){const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=rate;if(cb)u.onend=cb;speechSynthesis.speak(u)}
+function playAll(){
+ if(playing){stop();return}
+ stop();const my=qid,L=[...document.querySelectorAll("#chat .ln")];let i=0;playing=true;btn();
+ const nx=()=>{if(my!==qid)return;L.forEach(l=>l.classList.remove("say","turn"));if(i>=L.length){playing=false;btn();return}
+  const e=L[i++],t=e.querySelector("[data-say]").dataset.say;
+  const go=()=>{if(my!==qid)return;e.classList.remove("turn");e.querySelector(".jp").classList.remove("mask");e.classList.add("say");say(t,()=>{if(my===qid)nx()})};
+  e.scrollIntoView({behavior:"smooth",block:"center"});
+  if(e.classList.contains("mine")){e.classList.add("turn");setTimeout(go,4000)}else go()};
+ nx();
+}
+function quiz(){
+ const L=BY[cur].d.l,all=L.map((_,i)=>i),pool=all.filter(i=>plain(L[i][1]).length>=8),pick=shuf(pool.length>=3?pool:all).slice(0,4);
+ $("#quiz").dataset.n=pick.length;$("#quiz").dataset.d=0;$("#quiz").dataset.s=0;
+ $("#quiz").innerHTML='<p>Tekan 🔊, dengarkan, pilih arti yang tepat.</p>'+pick.map((i,q)=>'<div class="qz"><b>Soal '+(q+1)+'</b><button class="sp" data-say="'+esc(plain(L[i][1]))+'">🔊</button>'+
+  shuf([i].concat(shuf(all.filter(k=>k!==i&&L[k][2]!==L[i][2])).slice(0,2))).map(k=>'<button class="qo" data-ok="'+(k===i?1:0)+'">'+esc(L[k][2])+'</button>').join("")+'</div>').join("")+'<p class="qs"></p><button class="qa" data-a="nq">Acak baru</button>';
+}
+const go=id=>{if(id){render(id,true);$("#side").classList.remove("open")}};
+document.addEventListener("click",e=>{
+ const t=e.target;let b=t.closest("[data-open]");if(b){go(b.dataset.open);return}
+ if(b=t.closest("[data-tg]")){const p=b.parentElement,o=p.classList.contains("open");document.querySelectorAll(".wk").forEach(w=>w.classList.remove("open"));if(!o)p.classList.add("open");return}
+ if(b=t.closest("[data-say]")){stop();say(b.dataset.say);return}
+ if(b=t.closest(".jp.mask")){b.classList.remove("mask");return}
+ if(b=t.closest("[data-rate]")){rate=+b.dataset.rate;mark();return}
+ if(b=t.closest("[data-role]")){role=b.dataset.role===""?null:+b.dataset.role;stop();mark();return}
+ if(b=t.closest("[data-pt]")){document.querySelectorAll(".pt button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pp").forEach(p=>p.classList.toggle("on",p.id==="pp-"+b.dataset.pt));if(b.dataset.pt==="q"&&!$("#quiz").innerHTML)quiz();return}
+ if(b=t.closest(".qo")){const q=b.closest(".qz");if(q.dataset.x)return;q.dataset.x=1;q.querySelectorAll(".qo").forEach(o=>o.classList.add(o.dataset.ok==="1"?"ok":o===b?"no":"dis"));
+  const bx=$("#quiz");if(b.dataset.ok==="1")bx.dataset.s++;bx.dataset.d++;if(+bx.dataset.d===+bx.dataset.n)bx.querySelector(".qs").textContent="Skor: "+bx.dataset.s+" / "+bx.dataset.n;return}
+ if(b=t.closest("[data-a]")){const a=b.dataset.a;
+  if(a==="play")playAll();
+  else if(a==="yomi"||a==="id"){const h=$("#chat").classList.toggle(a==="yomi"?"hy":"hi");b.classList.toggle("on",!h)}
+  else if(a==="done"){const i=done.indexOf(cur);i>-1?done.splice(i,1):done.push(cur);save();$("#dn").textContent=done.includes(cur)?"Selesai ✓":"Tandai selesai";upd()}
+  else if(a==="nq")quiz();
+  else if(a==="yt"){stop();$("#yt").innerHTML='<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/'+YT_ID+'?start='+BY[cur].d.s+'&rel=0" allowfullscreen></iframe></div>'}
+  else if(a==="side")$("#side").classList.toggle("open")}
+});
+document.addEventListener("keydown",e=>{
+ if(e.target.closest("button,a")&&e.key===" ")return;const i=FLAT.indexOf(BY[cur]);
+ if(e.key==="ArrowRight"&&i<FLAT.length-1)go(FLAT[i+1].id);else if(e.key==="ArrowLeft"&&i>0)go(FLAT[i-1].id);else if(e.key===" "){e.preventDefault();playAll()}
+});
+side();const h0=location.hash.slice(1);render(BY[h0]?h0:cur,false);
+</script></body></html>
