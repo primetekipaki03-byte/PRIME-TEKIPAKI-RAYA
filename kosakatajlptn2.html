@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kosakata JLPT N2</title>
+<title>Daftar Kosakata JLPT N2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,66 +14,168 @@
 .jp{font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;}
 html{scroll-behavior:smooth;}
 body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
-#navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
-.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;gap:8px;flex-wrap:wrap;}
-.home-btn,.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;background:var(--gold-bright);color:var(--navy-deep);border:2px solid var(--gold-bright);}
-.nav-link-btn{border-radius:8px;}
-.home-btn:hover,.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
-header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:46px 20px 36px;text-align:center;overflow:hidden;}
-.wm{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;white-space:nowrap;}
-.hi{position:relative;z-index:2;}
-.eyebrow{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px;}
+#navbar{--gold:#e0b52a;--gold-b:#facc15;--navy-d:#001530;--navy2:#022655;position:sticky;top:0;z-index:9999;background:var(--navy-d);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);color:#fff}
+#navbar,#navbar *{font-family:'Noto Sans JP',-apple-system,sans-serif}
+#navbar a{color:inherit}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;font-size:.9rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+#navbar .home-btn{background:var(--gold);color:var(--navy-d);border:2px solid var(--gold);border-radius:10px}
+#navbar .home-btn:hover{opacity:.85}
+.home-icon{width:20px;height:20px;flex:none}
+#navbar .dropdown-btn,#navbar .burger-btn{background:none;color:var(--gold);border:2px solid var(--gold);border-radius:8px}
+#navbar .dropdown-btn:hover,#navbar .dropdown.open .dropdown-btn,#navbar .burger-btn:hover{background:var(--gold);color:var(--navy-d)}
+.dropdown{position:relative}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--navy2);border-radius:10px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+#navbar .dropdown-menu a{display:block;padding:12px 15px;text-decoration:none;font-size:.93rem;white-space:nowrap;color:#ffd700}
+#navbar .dropdown-menu a:hover{background:var(--gold);color:var(--navy-d)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--navy-d);border-top:1px solid rgba(250,204,21,.2);max-height:80vh;overflow-y:auto}
+.mobile-menu.show{display:flex}
+#navbar .mobile-link,#navbar .mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:var(--gold-b);text-decoration:none;font-size:.93rem;font-weight:700;padding:14px 20px;cursor:pointer}
+#navbar .mobile-link:first-child{background:var(--gold-b);color:var(--navy-d)}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:rgba(0,0,0,.15)}
+.mobile-acc-panel.show{display:flex}
+#navbar .mobile-acc-panel a{padding:12px 30px;text-decoration:none;font-size:.9rem;color:#dbe4f0;border-bottom:1px solid rgba(255,255,255,.05)}
+#navbar .mobile-acc-panel a:hover{background:rgba(250,204,21,.12);color:var(--gold-b)}
+@media(min-width:761px){.mobile-menu{display:none!important}}
+@media(max-width:760px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}.home-btn{padding:0 12px}}
+.back-link{position:absolute;top:14px;left:24px;z-index:3;color:var(--gold-bright);font-weight:600;font-size:14.5px;text-decoration:none;}
+.back-link:hover{color:#fff;text-decoration:underline;}
+@media(max-width:760px){.back-link{left:16px;}}
+header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:50px 20px 40px;text-align:center;overflow:hidden;}
+header .kanji-watermark{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;user-select:none;white-space:nowrap;}
+.header-inner{position:relative;z-index:2;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:16px;}
 header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;}
 header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-height:1.7;}
-.container{max-width:900px;margin:auto;padding:10px 20px 20px;}
-.sak{margin-top:30px;scroll-margin-top:130px;}
-.sak-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy-deep),var(--navy2));color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:14px;border-left:6px solid var(--gold-bright);}
-.sak-num{font-weight:800;color:var(--gold-bright);}
-.sak-title{font-size:.95rem;color:#cdd8ea;}
-.sak-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-deep);background:var(--gold-bright);border-radius:999px;padding:4px 12px;}
-.label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px;}
-.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
-.chip{background:var(--paper);border:2px solid rgba(0,31,63,.1);border-radius:12px;padding:12px 8px;text-align:center;line-height:1.35;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:86px;}
-.chip b{display:block;font-size:1.2rem;color:var(--navy);}
-.chip i{display:block;font-style:normal;font-size:11px;color:#a4780a;font-weight:600;}
-.chip span{font-size:11px;color:var(--muted);}
+.flash-cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;background:var(--gold-bright);color:var(--navy-deep);font-weight:700;font-size:15px;text-decoration:none;border-radius:12px;border:2px solid var(--gold-bright);box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .2s ease,background .2s ease,color .2s ease;}
+.flash-cta:hover{transform:translateY(-2px);background:transparent;color:var(--gold-bright);}
+.search-wrap{max-width:520px;margin:22px auto 0;position:relative;z-index:2;}
+.search-wrap input{width:100%;padding:13px 18px 13px 42px;border-radius:12px;border:none;font-size:14.5px;color:var(--navy);background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+.search-wrap input:focus{outline:2px solid var(--gold-bright);}
+.search-wrap::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;z-index:3;}
+.search-count{text-align:center;color:#cdd8ea;font-size:12.5px;margin-top:10px;min-height:18px;}
 .tabs{max-width:900px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;}
 @media(max-width:700px){.tabs{grid-template-columns:repeat(5,1fr);}}
 .tab{padding:8px 2px;text-align:center;white-space:nowrap;border-radius:999px;border:2px solid rgba(0,31,63,.15);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;}
 .tab:hover{border-color:var(--gold);}
 .tab.on{background:var(--navy);border-color:var(--navy);color:var(--gold-bright);}
+.tab.hide{display:none;}
+.container{max-width:1200px;margin:auto;padding:20px;}
+.day-section{margin-top:30px;scroll-margin-top:84px;}
+.day-section.hide{display:none;}
+.day-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy-deep),var(--navy2));color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:16px;border-left:6px solid var(--gold-bright);}
+.day-num{font-size:1.15rem;font-weight:800;color:var(--gold-bright);letter-spacing:.04em;}
+.day-title{font-size:.95rem;color:#cdd8ea;}
+.day-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-deep);background:var(--gold-bright);border-radius:999px;padding:4px 12px;}
+.vocab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.vocab-card{position:relative;background:var(--paper);border:2px solid rgba(0,31,63,.08);border-radius:14px;padding:16px 12px 14px;text-align:center;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.vocab-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 22px rgba(0,31,63,.15);}
+.v-no{position:absolute;top:8px;left:10px;font-size:10.5px;font-weight:700;color:#b8bfcb;}
+.v-word{font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:6px;word-break:keep-all;}
+.v-reading{font-size:12.5px;color:#a4780a;font-weight:600;margin-bottom:6px;}
+.v-meaning{font-size:12px;color:var(--muted);line-height:1.4;}
+.vocab-card.hide{display:none;}
+.empty{display:none;text-align:center;color:var(--muted);padding:50px 20px;font-size:14px;}
+@media(max-width:1000px){.vocab-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:700px){.vocab-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){header h1{font-size:1.5rem;}.v-word{font-size:1.25rem;}.vocab-grid{gap:10px;}}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;}
-@media(max-width:900px){.chips{grid-template-columns:repeat(4,1fr);}}
-@media(max-width:700px){.chips{grid-template-columns:repeat(3,1fr);}}
-@media(max-width:420px){.chips{grid-template-columns:repeat(2,1fr);}}
+.back-to-top{position:fixed;right:20px;bottom:20px;z-index:998;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold-bright);color:var(--navy-deep);border:2px solid var(--gold-bright);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s ease,background .2s ease,color .2s ease;}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0);}
+.back-to-top:hover{background:var(--navy-deep);color:var(--gold-bright);}
+.back-to-top svg{width:22px;height:22px;}
+@media(max-width:600px){.back-to-top{right:14px;bottom:14px;width:44px;height:44px;}}
 </style>
 </head>
 <body>
 
-<nav id="navbar"><div class="navbar-inner">
-<a href="index.html" class="home-btn">HOME</a>
-<a href="contohkosakatan2.html" class="nav-link-btn">CONTOH KALIMAT N2</a>
-</div></nav>
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+</nav>
 
 <header>
-<div class="wm jp">語彙</div>
-<div class="hi">
+<a href="materikosakata.html" class="back-link">← Kembali ke Materi Kosakata</a>
+<div class="kanji-watermark jp">語彙</div>
+<div class="header-inner">
 <div class="eyebrow">📚 MATERI · KOSAKATA N2</div>
-<h1>Kosakata JLPT N2</h1>
-<p id="subtitle">Kosakata N2 lengkap dengan cara baca dan arti, dibagi per hari belajar.</p>
+<h1>Daftar Kosakata JLPT N2</h1>
+<p id="subtitle"></p>
+<a href="contohkosakatan2.html" class="flash-cta">Contoh Kalimat N2</a>
+<div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kanji, cara baca, atau arti..." oninput="filterVocab()"></div>
+<div class="search-count" id="searchCount"></div>
 </div>
 </header>
 
-<div class="tabs" id="tabs"></div>
-<div class="container" id="app"></div>
-<footer>© 2026 Tekipaki Japanese Learning | Kosakata JLPT N2</footer>
+<div class="tabs" id="dayNav"></div>
+<div class="container">
+<div id="daySections"></div>
+<div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<footer>© 2026 Tekipaki Japanese Learning | Daftar Kosakata JLPT N2</footer>
 
 <script>
-/* DATA: kata|cara baca|arti — tinggal tambah baris baru di bawah.
-   Setiap hari berisi KATA_PER_HARI kata; jumlah hari otomatis bertambah sesuai jumlah kata. Judul per hari opsional di HARI_JUDUL. */
-const KATA_PER_HARI = 15;
+const PER_HARI = 15;
 const HARI_JUDUL = [];
 
+/* DATA: kata|cara baca|arti — tinggal tambah baris baru di bawah. Jumlah hari otomatis. */
 const DATA = `
 並ぶ|ならぶ|berbaris / berjajar
 灰|はい|abu
@@ -1927,31 +2029,103 @@ const DATA = `
 犠牲|ぎせい|pengorbanan
 `;
 
-const WORDS=DATA.split("\n").map(l=>l.trim()).filter(l=>l&&l.includes("|")).map(l=>{const [w,r,m]=l.split("|").map(s=>s.trim());return {w,r,m};});
+let WORDS=[],totalDays=1,currentDay=0;
+const navEl=document.getElementById("dayNav");
+function build(DATA){
+WORDS=DATA.split("\n").map(l=>l.trim()).filter(l=>l&&l.includes("|")).map(l=>{const [w,r,m]=l.split("|").map(s=>s.trim());return {w,r,m};});
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const totalDays=Math.max(1,Math.ceil(WORDS.length/KATA_PER_HARI));
-const DAYS=Array.from({length:totalDays},(_,d)=>({
-  day:"HARI "+(d+1),
-  title:HARI_JUDUL[d]||"",
-  words:WORDS.slice(d*KATA_PER_HARI,(d+1)*KATA_PER_HARI)
-}));
-
-document.getElementById("subtitle").textContent=
-  "Kosakata N2 lengkap dengan cara baca dan arti, dibagi per hari belajar, masing-masing "+KATA_PER_HARI+" kata. Total "+WORDS.length+" kata dalam "+totalDays+" hari.";
-
-function show(i){
-  const s=DAYS[i];
-  const chip=s.words.map(it=>
-    `<div class="chip"><i class="jp">${esc(it.r)}</i><b class="jp">${esc(it.w)}</b><span>${esc(it.m)}</span></div>`).join("");
-  document.getElementById("app").innerHTML=`<section class="sak" id="hari${i+1}">
-  <div class="sak-head"><span class="sak-num">${s.day}</span>${s.title?`<span class="sak-title jp">${esc(s.title)}</span>`:""}<span class="sak-count">${s.words.length} kosakata</span></div>
-  <div class="label">KOSAKATA</div><div class="chips">${chip}</div>
-  </section>`;
-  document.querySelectorAll(".tab").forEach((b,k)=>b.classList.toggle("on",k===i));
-  window.scrollTo({top:0,behavior:"smooth"});
+totalDays=Math.max(1,Math.ceil(WORDS.length/PER_HARI));
+document.getElementById("subtitle").textContent="Kosakata N2 lengkap dengan cara baca dan arti, dibagi per hari belajar, masing-masing "+PER_HARI+" kata. Total "+WORDS.length+" kata dalam "+totalDays+" hari. Gunakan kolom pencarian untuk menemukan kata tertentu.";
+let htmlSec="",htmlNav="";
+for(let d=0;d<totalDays;d++){
+  const start=d*PER_HARI,chunk=WORDS.slice(start,start+PER_HARI);
+  const judul=HARI_JUDUL[d]||"";
+  htmlNav+=`<button class="tab" data-day="${d+1}" onclick="showDay(${d})">HARI ${d+1}</button>`;
+  htmlSec+=`<section class="day-section" id="hari${d+1}" data-day="${d+1}"><div class="day-head"><span class="day-num">HARI ${d+1}</span>${judul?`<span class="day-title jp">${esc(judul)}</span>`:""}<span class="day-count" data-total="${chunk.length}">${chunk.length} kata</span></div><div class="vocab-grid">${chunk.map((it,i)=>`<div class="vocab-card"><span class="v-no">${start+i+1}</span><div class="v-word jp">${esc(it.w)}</div><div class="v-reading jp">${esc(it.r)}</div><div class="v-meaning">${esc(it.m)}</div></div>`).join("")}</div></section>`;
 }
-document.getElementById("tabs").innerHTML=DAYS.map((s,i)=>`<button class="tab" onclick="show(${i})">${s.day}</button>`).join("");
-show(0);
+document.getElementById("daySections").innerHTML=htmlSec;
+navEl.innerHTML=htmlNav;
+}
+
+function filterVocab(){
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".day-section").forEach(sec=>{
+    let sv=0;
+    sec.querySelectorAll(".vocab-card").forEach(c=>{
+      const ok=!q||c.textContent.toLowerCase().includes(q);
+      c.classList.toggle("hide",!ok);
+      if(ok)sv++;
+    });
+    sec.classList.toggle("hide",sv===0||(!q&&+sec.dataset.day!==currentDay+1));
+    const cnt=sec.querySelector(".day-count");
+    cnt.textContent=q?(sv+" / "+cnt.dataset.total+" kata"):(cnt.dataset.total+" kata");
+    const chip=navEl.querySelector('[data-day="'+sec.dataset.day+'"]');
+    if(chip){chip.classList.toggle("hide",sv===0);chip.classList.toggle("on",!q&&+sec.dataset.day===currentDay+1);}
+    visible+=sv;
+  });
+  document.getElementById("emptyMsg").style.display=visible===0?"block":"none";
+  document.getElementById("searchCount").textContent=q?(visible+" dari "+WORDS.length+" kata ditemukan"):(WORDS.length+" kata · "+totalDays+" hari");
+}
+function showDay(i){
+  currentDay=i;
+  document.getElementById("searchInput").value="";
+  filterVocab();
+  document.getElementById("hari"+(i+1)).scrollIntoView({behavior:"smooth",block:"start"});
+}
+build(DATA);filterVocab();
+
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));
+}
+function toggleDropdown(id){
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+    if(m.id!==id){m.classList.remove("show","align-right");const p=m.closest(".dropdown");if(p)p.classList.remove("open");}
+  });
+  const menu=document.getElementById(id);if(!menu)return;
+  const parent=menu.closest(".dropdown");
+  if(menu.classList.contains("show")){menu.classList.remove("show","align-right");if(parent)parent.classList.remove("open");return;}
+  menu.classList.add("show");if(parent)parent.classList.add("open");
+  menu.classList.remove("align-right");
+  if(menu.getBoundingClientRect().right>window.innerWidth-10)menu.classList.add("align-right");
+}
+document.addEventListener("click",e=>{if(!e.target.closest(".dropdown"))closeAllDropdowns();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAllDropdowns();});
+function toggleMobileMenu(){document.getElementById("mobileMenu").classList.toggle("show");}
+function toggleMobileAccordion(btn){
+  const panel=btn.nextElementSibling,isOpen=btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b=>{
+    if(b!==btn){b.classList.remove("open");if(b.nextElementSibling)b.nextElementSibling.classList.remove("show");}
+  });
+  btn.classList.toggle("open",!isOpen);
+  if(panel)panel.classList.toggle("show",!isOpen);
+}
+window.addEventListener("resize",()=>{
+  closeAllDropdowns();
+  if(window.innerWidth>760){
+    document.getElementById("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b=>b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p=>p.classList.remove("show"));
+  }
+});
+
+const backToTopBtn=document.getElementById('backToTop');
+function updateBackToTop(){backToTopBtn.classList.toggle('visible',window.scrollY>400);}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+updateBackToTop();
+
+const inInput=e=>e.target.closest&&e.target.closest('input');
+document.addEventListener('contextmenu',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('copy',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('cut',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(inInput(e))return;
+  if((e.ctrlKey&&['c','u','s','p','a'].includes(e.key.toLowerCase()))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();}
+});
 </script>
 </body>
 </html>
