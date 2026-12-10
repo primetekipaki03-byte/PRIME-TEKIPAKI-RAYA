@@ -2,7 +2,7 @@
 <html lang="id" translate="no"><head><meta charset="UTF-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>会話 Kaiwa JLPT N4 · Chōkai</title>
-<meta name="claude:search" content="Halaman belajar percakapan dan chōkai (listening) JLPT N4 dalam bahasa Indonesia. Pilih dialog, putar suara Jepang, latihan peran A/B, kosakata, pola kalimat, dan kuis dengar. Mirip Kaiwa N5 Tekipaki.">
+<meta name="claude:search" content="Halaman belajar percakapan dan chōkai (listening) JLPT N4 dalam bahasa Indonesia. Pilih dialog, putar suara Jepang, latihan peran A/B, kosakata, pola kalimat, kuis dengar, dan soal pilihan ganda. Mirip Kaiwa N5 Tekipaki.">
 <style>
 :root{--navy:#001f3f;--gold:#facc15;--furi:#d97706;--bg:#f4f6fa;--card:#fff;--line:#dbe4f0;--mut:#5b6b7d}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1624;--card:#12233a;--line:#2a3f5c;--mut:#9fb0c6;--navy:#e8eef7}}
@@ -44,6 +44,9 @@ table{width:100%;border-collapse:collapse}td{padding:8px;border-top:1px solid va
 .pp li{margin:8px 0 8px 18px;font-weight:600}
 .qz{margin-top:12px}.qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;padding:8px 12px;margin-top:7px;cursor:pointer}
 .qo.ok{background:#e6f7ec;border-color:#86efac;color:#166534}.qo.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
+.po{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;padding:8px 12px;margin-top:7px;cursor:pointer;font-weight:600;line-height:2}
+.po.sel{border-color:var(--gold);background:rgba(250,204,21,.25)}
+.qq{font-size:18px;font-weight:700;line-height:2.1}
 .ytw{position:relative;padding-top:56.25%;margin-top:12px}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
 .pick{display:none}
@@ -150,6 +153,18 @@ l:[[0,"皆[みな]さん、こんにちは。今年[ことし]の港祭[みな�
 [0,"昨日[きのう]とよく晴[は]れてすごく暑[あつ]かったですからね。ちょっとほっとしますよね。","Kemarin sangat cerah dan panas sekali, jadi agak lega ya."],
 [0,"でも明日[あした]の朝[あさ]になるとまた晴[は]れて、昨日[きのう]と同[おな]じような1日[いちにち]になるようです。","Tapi besok pagi akan cerah lagi, dan hari seperti kemarin."]]}
 ]};
+const Q={
+d1_1:["田中[たなか]さんはこれからどこへ行[い]きますか。","Ke mana Tanaka akan pergi sekarang?",["会場[かいじょう]のレストラン","駅前[えきまえ]のコンビニ","郵便局[ゆうびんきょく]","駅[えき]の改札[かいさつ]"]],
+d1_2:["女[おんな]の子[こ]が探[さが]している上着[うわぎ]はどれですか。","Jaket mana yang dicari anak perempuan itu?",["白[しろ]くてボタンがたくさんついている上着[うわぎ]","薄[うす]い黄色[きいろ]の上着[うわぎ]","黄色[きいろ]いパジャマ","黒[くろ]くてボタンがない上着[うわぎ]"]],
+d1_3:["男[おとこ]の人[ひと]は明日[あした]何[なに]を持[も]っていきますか。","Apa yang akan dibawa laki-laki itu besok?",["お弁当[べんとう]と飲[の]み物[もの]","お金[かね]とカメラ","ノートとペン","カメラとお弁当[べんとう]"]],
+d1_4:["留学生[りゅうがくせい]はホストファミリーに何[なに]をあげますか。","Apa yang akan diberikan mahasiswa asing itu kepada keluarga angkat?",["手紙[てがみ]だけ","手紙[てがみ]と写真[しゃしん]を入[い]れた写真立[しゃしんた]て","手紙[てがみ]とお花[はな]","お花[はな]と写真立[しゃしんた]て"]],
+d1_5:["女[おんな]の人[ひと]はこれからどうしますか。","Apa yang akan dilakukan perempuan itu sekarang?",["緑山駅[みどりやまえき]へ財布[さいふ]を取[と]りに行[い]く","仕事[しごと]に行[い]ってから財布[さいふ]を取[と]りに行[い]く","今[いま]すぐ財布[さいふ]を取[と]りに行[い]く","警察[けいさつ]に電話[でんわ]する"]],
+d1_6:["二人[ふたり]は明日[あした]どこで話[はな]しますか。","Di mana mereka akan berbicara besok?",["田中[たなか]君[くん]の家[いえ]","107教室[きょうしつ]","図書館[としょかん]","食堂[しょくどう]"]],
+d2_1:["女[おんな]の人[ひと]は何時[なんじ]発[はつ]の電車[でんしゃ]に乗[の]りますか。","Perempuan itu naik kereta yang berangkat jam berapa?",["9時[じ]30分[ぷん]","9時[じ]50分[ぷん]","10時[じ]10分[ぷん]","10時[じ]30分[ぷん]"]],
+d2_2:["女[おんな]の人[ひと]はどうして引[ひ]っ越[こ]しますか。","Kenapa perempuan itu pindah rumah?",["部屋[へや]が古[ふる]いから","留学[りゅうがく]するから","もう少[すこ]し広[ひろ]いところがいいから","駅[えき]から近[ちか]いところがいいから"]],
+d2_3:["二人[ふたり]はいつ会[あ]いますか。","Kapan mereka bertemu?",["今日[きょう]","明日[あした]","明後日[あさって]","来週[らいしゅう]の月曜日[げつようび]"]],
+d2_4:["明日[あした]の天気[てんき]はどうなりますか。","Bagaimana cuaca besok?",["雨[あめ]","曇[くも]り","晴[は]れ","雪[ゆき]"]]
+};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
 const plain=s=>s.replace(/\[[^\]]*\]/g,"");const $=s=>document.querySelector(s);
@@ -177,12 +192,13 @@ function render(id,u){
  '<button data-role="">Baca</button><button data-role="0">Jadi A</button><button data-role="1">Jadi B</button><button class="on" data-a="yomi">Furigana</button><button class="on" data-a="id">Arti</button></div>'+
  '<div class="chat" id="chat">'+d.l.map(l=>'<div class="ln '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="bub"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
  '<div class="hint">Mode Jadi A/B: kalimat perananmu diburamkan; ucapkan saat giliranmu (jeda 4 detik). Pintasan: ← → dan Spasi.</div>'+
- '<div class="pt"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="a">Audio Asli</button></div>'+
+ '<div class="pt"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="s">Soal</button><button data-pt="a">Audio Asli</button></div>'+
  '<div class="pp on" id="pp-v"><table>'+d.v.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</table></div>'+
  '<div class="pp" id="pp-g"><ol>'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div><div class="pp" id="pp-q"><div id="quiz"></div></div>'+
+ '<div class="pp" id="pp-s"><p class="qq">'+F(Q[id][0])+'<button class="sp" data-say="'+esc(plain(Q[id][0]))+'">🔊</button></p><p class="id">'+esc(Q[id][1])+'</p>'+Q[id][2].map((o,n)=>'<button class="po" data-pick>'+(n+1)+'. '+F(o)+'</button>').join("")+'<p class="hint">Dengarkan dialog dulu, lalu pilih jawabanmu. Tidak ada kunci jawaban.</p></div>'+
  '<div class="pp" id="pp-a"><p>Audio asli mulai menit <b>'+Math.floor(d.s/60)+':'+String(d.s%60).padStart(2,"0")+'</b>.</p><button class="qa" data-a="yt">▶ Muat audio asli</button><div id="yt"></div></div>'+
  '<div class="foot"><button class="qa" data-a="done" id="dn"></button><span><button class="qa" data-open="'+(i>0?FLAT[i-1].id:'')+'"'+(i>0?'':' disabled')+'>← Sebelumnya</button> <button class="qa" data-open="'+(i<FLAT.length-1?FLAT[i+1].id:'')+'"'+(i<FLAT.length-1?'':' disabled')+'>Berikutnya →</button></span></div>';
- role=role;mark();$("#dn").textContent=done.includes(cur)?"Selesai ✓":"Tandai selesai";upd();
+ mark();$("#dn").textContent=done.includes(cur)?"Selesai ✓":"Tandai selesai";upd();
  try{history.replaceState(null,"","#"+id)}catch(e){}
  if(u)scrollTo({top:0,behavior:"smooth"});
 }
@@ -218,6 +234,7 @@ document.addEventListener("click",e=>{
  if(b=t.closest(".jp.mask")){b.classList.remove("mask");return}
  if(b=t.closest("[data-rate]")){rate=+b.dataset.rate;mark();return}
  if(b=t.closest("[data-role]")){role=b.dataset.role===""?null:+b.dataset.role;stop();mark();return}
+ if(b=t.closest("[data-pick]")){b.parentElement.querySelectorAll("[data-pick]").forEach(x=>x.classList.toggle("sel",x===b));return}
  if(b=t.closest("[data-pt]")){document.querySelectorAll(".pt button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pp").forEach(p=>p.classList.toggle("on",p.id==="pp-"+b.dataset.pt));if(b.dataset.pt==="q"&&!$("#quiz").innerHTML)quiz();return}
  if(b=t.closest(".qo")){const q=b.closest(".qz");if(q.dataset.x)return;q.dataset.x=1;q.querySelectorAll(".qo").forEach(o=>o.classList.add(o.dataset.ok==="1"?"ok":o===b?"no":"dis"));
   const bx=$("#quiz");if(b.dataset.ok==="1")bx.dataset.s++;bx.dataset.d++;if(+bx.dataset.d===+bx.dataset.n)bx.querySelector(".qs").textContent="Skor: "+bx.dataset.s+" / "+bx.dataset.n;return}
