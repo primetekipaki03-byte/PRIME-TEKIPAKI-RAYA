@@ -4,81 +4,133 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sakubun JLPT N4</title>
+<title>Daftar Kosakata JLPT N4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#001f3f;--navy-deep:#001530;--navy2:#022655;--gold:#e0b52a;--gold-bright:#facc15;--paper:#fffdf7;--ink:#001f3f;--muted:#5b6b7d;--ok:#1b8a4b;--bad:#c0392b;}
+:root{--navy:#001f3f;--navy-deep:#001530;--navy2:#022655;--gold:#e0b52a;--gold-bright:#facc15;--paper:#fffdf7;--ink:#001f3f;--muted:#5b6b7d;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins","Segoe UI",Arial,sans-serif;}
 .jp{font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;}
 html{scroll-behavior:smooth;}
 body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
 #navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
-.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;gap:8px;flex-wrap:wrap;}
-.home-btn,.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;background:var(--gold-bright);color:var(--navy-deep);border:2px solid var(--gold-bright);}
-.nav-link-btn{border-radius:8px;}
-.home-btn:hover,.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
-header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:46px 20px 36px;text-align:center;overflow:hidden;}
-.wm{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;white-space:nowrap;}
-.hi{position:relative;z-index:2;}
-.eyebrow{display:inline-block;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:14px;}
+.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;}
+.nav-left{display:flex;align-items:center;}
+.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+.home-btn{display:flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy-deep);text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;}
+.home-btn:hover{opacity:.85;}
+.home-icon{width:24px;height:24px;border-radius:4px;}
+.dropdown{position:relative;}
+.dropdown-btn{background:none;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;}
+.dropdown-btn:hover{background:var(--gold);color:var(--navy-deep);}
+.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:var(--navy2);border-radius:10px;overflow:hidden;min-width:220px;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.4);}
+.dropdown-menu.align-right{left:auto;right:0;}
+.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none;}
+.dropdown-menu a:hover{background:var(--gold);color:var(--navy-deep);}
+.show{display:block;}
+.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border:2px solid var(--gold-bright);background:var(--gold-bright);color:var(--navy-deep);border-radius:8px;font-weight:bold;}
+.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
+.hamburger-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:2px solid var(--gold);border-radius:8px;cursor:pointer;padding:0;}
+.hamburger-btn span{display:block;width:20px;height:2px;background:var(--gold);margin:0 auto;border-radius:2px;transition:transform .25s ease,opacity .25s ease;}
+.hamburger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger-btn.open span:nth-child(2){opacity:0;}
+.hamburger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;background:var(--navy-deep);border-top:1px solid rgba(250,204,21,.2);max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.mobile-menu.open{max-height:80vh;overflow-y:auto;}
+.mobile-section{border-bottom:1px solid rgba(255,255,255,.08);}
+.mobile-section-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:var(--gold-bright);font-weight:700;font-size:14px;letter-spacing:.06em;padding:14px 20px;cursor:pointer;}
+.mobile-section-btn .chevron{transition:transform .2s ease;}
+.mobile-section-btn.open .chevron{transform:rotate(180deg);}
+.mobile-section-links{display:none;flex-direction:column;background:rgba(0,0,0,.15);}
+.mobile-section-links.show{display:flex;}
+.mobile-section-links a{padding:12px 30px;color:#dbe4f0;text-decoration:none;font-size:13.5px;border-top:1px solid rgba(255,255,255,.05);}
+.mobile-section-links a:hover{background:rgba(250,204,21,.12);color:var(--gold-bright);}
+.mobile-link{display:block;padding:14px 20px;color:var(--navy-deep);background:var(--gold-bright);font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;}
+@media(max-width:600px){.nav-right{display:none;}.hamburger-btn{display:flex;}.mobile-menu{display:block;}}
+header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:50px 20px 40px;text-align:center;overflow:hidden;}
+header .kanji-watermark{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;user-select:none;white-space:nowrap;}
+.header-inner{position:relative;z-index:2;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:16px;}
 header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;}
 header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-height:1.7;}
-.toolbar{position:sticky;top:62px;z-index:900;background:#f6f5f1;padding:12px 20px;border-bottom:1px solid rgba(0,31,63,.1);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
-.tool-btn{padding:10px 18px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:var(--gold-bright);font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;transition:.15s;}
-.tool-btn:hover{background:transparent;color:var(--navy);}
-.tool-btn.off{background:var(--gold-bright);border-color:var(--gold-bright);color:var(--navy-deep);}
-.container{max-width:900px;margin:auto;padding:10px 20px 20px;}
-.sak{margin-top:30px;scroll-margin-top:130px;}
-.sak-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy-deep),var(--navy2));color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:14px;border-left:6px solid var(--gold-bright);}
-.sak-num{font-weight:800;color:var(--gold-bright);}
-.sak-title{font-size:.95rem;color:#cdd8ea;}
-.sak-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-deep);background:var(--gold-bright);border-radius:999px;padding:4px 12px;}
-.label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px;}
-.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
-.chip{background:var(--paper);border:2px solid rgba(0,31,63,.1);border-radius:12px;padding:12px 8px;text-align:center;line-height:1.35;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:86px;}
-.chip b{display:block;font-size:1.2rem;color:var(--navy);}
-.chip i{display:block;font-style:normal;font-size:11px;color:#a4780a;font-weight:600;}
-.chip span{font-size:11px;color:var(--muted);}
-.tabs{max-width:900px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;}
-@media(max-width:700px){.tabs{grid-template-columns:repeat(5,1fr);}}
-.tab{padding:8px 2px;text-align:center;white-space:nowrap;border-radius:999px;border:2px solid rgba(0,31,63,.15);background:#fff;color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;}
-.tab:hover{border-color:var(--gold);}
-.tab.on{background:var(--navy);border-color:var(--navy);color:var(--gold-bright);}
+.flash-cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;background:var(--gold-bright);color:var(--navy-deep);font-weight:700;font-size:15px;text-decoration:none;border-radius:12px;border:2px solid var(--gold-bright);box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .2s ease,background .2s ease,color .2s ease;}
+.flash-cta:hover{transform:translateY(-2px);background:transparent;color:var(--gold-bright);}
+.search-wrap{max-width:520px;margin:22px auto 0;position:relative;z-index:2;}
+.search-wrap input{width:100%;padding:13px 18px 13px 42px;border-radius:12px;border:none;font-size:14.5px;color:var(--navy);background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+.search-wrap input:focus{outline:2px solid var(--gold-bright);}
+.search-wrap::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;z-index:3;}
+.search-count{text-align:center;color:#cdd8ea;font-size:12.5px;margin-top:10px;min-height:18px;}
+.day-nav{max-width:1200px;margin:0 auto;padding:18px 20px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.day-chip{text-decoration:none;font-size:12.5px;font-weight:600;color:var(--navy);background:#fff;border:2px solid rgba(0,31,63,.12);border-radius:999px;padding:6px 14px;transition:.15s;}
+.day-chip:hover{background:var(--gold-bright);border-color:var(--gold-bright);}
+.day-chip.hide{display:none;}
+.container{max-width:1200px;margin:auto;padding:20px;}
+.day-section{margin-top:30px;scroll-margin-top:84px;}
+.day-section.hide{display:none;}
+.day-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy-deep),var(--navy2));color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:16px;border-left:6px solid var(--gold-bright);}
+.day-num{font-size:1.15rem;font-weight:800;color:var(--gold-bright);letter-spacing:.04em;}
+.day-title{font-size:.95rem;color:#cdd8ea;}
+.day-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-deep);background:var(--gold-bright);border-radius:999px;padding:4px 12px;}
+.vocab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.vocab-card{position:relative;background:var(--paper);border:2px solid rgba(0,31,63,.08);border-radius:14px;padding:16px 12px 14px;text-align:center;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.vocab-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 22px rgba(0,31,63,.15);}
+.v-no{position:absolute;top:8px;left:10px;font-size:10.5px;font-weight:700;color:#b8bfcb;}
+.v-word{font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:6px;word-break:keep-all;}
+.v-reading{font-size:12.5px;color:#a4780a;font-weight:600;margin-bottom:6px;}
+.v-meaning{font-size:12px;color:var(--muted);line-height:1.4;}
+.vocab-card.hide{display:none;}
+.empty{display:none;text-align:center;color:var(--muted);padding:50px 20px;font-size:14px;}
+@media(max-width:1000px){.vocab-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:700px){.vocab-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){header h1{font-size:1.5rem;}.v-word{font-size:1.25rem;}.vocab-grid{gap:10px;}}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;}
-@media(max-width:900px){.chips{grid-template-columns:repeat(4,1fr);}}
-@media(max-width:700px){.chips{grid-template-columns:repeat(3,1fr);}}
-@media(max-width:420px){.chips{grid-template-columns:repeat(2,1fr);}}
+.back-to-top{position:fixed;right:20px;bottom:20px;z-index:998;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold-bright);color:var(--navy-deep);border:2px solid var(--gold-bright);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s ease,background .2s ease,color .2s ease;}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0);}
+.back-to-top:hover{background:var(--navy-deep);color:var(--gold-bright);}
+.back-to-top svg{width:22px;height:22px;}
+@media(max-width:600px){.back-to-top{right:14px;bottom:14px;width:44px;height:44px;}}
 </style>
 </head>
 <body>
 
-<nav id="navbar"><div class="navbar-inner">
-<a href="index.html" class="home-btn">HOME</a>
-<a href="contohkalimatn4.html" class="nav-link-btn">CONTOH KALIMAT N4</a>
-</div></nav>
+<nav id="navbar">
+<div class="navbar-inner">
+<div class="nav-left"><a href="index.html" class="home-btn"><svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME</a></div>
+<div class="nav-right" id="navRight"></div>
+<button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</div>
+<div class="mobile-menu" id="mobileMenu"></div>
+</nav>
 
 <header>
-<div class="wm jp">作文</div>
-<div class="hi">
-<div class="eyebrow">✍️ MATERI · SAKUBUN N4</div>
-<h1>Sakubun JLPT N4</h1>
-<p>Kosakata N4 per hari, Hari 1 sampai Hari 50.</p>
+<div class="kanji-watermark jp">言葉</div>
+<div class="header-inner">
+<div class="eyebrow">📚 MATERI · KOSAKATA N4</div>
+<h1>Daftar Kosakata JLPT N4</h1>
+<p>Target belajar 50 hari: kosakata N4 dibagi per hari, masing-masing 20 kata. Belajar satu hari satu section, atau gunakan kolom pencarian untuk menemukan kata tertentu.</p>
+<a href="contohkosakatan4.html" class="flash-cta">Contoh Kosakata</a>
+<div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kanji, cara baca, atau arti..." oninput="filterVocab()"></div>
+<div class="search-count" id="searchCount"></div>
 </div>
 </header>
 
-<div class="tabs" id="tabs"></div>
-<div class="container" id="app"></div>
-<footer>© 2026 Tekipaki Japanese Learning | Sakubun JLPT N4</footer>
+<div class="day-nav" id="dayNav"></div>
+<div class="container">
+<div id="daySections"></div>
+<div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<footer>© 2026 Tekipaki Japanese Learning | Daftar Kosakata JLPT N4</footer>
 
 <script>
-/* Format kosakata: kata|cara baca|arti */
-const D=(day,title,words)=>({day,title,words});
-const SAK=[];
+const PER_HARI = 20;
+const HARI_JUDUL = ["最近の私 (Belakangan Ini)", "銀行を探す (Mencari Bank)", "雨の日の学校 (Hari Hujan)", "家族でお出かけ (Pergi Bersama Keluarga)", "友達が集まった日 (Hari Teman Berkumpul)", "台風のあと (Setelah Topan)", "友達の旅行 (Perjalanan Teman)", "雷の日 (Hari Petir)", "都会の会社 (Perusahaan di Kota Besar)", "山登りの日曜日 (Minggu Mendaki Gunung)", "教室の事故 (Kecelakaan di Kelas)", "会話クラス (Kelas Percakapan)", "特別な日 (Hari Istimewa)", "趣味は絵 (Hobi Menggambar)", "停電の夜 (Malam Mati Listrik)", "公園の祭り (Festival di Taman)", "姉と私の勉強 (Kakak dan Belajar Saya)", "夢と季節 (Cita-cita dan Musim)", "島の国 (Negara Kepulauan)", "買い物の日 (Hari Belanja)", "新しい家 (Rumah Baru)", "食事と体 (Makan dan Tubuh)", "入院した友達 (Teman yang Dirawat)", "真面目な先生 (Guru yang Rajin)", "喫茶店で偶然 (Bertemu Kebetulan di Kafe)", "嵐のあと (Setelah Badai)", "山へ行く日 (Hari Pergi ke Gunung)", "ダイエットと試合 (Diet dan Pertandingan)", "先生を訪ねる (Mengunjungi Guru)", "先輩へのお礼 (Terima Kasih untuk Senior)", "一週間と一年 (Seminggu dan Setahun)", "日本語の勉強と仕事 (Belajar Bahasa Jepang dan Pekerjaan)", "会社の規則 (Aturan Perusahaan)", "チームの失敗 (Kegagalan Tim)", "私の部屋 (Kamar Saya)", "田舎の暮らし (Hidup di Desa)", "晩ご飯の料理 (Memasak Makan Malam)", "公園で遊ぶ (Bermain di Taman)", "事件と試合 (Kejadian dan Pertandingan)", "社会と環境 (Masyarakat dan Lingkungan)", "町の自然 (Alam di Kota Kecil)", "家族と体 (Keluarga dan Tubuh)", "親戚の家 (Rumah Kerabat)", "寿司の店 (Restoran Sushi)", "私の地域 (Daerah Saya)", "私の誕生日 (Ulang Tahun Saya)", "私の学校 (Sekolah Saya)", "運動会 (Hari Olahraga)", "山登りの経験 (Pengalaman Mendaki)", "日本語の勉強 (Belajar Bahasa Jepang)"];
 
-SAK.push(
-D("HARI 1","最近の私 (Belakangan Ini)",`消火|しょうか|pemadaman api
+const DATA = `
+消火|しょうか|pemadaman api
 食事|しょくじ|makan / santapan
 曲がる|まがる|berbelok
 渡る|わたる|menyeberang
@@ -97,9 +149,8 @@ D("HARI 1","最近の私 (Belakangan Ini)",`消火|しょうか|pemadaman api
 最近|さいきん|baru-baru ini
 困る|こまる|kesulitan / bingung
 駅|えき|stasiun
-薬|くすり|obat`),
-
-D("HARI 2","銀行を探す (Mencari Bank)",`建物|たてもの|bangunan
+薬|くすり|obat
+建物|たてもの|bangunan
 探す|さがす|mencari
 周り|まわり|sekitar
 窓口|まどぐち|loket
@@ -118,9 +169,8 @@ D("HARI 2","銀行を探す (Mencari Bank)",`建物|たてもの|bangunan
 遠い|とおい|jauh
 信号|しんごう|lampu lalu lintas
 部屋|へや|kamar
-銀行|ぎんこう|bank`),
-
-D("HARI 3","雨の日の学校 (Hari Hujan)",`明るい|あかるい|terang / cerah
+銀行|ぎんこう|bank
+明るい|あかるい|terang / cerah
 暗い|くらい|gelap
 電車|でんしゃ|kereta listrik
 電話|でんわ|telepon
@@ -139,9 +189,8 @@ D("HARI 3","雨の日の学校 (Hari Hujan)",`明るい|あかるい|terang / ce
 簡単|かんたん|mudah / sederhana
 使う|つかう|menggunakan
 手伝う|てつだう|membantu
-教える|おしえる|mengajar`),
-
-D("HARI 4","家族でお出かけ (Pergi Bersama Keluarga)",`説明|せつめい|penjelasan
+教える|おしえる|mengajar
+説明|せつめい|penjelasan
 運転|うんてん|mengemudi
 安全|あんぜん|aman
 連絡|れんらく|kontak / hubungan
@@ -160,9 +209,8 @@ D("HARI 4","家族でお出かけ (Pergi Bersama Keluarga)",`説明|せつめい
 反対|はんたい|lawan / menentang
 公園|こうえん|taman
 交番|こうばん|pos polisi
-並ぶ|ならぶ|berbaris / mengantre`),
-
-D("HARI 5","友達が集まった日 (Hari Teman Berkumpul)",`集まる|あつまる|berkumpul
+並ぶ|ならぶ|berbaris / mengantre
+集まる|あつまる|berkumpul
 決める|きめる|memutuskan
 地震|じしん|gempa bumi
 景色|けしき|pemandangan
@@ -181,9 +229,8 @@ D("HARI 5","友達が集まった日 (Hari Teman Berkumpul)",`集まる|あつ�
 料理|りょうり|masakan
 首|くび|leher
 耳|みみ|telinga
-顔|かお|wajah`),
-
-D("HARI 6","台風のあと (Setelah Topan)",`観光|かんこう|wisata
+顔|かお|wajah
+観光|かんこう|wisata
 作る|つくる|membuat
 洗う|あらう|mencuci
 郵便局|ゆうびんきょく|kantor pos
@@ -202,9 +249,8 @@ D("HARI 6","台風のあと (Setelah Topan)",`観光|かんこう|wisata
 思い出す|おもいだす|mengingat kembali
 練習する|れんしゅうする|berlatih
 売る|うる|menjual
-落ちる|おちる|jatuh`),
-
-D("HARI 7","友達の旅行 (Perjalanan Teman)",`送る|おくる|mengirim
+落ちる|おちる|jatuh
+送る|おくる|mengirim
 歩く|あるく|berjalan kaki
 走る|はしる|berlari
 調べる|しらべる|memeriksa / meneliti
@@ -223,9 +269,8 @@ D("HARI 7","友達の旅行 (Perjalanan Teman)",`送る|おくる|mengirim
 新しい|あたらしい|baru
 旅行|りょこう|perjalanan / wisata
 重い|おもい|berat
-軽い|かるい|ringan`),
-
-D("HARI 8","雷の日 (Hari Petir)",`雷|かみなり|petir
+軽い|かるい|ringan
+雷|かみなり|petir
 中止|ちゅうし|pembatalan
 出発|しゅっぱつ|keberangkatan
 選手|せんしゅ|atlet / pemain
@@ -244,9 +289,8 @@ D("HARI 8","雷の日 (Hari Petir)",`雷|かみなり|petir
 雲|くも|awan
 用事|ようじ|urusan / keperluan
 理由|りゆう|alasan
-途中|とちゅう|di tengah jalan`),
-
-D("HARI 9","都会の会社 (Perusahaan di Kota Besar)",`使い方|つかいかた|cara pakai
+途中|とちゅう|di tengah jalan
+使い方|つかいかた|cara pakai
 量|りょう|jumlah / kuantitas
 都会|とかい|kota besar
 文化|ぶんか|budaya
@@ -265,9 +309,8 @@ D("HARI 9","都会の会社 (Perusahaan di Kota Besar)",`使い方|つかいか�
 相談する|そうだんする|berkonsultasi
 難しい|むずかしい|sulit
 到着する|とうちゃくする|tiba
-不便|ふべん|tidak praktis`),
-
-D("HARI 10","山登りの日曜日 (Minggu Mendaki Gunung)",`美味しい|おいしい|enak
+不便|ふべん|tidak praktis
+美味しい|おいしい|enak
 登る|のぼる|mendaki / naik
 乗る|のる|naik (kendaraan)
 申し込む|もうしこむ|mendaftar / mengajukan
@@ -286,11 +329,8 @@ D("HARI 10","山登りの日曜日 (Minggu Mendaki Gunung)",`美味しい|おい
 暖かい|あたたかい|hangat
 空気|くうき|udara
 気持ち|きもち|perasaan
-涼しい|すずしい|sejuk`)
-);
-
-SAK.push(
-D("HARI 11","教室の事故 (Kecelakaan di Kelas)",`教室|きょうしつ|ruang kelas
+涼しい|すずしい|sejuk
+教室|きょうしつ|ruang kelas
 家族|かぞく|keluarga
 今度|こんど|lain kali / kali ini
 昨日|きのう|kemarin
@@ -309,9 +349,8 @@ D("HARI 11","教室の事故 (Kecelakaan di Kelas)",`教室|きょうしつ|ruan
 片付ける|かたづける|membereskan
 払う|はらう|membayar
 書類|しょるい|dokumen
-料金|りょうきん|biaya / tarif`),
-
-D("HARI 12","会話クラス (Kelas Percakapan)",`現金|げんきん|uang tunai
+料金|りょうきん|biaya / tarif
+現金|げんきん|uang tunai
 脱ぐ|ぬぐ|melepas (pakaian)
 方法|ほうほう|cara / metode
 結果|けっか|hasil
@@ -330,9 +369,8 @@ D("HARI 12","会話クラス (Kelas Percakapan)",`現金|げんきん|uang tunai
 男性|だんせい|pria
 利用する|りようする|menggunakan / memanfaatkan
 広い|ひろい|luas
-狭い|せまい|sempit`),
-
-D("HARI 13","特別な日 (Hari Istimewa)",`油|あぶら|minyak
+狭い|せまい|sempit
+油|あぶら|minyak
 知ります|しります|mengetahui
 拾う|ひろう|memungut
 特別|とくべつ|istimewa
@@ -351,9 +389,8 @@ D("HARI 13","特別な日 (Hari Istimewa)",`油|あぶら|minyak
 事務所|じむしょ|kantor
 市役所|しやくしょ|balai kota
 打ち合わせ|うちあわせ|pertemuan / rapat kecil
-待ち合わせ|まちあわせ|janji bertemu`),
-
-D("HARI 14","趣味は絵 (Hobi Menggambar)",`趣味|しゅみ|hobi
+待ち合わせ|まちあわせ|janji bertemu
+趣味|しゅみ|hobi
 ご飯|ごはん|nasi / makanan
 絵|え|gambar / lukisan
 辛い|からい|pedas
@@ -372,9 +409,8 @@ D("HARI 14","趣味は絵 (Hobi Menggambar)",`趣味|しゅみ|hobi
 後ろ|うしろ|belakang
 隣|となり|sebelah
 向かい|むかい|seberang / depan
-覚える|おぼえる|mengingat / menghafal`),
-
-D("HARI 15","停電の夜 (Malam Mati Listrik)",`分別する|ふんべつする|memilah (sampah)
+覚える|おぼえる|mengingat / menghafal
+分別する|ふんべつする|memilah (sampah)
 分析します|ぶんせきします|menganalisis
 節約します|せつやくします|menghemat
 要約する|ようやくする|meringkas
@@ -393,11 +429,8 @@ D("HARI 15","停電の夜 (Malam Mati Listrik)",`分別する|ふんべつする
 考える|かんがえる|berpikir
 待つ|まつ|menunggu
 若い|わかい|muda
-手紙|てがみ|surat`)
-);
-
-SAK.push(
-D("HARI 16","公園の祭り (Festival di Taman)",`引く|ひく|menarik
+手紙|てがみ|surat
+引く|ひく|menarik
 押す|おす|mendorong / menekan
 開く|ひらく|terbuka / membuka
 始まる|はじまる|dimulai
@@ -416,9 +449,8 @@ D("HARI 16","公園の祭り (Festival di Taman)",`引く|ひく|menarik
 喜ぶ|よろこぶ|bergembira
 眠る|ねむる|tidur
 泳ぐ|およぐ|berenang
-飛ぶ|とぶ|terbang`),
-
-D("HARI 17","姉と私の勉強 (Kakak dan Belajar Saya)",`歌う|うたう|menyanyi
+飛ぶ|とぶ|terbang
+歌う|うたう|menyanyi
 踊る|おどる|menari
 遊ぶ|あそぶ|bermain
 笑顔|えがお|wajah tersenyum
@@ -437,9 +469,8 @@ D("HARI 17","姉と私の勉強 (Kakak dan Belajar Saya)",`歌う|うたう|meny
 習う|ならう|belajar (dari guru)
 研究|けんきゅう|penelitian
 留学|りゅうがく|studi di luar negeri
-大学|だいがく|universitas`),
-
-D("HARI 18","夢と季節 (Cita-cita dan Musim)",`経験|けいけん|pengalaman
+大学|だいがく|universitas
+経験|けいけん|pengalaman
 将来|しょうらい|masa depan
 目的|もくてき|tujuan
 夢|ゆめ|mimpi / cita-cita
@@ -458,9 +489,8 @@ D("HARI 18","夢と季節 (Cita-cita dan Musim)",`経験|けいけん|pengalaman
 秋|あき|musim gugur
 冬|ふゆ|musim dingin
 海|うみ|laut
-山|やま|gunung`),
-
-D("HARI 19","島の国 (Negara Kepulauan)",`川|かわ|sungai
+山|やま|gunung
+川|かわ|sungai
 池|いけ|kolam
 森|もり|hutan
 林|はやし|hutan kecil
@@ -479,9 +509,8 @@ D("HARI 19","島の国 (Negara Kepulauan)",`川|かわ|sungai
 乗り換える|のりかえる|berpindah kendaraan
 降りる|おりる|turun (kendaraan)
 橋|はし|jembatan
-道|みち|jalan`),
-
-D("HARI 20","買い物の日 (Hari Belanja)",`交差点|こうさてん|persimpangan
+道|みち|jalan
+交差点|こうさてん|persimpangan
 踏切|ふみきり|perlintasan kereta
 歩道|ほどう|trotoar
 駐車場|ちゅうしゃじょう|tempat parkir
@@ -500,11 +529,8 @@ D("HARI 20","買い物の日 (Hari Belanja)",`交差点|こうさてん|persimpa
 傘|かさ|payung
 靴|くつ|sepatu
 服|ふく|pakaian
-帽子|ぼうし|topi`)
-);
-
-SAK.push(
-D("HARI 21","新しい家 (Rumah Baru)",`眼鏡|めがね|kacamata
+帽子|ぼうし|topi
+眼鏡|めがね|kacamata
 時計|とけい|jam
 机|つくえ|meja
 椅子|いす|kursi
@@ -523,9 +549,8 @@ D("HARI 21","新しい家 (Rumah Baru)",`眼鏡|めがね|kacamata
 魚|さかな|ikan
 卵|たまご|telur
 牛乳|ぎゅうにゅう|susu sapi
-砂糖|さとう|gula`),
-
-D("HARI 22","食事と体 (Makan dan Tubuh)",`塩|しお|garam
+砂糖|さとう|gula
+塩|しお|garam
 味|あじ|rasa
 朝ご飯|あさごはん|sarapan
 昼ご飯|ひるごはん|makan siang
@@ -544,9 +569,8 @@ D("HARI 22","食事と体 (Makan dan Tubuh)",`塩|しお|garam
 指|ゆび|jari
 背|せ|punggung / tinggi badan
 髪|かみ|rambut
-熱|ねつ|demam`),
-
-D("HARI 23","入院した友達 (Teman yang Dirawat)",`風邪|かぜ|flu
+熱|ねつ|demam
+風邪|かぜ|flu
 怪我|けが|luka / cedera
 健康|けんこう|kesehatan
 医者|いしゃ|dokter
@@ -565,9 +589,8 @@ D("HARI 23","入院した友達 (Teman yang Dirawat)",`風邪|かぜ|flu
 薄い|うすい|tipis
 深い|ふかい|dalam
 浅い|あさい|dangkal
-速い|はやい|cepat`),
-
-D("HARI 24","真面目な先生 (Guru yang Rajin)",`遅い|おそい|lambat / terlambat
+速い|はやい|cepat
+遅い|おそい|lambat / terlambat
 早い|はやい|awal / pagi
 多い|おおい|banyak
 少ない|すくない|sedikit
@@ -586,9 +609,8 @@ D("HARI 24","真面目な先生 (Guru yang Rajin)",`遅い|おそい|lambat / te
 十分|じゅうぶん|cukup
 色々|いろいろ|bermacam-macam
 特に|とくに|terutama
-全然|ぜんぜん|sama sekali`),
-
-D("HARI 25","喫茶店で偶然 (Bertemu Kebetulan di Kafe)",`例えば|たとえば|misalnya
+全然|ぜんぜん|sama sekali
+例えば|たとえば|misalnya
 同じ|おなじ|sama
 違う|ちがう|berbeda / salah
 普通|ふつう|biasa
@@ -607,9 +629,8 @@ D("HARI 25","喫茶店で偶然 (Bertemu Kebetulan di Kafe)",`例えば|たと�
 新聞|しんぶん|koran
 雑誌|ざっし|majalah
 映画|えいが|film
-音楽|おんがく|musik`),
-
-D("HARI 26","嵐のあと (Setelah Badai)",`並べる|ならべる|menyusun / menata
+音楽|おんがく|musik
+並べる|ならべる|menyusun / menata
 運動|うんどう|olahraga
 掛ける|かける|menggantung / menelepon
 掛かる|かかる|memakan (waktu/biaya)
@@ -628,9 +649,8 @@ D("HARI 26","嵐のあと (Setelah Badai)",`並べる|ならべる|menyusun / me
 鳴る|なる|berbunyi
 鳴く|なく|berkicau / bersuara (hewan)
 咲く|さく|mekar
-枯れる|かれる|layu`),
-
-D("HARI 27","山へ行く日 (Hari Pergi ke Gunung)",`流れる|ながれる|mengalir
+枯れる|かれる|layu
+流れる|ながれる|mengalir
 下がる|さがる|turun
 上がる|あがる|naik
 上げる|あげる|menaikkan
@@ -649,9 +669,8 @@ D("HARI 27","山へ行く日 (Hari Pergi ke Gunung)",`流れる|ながれる|men
 分かる|わかる|mengerti
 分ける|わける|membagi
 足す|たす|menambah
-数える|かぞえる|menghitung`),
-
-D("HARI 28","ダイエットと試合 (Diet dan Pertandingan)",`計る|はかる|mengukur (waktu/jumlah)
+数える|かぞえる|menghitung
+計る|はかる|mengukur (waktu/jumlah)
 測る|はかる|mengukur (panjang/suhu)
 決まる|きまる|diputuskan / ditetapkan
 変える|かえる|mengubah
@@ -670,9 +689,8 @@ D("HARI 28","ダイエットと試合 (Diet dan Pertandingan)",`計る|はかる
 守る|まもる|menjaga / menaati
 謝る|あやまる|meminta maaf
 褒める|ほめる|memuji
-叱る|しかる|memarahi`),
-
-D("HARI 29","先生を訪ねる (Mengunjungi Guru)",`頼む|たのむ|meminta / memesan
+叱る|しかる|memarahi
+頼む|たのむ|meminta / memesan
 誘う|さそう|mengajak
 断る|ことわる|menolak
 許す|ゆるす|memaafkan / mengizinkan
@@ -691,9 +709,8 @@ D("HARI 29","先生を訪ねる (Mengunjungi Guru)",`頼む|たのむ|meminta / 
 伺う|うかがう|berkunjung / bertanya (sopan)
 申す|もうす|berkata (rendah hati)
 参る|まいる|pergi / datang (rendah hati)
-召し上がる|めしあがる|makan / minum (hormat)`),
-
-D("HARI 30","先輩へのお礼 (Terima Kasih untuk Senior)",`拝見する|はいけんする|melihat (rendah hati)
+召し上がる|めしあがる|makan / minum (hormat)
+拝見する|はいけんする|melihat (rendah hati)
 存じる|ぞんじる|mengetahui (rendah hati)
 差し上げる|さしあげる|memberi (rendah hati)
 頂く|いただく|menerima (rendah hati)
@@ -712,11 +729,8 @@ D("HARI 30","先輩へのお礼 (Terima Kasih untuk Senior)",`拝見する|は�
 後輩|こうはい|junior
 先日|せんじつ|beberapa hari lalu
 今夜|こんや|malam ini
-今朝|けさ|pagi ini`)
-);
-
-SAK.push(
-D("HARI 31","一週間と一年 (Seminggu dan Setahun)",`毎週|まいしゅう|setiap minggu
+今朝|けさ|pagi ini
+毎週|まいしゅう|setiap minggu
 毎月|まいつき|setiap bulan
 毎年|まいとし|setiap tahun
 来週|らいしゅう|minggu depan
@@ -735,9 +749,8 @@ D("HARI 31","一週間と一年 (Seminggu dan Setahun)",`毎週|まいしゅう|
 週末|しゅうまつ|akhir pekan
 平日|へいじつ|hari kerja
 祝日|しゅくじつ|hari libur nasional
-休日|きゅうじつ|hari libur`),
-
-D("HARI 32","日本語の勉強と仕事 (Belajar Bahasa Jepang dan Pekerjaan)",`休暇|きゅうか|cuti
+休日|きゅうじつ|hari libur
+休暇|きゅうか|cuti
 予習|よしゅう|persiapan pelajaran
 復習|ふくしゅう|mengulang pelajaran
 発表|はっぴょう|presentasi / pengumuman
@@ -756,9 +769,8 @@ D("HARI 32","日本語の勉強と仕事 (Belajar Bahasa Jepang dan Pekerjaan)",
 部長|ぶちょう|kepala bagian
 課長|かちょう|kepala seksi
 社長|しゃちょう|direktur utama
-同僚|どうりょう|rekan kerja`),
-
-D("HARI 33","会社の規則 (Aturan Perusahaan)",`上司|じょうし|atasan
+同僚|どうりょう|rekan kerja
+上司|じょうし|atasan
 客|きゃく|tamu / pelanggan
 お客様|おきゃくさま|tamu terhormat
 店長|てんちょう|manajer toko
@@ -777,9 +789,8 @@ D("HARI 33","会社の規則 (Aturan Perusahaan)",`上司|じょうし|atasan
 規則|きそく|peraturan
 禁止|きんし|larangan
 許可|きょか|izin
-無駄|むだ|sia-sia`),
-
-D("HARI 34","チームの失敗 (Kegagalan Tim)",`迷惑|めいわく|gangguan / merepotkan
+無駄|むだ|sia-sia
+迷惑|めいわく|gangguan / merepotkan
 邪魔|じゃま|gangguan / penghalang
 失敗|しっぱい|kegagalan
 成功|せいこう|keberhasilan
@@ -798,9 +809,8 @@ D("HARI 34","チームの失敗 (Kegagalan Tim)",`迷惑|めいわく|gangguan /
 南|みなみ|selatan
 東|ひがし|timur
 西|にし|barat
-方向|ほうこう|arah`),
-
-D("HARI 35","私の部屋 (Kamar Saya)",`角|かど|sudut / tikungan
+方向|ほうこう|arah
+角|かど|sudut / tikungan
 隅|すみ|pojok
 真ん中|まんなか|tengah
 間|あいだ|di antara / selama
@@ -819,9 +829,8 @@ D("HARI 35","私の部屋 (Kamar Saya)",`角|かど|sudut / tikungan
 相手|あいて|lawan bicara
 自分|じぶん|diri sendiri
 一人|ひとり|satu orang
-一緒|いっしょ|bersama`),
-
-D("HARI 36","田舎の暮らし (Hidup di Desa)",`暮らす|くらす|hidup / tinggal
+一緒|いっしょ|bersama
+暮らす|くらす|hidup / tinggal
 育つ|そだつ|tumbuh / dibesarkan
 伸びる|のびる|memanjang / berkembang
 組む|くむ|menyusun / bergabung
@@ -840,9 +849,8 @@ D("HARI 36","田舎の暮らし (Hidup di Desa)",`暮らす|くらす|hidup / ti
 巻く|まく|menggulung / melilit
 縛る|しばる|mengikat
 掘る|ほる|menggali
-埋める|うめる|mengubur / menimbun`),
-
-D("HARI 37","晩ご飯の料理 (Memasak Makan Malam)",`注ぐ|そそぐ|menuang
+埋める|うめる|mengubur / menimbun
+注ぐ|そそぐ|menuang
 混ぜる|まぜる|mencampur
 溶ける|とける|larut / mencair
 溶かす|とかす|melarutkan / melelehkan
@@ -861,9 +869,8 @@ D("HARI 37","晩ご飯の料理 (Memasak Makan Malam)",`注ぐ|そそぐ|menuang
 燃える|もえる|terbakar
 燃やす|もやす|membakar
 焦げる|こげる|gosong
-落とす|おとす|menjatuhkan`),
-
-D("HARI 38","公園で遊ぶ (Bermain di Taman)",`掴む|つかむ|menggenggam / menangkap
+落とす|おとす|menjatuhkan
+掴む|つかむ|menggenggam / menangkap
 握る|にぎる|mengepal / memegang erat
 叩く|たたく|memukul / mengetuk
 蹴る|ける|menendang
@@ -882,9 +889,8 @@ D("HARI 38","公園で遊ぶ (Bermain di Taman)",`掴む|つかむ|menggenggam /
 転ぶ|ころぶ|terjatuh / tersandung
 滑る|すべる|tergelincir / meluncur
 沈む|しずむ|tenggelam
-浮かぶ|うかぶ|mengapung / terlintas`),
-
-D("HARI 39","事件と試合 (Kejadian dan Pertandingan)",`昇る|のぼる|terbit / naik
+浮かぶ|うかぶ|mengapung / terlintas
+昇る|のぼる|terbit / naik
 眺める|ながめる|memandang
 見つめる|みつめる|menatap
 狙う|ねらう|membidik / mengincar
@@ -903,9 +909,8 @@ D("HARI 39","事件と試合 (Kejadian dan Pertandingan)",`昇る|のぼる|terb
 招く|まねく|mengundang
 争う|あらそう|bertengkar / bersaing
 戦う|たたかう|bertarung / berperang
-助ける|たすける|menolong`),
-
-D("HARI 40","社会と環境 (Masyarakat dan Lingkungan)",`救う|すくう|menyelamatkan
+助ける|たすける|menolong
+救う|すくう|menyelamatkan
 避ける|さける|menghindari
 防ぐ|ふせぐ|mencegah / melindungi
 備える|そなえる|bersiap / melengkapi
@@ -924,11 +929,8 @@ D("HARI 40","社会と環境 (Masyarakat dan Lingkungan)",`救う|すくう|meny
 産業|さんぎょう|industri
 農業|のうぎょう|pertanian
 環境|かんきょう|lingkungan
-資源|しげん|sumber daya`)
-);
-
-SAK.push(
-D("HARI 41","町の自然 (Alam di Kota Kecil)",`植物|しょくぶつ|tumbuhan
+資源|しげん|sumber daya
+植物|しょくぶつ|tumbuhan
 花|はな|bunga
 草|くさ|rumput
 木|き|pohon / kayu
@@ -947,9 +949,8 @@ D("HARI 41","町の自然 (Alam di Kota Kecil)",`植物|しょくぶつ|tumbuhan
 犬|いぬ|anjing
 猫|ねこ|kucing
 馬|うま|kuda
-牛|うし|sapi`),
-
-D("HARI 42","家族と体 (Keluarga dan Tubuh)",`豚|ぶた|babi
+牛|うし|sapi
+豚|ぶた|babi
 腕|うで|lengan
 肩|かた|bahu
 胸|むね|dada
@@ -968,9 +969,8 @@ D("HARI 42","家族と体 (Keluarga dan Tubuh)",`豚|ぶた|babi
 祖母|そぼ|nenek
 両親|りょうしん|orang tua
 兄弟|きょうだい|saudara
-姉妹|しまい|saudari`),
-
-D("HARI 43","親戚の家 (Rumah Kerabat)",`親戚|しんせき|kerabat
+姉妹|しまい|saudari
+親戚|しんせき|kerabat
 子供|こども|anak
 赤ちゃん|あかちゃん|bayi
 夫婦|ふうふ|suami istri
@@ -989,9 +989,8 @@ D("HARI 43","親戚の家 (Rumah Kerabat)",`親戚|しんせき|kerabat
 天井|てんじょう|langit-langit
 畳|たたみ|tatami
 包丁|ほうちょう|pisau dapur
-鍋|なべ|panci`),
-
-D("HARI 44","寿司の店 (Restoran Sushi)",`瓶|びん|botol
+鍋|なべ|panci
+瓶|びん|botol
 豆腐|とうふ|tahu
 味噌|みそ|miso
 醤油|しょうゆ|kecap asin
@@ -1010,9 +1009,8 @@ D("HARI 44","寿司の店 (Restoran Sushi)",`瓶|びん|botol
 法律|ほうりつ|hukum
 犯人|はんにん|pelaku kejahatan
 泥棒|どろぼう|pencuri
-火事|かじ|kebakaran`),
-
-D("HARI 45","私の地域 (Daerah Saya)",`災害|さいがい|bencana
+火事|かじ|kebakaran
+災害|さいがい|bencana
 洪水|こうずい|banjir
 地域|ちいき|wilayah
 住民|じゅうみん|penduduk
@@ -1031,9 +1029,8 @@ D("HARI 45","私の地域 (Daerah Saya)",`災害|さいがい|bencana
 祭り|まつり|festival
 花火|はなび|kembang api
 行事|ぎょうじ|acara / perayaan
-正月|しょうがつ|tahun baru`),
-
-D("HARI 46","私の誕生日 (Ulang Tahun Saya)",`誕生日|たんじょうび|ulang tahun
+正月|しょうがつ|tahun baru
+誕生日|たんじょうび|ulang tahun
 記念|きねん|peringatan
 伝統|でんとう|tradisi
 条件|じょうけん|syarat
@@ -1052,9 +1049,8 @@ D("HARI 46","私の誕生日 (Ulang Tahun Saya)",`誕生日|たんじょうび|u
 関心|かんしん|perhatian / ketertarikan
 才能|さいのう|bakat
 能力|のうりょく|kemampuan
-力|ちから|tenaga`),
-
-D("HARI 47","私の学校 (Sekolah Saya)",`勇気|ゆうき|keberanian
+力|ちから|tenaga
+勇気|ゆうき|keberanian
 最高|さいこう|terbaik / tertinggi
 最低|さいてい|terendah / terburuk
 平均|へいきん|rata-rata
@@ -1073,9 +1069,8 @@ D("HARI 47","私の学校 (Sekolah Saya)",`勇気|ゆうき|keberanian
 中学校|ちゅうがっこう|sekolah menengah pertama
 高校|こうこう|sekolah menengah atas
 教師|きょうし|guru
-校長|こうちょう|kepala sekolah`),
-
-D("HARI 48","運動会 (Hari Olahraga)",`運動会|うんどうかい|hari olahraga
+校長|こうちょう|kepala sekolah
+運動会|うんどうかい|hari olahraga
 試合|しあい|pertandingan
 練習|れんしゅう|latihan
 応援|おうえん|dukungan
@@ -1094,9 +1089,8 @@ D("HARI 48","運動会 (Hari Olahraga)",`運動会|うんどうかい|hari olahr
 派手|はで|mencolok
 地味|じみ|sederhana / kalem
 複雑|ふくざつ|rumit
-単純|たんじゅん|sederhana`),
-
-D("HARI 49","山登りの経験 (Pengalaman Mendaki)",`不思議|ふしぎ|aneh / ajaib
+単純|たんじゅん|sederhana
+不思議|ふしぎ|aneh / ajaib
 当然|とうぜん|tentu saja
 確実|かくじつ|pasti
 必死|ひっし|mati-matian
@@ -1115,9 +1109,8 @@ D("HARI 49","山登りの経験 (Pengalaman Mendaki)",`不思議|ふしぎ|aneh 
 再び|ふたたび|sekali lagi
 絶対|ぜったい|mutlak / pasti
 決して|けっして|sama sekali tidak
-是非|ぜひ|pasti / harap`),
-
-D("HARI 50","日本語の勉強 (Belajar Bahasa Jepang)",`本当|ほんとう|sungguh / benar
+是非|ぜひ|pasti / harap
+本当|ほんとう|sungguh / benar
 実は|じつは|sebenarnya
 実際|じっさい|kenyataannya
 確かに|たしかに|memang / tentu
@@ -1136,24 +1129,114 @@ D("HARI 50","日本語の勉強 (Belajar Bahasa Jepang)",`本当|ほんとう|su
 度々|たびたび|berulang kali
 常に|つねに|selalu
 普段|ふだん|sehari-hari
-日常|にちじょう|keseharian`)
-);
+日常|にちじょう|keseharian
+`;
 
+const MENUS=[
+["MATERI","materi",[["daftarkosakata.html","Kosakata JFT"],["kosakatan5.html","Kosakata JLPT N5"],["kosakatan4.html","Kosakata JLPT N4"],["materitatabahasa.html","Tata Bahasa"],["daftarkanji.html","Daftar Kanji N5"],["daftarkanjin4.html","Daftar Kanji N4"],["kanjidasar.html","Kanji Flash Card"]]],
+["QUIZ JFT","quiz",[1,2,3,4,5].map(n=>["ujianjfta2test"+n+".html","SOAL JFT A — TEST "+n])],
+["QUIZ KANJI","kanjiquiz",[1,2,3,4,5].map(n=>["quizkanji"+n+".html","QUIZ KANJI "+n])]
+];
+const lk=l=>l.map(a=>'<a href="'+a[0]+'">'+a[1]+'</a>').join('');
+document.getElementById('navRight').innerHTML=MENUS.map(m=>'<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown(\''+m[1]+'\')">'+m[0]+' ▼</button><div class="dropdown-menu" id="'+m[1]+'">'+lk(m[2])+'</div></div>').join('')+'<a href="kanjidasar.html" class="nav-link-btn">FLASH CARD</a>';
+document.getElementById('mobileMenu').innerHTML='<a href="kanjidasar.html" class="mobile-link">🃏 KANJI FLASH CARD</a>'+MENUS.map(m=>'<div class="mobile-section"><button class="mobile-section-btn" onclick="toggleMobileSection(\'m-'+m[1]+'\')">'+m[0]+' <span class="chevron">▼</span></button><div class="mobile-section-links" id="m-'+m[1]+'">'+lk(m[2])+'</div></div>').join('');
+
+const WORDS=DATA.split("\n").map(l=>l.trim()).filter(l=>l&&l.includes("|")).map(l=>{const [w,r,m]=l.split("|").map(s=>s.trim());return {w,r,m};});
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-
-function show(i){
-  const s=SAK[i];
-  const chip=g=>g.split("\n").map(l=>l.split("|")).filter(a=>a.length>2).map(([w,r,m])=>
-    `<div class="chip"><i class="jp">${esc(r)}</i><b class="jp">${esc(w)}</b><span>${esc(m)}</span></div>`).join("");
-  document.getElementById("app").innerHTML=`<section class="sak" id="sak${i+1}">
-  <div class="sak-head"><span class="sak-num">${s.day}</span><span class="sak-title jp">${esc(s.title)}</span><span class="sak-count">${s.words.split("\n").length} kosakata</span></div>
-  <div class="label">KOSAKATA</div><div class="chips">${chip(s.words)}</div>
-  </section>`;
-  document.querySelectorAll(".tab").forEach((b,k)=>b.classList.toggle("on",k===i));
-  window.scrollTo({top:0,behavior:"smooth"});
+const navEl=document.getElementById("dayNav");
+const totalDays=Math.ceil(WORDS.length/PER_HARI);
+let htmlSec="",htmlNav="";
+for(let d=0;d<totalDays;d++){
+  const start=d*PER_HARI,chunk=WORDS.slice(start,start+PER_HARI);
+  const judul=HARI_JUDUL[d]||"";
+  htmlNav+=`<a class="day-chip" href="#hari${d+1}" data-day="${d+1}">Hari ${d+1}</a>`;
+  htmlSec+=`<section class="day-section" id="hari${d+1}" data-day="${d+1}"><div class="day-head"><span class="day-num">HARI ${d+1}</span>${judul?`<span class="day-title jp">${esc(judul)}</span>`:""}<span class="day-count" data-total="${chunk.length}">${chunk.length} kata</span></div><div class="vocab-grid">${chunk.map((it,i)=>`<div class="vocab-card"><span class="v-no">${start+i+1}</span><div class="v-word jp">${esc(it.w)}</div><div class="v-reading jp">${esc(it.r)}</div><div class="v-meaning">${esc(it.m)}</div></div>`).join("")}</div></section>`;
 }
-document.getElementById("tabs").innerHTML=SAK.map((s,i)=>`<button class="tab" onclick="show(${i})">${s.day}</button>`).join("");
-show(0);
+document.getElementById("daySections").innerHTML=htmlSec;
+navEl.innerHTML=htmlNav;
+
+function filterVocab(){
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".day-section").forEach(sec=>{
+    let sv=0;
+    sec.querySelectorAll(".vocab-card").forEach(c=>{
+      const ok=!q||c.textContent.toLowerCase().includes(q);
+      c.classList.toggle("hide",!ok);
+      if(ok)sv++;
+    });
+    sec.classList.toggle("hide",sv===0);
+    const cnt=sec.querySelector(".day-count");
+    cnt.textContent=q?(sv+" / "+cnt.dataset.total+" kata"):(cnt.dataset.total+" kata");
+    const chip=navEl.querySelector('[data-day="'+sec.dataset.day+'"]');
+    if(chip)chip.classList.toggle("hide",sv===0);
+    visible+=sv;
+  });
+  document.getElementById("emptyMsg").style.display=visible===0?"block":"none";
+  document.getElementById("searchCount").textContent=q?(visible+" dari "+WORDS.length+" kata ditemukan"):(WORDS.length+" kata · "+totalDays+" hari");
+}
+filterVocab();
+
+function toggleDropdown(id){
+  document.querySelectorAll('.dropdown-menu').forEach(m=>{if(m.id!==id){m.classList.remove('show','align-right');}});
+  const menu=document.getElementById(id),wrap=menu.closest('.dropdown');
+  const willShow=!menu.classList.contains('show');
+  menu.classList.toggle('show');
+  if(willShow){
+    menu.classList.remove('align-right');
+    if(menu.getBoundingClientRect().right>window.innerWidth-8){menu.classList.add('align-right');}
+    const r2=menu.getBoundingClientRect();
+    if(r2.left<8){menu.style.left=(8-wrap.getBoundingClientRect().left)+'px';menu.style.right='auto';}
+  }
+}
+function closeMobileMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+  document.querySelectorAll('.mobile-section-links.show').forEach(l=>l.classList.remove('show'));
+  document.querySelectorAll('.mobile-section-btn.open').forEach(b=>b.classList.remove('open'));
+}
+window.addEventListener('resize',()=>{
+  document.querySelectorAll('.dropdown-menu.show').forEach(m=>{m.classList.remove('show','align-right');m.style.left='';m.style.right='';});
+  if(window.innerWidth>600){closeMobileMenu();}
+});
+function toggleMobileMenu(){
+  const menu=document.getElementById('mobileMenu'),btn=document.getElementById('hamburgerBtn');
+  const willOpen=!menu.classList.contains('open');
+  menu.classList.toggle('open');btn.classList.toggle('open');
+  if(!willOpen){closeMobileMenu();}
+}
+function toggleMobileSection(id){
+  const links=document.getElementById(id),btn=links.previousElementSibling;
+  const willShow=!links.classList.contains('show');
+  links.classList.toggle('show');btn.classList.toggle('open');
+  if(willShow){
+    document.querySelectorAll('.mobile-section-links.show').forEach(l=>{
+      if(l.id!==id){l.classList.remove('show');l.previousElementSibling.classList.remove('open');}
+    });
+  }
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.dropdown')){
+    document.querySelectorAll('.dropdown-menu').forEach(m=>{m.classList.remove('show','align-right');m.style.left='';m.style.right='';});
+  }
+});
+
+const backToTopBtn=document.getElementById('backToTop');
+function updateBackToTop(){backToTopBtn.classList.toggle('visible',window.scrollY>400);}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+updateBackToTop();
+
+const inInput=e=>e.target.closest&&e.target.closest('input');
+document.addEventListener('contextmenu',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('copy',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('cut',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(inInput(e))return;
+  if((e.ctrlKey&&['c','u','s','p','a'].includes(e.key.toLowerCase()))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();}
+});
 </script>
 </body>
 </html>
