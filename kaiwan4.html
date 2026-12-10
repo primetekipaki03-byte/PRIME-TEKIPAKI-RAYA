@@ -17,7 +17,7 @@ nav a{background:#e0b52a;color:#001530;text-decoration:none;padding:8px 14px;bor
 .side{position:sticky;top:10px;max-height:92vh;overflow:auto;border:2px solid #001f3f;border-radius:16px;background:var(--card)}
 .sh{background:#001f3f;color:var(--gold);padding:14px 16px}.sh b{font-size:20px}.sh div{font-size:12.5px;color:#c9d6e8}
 .bar{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}
-.wk>button{display:block;width:100%;text-align:left;background:var(--card);color:var(--navy);border:0;border-bottom:1px solid var(--line);padding:12px 14px;font-weight:800;cursor:pointer}
+.wk>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--navy);border:0;border-bottom:1px solid var(--line);padding:12px 14px;font-weight:800;cursor:pointer}
 .wk .l{display:none}.wk.open .l{display:block}
 .di{display:block;width:100%;text-align:left;border:0;border-left:4px solid transparent;background:none;color:var(--navy);padding:10px 14px 10px 18px;cursor:pointer;font-size:13.5px}
 .di small{display:block;color:var(--mut);font-size:11.5px}.di.on{background:rgba(250,204,21,.25);border-left-color:var(--gold)}.di.done b::after{content:" ✓";color:#16a34a}
@@ -160,13 +160,13 @@ try{done=JSON.parse(localStorage.getItem("kaiwaN4_done")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("kaiwaN4_done",JSON.stringify(done))}catch(e){}};
 function side(){
  let h='<div class="sh"><b>聴解 N4</b><div id="prog"></div><div class="bar"><i id="pb"></i></div></div>';
- W.forEach((w,i)=>{h+='<div class="wk" data-n="'+(i+1)+'"><button data-tg>Bagian '+(i+1)+' · '+w+'</button><div class="l">'+FLAT.filter(x=>x.n===i+1).map(x=>'<button class="di" data-open="'+x.id+'"><b>'+x.k+'. '+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></button>').join("")+'</div></div>'});
+ W.forEach((w,i)=>{h+='<div class="wk" data-n="'+(i+1)+'"><button data-tg><span>Bagian '+(i+1)+' · '+w+'</span><span>▾</span></button><div class="l">'+FLAT.filter(x=>x.n===i+1).map(x=>'<button class="di" data-open="'+x.id+'"><b>'+x.k+'. '+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></button>').join("")+'</div></div>'});
  $("#side").innerHTML=h;
 }
 function upd(){
  document.querySelectorAll(".di").forEach(b=>{b.classList.toggle("on",b.dataset.open===cur);b.classList.toggle("done",done.includes(b.dataset.open))});
  const n=done.filter(x=>BY[x]).length;$("#prog").textContent=n+" / "+FLAT.length+" dialog selesai";$("#pb").style.width=n/FLAT.length*100+"%";
- document.querySelector('.wk[data-n="'+BY[cur].n+'"]').classList.add("open");
+ document.querySelectorAll(".wk").forEach(w=>w.classList.toggle("open",+w.dataset.n===BY[cur].n));
 }
 function render(id,u){
  stop();cur=id;const x=BY[id],d=x.d,i=FLAT.indexOf(x);
@@ -212,7 +212,7 @@ function quiz(){
 const go=id=>{if(id){render(id,true);$("#side").classList.remove("open")}};
 document.addEventListener("click",e=>{
  const t=e.target;let b=t.closest("[data-open]");if(b){go(b.dataset.open);return}
- if(b=t.closest("[data-tg]")){b.parentElement.classList.toggle("open");return}
+ if(b=t.closest("[data-tg]")){const p=b.parentElement,o=p.classList.contains("open");document.querySelectorAll(".wk").forEach(w=>w.classList.remove("open"));if(!o)p.classList.add("open");return}
  if(b=t.closest("[data-say]")){stop();say(b.dataset.say);return}
  if(b=t.closest(".jp.mask")){b.classList.remove("mask");return}
  if(b=t.closest("[data-rate]")){rate=+b.dataset.rate;mark();return}
