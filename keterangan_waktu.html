@@ -41,7 +41,6 @@
   /* Furigana */
   ruby{ruby-align:center; ruby-position:over;}
   rt{color:var(--furi); font-family:'Noto Sans JP',sans-serif; font-weight:700; font-size:.5em; letter-spacing:.02em; line-height:1;}
-  .no-furi rt{display:none;}
   .tbl thead th rt,.badge rt,.on-dark rt,.contact-panel rt,.dot rt,.node.sel rt,.day-card.now rt,.opt.on rt{color:var(--furi-on-dark);}
   .nofuri rt{display:none;}
 
@@ -53,14 +52,12 @@
   .navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
   .nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
   .tools{display:flex;align-items:center;gap:8px}
-  .home-btn,.dropdown-btn,.burger-btn,.tool-btn{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;font-size:.9rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+  .home-btn,.dropdown-btn,.burger-btn{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;font-size:.9rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
   #navbar .home-btn{background:var(--gold);color:var(--navy-d);border:2px solid var(--gold);border-radius:10px}
   #navbar .home-btn:hover{opacity:.85}
   .home-icon{width:20px;height:20px;flex:none}
-  #navbar .dropdown-btn,#navbar .burger-btn,#navbar .tool-btn{background:none;color:var(--gold);border:2px solid var(--gold);border-radius:8px}
-  #navbar .tool-btn{padding:0 14px;font-size:.84rem}
-  #navbar .tool-btn.off{opacity:.6}
-  #navbar .dropdown-btn:hover,#navbar .dropdown.open .dropdown-btn,#navbar .burger-btn:hover,#navbar .tool-btn:hover{background:var(--gold);color:var(--navy-d)}
+  #navbar .dropdown-btn,#navbar .burger-btn{background:none;color:var(--gold);border:2px solid var(--gold);border-radius:8px}
+  #navbar .dropdown-btn:hover,#navbar .dropdown.open .dropdown-btn,#navbar .burger-btn:hover{background:var(--gold);color:var(--navy-d)}
   .dropdown{position:relative}
   .dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--navy2);border-radius:10px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
   .dropdown-menu.show{display:block}
@@ -80,7 +77,7 @@
   #navbar .mobile-acc-panel a{padding:12px 30px;text-decoration:none;font-size:.9rem;color:#dbe4f0;border-bottom:1px solid rgba(255,255,255,.05)}
   #navbar .mobile-acc-panel a:hover{background:rgba(250,204,21,.12);color:var(--gold-b)}
   @media(min-width:761px){.mobile-menu{display:none!important}}
-  @media(max-width:760px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}.home-btn{padding:0 12px}.tools{margin-left:auto}#navbar .tool-btn{padding:0 10px}.tool-btn .lbl{display:none}}
+  @media(max-width:760px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}.home-btn{padding:0 12px}.tools{margin-left:auto}}
   a:focus-visible,button:focus-visible,.cta-btn:focus-visible,.chip:focus-visible,.node:focus-visible,.opt:focus-visible,.utab:focus-visible{outline:2px solid var(--sakura); outline-offset:2px;}
 
   .cta-btn{display:inline-block; background:var(--red); color:var(--on-red); text-decoration:none; padding:11px 22px; border-radius:3px; font-size:.9rem; font-weight:600; white-space:nowrap; transition:background .2s ease, transform .2s ease;}
@@ -304,8 +301,6 @@
       <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
     </div>
     <div class="tools">
-      <button id="furiToggle" class="tool-btn nofuri" type="button" aria-pressed="true" aria-label="Tampilkan atau sembunyikan furigana"><span>ふ</span><span class="lbl" id="furiLabel">Furigana</span></button>
-      <button id="langToggle" class="tool-btn nofuri" type="button" aria-label="Ganti bahasa / 言語を切り替える"><span>🌐</span><span class="lbl" id="langLabel">日本語</span></button>
       <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
@@ -341,17 +336,17 @@
     <div class="wrap">
       <div class="hero-inner">
         <div>
-          <div class="hero-eyebrow" data-jp="日本語の基本">Kosakata Dasar Bahasa Jepang</div>
-          <h1 data-jp="時間の言葉を覚えよう">Mengenal Kata Waktu</h1>
-          <p class="lead" data-jp="午前・午後から、一昨日・明後日・再来週、「十日間」「六か月間」、そして「数年」「数か月」まで。毎日の生活と試験によく出る時間の言葉をまとめました。">Dari gozen dan gogo sampai ototoi, asatte, saraishū, lamanya waktu seperti tookakan (10 hari) dan rokkagetsukan (6 bulan), lalu <b>数年</b> dan <b>数か月</b> (beberapa tahun / beberapa bulan). Semua kanji dilengkapi furigana berwarna merah muda.</p>
+          <div class="hero-eyebrow">Kosakata Dasar Bahasa Jepang</div>
+          <h1>Mengenal Kata Waktu</h1>
+          <p class="lead">Dari gozen dan gogo sampai ototoi, asatte, saraishū, lamanya waktu seperti tookakan (10 hari) dan rokkagetsukan (6 bulan), lalu <b>数年</b> dan <b>数か月</b> (beberapa tahun / beberapa bulan). Semua kanji dilengkapi furigana berwarna merah muda.</p>
           <div class="hero-cta">
-            <a href="#gozengogo" class="cta-btn" data-jp="午前・午後を見る">Mulai dari Gozen &amp; Gogo</a>
-            <a href="#suu" class="cta-ghost" data-jp="数年・数か月を見る">Langsung ke 数年・数か月</a>
+            <a href="#gozengogo" class="cta-btn">Mulai dari Gozen &amp; Gogo</a>
+            <a href="#suu" class="cta-ghost">Langsung ke 数年・数か月</a>
           </div>
         </div>
         <div class="hero-side">
           <span class="kanji nofuri" aria-hidden="true">昨今明</span>
-          <p data-jp="「昨日・今日・明日」のように、時間の言葉は日・週・月・年で同じルールで変化します。">Seperti 昨日・今日・明日, kata waktu mengikuti pola yang sama untuk hari, minggu, bulan, dan tahun. Hafalkan polanya, bukan satu per satu.</p>
+          <p>Seperti 昨日・今日・明日, kata waktu mengikuti pola yang sama untuk hari, minggu, bulan, dan tahun. Hafalkan polanya, bukan satu per satu.</p>
         </div>
       </div>
 
@@ -362,7 +357,7 @@
             <div class="today-sentence" id="todaySentence"></div>
             <div class="today-id" id="todayId"></div>
           </div>
-          <div class="today-id" data-jp="タップして確認！日付は今日の日付です。">Tanggal di bawah mengikuti jam perangkatmu, jadi selalu berubah setiap hari.</div>
+          <div class="today-id">Tanggal di bawah mengikuti jam perangkatmu, jadi selalu berubah setiap hari.</div>
         </div>
         <div class="today-strip" id="todayStrip"></div>
       </div>
@@ -373,10 +368,10 @@
   <section id="gozengogo">
     <div class="wrap">
       <div class="section-head">
-        <div class="tag" data-jp="午前と午後">GOZEN &amp; GOGO</div>
+        <div class="tag">GOZEN &amp; GOGO</div>
         <div>
-          <h2 data-jp="午前と午後の使い方">Cara memakai Gozen dan Gogo</h2>
-          <div class="desc" data-jp="午前は正午まで、午後は正午から夜までです。時刻の前に置きます。">Gozen (午前) berarti sebelum tengah hari (AM) dan gogo (午後) sesudahnya (PM). Keduanya diletakkan di depan jam, kebalikan dari bahasa Indonesia yang menaruh "pagi" atau "sore" di belakang.</div>
+          <h2>Cara memakai Gozen dan Gogo</h2>
+          <div class="desc">Gozen (午前) berarti sebelum tengah hari (AM) dan gogo (午後) sesudahnya (PM). Keduanya diletakkan di depan jam, kebalikan dari bahasa Indonesia yang menaruh "pagi" atau "sore" di belakang.</div>
         </div>
       </div>
 
@@ -413,7 +408,7 @@
 </tbody></table></div>
       </div>
 
-      <div class="note" data-jp="メモ：十二時ちょうどは「正午」と言います。夜の十二時は「午前0時」や「真夜中」とも言います。24時間制（15時など）でも言えます。">Catatan: tepat jam 12 siang disebut <b>正午 (shōgo)</b>, sedangkan tengah malam bisa disebut <b>午前0時</b> atau <b>真夜中 (mayonaka)</b>. Selain gozen/gogo, orang Jepang juga memakai jam 24 (15時 = jam 3 sore), terutama di jadwal kerja dan transportasi.</div>
+      <div class="note">Catatan: tepat jam 12 siang disebut <b>正午 (shōgo)</b>, sedangkan tengah malam bisa disebut <b>午前0時</b> atau <b>真夜中 (mayonaka)</b>. Selain gozen/gogo, orang Jepang juga memakai jam 24 (15時 = jam 3 sore), terutama di jadwal kerja dan transportasi.</div>
     </div>
   </section>
 
@@ -421,15 +416,15 @@
   <section class="alt" id="katawaktu">
     <div class="wrap">
       <div class="section-head">
-        <div class="tag" data-jp="時を表す言葉">KATA WAKTU</div>
+        <div class="tag">KATA WAKTU</div>
         <div>
-          <h2 data-jp="昨日・今日・明日の表">Tabel hari, minggu, bulan, dan tahun</h2>
-          <div class="desc" data-jp="「先々」「再」がつくと、もう一つ前・もう一つ先になります。">Awalan <b>先々 (sensen)</b> berarti "satu lagi sebelumnya", dan <b>再 (sa)</b> berarti "satu lagi sesudahnya".</div>
+          <h2>Tabel hari, minggu, bulan, dan tahun</h2>
+          <div class="desc">Awalan <b>先々 (sensen)</b> berarti "satu lagi sebelumnya", dan <b>再 (sa)</b> berarti "satu lagi sesudahnya".</div>
         </div>
       </div>
 
       <div class="tlw reveal">
-        <div class="tlw-title" data-jp="タップして確認">GARIS WAKTU INTERAKTIF · KLIK TIAP TITIK</div>
+        <div class="tlw-title">GARIS WAKTU INTERAKTIF · KLIK TIAP TITIK</div>
         <div class="unit-tabs" id="unitTabs" role="tablist"></div>
         <div class="track" id="track"></div>
         <div class="detail" id="detail" aria-live="polite"></div>
@@ -473,7 +468,7 @@
         </tbody>
       </table></div>
 
-      <div class="note" data-jp="覚え方：「一昨日」は「おととい」、「一昨年」は「おととし」と読みます。特別な読み方なので、そのまま覚えましょう。「去年」は話し言葉、「昨年」は改まった言い方です。">Hafalan: 一昨日 dibaca <b>ototoi</b> dan 一昨年 dibaca <b>ototoshi</b>, bukan "ichi-saku-jitsu". Bacaan khusus ini harus dihafal langsung. Untuk "tahun lalu", 去年 (kyonen) dipakai sehari-hari, sedangkan 昨年 (sakunen) lebih formal.</div>
+      <div class="note">Hafalan: 一昨日 dibaca <b>ototoi</b> dan 一昨年 dibaca <b>ototoshi</b>, bukan "ichi-saku-jitsu". Bacaan khusus ini harus dihafal langsung. Untuk "tahun lalu", 去年 (kyonen) dipakai sehari-hari, sedangkan 昨年 (sakunen) lebih formal.</div>
     </div>
   </section>
 
@@ -481,10 +476,10 @@
   <section id="maeato">
     <div class="wrap">
       <div class="section-head">
-        <div class="tag" data-jp="〜前・〜後">MAE &amp; GO</div>
+        <div class="tag">MAE &amp; GO</div>
         <div>
-          <h2 data-jp="「二年前」「三日後」の言い方">Mengatakan "2 tahun lalu" dan "3 hari lagi"</h2>
-          <div class="desc" data-jp="数字と期間のあとに「前」または「後」をつけます。">Tambahkan <b>前 (mae)</b> untuk "yang lalu" dan <b>後 (go)</b> untuk "yang akan datang" setelah angka dan satuan waktu.</div>
+          <h2>Mengatakan "2 tahun lalu" dan "3 hari lagi"</h2>
+          <div class="desc">Tambahkan <b>前 (mae)</b> untuk "yang lalu" dan <b>後 (go)</b> untuk "yang akan datang" setelah angka dan satuan waktu.</div>
         </div>
       </div>
 
@@ -495,11 +490,11 @@
 <tr><th scope="row">Tahun (〜年)</th><td><span class="jp">一年前</span> · 1 tahun lalu<br><span class="jp">二年前</span> · 2 tahun lalu</td><td><span class="jp">一年後</span> · 1 tahun lagi<br><span class="jp">二年後</span> · 2 tahun lagi</td></tr>
 </tbody></table></div>
 
-      <div class="note" data-jp="注意：この形では「前」は「まえ」、「後」は「ご」と読みます。二日から十日までの「日」は特別な読み方です。">Perhatikan: pada pola ini 前 dibaca <b>mae</b> dan 後 dibaca <b>go</b>. Kata dasar 日 (hari) pada 2 sampai 10 hari memakai bacaan khusus seperti ふつか, みっか, dan とおか.</div>
+      <div class="note">Perhatikan: pada pola ini 前 dibaca <b>mae</b> dan 後 dibaca <b>go</b>. Kata dasar 日 (hari) pada 2 sampai 10 hari memakai bacaan khusus seperti ふつか, みっか, dan とおか.</div>
 
       <div class="section-head" style="margin-top:72px;">
-        <div class="tag" data-jp="例文">CONTOH</div>
-        <div><h2 data-jp="例文で確認">Contoh kalimat</h2></div>
+        <div class="tag">CONTOH</div>
+        <div><h2>Contoh kalimat</h2></div>
       </div>
       <ul class="facts">
         <li><div><span class="jp">昨日、友達に会いました。</span></div><div>Kemarin saya bertemu teman.</div></li>
@@ -518,14 +513,14 @@
   <section class="alt" id="nichikan">
     <div class="wrap">
       <div class="section-head">
-        <div class="tag" data-jp="〜日間">NICHIKAN &amp; TOOKAKAN</div>
+        <div class="tag">NICHIKAN &amp; TOOKAKAN</div>
         <div>
-          <h2 data-jp="「十日間」「三日間」の言い方">Menghitung hari: 十日間 (tookakan) dan 〜日間</h2>
-          <div class="desc" data-jp="「〜日間」は期間の長さ（何日間）を表します。「〜日」だけだと日付（何日）になることがあるので注意しましょう。">Akhiran <b>〜日間 (kan)</b> menyatakan <b>lamanya hari</b> (berapa hari). Tanpa 間, <b>〜日</b> bisa berarti <b>tanggal</b>, jadi jangan tertukar.</div>
+          <h2>Menghitung hari: 十日間 (tookakan) dan 〜日間</h2>
+          <div class="desc">Akhiran <b>〜日間 (kan)</b> menyatakan <b>lamanya hari</b> (berapa hari). Tanpa 間, <b>〜日</b> bisa berarti <b>tanggal</b>, jadi jangan tertukar.</div>
         </div>
       </div>
 
-      <p class="row-hint" data-jp="行をタップすると色が移動します。">Ketuk baris untuk memindahkan sorotan warna.</p>
+      <p class="row-hint">Ketuk baris untuk memindahkan sorotan warna.</p>
       <p class="scroll-hint">Geser tabel ke samping untuk melihat semua kolom →</p>
       <div class="tbl-wrap"><table class="tbl tbl-count"><thead><tr><th>Jumlah</th><th>〜日間 · selama</th><th>〜日 · tanggal</th></tr></thead><tbody>
 <tr><th scope="row">1</th><td><span class="jp"><ruby>一日<rt>いちにち</rt></ruby></span> <span class="alt-r">(一日間 = <ruby>一日<rt>いちにち</rt></ruby>間)</span></td><td><span class="jp"><ruby>一日<rt>ついたち</rt></ruby></span> · tanggal 1</td></tr>
@@ -545,13 +540,13 @@
 <tr><th scope="row">?</th><td><span class="jp">何日間</span></td><td><span class="jp">何日</span> · tanggal berapa</td></tr>
 </tbody></table></div>
 
-      <div class="note" data-jp="覚え方：二日から十日まで、十四日、二十日、二十四日は特別な読み方です。それ以外は「数字＋にち」です。一日の日付は「ついたち」、期間は「いちにち」です。">Hafalan: <b>2 sampai 10 hari</b>, serta <b>14, 20, dan 24</b> memakai bacaan khusus (ふつか, みっか … とおか, じゅうよっか, はつか, にじゅうよっか). Selain itu cukup <b>angka + にち</b> (11 = じゅういちにち). Untuk angka 1, tanggal 1 dibaca <b>ついたち</b>, sedangkan "satu hari" dibaca <b>いちにち</b>. Satu minggu sama dengan <b>七日間</b> atau <b>一週間</b>.</div>
+      <div class="note">Hafalan: <b>2 sampai 10 hari</b>, serta <b>14, 20, dan 24</b> memakai bacaan khusus (ふつか, みっか … とおか, じゅうよっか, はつか, にじゅうよっか). Selain itu cukup <b>angka + にち</b> (11 = じゅういちにち). Untuk angka 1, tanggal 1 dibaca <b>ついたち</b>, sedangkan "satu hari" dibaca <b>いちにち</b>. Satu minggu sama dengan <b>七日間</b> atau <b>一週間</b>.</div>
 
       <div class="section-head" style="margin-top:72px;">
-        <div class="tag" data-jp="〜間・〜前・〜後">KAN, MAE, GO</div>
+        <div class="tag">KAN, MAE, GO</div>
         <div>
-          <h2 data-jp="「十日間」「十日前」「十日後」の違い">Beda 十日間, 十日前, dan 十日後</h2>
-          <div class="desc" data-jp="「間」は期間の長さ、「前」「後」は今を基準にした時点です。「十日」だけだと日付になります。">Akhiran <b>間 (kan)</b> menyatakan <b>lamanya</b>. <b>前</b> dan <b>後</b> menyatakan <b>titik waktu</b> dari sekarang. Tanpa akhiran, <b>十日</b> berarti <b>tanggal 10</b>.</div>
+          <h2>Beda 十日間, 十日前, dan 十日後</h2>
+          <div class="desc">Akhiran <b>間 (kan)</b> menyatakan <b>lamanya</b>. <b>前</b> dan <b>後</b> menyatakan <b>titik waktu</b> dari sekarang. Tanpa akhiran, <b>十日</b> berarti <b>tanggal 10</b>.</div>
         </div>
       </div>
 
@@ -578,14 +573,14 @@
   <section id="kagetsu">
     <div class="wrap">
       <div class="section-head">
-        <div class="tag" data-jp="〜か月・〜か月間">KAGETSU &amp; KAGETSUKAN</div>
+        <div class="tag">KAGETSU &amp; KAGETSUKAN</div>
         <div>
-          <h2 data-jp="「六か月」「六か月間」の言い方">Menghitung bulan: 六か月 dan 六か月間</h2>
-          <div class="desc" data-jp="「〜か月」は期間（何か月）を表します。「〜月」は月の名前です。読み方がまったく違うので注意しましょう。">Satuan <b>〜か月 (kagetsu)</b> untuk <b>jumlah bulan</b>, sedangkan <b><ruby>月<rt>がつ</rt></ruby> (gatsu)</b> untuk <b>nama bulan</b>. Bacaannya berbeda, jadi jangan tertukar.</div>
+          <h2>Menghitung bulan: 六か月 dan 六か月間</h2>
+          <div class="desc">Satuan <b>〜か月 (kagetsu)</b> untuk <b>jumlah bulan</b>, sedangkan <b><ruby>月<rt>がつ</rt></ruby> (gatsu)</b> untuk <b>nama bulan</b>. Bacaannya berbeda, jadi jangan tertukar.</div>
         </div>
       </div>
 
-      <p class="row-hint" data-jp="行をタップすると色が移動します。">Ketuk baris untuk memindahkan sorotan warna.</p>
+      <p class="row-hint">Ketuk baris untuk memindahkan sorotan warna.</p>
       <p class="scroll-hint">Geser tabel ke samping untuk melihat semua kolom →</p>
       <div class="tbl-wrap"><table class="tbl tbl-count"><thead><tr><th>Jumlah</th><th>〜か月 · jumlah bulan</th><th>〜か月間 · selama</th><th>Nama bulan (<ruby>月<rt>がつ</rt></ruby>)</th></tr></thead><tbody>
 <tr><th scope="row">1</th><td><span class="jp">一か月</span></td><td><span class="jp">一か月間</span></td><td><span class="jp">一月</span> · Januari</td></tr>
@@ -603,13 +598,13 @@
 <tr><th scope="row">?</th><td><span class="jp">何か月</span></td><td><span class="jp">何か月間</span></td><td><span class="jp">何月</span> · bulan apa</td></tr>
 </tbody></table></div>
 
-      <div class="note" data-jp="覚え方：一・六・八・十か月は「っ」が入ります。「か月」は「ヶ月」「カ月」「ケ月」とも書きますが、どれも「かげつ」と読みます。">Hafalan: pada <b>1, 6, 8, dan 10</b> bulan ada bunyi kecil <b>っ</b> (いっ・ろっ・はっ・じゅっ). Penulisan 〜か月 bisa juga 〜ヶ月, 〜カ月, atau 〜ケ月, semuanya dibaca <b>kagetsu</b>. Setengah tahun (6 bulan) juga bisa disebut <b>半年 (hantoshi)</b>.</div>
+      <div class="note">Hafalan: pada <b>1, 6, 8, dan 10</b> bulan ada bunyi kecil <b>っ</b> (いっ・ろっ・はっ・じゅっ). Penulisan 〜か月 bisa juga 〜ヶ月, 〜カ月, atau 〜ケ月, semuanya dibaca <b>kagetsu</b>. Setengah tahun (6 bulan) juga bisa disebut <b>半年 (hantoshi)</b>.</div>
 
       <div class="section-head" style="margin-top:72px;">
-        <div class="tag" data-jp="〜間・〜前・〜後">KAN, MAE, GO</div>
+        <div class="tag">KAN, MAE, GO</div>
         <div>
-          <h2 data-jp="「間」「前」「後」の違い">Beda 〜か月間, 〜か月前, dan 〜か月後</h2>
-          <div class="desc" data-jp="「間」は期間の長さ、「前」「後」は今を基準にした時点です。">Akhiran <b>間 (kan)</b> menyatakan <b>lamanya</b> suatu periode. <b>前</b> dan <b>後</b> menyatakan <b>titik waktu</b> yang dihitung dari sekarang.</div>
+          <h2>Beda 〜か月間, 〜か月前, dan 〜か月後</h2>
+          <div class="desc">Akhiran <b>間 (kan)</b> menyatakan <b>lamanya</b> suatu periode. <b>前</b> dan <b>後</b> menyatakan <b>titik waktu</b> yang dihitung dari sekarang.</div>
         </div>
       </div>
 
@@ -633,15 +628,15 @@
   <section class="alt" id="suu">
     <div class="wrap">
       <div class="section-head">
-        <div class="tag" data-jp="数年・数か月">SUU · BEBERAPA</div>
+        <div class="tag">SUU · BEBERAPA</div>
         <div>
-          <h2 data-jp="「数年」「数か月」の言い方">Beberapa tahun dan beberapa bulan: 数年 dan 数か月</h2>
-          <div class="desc" data-jp="「数」は「すう」と読み、<ruby>数<rt>かず</rt></ruby>がはっきりしないときに使います。だいたい三から九ぐらいの感じです。">Huruf <b>数</b> dibaca <b>すう (suu)</b> dan ditaruh di depan satuan waktu untuk berkata <b>"beberapa"</b>, yaitu jumlah yang tidak disebut pasti. Kesannya kira-kira antara 3 sampai 9, tidak sedikit sekali dan tidak sangat banyak.</div>
+          <h2>Beberapa tahun dan beberapa bulan: 数年 dan 数か月</h2>
+          <div class="desc">Huruf <b>数</b> dibaca <b>すう (suu)</b> dan ditaruh di depan satuan waktu untuk berkata <b>"beberapa"</b>, yaitu jumlah yang tidak disebut pasti. Kesannya kira-kira antara 3 sampai 9, tidak sedikit sekali dan tidak sangat banyak.</div>
         </div>
       </div>
 
       <div class="suu-lab reveal">
-        <div class="tlw-title" data-jp="数＋単位">PEMBUAT KATA · 数 + SATUAN</div>
+        <div class="tlw-title">PEMBUAT KATA · 数 + SATUAN</div>
         <div class="eq">
           <div class="tile" id="tSuu"></div>
           <span class="op">+</span>
@@ -661,13 +656,13 @@
 <tr><th scope="row">数〜ぶり</th><td><span class="jp">数年ぶり</span></td><td><span class="jp">数か月ぶり</span></td><td>Setelah beberapa tahun / bulan (baru terjadi lagi)</td></tr>
 </tbody></table></div>
 
-      <div class="note" data-jp="注意：「数」は「かず」ではなく「すう」と読みます。「数か月」は「すうかげつ」、「数年」は「すうねん」です。">Perhatikan: 数 di sini dibaca <b>すう</b>, bukan かず. Jadi 数か月 = <b>すうかげつ</b> dan 数年 = <b>すうねん</b>. Penulisan 数か月 juga bisa 数ヶ月 atau 数カ月 dengan bacaan yang sama.</div>
+      <div class="note">Perhatikan: 数 di sini dibaca <b>すう</b>, bukan かず. Jadi 数か月 = <b>すうかげつ</b> dan 数年 = <b>すうねん</b>. Penulisan 数か月 juga bisa 数ヶ月 atau 数カ月 dengan bacaan yang sama.</div>
 
       <div class="section-head" style="margin-top:72px;">
-        <div class="tag" data-jp="比べてみよう">BANDINGKAN</div>
+        <div class="tag">BANDINGKAN</div>
         <div>
-          <h2 data-jp="数・何・十数の違い">Beda 数年, 数十年, 十数年, dan 何年も</h2>
-          <div class="desc" data-jp="似ている言葉ですが、<ruby>数<rt>かず</rt></ruby>の感じが違います。">Kata-katanya mirip, tetapi kesan jumlahnya berbeda. Perhatikan urutan <b>数</b> dan <b>十</b>.</div>
+          <h2>Beda 数年, 数十年, 十数年, dan 何年も</h2>
+          <div class="desc">Kata-katanya mirip, tetapi kesan jumlahnya berbeda. Perhatikan urutan <b>数</b> dan <b>十</b>.</div>
         </div>
       </div>
 
@@ -679,11 +674,11 @@
 <tr><td>何か月も</td><td>Berbulan-bulan</td><td>Banyak sekali, terasa sangat lama</td></tr>
 </tbody></table></div>
 
-      <div class="note" data-jp="覚え方：「数十」は二十から九十ぐらい、「十数」は十三から十九ぐらいです。">Trik ingat: <b>数十</b> = "beberapa puluh" (angka puluhannya yang samar), sedangkan <b>十数</b> = "sepuluh lebih beberapa" (angka satuannya yang samar). Dan <b>何年も</b> memakai partikel も untuk menekankan bahwa waktunya <b>lama sekali</b>.</div>
+      <div class="note">Trik ingat: <b>数十</b> = "beberapa puluh" (angka puluhannya yang samar), sedangkan <b>十数</b> = "sepuluh lebih beberapa" (angka satuannya yang samar). Dan <b>何年も</b> memakai partikel も untuk menekankan bahwa waktunya <b>lama sekali</b>.</div>
 
       <div class="section-head" style="margin-top:72px;">
-        <div class="tag" data-jp="例文">CONTOH</div>
-        <div><h2 data-jp="例文で確認">Contoh kalimat</h2></div>
+        <div class="tag">CONTOH</div>
+        <div><h2>Contoh kalimat</h2></div>
       </div>
       <ul class="facts">
         <li><div><span class="jp">数年前に日本へ来ました。</span></div><div>Beberapa tahun lalu saya datang ke Jepang.</div></li>
@@ -702,10 +697,10 @@
   <section id="kuis">
     <div class="wrap">
       <div class="section-head">
-        <div class="tag" data-jp="クイズ">KUIS</div>
+        <div class="tag">KUIS</div>
         <div>
-          <h2 data-jp="力だめし">Uji dirimu</h2>
-          <div class="desc" data-jp="八問のクイズです。答えを選んでください。">Delapan soal singkat dari seluruh materi di halaman ini. Pilih jawabanmu, lalu baca penjelasannya.</div>
+          <h2>Uji dirimu</h2>
+          <div class="desc">Delapan soal singkat dari seluruh materi di halaman ini. Pilih jawabanmu, lalu baca penjelasannya.</div>
         </div>
       </div>
       <div class="quiz reveal" id="quiz"></div>
@@ -716,13 +711,13 @@
     <div class="wrap">
       <div class="contact-panel">
         <div>
-          <h2 data-jp="日本語の勉強を始めませんか？">Siap belajar bahasa Jepang lebih jauh?</h2>
-          <p data-jp="基本の言葉から試験対策まで、私たちの研修プログラムでサポートします。">Dari kosakata dasar sampai persiapan ujian, program pelatihan kami siap membantu. Silakan konsultasi kapan saja.</p>
-          <a href="formulir.html" class="cta-btn" data-jp="登録フォームに記入">Isi Formulir Pendaftaran</a>
+          <h2>Siap belajar bahasa Jepang lebih jauh?</h2>
+          <p>Dari kosakata dasar sampai persiapan ujian, program pelatihan kami siap membantu. Silakan konsultasi kapan saja.</p>
+          <a href="formulir.html" class="cta-btn">Isi Formulir Pendaftaran</a>
         </div>
         <div class="contact-details">
-          <div><span data-jp="電話・WhatsApp">Telepon / WhatsApp</span><strong>+62 821 3080 7776</strong></div>
-          <div><span data-jp="メール">Email</span><strong>info@tekipaki.co.id</strong></div>
+          <div><span>Telepon / WhatsApp</span><strong>+62 821 3080 7776</strong></div>
+          <div><span>Email</span><strong>info@tekipaki.co.id</strong></div>
         </div>
       </div>
     </div>
@@ -731,8 +726,8 @@
 
 <footer>
   <div class="wrap footer-bottom">
-    <span data-jp="© 2026 PRIME TEKIPAKI RAYA. 無断複写・転載を禁じます。">© 2026 PRIME TEKIPAKI RAYA. Seluruh hak cipta dilindungi.</span>
-    <a href="index.html" style="text-decoration:none;" data-jp="ホームへ戻る">Kembali ke Beranda</a>
+    <span>© 2026 PRIME TEKIPAKI RAYA. Seluruh hak cipta dilindungi.</span>
+    <a href="index.html" style="text-decoration:none;">Kembali ke Beranda</a>
   </div>
 </footer>
 
@@ -789,11 +784,9 @@
       t.replaceWith(tpl.content);
     });
   }
-  function furiStr(s){const d=document.createElement('div'); d.innerHTML=s; furi(d); return d.innerHTML;}
   window.__furi=furi;
 
-  /* Furigana pada semua teks statis */
-  document.querySelectorAll('[data-jp]').forEach(el=>{el.dataset.jp=furiStr(el.dataset.jp);});
+  /* Furigana pada semua teks statis (selalu aktif) */
   ['#navbar','main','footer'].forEach(s=>furi(document.querySelector(s)));
 
   /* ===== Kalender hidup ===== */
@@ -919,32 +912,6 @@
     document.getElementById('qNext').classList.add('show'); furi(ex);
   });
   renderQ();
-
-  /* ===== Bahasa ID <-> 日本語 ===== */
-  const langLabel=document.getElementById('langLabel');
-  const i18n=document.querySelectorAll('[data-jp]');
-  i18n.forEach(el=>{el.dataset.id=el.innerHTML;});
-  function applyLang(l){
-    document.documentElement.setAttribute('lang',l==='jp'?'ja':'id');
-    i18n.forEach(el=>{el.innerHTML=l==='jp'?el.dataset.jp:el.dataset.id;});
-    langLabel.textContent=l==='jp'?'Indonesia':'日本語';
-    try{localStorage.setItem('tekipaki-lang',l);}catch(e){}
-  }
-  let lang='id'; try{lang=localStorage.getItem('tekipaki-lang')||'id';}catch(e){}
-  applyLang(lang);
-  document.getElementById('langToggle').addEventListener('click',()=>{lang=lang==='jp'?'id':'jp';applyLang(lang);});
-
-  /* ===== Tombol furigana ===== */
-  const ft=document.getElementById('furiToggle'),fl=document.getElementById('furiLabel');
-  function applyFuri(on){
-    document.documentElement.classList.toggle('no-furi',!on);
-    ft.classList.toggle('off',!on); ft.setAttribute('aria-pressed',on);
-    fl.textContent=on?'Furigana ON':'Furigana OFF';
-    try{localStorage.setItem('tekipaki-furi',on?'1':'0');}catch(e){}
-  }
-  let furiOn=true; try{furiOn=localStorage.getItem('tekipaki-furi')!=='0';}catch(e){}
-  applyFuri(furiOn);
-  ft.addEventListener('click',()=>{furiOn=!furiOn;applyFuri(furiOn);});
 
   /* ===== Sorotan baris tabel hitungan ===== */
   document.querySelectorAll('.tbl-count').forEach(t=>{
