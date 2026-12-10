@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>会話 Kaiwa JLPT N5 | Studio Percakapan</title>
+<title>会話 Kaiwa JLPT N5 · Chōkai | Studio Percakapan</title>
 <style>
 :root{--navy:#001f3f;--navy3:#022655;--gold:#facc15;--gold2:#ffd700;--furi:#d97706}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
@@ -66,7 +66,7 @@ button{font-family:inherit}
 /* MAIN */
 .pick{display:none;width:100%;text-align:left;border:2px solid var(--navy);background:#fff;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:12px;cursor:pointer}
 .head{background:linear-gradient(135deg,var(--navy),#062a52);color:#fff;border-radius:18px;padding:20px 24px;position:relative;overflow:hidden}
-.head::before{content:"話";position:absolute;right:-6px;top:-40px;font-size:170px;font-weight:900;color:rgba(250,204,21,.07);pointer-events:none}
+.head::before{content:"聴";position:absolute;right:-6px;top:-40px;font-size:170px;font-weight:900;color:rgba(250,204,21,.07);pointer-events:none}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;position:relative}
 .tag{background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;padding:4px 10px;border-radius:7px}
 .tag2{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:12px;font-weight:700;padding:3px 10px;border-radius:7px}
@@ -125,6 +125,33 @@ button{font-family:inherit}
 .qo.dis{opacity:.5}
 .qs{margin-top:14px;font-weight:bold}
 .qa{margin-top:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;font-weight:bold;font-size:12.5px;cursor:pointer}
+.sol{margin-top:18px;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:14px 16px}
+.sol-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid #e3e9f2;padding-bottom:10px;margin-bottom:6px}
+.sol-h b{font-size:17px}
+.sol-h small{display:block;font-size:12.5px;color:#5b6b7d;margin-top:2px}
+.sq{padding:14px 0;border-bottom:1px solid #e3e9f2}
+.sq-t{display:flex;gap:10px;align-items:flex-start}
+.sq-n{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:6px}
+.sq-q{font-size:17px;font-weight:bold;line-height:2.1}
+.sq-id{margin:2px 0 8px 38px;font-size:13.5px;color:#5b6b7d;font-style:italic}
+.sos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:38px}
+.so{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #dbe4f0;background:#fff;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer;line-height:1.9}
+.so:hover{border-color:var(--navy)}
+.sn{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.so.ok{background:#e6f7ec;border-color:#86efac;color:#166534}
+.so.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
+.so.dis{opacity:.5}
+.sq-e{display:none;margin:10px 0 0 38px;background:#fffbe6;border:2px solid #f3e29a;border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.6;color:#333}
+.sq-e.show{display:block}
+.sol-s{margin-top:10px;font-weight:bold}
+.chat.exam .jp,.chat.exam .id{filter:blur(9px);user-select:none}
+@media(max-width:600px){.sos{grid-template-columns:1fr;margin-left:0}.sq-id,.sq-e{margin-left:0}}
+.aud{padding:14px 18px}
+.aud p{font-size:14px;line-height:1.6;color:#333;margin-bottom:12px}
+.aud-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.aud-btns a{color:var(--navy);font-weight:700;font-size:13.5px}
+.ytw{position:relative;width:100%;padding-top:56.25%;margin-top:14px;border-radius:12px;overflow:hidden;background:#000}
+.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:20px}
 .donebtn{border:2px solid #16a34a;background:#fff;color:#166534;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer}
 .donebtn.on{background:#16a34a;color:#fff}
@@ -167,193 +194,142 @@ footer{text-align:center;padding:30px;color:#666;font-size:14px}
 <footer>© Tekipaki Japanese Learning</footer>
 
 <script>
+/* Sumber dialog: skrip chōkai JLPT N5 (YouTube). Tiap dialog punya "s" = detik mulai di video. */
+const YT_ID="YBAJDQ_zDJg";
 const W=[
-{e:"🌸",t:"Perkenalan & Kehidupan Sehari-hari",j:"自己紹介・家族・学校",hari:"Hari 1–5 · Orang, Waktu, Tempat, Kata Kerja, Kata Sifat",gram:"Pola 1–12 (〜は〜です … 〜や〜など)"},
-{e:"🍜",t:"Belanja, Makan & Bepergian",j:"買い物・食事・乗り物",hari:"Hari 6–10 · Angka, Hitungan, Makanan, Benda, Transportasi",gram:"Pola 13–24 (〜から〜まで … 〜前に)"},
-{e:"🌦️",t:"Cuaca, Tubuh & Arah",j:"天気・体・道案内",hari:"Hari 11–15 · Arah, Alam, Tubuh, Kata Kerja 2–3",gram:"Pola 25–36 (〜てから … 疑問詞＋か)"},
-{e:"🎒",t:"Sekolah, Kerja & Rencana",j:"学校・仕事・予定",hari:"Hari 16–20 · Kata Sifat, Sekolah, Kata Tanya, Keterangan",gram:"Pola 37–48 (疑問詞＋も … が)"},
-{e:"🎌",t:"Ulangan Gabungan 1 Bulan",j:"総復習",hari:"Seluruh kosakata Minggu 1–4",gram:"Seluruh pola tata bahasa Minggu 1–4"}
+{e:"🎧",t:"問題1 · Situasi Sehari-hari",j:"課題理解"},
+{e:"📝",t:"問題2 · Poin yang Perlu Didengar",j:"ポイント理解"},
+{e:"💬",t:"問題4 · Tanya-Jawab Singkat",j:"即時応答"}
 ];
 const K={
 1:[
-{e:"👋",t:"Perkenalan",d:"Bertemu pertama kali",a:["🧑","👩"],g:["〜は〜です","〜も"],
- v:[["私","わたし","saya"],["学生","がくせい","pelajar"],["会社員","かいしゃいん","karyawan"],["友達","ともだち","teman"]],
- l:[[0,"はじめまして。私[わたし]は アリです。","Perkenalkan. Saya Ali."],
-    [1,"はじめまして。田中[たなか]です。学生[がくせい]ですか。","Perkenalkan. Saya Tanaka. Apakah Anda pelajar?"],
-    [0,"はい、学生[がくせい]です。田中[たなか]さんも 学生[がくせい]ですか。","Ya, saya pelajar. Apakah Tanaka juga pelajar?"],
-    [1,"いいえ、私[わたし]は 会社員[かいしゃいん]です。","Bukan, saya karyawan perusahaan."],
-    [0,"そうですか。どうぞ よろしく おねがいします。","Begitu ya. Mohon bantuannya."],
-    [1,"こちらこそ、よろしく おねがいします。","Saya juga, mohon bantuannya."]]},
-{e:"👨‍👩‍👧‍👦",t:"Keluarga",d:"Bercerita tentang keluarga",a:["🧑","🧒"],g:["〜の","〜があります／います","〜と"],
- v:[["家族","かぞく","keluarga"],["父","ちち","ayah"],["母","はは","ibu"],["兄","あに","kakak laki-laki"],["妹","いもうと","adik perempuan"],["医者","いしゃ","dokter"]],
- l:[[0,"ケンさんの 家族[かぞく]は 多[おお]いですか。","Apakah keluarga Ken banyak?"],
-    [1,"はい、多[おお]いです。父[ちち]と 母[はは]、兄[あに]と 妹[いもうと]が います。","Ya, banyak. Ada ayah, ibu, kakak laki-laki, dan adik perempuan."],
-    [0,"ケンさんの お父[とう]さんは 会社員[かいしゃいん]ですか。","Apakah ayah Ken karyawan perusahaan?"],
-    [1,"はい。母[はは]は 医者[いしゃ]です。兄[あに]は 銀行員[ぎんこういん]です。","Ya. Ibu saya dokter. Kakak saya pegawai bank."],
-    [0,"妹[いもうと]さんは 学生[がくせい]ですか。","Apakah adik perempuanmu pelajar?"],
-    [1,"はい、妹[いもうと]も 学生[がくせい]です。","Ya, adik saya juga pelajar."]]},
-{e:"⏰",t:"Janji Besok",d:"Mengatur pertemuan",a:["🧑","👩"],g:["〜に行きます／来ます","〜で","〜も"],
- v:[["明日","あした","besok"],["朝","あさ","pagi"],["図書館","としょかん","perpustakaan"],["勉強する","べんきょうする","belajar"],["休み","やすみ","libur"]],
- l:[[0,"明日[あした]の 朝[あさ]、図書館[としょかん]で 勉強[べんきょう]します。ケンさんも 来[き]ますか。","Besok pagi saya belajar di perpustakaan. Apakah Ken juga datang?"],
-    [1,"はい、行[い]きます。友達[ともだち]も 来[き]ます。","Ya, saya pergi. Teman saya juga datang."],
-    [0,"今日[きょう]は 忙[いそが]しいですか。","Apakah hari ini sibuk?"],
-    [1,"はい、今日[きょう]は 会社[かいしゃ]で 働[はたら]きます。明日[あした]は 休[やす]みです。","Ya, hari ini saya bekerja di kantor. Besok libur."],
-    [0,"じゃあ、明日[あした]、図書館[としょかん]で 会[あ]います。","Kalau begitu, besok kita bertemu di perpustakaan."],
-    [1,"はい。待[ま]ちます。","Baik. Saya tunggu."]]},
-{e:"🏫",t:"Keliling Sekolah",d:"Menanyakan tempat",a:["🧑","👩"],g:["〜ここ／そこ／あそこ／どこ","〜があります"],
- v:[["教室","きょうしつ","ruang kelas"],["図書館","としょかん","perpustakaan"],["静か","しずか","tenang"],["トイレ","トイレ","toilet"],["大きい","おおきい","besar"]],
- l:[[0,"ここは 教室[きょうしつ]です。大[おお]きいですね。","Ini ruang kelas. Besar ya."],
-    [1,"はい。あそこに 図書館[としょかん]が あります。","Ya. Di sana ada perpustakaan."],
-    [0,"図書館[としょかん]は 静[しず]かですか。","Apakah perpustakaannya tenang?"],
-    [1,"はい、静[しず]かです。きれいです。","Ya, tenang. Dan bersih."],
-    [0,"トイレは どこですか。","Toiletnya di mana?"],
-    [1,"トイレは あそこです。","Toiletnya di sana."]]}
+{s:65,e:"☕",t:"Di Kafe",d:"Memilih minuman",a:["👩","👨"],g:["〜に します（memutuskan / memesan）","〜ましたから（karena sudah 〜）","〜は どうですか（menawarkan）","〜方（pilihan yang lebih 〜）"],
+ v:[["喫茶店","きっさてん","kafe"],["涼しい","すずしい","sejuk"],["今朝","けさ","tadi pagi"],["他の","ほかの","yang lain"],["飲み物","のみもの","minuman"],["冷たい","つめたい","dingin"],["温かい","あたたかい","hangat"]],
+ l:[[0,"お店[みせ]の 中[なか]は 涼[すず]しいですね。","Di dalam kafe sejuk ya."],
+    [1,"ええ。じゃあ、僕[ぼく]は オレンジジュースに します。","Iya. Kalau begitu, saya pesan jus jeruk."],
+    [0,"あ、いいですね。でも、私[わたし]は 今朝[けさ] 飲[の]みましたから、他[ほか]の 飲[の]み物[もの]に します。","Ah, bagus. Tapi saya sudah minum itu tadi pagi, jadi saya pesan minuman lain."],
+    [1,"じゃあ、アイスコーヒーは どうですか。ここのは 美味[おい]しいですよ。","Bagaimana kalau kopi dingin? Kopi di sini enak lho."],
+    [0,"ええ、知[し]っています。でも、昼[ひる]にも 冷[つめ]たい 飲[の]み物[もの]を 飲[の]みましたから、温[あたた]かい 方[ほう]に します。","Ya, saya tahu. Tapi siang tadi saya juga sudah minum minuman dingin, jadi saya pilih yang hangat."],
+    [1,"そうですか。","Begitu ya."]]},
+{s:140,e:"📮",t:"Di Kantor Pos",d:"Membeli perangko dan kartu pos",a:["👩","🧑‍💼"],g:["〜を ください","何枚ですか（menanyakan jumlah）","〜枚（penghitung benda tipis）","〜は いくらですか"],
+ v:[["切手","きって","perangko"],["枚","まい","penghitung benda tipis"],["はがき","はがき","kartu pos"],["お願いします","おねがいします","tolong / mohon"],["いくら","いくら","berapa harga"],["円","えん","yen"]],
+ l:[[0,"すみません。82円[えん]の 切手[きって]を ください。","Permisi. Tolong perangko 82 yen."],
+    [1,"何枚[なんまい]ですか。","Berapa lembar?"],
+    [0,"10枚[まい]、お願[ねが]いします。それから、はがきも 一枚[いちまい] ください。","10 lembar, tolong. Lalu tolong satu kartu pos juga."],
+    [1,"はい。","Baik."],
+    [0,"はがきは いくらですか。","Kartu posnya berapa?"],
+    [1,"はがきは 一枚[いちまい] 52円[えん]です。","Kartu pos 52 yen per lembar."],
+    [0,"ありがとうございます。","Terima kasih banyak."]]},
+{s:207,e:"👜",t:"Memilih Tas",d:"Meminta pramuniaga menunjukkan barang",a:["👩","🧑‍💼"],g:["〜を 見せて ください","この／その／あの ＋ 名詞","形容詞 ＋ の（yang 〜）","〜方（yang lebih 〜）"],
+ v:[["見せる","みせる","memperlihatkan"],["白い","しろい","putih"],["黒い","くろい","hitam"],["小さい","ちいさい","kecil"],["方","ほう","sisi / yang"],["こちら","こちら","yang ini (sopan)"]],
+ l:[[0,"すみません。あの かばんを 見[み]せて ください。","Permisi. Tolong perlihatkan tas itu."],
+    [1,"この 白[しろ]いのですか。","Yang putih ini?"],
+    [0,"いえ、その 黒[くろ]いのです。","Bukan, yang hitam itu."],
+    [1,"こちらでしょうか。","Yang ini?"],
+    [0,"いえ、小[ちい]さい 方[ほう]です。","Bukan, yang lebih kecil."],
+    [1,"こちらですね。","Yang ini ya."],
+    [0,"はい。ありがとうございます。","Ya. Terima kasih banyak."]]},
+{s:268,e:"📷",t:"Melihat Foto",d:"Mencari adik di foto keluarga",a:["👩","👨"],g:["〜は 〜ですか／いえ、〜です","名詞 の 名詞（髪の長い人）","〜を かけて います（memakai kacamata）","これ／それ／こっち"],
+ v:[["家族","かぞく","keluarga"],["写真","しゃしん","foto"],["髪","かみ","rambut"],["長い","ながい","panjang"],["姉","あね","kakak perempuan (sendiri)"],["妹","いもうと","adik perempuan"],["眼鏡","めがね","kacamata"]],
+ l:[[0,"これは 家族[かぞく]の 写真[しゃしん]ですか。","Ini foto keluarga?"],
+    [1,"はい。","Ya."],
+    [0,"この 髪[かみ]の 長[なが]い 人[ひと]は 妹[いもうと]さんですか。","Apakah orang berambut panjang ini adik perempuanmu?"],
+    [1,"いえ、それは 姉[あね]です。妹[いもうと]は こっちです。眼鏡[めがね]を かけて います。","Bukan, itu kakak perempuan saya. Adik saya yang ini. Dia memakai kacamata."],
+    [0,"ああ、これが 妹[いもうと]さんですか。","Oh, ini adik perempuanmu?"]]},
+{s:332,e:"🎉",t:"Persiapan Pesta",d:"Menata meja, kursi, makanan, dan minuman",a:["👨","👩"],g:["〜ましょう（ajakan）","〜ないで（jangan 〜）","〜に 置いて／入れて ください","〜は どうしますか"],
+ v:[["辺","へん","sekitar"],["並べる","ならべる","menata berjajar"],["椅子","いす","kursi"],["壁","かべ","dinding"],["料理","りょうり","masakan"],["置く","おく","menaruh"],["冷蔵庫","れいぞうこ","kulkas"],["入れる","いれる","memasukkan"]],
+ l:[[0,"この 辺[へん]に テーブルを 二[ふた]つ 並[なら]べましょう。","Mari kita tata dua meja di sekitar sini."],
+    [1,"わかりました。椅子[いす]は どうしますか。","Baik. Bagaimana dengan kursinya?"],
+    [0,"テーブルの そばには 置[お]かないで、壁[かべ]の 方[ほう]に 並[なら]べましょう。","Jangan taruh di dekat meja, tata saja ke arah dinding."],
+    [1,"料理[りょうり]と 飲[の]み物[もの]は どうしますか。","Bagaimana dengan makanan dan minuman?"],
+    [0,"サンドイッチは テーブルの 上[うえ]に 置[お]いて ください。飲[の]み物[もの]は 冷蔵庫[れいぞうこ]の 中[なか]に 入[い]れて ください。","Tolong taruh sandwich di atas meja. Minuman masukkan ke dalam kulkas."],
+    [1,"わかりました。","Baik."]]},
+{s:400,e:"🎬",t:"Janji Bertemu di Stasiun",d:"Menentukan jam bertemu sebelum film",a:["👩","👨"],g:["〜から（karena）","〜に します","〜と 思います","まだ 〜て いません"],
+ v:[["駅","えき","stasiun"],["映画","えいが","film"],["始まる","はじまる","mulai"],["映画館","えいがかん","bioskop"],["遅い","おそい","terlambat / lambat"],["〜時間前","〜じかんまえ","〜 jam sebelumnya"],["多い","おおい","banyak"]],
+ l:[[0,"明日[あした]は 何時[なんじ]に 駅[えき]で 会[あ]いましょう。","Besok kita bertemu di stasiun jam berapa?"],
+    [1,"映画[えいが]は 四時[よじ]に 始[はじ]まりますから、三時半[さんじはん]に しますか。映画館[えいがかん]までは 五分[ごふん]くらいでしょう？","Karena film mulai jam 4, bagaimana kalau jam 3.30? Ke bioskop sekitar 5 menit, kan?"],
+    [0,"ええ、でも、ちょっと 遅[おそ]いと 思[おも]いますよ。","Iya, tapi menurut saya agak terlambat."],
+    [1,"じゃあ、三時十五分[さんじじゅうごふん]に しますか。","Kalau begitu, jam 3.15?"],
+    [0,"一時間前[いちじかんまえ]に しましょうよ。チケットも まだ 買[か]って いませんから、人[ひと]も 多[おお]いですよ。","Ayo satu jam sebelumnya saja. Tiketnya juga belum dibeli, dan orangnya banyak."],
+    [1,"ああ、そうですね。じゃあ、そうしましょう。","Ah, benar juga. Kalau begitu, ayo begitu."]]},
+{s:476,e:"🏥",t:"Aturan Minum Obat",d:"Dokter menjelaskan obat putih dan biru",a:["🧑‍⚕️","👨"],g:["〜て ください","〜の 後に（setelah 〜）","〜だけ（hanya）","一日 ＋ 〜回（frekuensi）"],
+ v:[["薬","くすり","obat"],["食事","しょくじ","makan"],["後","あと","setelah"],["青い","あおい","biru"],["〜回","〜かい","kali"],["朝ご飯","あさごはん","sarapan"]],
+ l:[[0,"この 白[しろ]い 薬[くすり]は、朝[あさ]と 夜[よる]の 一日[いちにち] 二回[にかい]、食事[しょくじ]の 後[あと]に 飲[の]んで ください。","Obat putih ini, minum sehari 2 kali, pagi dan malam, setelah makan."],
+    [1,"はい。","Baik."],
+    [0,"それから、この 青[あお]い 薬[くすり]は、朝[あさ]ご飯[はん]の 後[あと]だけ 飲[の]んで ください。","Lalu obat biru ini, minum hanya setelah sarapan."],
+    [1,"一[ひと]つですか。","Satu butir?"],
+    [0,"いえ、二[ふた]つ 飲[の]んで ください。","Bukan, minum dua butir."]]}
 ],
 2:[
-{e:"🛍️",t:"Belanja Tas",d:"Menanyakan harga",a:["🧑‍💼","🙋"],g:["〜がほしいです","〜は いくら"],
- v:[["鞄","かばん","tas"],["いくら","いくら","berapa harga"],["円","えん","yen"],["高い","たかい","mahal"],["安い","やすい","murah"]],
- l:[[1,"すみません。この 鞄[かばん]は いくらですか。","Permisi. Tas ini berapa harganya?"],
-    [0,"三千円[さんぜんえん]です。","Tiga ribu yen."],
-    [1,"高[たか]いですね。あの 鞄[かばん]は いくらですか。","Mahal ya. Kalau tas itu berapa?"],
-    [0,"あれは 二千円[にせんえん]です。","Yang itu dua ribu yen."],
-    [1,"じゃあ、あれを ください。","Kalau begitu, tolong yang itu."],
-    [0,"ありがとうございます。","Terima kasih banyak."]]},
-{e:"🍜",t:"Makan Siang",d:"Mengajak makan & memesan",a:["🧑","👩"],g:["〜ませんか","〜ましょう","〜たいです"],
- v:[["昼ご飯","ひるごはん","makan siang"],["魚","さかな","ikan"],["肉","にく","daging"],["お茶","おちゃ","teh"],["店","みせ","toko / kedai"]],
- l:[[0,"昼[ひる]ご飯[はん]を 食[た]べませんか。","Mau makan siang bersama?"],
-    [1,"いいですね。何[なに]が 食[た]べたいですか。","Boleh. Kamu ingin makan apa?"],
-    [0,"私[わたし]は 魚[さかな]が 食[た]べたいです。","Saya ingin makan ikan."],
-    [1,"じゃあ、あの 店[みせ]に 行[い]きましょう。","Kalau begitu, ayo ke kedai itu."],
-    [0,"すみません。魚[さかな]を 一[ひと]つ、お茶[おちゃ]を 二[ふた]つ ください。","Permisi. Satu ikan dan dua teh, tolong."],
-    [1,"私[わたし]は 肉[にく]が 食[た]べたいです。","Saya ingin daging."]]},
-{e:"🚃",t:"Naik Kereta ke Sekolah",d:"Memilih kendaraan dan membeli tiket",a:["🧑","🧑‍💼"],g:["AとBと どちらが〜","〜で（手段）","〜て ください"],
- v:[["学校","がっこう","sekolah"],["バス","バス","bus"],["電車","でんしゃ","kereta"],["駅","えき","stasiun"],["切符","きっぷ","tiket"],["安い","やすい","murah"]],
- l:[[0,"すみません、学校[がっこう]へ 行[い]きたいです。バスと 電車[でんしゃ]と どちらが いいですか。","Permisi, saya ingin ke sekolah. Mana yang lebih baik, bus atau kereta?"],
-    [1,"バスは 安[やす]いです。電車[でんしゃ]は はやいです。","Bus murah. Kereta cepat."],
-    [0,"じゃあ、電車[でんしゃ]で 行[い]きます。切符[きっぷ]は どこで 買[か]いますか。","Kalau begitu, saya naik kereta. Di mana saya beli tiketnya?"],
-    [1,"駅[えき]の 中[なか]で 買[か]って ください。","Tolong beli di dalam stasiun."],
-    [0,"電車[でんしゃ]は 十時[じゅうじ]に 来[き]ますか。","Apakah keretanya datang jam sepuluh?"],
-    [1,"はい、十時[じゅうじ]に 来[き]ます。","Ya, datang jam sepuluh."]]},
-{e:"🏠",t:"Main ke Rumah",d:"Mengundang teman",a:["🧑","👩"],g:["〜ませんか","〜前に","〜てください"],
- v:[["家","いえ","rumah"],["十時","じゅうじ","jam sepuluh"],["スーパー","スーパー","supermarket"],["ジュース","ジュース","jus"],["パン","パン","roti"]],
- l:[[0,"明日[あした]、私[わたし]の 家[いえ]に 来[き]ませんか。","Besok mau datang ke rumahku?"],
-    [1,"いいですね。何時[なんじ]に 行[い]きますか。","Boleh. Jam berapa saya datang?"],
-    [0,"十時[じゅうじ]に 来[き]て ください。","Tolong datang jam sepuluh."],
-    [1,"はい。家[いえ]に 行[い]く 前[まえ]に、スーパーで ジュースを 買[か]います。","Baik. Sebelum ke rumahmu, saya beli jus di supermarket."],
-    [0,"ありがとう。パンも 食[た]べませんか。","Terima kasih. Mau makan roti juga?"],
-    [1,"はい、食[た]べたいです。","Ya, saya mau."]]}
+{s:577,e:"💊",t:"Tiga Jenis Obat",d:"Obat putih, kuning, dan merah",a:["🧑‍⚕️","👨"],g:["〜ずつ（masing-masing）","〜てから（setelah 〜）","〜時（ketika 〜）","お大事に"],
+ v:[["黄色い","きいろい","kuning"],["赤い","あかい","merah"],["熱","ねつ","demam"],["高い","たかい","tinggi / mahal"],["〜時","〜とき","ketika"],["お大事に","おだいじに","semoga lekas sembuh"]],
+ l:[[0,"この 白[しろ]い 薬[くすり]は、一日[いちにち] 三回[さんかい]、一[ひと]つずつ、ご飯[はん]を 食[た]べてから 飲[の]んで ください。","Obat putih ini, sehari 3 kali, satu butir setiap kali, minum setelah makan."],
+    [1,"はい。","Baik."],
+    [0,"この 黄色[きいろ]い 薬[くすり]は、一日[いちにち] 二回[にかい]、朝[あさ]と 夜[よる]に 二[ふた]つずつ 飲[の]んで ください。","Obat kuning ini, sehari 2 kali, pagi dan malam, dua butir setiap kali."],
+    [1,"わかりました。","Baik."],
+    [0,"それから、この 赤[あか]い 薬[くすり]は、熱[ねつ]が 高[たか]い 時[とき]、飲[の]んで ください。","Lalu obat merah ini, minum saat demam tinggi."],
+    [1,"わかりました。ありがとうございました。","Baik. Terima kasih banyak."],
+    [0,"お大事[だいじ]に。","Semoga lekas sembuh."]]},
+{s:675,e:"📄",t:"Memfotokopi Kertas",d:"Menghitung jumlah lembar fotokopi",a:["👨‍🏫","🧑‍🎓"],g:["〜て ください","〜で 使います","何枚／何人","〜ずつ"],
+ v:[["紙","かみ","kertas"],["使う","つかう","memakai"],["枚","まい","lembar"],["〜人","〜にん","orang"],["みんな","みんな","semuanya"],["分かる","わかる","tahu / mengerti"]],
+ l:[[0,"田中[たなか]さん、この 紙[かみ]を コピーして ください。今日[きょう]の パーティーで 使[つか]います。","Tanaka, tolong fotokopi kertas ini. Akan dipakai di pesta hari ini."],
+    [1,"わかりました。何枚[なんまい] コピーしますか。","Baik. Berapa lembar yang difotokopi?"],
+    [0,"学生[がくせい]みんなと 先生[せんせい] 五人[ごにん]に、二枚[にまい]ずつです。","Untuk semua siswa dan 5 guru, masing-masing 2 lembar."],
+    [1,"学生[がくせい]は 三[みっ]つの クラスの みんなですね。何人[なんにん]か 分[わ]かりますか。","Siswa itu semua dari tiga kelas ya. Apakah tahu ada berapa orang?"],
+    [0,"えっと、四十五人[よんじゅうごにん]です。","Hmm, 45 orang."],
+    [1,"わかりました。","Baik."]]},
+{s:765,e:"🏫",t:"Hari Ujian",d:"Datang ke sekolah lebih awal",a:["👩","👨"],g:["〜から（alasan）","いつもより 早く（perbandingan）","〜ぐらい／くらい（kira-kira）","〜でしょ（konfirmasi）"],
+ v:[["試験","しけん","ujian"],["早い","はやい","awal / cepat"],["いつも","いつも","biasanya"],["もっと","もっと","lebih"],["〜前","〜まえ","sebelum"],["〜半","〜はん","setengah"]],
+ l:[[0,"あれ？田中[たなか]さん、今日[きょう]は 早[はや]いですね。","Lho? Tanaka, hari ini awal ya."],
+    [1,"はい。今日[きょう]は 試験[しけん]ですから、いつもより 早[はや]く 来[き]ました。","Ya. Karena hari ini ujian, saya datang lebih awal dari biasanya."],
+    [0,"いつもは 八時四十五分[はちじよんじゅうごふん]ぐらいでしょ？","Biasanya sekitar jam 8.45, kan?"],
+    [1,"そうですね。","Benar."],
+    [0,"じゃ、今日[きょう]は 八時半[はちじはん]ぐらいに 来[き]ましたか。","Kalau begitu, hari ini datang sekitar jam 8.30?"],
+    [1,"もっと 早[はや]かったですよ。一時間前[いちじかんまえ]くらいです。","Lebih awal lagi. Sekitar satu jam sebelumnya."],
+    [0,"へえ、早[はや]いですね。","Wah, awal sekali ya."]]},
+{s:860,e:"🍿",t:"Janji Nonton Film",d:"Mengajak nonton dan mengatur hari",a:["👨","👩"],g:["〜に 行きませんか（ajakan）","〜が（tetapi）","〜は どうですか","〜から（mulai dari）"],
+ v:[["今週","こんしゅう","minggu ini"],["夜","よる","malam"],["アルバイト","アルバイト","kerja paruh waktu"],["同じ","おなじ","sama"],["終わる","おわる","selesai"],["大丈夫","だいじょうぶ","tidak apa-apa"]],
+ l:[[0,"山田[やまだ]さん、今週[こんしゅう]の 土曜日[どようび]、映画[えいが]を 見[み]に 行[い]きませんか。","Yamada, hari Sabtu minggu ini mau nonton film?"],
+    [1,"いいですね。何時[なんじ]ですか。","Boleh. Jam berapa?"],
+    [0,"午後[ごご]六時[ろくじ]からです。","Mulai jam 6 sore."],
+    [1,"夜[よる]ですか。夜[よる]は アルバイトが あります。","Malam ya? Malam hari saya ada kerja paruh waktu."],
+    [0,"そうですか。じゃあ、日曜日[にちようび]は どうですか。同[おな]じ 時間[じかん]ですが。","Begitu ya. Kalau hari Minggu bagaimana? Jamnya sama."],
+    [1,"日曜日[にちようび]も アルバイトが ありますが、四時[よじ]に 終[お]わります。","Hari Minggu juga ada kerja paruh waktu, tetapi selesai jam 4."],
+    [0,"じゃあ、大丈夫[だいじょうぶ]ですね。良[よ]かったです。","Kalau begitu tidak masalah. Syukurlah."]]},
+{s:953,e:"🎂",t:"Ulang Tahun",d:"Membandingkan tanggal ulang tahun",a:["👨","👩"],g:["〜は いつですか","〜と 近いです","〜だけ（hanya）","tanggal: 二日 ふつか／三日 みっか／五日 いつか"],
+ v:[["誕生日","たんじょうび","ulang tahun"],["いつ","いつ","kapan"],["近い","ちかい","dekat"],["何日","なんにち","tanggal berapa"],["違う","ちがう","berbeda"],["二日","ふつか","tanggal 2"],["五日","いつか","tanggal 5"]],
+ l:[[0,"田中[たなか]さんの 誕生日[たんじょうび]は いつですか。","Kapan ulang tahun Tanaka?"],
+    [1,"二月[にがつ]二日[ふつか]です。","Tanggal 2 Februari."],
+    [0,"あ、私[わたし]の 誕生日[たんじょうび]と 近[ちか]いです。","Ah, dekat dengan ulang tahun saya."],
+    [1,"何日[なんにち]ですか。","Tanggal berapa?"],
+    [0,"五日[いつか]です。","Tanggal 5."],
+    [1,"へえ。三日[みっか]違[ちが]うだけですね。","Wah. Hanya beda 3 hari ya."]]},
+{s:1032,e:"🗓️",t:"Menentukan Jadwal Kontrol",d:"Memilih hari kembali ke rumah sakit",a:["🧑‍⚕️","👩"],g:["〜まで ずっと（terus sampai 〜）","〜て ください","〜で いいですか","〜方が いいです"],
+ v:[["来週","らいしゅう","minggu depan"],["月曜日","げつようび","hari Senin"],["水曜日","すいようび","hari Rabu"],["仕事","しごと","pekerjaan"],["午後","ごご","sore / siang"],["次","つぎ","berikutnya"]],
+ l:[[0,"じゃあ、次[つぎ]は 来週[らいしゅう] 来[き]て ください。今日[きょう]と 同[おな]じ 月曜日[げつようび]は どうですか。","Kalau begitu, datang lagi minggu depan. Bagaimana kalau hari Senin, sama seperti hari ini?"],
+    [1,"ああ、その 日[ひ]は 仕事[しごと]が ありまして、水曜日[すいようび]までずっと 仕事[しごと]です。","Ah, hari itu saya ada pekerjaan, dan sampai hari Rabu saya terus bekerja."],
+    [0,"そうですか。次[つぎ]の 日[ひ]は 大丈夫[だいじょうぶ]ですか。","Begitu ya. Apakah hari berikutnya tidak masalah?"],
+    [1,"はい、大丈夫[だいじょうぶ]です。午後[ごご]の 方[ほう]が いいですが。","Ya, tidak masalah. Tapi sore hari lebih baik."],
+    [0,"いいですよ。じゃあ、二時[にじ]で いいですか。","Boleh. Kalau begitu, jam 2 tidak apa-apa?"],
+    [1,"はい。","Ya."]]}
 ],
 3:[
-{e:"🌦️",t:"Cuaca Hari Ini",d:"Membicarakan cuaca",a:["🧑","👩"],g:["〜くないです","〜でも","〜て 行きます"],
- v:[["天気","てんき","cuaca"],["雨","あめ","hujan"],["寒い","さむい","dingin"],["風","かぜ","angin"],["強い","つよい","kuat"],["傘","かさ","payung"]],
- l:[[0,"今日[きょう]は 天気[てんき]が いいですね。","Hari ini cuacanya bagus ya."],
-    [1,"はい。でも、明日[あした]は 雨[あめ]ですよ。","Ya. Tapi besok hujan lho."],
-    [0,"そうですか。寒[さむ]いですか。","Begitu ya. Apakah dingin?"],
-    [1,"いいえ、あまり 寒[さむ]くないです。でも、風[かぜ]が 強[つよ]いです。","Tidak, tidak terlalu dingin. Tapi anginnya kencang."],
-    [0,"じゃあ、傘[かさ]を 持[も]って 行[い]きます。","Kalau begitu, saya bawa payung."],
-    [1,"ええ、そうして ください。","Ya, lakukan begitu."]]},
-{e:"🏥",t:"Di Klinik",d:"Memberitahu keluhan kepada dokter",a:["🧑","🧑‍⚕️"],g:["〜から（起点）","〜ましたか／〜て いません","〜てから","〜て ください"],
- v:[["頭","あたま","kepala"],["痛い","いたい","sakit"],["朝ご飯","あさごはん","sarapan"],["薬","くすり","obat"],["飲む","のむ","minum"],["寝る","ねる","tidur"]],
- l:[[0,"先生[せんせい]、頭[あたま]が 痛[いた]いです。","Dokter, kepala saya sakit."],
-    [1,"いつから 痛[いた]いですか。","Sejak kapan sakitnya?"],
-    [0,"昨日[きのう]の 夜[よる]からです。","Sejak semalam."],
-    [1,"朝[あさ]ご飯[はん]は 食[た]べましたか。","Apakah sudah sarapan?"],
-    [0,"いいえ、食[た]べて いません。","Belum, saya belum makan."],
-    [1,"ご飯[はん]を 食[た]べてから、薬[くすり]を 飲[の]んで ください。そして、今日[きょう]は 早[はや]く 寝[ね]て ください。","Setelah makan, minumlah obat. Lalu hari ini tidurlah lebih awal."]]},
-{e:"🧭",t:"Menanyakan Arah",d:"Bertanya jalan ke stasiun",a:["🧳","🧑"],g:["〜て ください","〜で（手段）","〜の 隣／前"],
- v:[["駅","えき","stasiun"],["郵便局","ゆうびんきょく","kantor pos"],["右","みぎ","kanan"],["曲がる","まがる","belok"],["近い","ちかい","dekat"],["隣","となり","sebelah"]],
- l:[[0,"すみません、駅[えき]は どこですか。","Permisi, stasiun di mana?"],
-    [1,"まっすぐ 行[い]って、あの 郵便局[ゆうびんきょく]の 前[まえ]を 右[みぎ]に 曲[ま]がって ください。","Lurus saja, lalu belok kanan di depan kantor pos itu."],
-    [0,"右[みぎ]ですね。遠[とお]いですか。","Kanan ya. Apakah jauh?"],
-    [1,"いいえ、近[ちか]いです。歩[ある]いて 五分[ごふん]です。","Tidak, dekat. Jalan kaki lima menit."],
-    [0,"駅[えき]の 隣[となり]に 銀行[ぎんこう]が ありますか。","Apakah di sebelah stasiun ada bank?"],
-    [1,"はい、銀行[ぎんこう]の 前[まえ]に 喫茶店[きっさてん]も あります。","Ya, di depan bank juga ada kafe."]]},
-{e:"🏞️",t:"Rencana Hari Minggu",d:"Bercerita tentang urutan kegiatan",a:["🧑","👩"],g:["〜てから","何を〜","それから"],
- v:[["日曜日","にちようび","hari Minggu"],["洗濯","せんたく","mencuci"],["公園","こうえん","taman"],["写真","しゃしん","foto"],["それから","それから","setelah itu"]],
- l:[[0,"日曜日[にちようび]は 何[なに]を しますか。","Hari Minggu kamu melakukan apa?"],
-    [1,"朝[あさ]、洗濯[せんたく]してから、公園[こうえん]で 写真[しゃしん]を とります。","Pagi hari, setelah mencuci, saya memotret di taman."],
-    [0,"いいですね。それから 何[なに]を しますか。","Bagus ya. Setelah itu melakukan apa?"],
-    [1,"昼[ひる]ご飯[はん]を 食[た]べてから、友達[ともだち]に 会[あ]います。","Setelah makan siang, saya bertemu teman."],
-    [0,"どこで 会[あ]いますか。","Bertemu di mana?"],
-    [1,"駅[えき]の 前[まえ]で 会[あ]います。","Bertemu di depan stasiun."]]}
-],
-4:[
-{e:"📚",t:"Pekerjaan Rumah",d:"Membicarakan PR dan ujian",a:["🧑","👩"],g:["何も〜ません","〜が／でも","〜ませんでした"],
- v:[["宿題","しゅくだい","PR"],["テスト","テスト","ujian"],["言う","いう","berkata"],["先週","せんしゅう","minggu lalu"],["知る","しる","tahu"]],
- l:[[0,"今日[きょう]の 宿題[しゅくだい]は ありますか。","Apakah hari ini ada PR?"],
-    [1,"いいえ、何[なに]も ありません。","Tidak, tidak ada apa pun."],
-    [0,"よかったです。でも、明日[あした]は テストが あります。","Syukurlah. Tapi besok ada ujian."],
-    [1,"え、テストですか。私[わたし]は 何[なに]も 知[し]りませんでした。","Eh, ujian? Saya tidak tahu apa-apa."],
-    [0,"先生[せんせい]は 先週[せんしゅう]、言[い]いました。","Guru sudah mengatakannya minggu lalu."],
-    [1,"じゃあ、今日[きょう]、図書館[としょかん]で 勉強[べんきょう]します。","Kalau begitu, hari ini saya belajar di perpustakaan."]]},
-{e:"💼",t:"Tentang Pekerjaan",d:"Menanyakan pekerjaan dan jam kerja",a:["🧑","👩"],g:["〜から〜まで","〜ています","〜が／でも"],
- v:[["仕事","しごと","pekerjaan"],["銀行","ぎんこう","bank"],["働く","はたらく","bekerja"],["月曜日","げつようび","hari Senin"],["金曜日","きんようび","hari Jumat"],["人","ひと","orang"]],
- l:[[0,"田中[たなか]さんの 仕事[しごと]は 何[なん]ですか。","Apa pekerjaan Tanaka?"],
-    [1,"銀行[ぎんこう]で 働[はたら]いて います。","Saya bekerja di bank."],
-    [0,"毎日[まいにち] 忙[いそが]しいですか。","Apakah setiap hari sibuk?"],
-    [1,"月曜日[げつようび]から 金曜日[きんようび]まで 働[はたら]きます。土曜日[どようび]と 日曜日[にちようび]は 休[やす]みです。","Saya bekerja dari Senin sampai Jumat. Sabtu dan Minggu libur."],
-    [0,"会社[かいしゃ]は 駅[えき]から 近[ちか]いですか。","Apakah kantornya dekat dari stasiun?"],
-    [1,"はい、近[ちか]いです。でも、朝[あさ]は 人[ひと]が 多[おお]いです。","Ya, dekat. Tapi pagi hari banyak orang."]]},
-{e:"📞",t:"Telepon Teman",d:"Mengajak menonton film",a:["🧑","👩"],g:["何か／何も","どこへも〜ません","〜ませんか"],
- v:[["もしもし","もしもし","halo (telepon)"],["土曜日","どようび","hari Sabtu"],["映画","えいが","film"],["一緒に","いっしょに","bersama"],["何時","なんじ","jam berapa"]],
- l:[[0,"もしもし、ケンさんですか。アリです。","Halo, apakah ini Ken? Saya Ali."],
-    [1,"あ、アリさん。どうしましたか。","Oh, Ali. Ada apa?"],
-    [0,"土曜日[どようび]に 何[なに]か しますか。","Hari Sabtu apakah kamu melakukan sesuatu?"],
-    [1,"いいえ、何[なに]も しません。どこへも 行[い]きません。","Tidak, saya tidak melakukan apa pun. Saya tidak pergi ke mana pun."],
-    [0,"じゃあ、一緒[いっしょ]に 映画[えいが]を 見[み]ませんか。","Kalau begitu, mau menonton film bersama?"],
-    [1,"いいですね。何時[なんじ]に 会[あ]いますか。","Boleh. Jam berapa kita bertemu?"]]},
-{e:"📖",t:"Ke Toko Buku",d:"Mengajak teman ke toko buku",a:["🧑","👩"],g:["何か／何も","〜が 好きです","〜が（でも）","〜ましょう"],
- v:[["本屋","ほんや","toko buku"],["日本語","にほんご","bahasa Jepang"],["好き","すき","suka"],["お金","おかね","uang"],["喫茶店","きっさてん","kafe"]],
- l:[[0,"明日[あした]、本屋[ほんや]へ 行[い]きませんか。","Besok mau pergi ke toko buku?"],
-    [1,"いいですね。何[なに]か 買[か]いますか。","Boleh. Apakah kamu mau membeli sesuatu?"],
-    [0,"はい、日本語[にほんご]の 本[ほん]を 買[か]います。ケンさんは 何[なに]か 買[か]いますか。","Ya, saya membeli buku bahasa Jepang. Apakah Ken membeli sesuatu?"],
-    [1,"いいえ、何[なに]も 買[か]いません。本[ほん]が 好[す]きですが、お金[かね]が ありません。","Tidak, saya tidak membeli apa pun. Saya suka buku, tetapi tidak punya uang."],
-    [0,"じゃあ、一緒[いっしょ]に 見[み]ましょう。","Kalau begitu, ayo kita lihat-lihat bersama."],
-    [1,"はい。それから、喫茶店[きっさてん]で お茶[おちゃ]を 飲[の]みましょう。","Ya. Setelah itu, ayo minum teh di kafe."]]}
-],
-5:[
-{e:"🤝",t:"Berkenalan dengan Teman Baru",d:"Perkenalan, pekerjaan, keluarga, dan ajakan makan",a:["🧑","👩"],g:["〜は〜です","〜から 来ました","〜ています","〜が います","〜ませんか／〜ましょう"],
- v:[["学生","がくせい","pelajar"],["仕事","しごと","pekerjaan"],["銀行","ぎんこう","bank"],["働く","はたらく","bekerja"],["家族","かぞく","keluarga"],["父","ちち","ayah"],["母","はは","ibu"],["妹","いもうと","adik perempuan"],["一緒に","いっしょに","bersama"],["昼ご飯","ひるごはん","makan siang"]],
- l:[[0,"はじめまして。私[わたし]は アリです。インドネシアから 来[き]ました。","Perkenalkan. Saya Ali. Saya datang dari Indonesia."],
-    [1,"はじめまして。田中[たなか]です。アリさんは 学生[がくせい]ですか。","Perkenalkan. Saya Tanaka. Apakah Ali pelajar?"],
-    [0,"はい、学生[がくせい]です。田中[たなか]さんの お仕事[しごと]は 何[なん]ですか。","Ya, saya pelajar. Apa pekerjaan Tanaka?"],
-    [1,"銀行[ぎんこう]で 働[はたら]いて います。母[はは]も 銀行員[ぎんこういん]です。","Saya bekerja di bank. Ibu saya juga pegawai bank."],
-    [0,"ご家族[かぞく]は 何人[なんにん]ですか。","Keluargamu berapa orang?"],
-    [1,"四人[よにん]です。父[ちち]と 母[はは]と 妹[いもうと]が います。","Empat orang. Ada ayah, ibu, dan adik perempuan."],
-    [0,"そうですか。日曜日[にちようび]に、一緒[いっしょ]に 昼[ひる]ご飯[はん]を 食[た]べませんか。","Begitu ya. Hari Minggu ini, mau makan siang bersama?"],
-    [1,"いいですね。食[た]べましょう。","Boleh. Ayo makan."]]},
-{e:"🍽️",t:"Di Restoran",d:"Memesan makanan dan menanyakan harga",a:["🧑","🧑‍🍳"],g:["〜たいです","〜を 〜つ ください","〜は いくら","〜くないです"],
- v:[["魚","さかな","ikan"],["肉","にく","daging"],["お茶","おちゃ","teh"],["友達","ともだち","teman"],["全部","ぜんぶ","semuanya"],["円","えん","yen"],["高い","たかい","mahal"]],
- l:[[1,"いらっしゃいませ。何人[なんにん]ですか。","Selamat datang. Berapa orang?"],
-    [0,"二人[ふたり]です。","Berdua."],
-    [1,"こちらへ どうぞ。何[なに]が 食[た]べたいですか。","Silakan ke sini. Anda ingin makan apa?"],
-    [0,"私[わたし]は 魚[さかな]が 食[た]べたいです。友達[ともだち]は 肉[にく]が 食[た]べたいです。","Saya ingin ikan. Teman saya ingin daging."],
-    [1,"お茶[おちゃ]も 飲[の]みますか。","Apakah mau minum teh juga?"],
-    [0,"はい、お茶[おちゃ]を 二[ふた]つ ください。全部[ぜんぶ]で いくらですか。","Ya, tolong dua teh. Semuanya berapa?"],
-    [1,"二千円[にせんえん]です。","Dua ribu yen."],
-    [0,"高[たか]くないですね。ありがとうございます。","Tidak mahal ya. Terima kasih banyak."]]},
-{e:"🚶",t:"Ke Taman di Hari Hujan",d:"Menanyakan arah, jarak, dan cuaca",a:["🧳","🧑"],g:["〜たいです","〜て ください","〜てから","〜の 前を 左に"],
- v:[["公園","こうえん","taman"],["郵便局","ゆうびんきょく","kantor pos"],["左","ひだり","kiri"],["曲がる","まがる","belok"],["近い","ちかい","dekat"],["天気","てんき","cuaca"],["雨","あめ","hujan"],["傘","かさ","payung"]],
- l:[[0,"すみません、公園[こうえん]へ 行[い]きたいです。ここから 近[ちか]いですか。","Permisi, saya ingin ke taman. Apakah dekat dari sini?"],
-    [1,"はい、近[ちか]いです。まっすぐ 行[い]って、郵便局[ゆうびんきょく]の 前[まえ]を 左[ひだり]に 曲[ま]がって ください。","Ya, dekat. Lurus saja, lalu belok kiri di depan kantor pos."],
-    [0,"歩[ある]いて 何分[なんぷん]ですか。","Berapa menit kalau berjalan kaki?"],
-    [1,"十分[じっぷん]です。","Sepuluh menit."],
-    [0,"明日[あした]の 天気[てんき]は どうですか。","Bagaimana cuaca besok?"],
-    [1,"明日[あした]は 雨[あめ]です。傘[かさ]を 持[も]って 行[い]って ください。","Besok hujan. Tolong bawa payung."],
-    [0,"ありがとうございます。じゃあ、スーパーで 傘[かさ]を 買[か]ってから、行[い]きます。","Terima kasih. Kalau begitu, setelah membeli payung di supermarket, saya akan pergi."]]},
-{e:"📞",t:"Rencana Akhir Pekan",d:"Mengajak teman lewat telepon",a:["🧑","👩"],g:["何か／何も","〜てから","〜ましょう","〜て ください","〜でも"],
- v:[["図書館","としょかん","perpustakaan"],["勉強","べんきょう","belajar"],["映画","えいが","film"],["頭","あたま","kepala"],["痛い","いたい","sakit"],["薬","くすり","obat"],["早く","はやく","lebih awal"]],
- l:[[0,"もしもし、ケンさん。土曜日[どようび]に 何[なに]か しますか。","Halo, Ken. Hari Sabtu apakah kamu melakukan sesuatu?"],
-    [1,"いいえ、何[なに]も しません。どこへも 行[い]きません。","Tidak, saya tidak melakukan apa pun. Tidak pergi ke mana pun."],
-    [0,"じゃあ、朝[あさ]、図書館[としょかん]で 勉強[べんきょう]してから、映画[えいが]を 見[み]ませんか。","Kalau begitu, pagi belajar di perpustakaan, lalu setelah itu menonton film?"],
-    [1,"いいですね。何時[なんじ]に 会[あ]いますか。","Boleh. Jam berapa kita bertemu?"],
-    [0,"十時[じゅうじ]に 駅[えき]の 前[まえ]で 会[あ]いましょう。","Ayo bertemu jam sepuluh di depan stasiun."],
-    [1,"はい。あ、でも 頭[あたま]が 少[すこ]し 痛[いた]いです。薬[くすり]を 飲[の]んで 寝[ね]ます。","Ya. Tapi kepala saya agak sakit. Saya akan minum obat lalu tidur."],
-    [0,"そうですか。早[はや]く 寝[ね]て ください。","Begitu ya. Tolong tidur lebih awal."],
-    [1,"ありがとう。土曜日[どようび]に 会[あ]いましょう。","Terima kasih. Sampai bertemu hari Sabtu."]]}
+{s:1367,e:"💬",t:"Tanya-Jawab Singkat",d:"Menjawab pertanyaan sehari-hari dengan tepat",a:["🧑","👩"],g:["〜でしたか／〜かったです（lampau）","どのくらい かかりますか","どんな 〜が 好きですか","〜ませんか → 〜すみません。ちょっと…（menolak halus）"],
+ v:[["旅行","りょこう","perjalanan"],["楽しい","たのしい","menyenangkan"],["誕生日","たんじょうび","ulang tahun"],["かかる","かかる","memakan waktu"],["スポーツ","スポーツ","olahraga"],["今晩","こんばん","malam ini"],["傘","かさ","payung"]],
+ l:[[0,"先週[せんしゅう]の 旅行[りょこう]は どうでしたか。","Bagaimana perjalanan minggu lalu?"],
+    [1,"楽[たの]しかったです。","Menyenangkan."],
+    [0,"誕生日[たんじょうび]、おめでとうございます。","Selamat ulang tahun."],
+    [1,"ありがとうございます。","Terima kasih banyak."],
+    [0,"会社[かいしゃ]まで どのくらい かかりますか。","Ke kantor memakan waktu berapa lama?"],
+    [1,"三十分[さんじゅっぷん]ぐらいです。","Sekitar 30 menit."],
+    [0,"どんな スポーツが 好[す]きですか。","Olahraga apa yang kamu suka?"],
+    [1,"サッカーです。","Sepak bola."],
+    [0,"今晩[こんばん]、一緒[いっしょ]に 映画[えいが]を 見[み]に 行[い]きませんか。","Malam ini mau nonton film bersama?"],
+    [1,"すみません。ちょっと…。","Maaf. Agak sulit... (menolak halus)"],
+    [0,"この 傘[かさ]は いくらですか。","Payung ini berapa harganya?"],
+    [1,"千五百円[せんごひゃくえん]です。","1.500 yen."]]}
 ]
 };
-
 
 const VOCAB_PAGE="kosakatan5.html",GRAM_PAGE="materitatabahasa.html",DOKKAI_PAGE="dokkain5.html";
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -361,19 +337,20 @@ const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</
 const plain=s=>s.replace(/\[[^\]]*\]/g,"");
 const $=s=>document.querySelector(s);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 
 const FLAT=[];Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
 const BY={};FLAT.forEach(x=>BY[x.id]=x);
 let cur=FLAT[0].id,rate=.85,role=null,playing=false,done=[];
-try{done=JSON.parse(localStorage.getItem("kaiwaN5_done")||"[]")}catch(e){}
-const saveDone=()=>{try{localStorage.setItem("kaiwaN5_done",JSON.stringify(done))}catch(e){}};
+try{done=JSON.parse(localStorage.getItem("kaiwaChokaiN5_done")||"[]")}catch(e){}
+const saveDone=()=>{try{localStorage.setItem("kaiwaChokaiN5_done",JSON.stringify(done))}catch(e){}};
 
 /* ---------- SIDEBAR ---------- */
 function buildSide(){
-  let h='<div class="side-h"><div class="sh-t">会話 N5</div><div class="sh-s" id="prog"></div><div class="bar-bg"><i id="progbar"></i></div></div>';
+  let h='<div class="side-h"><div class="sh-t">聴解 N5</div><div class="sh-s" id="prog"></div><div class="bar-bg"><i id="progbar"></i></div></div>';
   W.forEach((w,i)=>{
     const n=i+1,list=FLAT.filter(x=>x.n===n);
-    h+='<div class="wk" data-wk="'+n+'"><button class="wk-h" data-wk-toggle="'+n+'"><span class="wn">'+n+'</span><span class="wt"><b>Minggu '+n+'</b><small>'+esc(w.t)+'</small></span><span class="wc" id="wc'+n+'"></span><span class="chev">▾</span></button><div class="wk-l">'+
+    h+='<div class="wk" data-wk="'+n+'"><button class="wk-h" data-wk-toggle="'+n+'"><span class="wn">'+n+'</span><span class="wt"><b>Bagian '+n+'</b><small>'+esc(w.t)+'</small></span><span class="wc" id="wc'+n+'"></span><span class="chev">▾</span></button><div class="wk-l">'+
     (list.length?list.map(x=>'<button class="di" data-open="'+x.id+'"><span class="dn">'+x.k+'</span><span class="dtx"><b>'+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></span></button>').join(""):'<div class="soon">Segera hadir</div>')+'</div></div>';
   });
   h+='<div class="side-f"><a href="'+VOCAB_PAGE+'">Kosakata</a><a href="'+GRAM_PAGE+'">Tata Bahasa</a><a href="'+DOKKAI_PAGE+'">Dokkai</a></div>';
@@ -392,18 +369,19 @@ function render(id,fromUser){
   stopSpeech();cur=id;
   const x=BY[id],d=x.d,w=W[x.n-1],inWeek=FLAT.filter(y=>y.n===x.n).length,idx=FLAT.indexOf(x);
   $("#main").innerHTML=
-  '<button class="pick" data-a="side">☰ Daftar dialog · Minggu '+x.n+' · '+esc(d.t)+'</button>'+
-  '<section class="head"><div class="tags"><span class="tag">MINGGU '+x.n+'</span><span class="tag2">Dialog '+x.k+' / '+inWeek+'</span></div><h1>'+esc(d.t)+'</h1><p>'+esc(d.d)+' · '+esc(w.t)+'</p></section>'+
+  '<button class="pick" data-a="side">☰ Daftar dialog · Bagian '+x.n+' · '+esc(d.t)+'</button>'+
+  '<section class="head"><div class="tags"><span class="tag">BAGIAN '+x.n+'</span><span class="tag2">Dialog '+x.k+' / '+inWeek+'</span></div><h1>'+d.e+' '+esc(d.t)+'</h1><p>'+esc(d.d)+' · '+esc(w.t)+'</p></section>'+
   '<div class="ctl"><button class="c-play" data-a="play" id="playbtn">▶ Putar semua</button>'+
   '<div class="seg"><span>Kecepatan</span><button data-rate=".7">0.7×</button><button data-rate=".85">0.85×</button><button data-rate="1">1×</button></div>'+
   '<div class="seg"><span>Mode</span><button data-role="">Baca</button><button data-role="0">Jadi A</button><button data-role="1">Jadi B</button></div>'+
   '<button class="sw on" data-a="yomi">Furigana</button><button class="sw on" data-a="id">Arti</button></div>'+
   '<div class="chat" id="chat">'+d.l.map(l=>'<div class="k-line '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="k-who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="k-bubble"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'" aria-label="Putar suara">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
   '<div class="hint">Mode <b>Jadi A／B</b>: kalimat perananmu diburamkan. Tekan Putar semua, ucapkan kalimatmu saat giliranmu (jeda 4 detik), lalu dengar contohnya. Pintasan: ← → ganti dialog, Spasi putar.</div>'+
-  '<div class="ptabs"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button></div>'+
+  '<div class="ptabs"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="a">Audio Asli</button></div>'+
   '<div class="pp on" id="pp-v"><table class="vt"><thead><tr><th>Kata</th><th>Baca</th><th>Arti</th></tr></thead><tbody>'+d.v.map(v=>'<tr><td class="w">'+esc(v[0])+'</td><td class="r">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</tbody></table></div>'+
   '<div class="pp" id="pp-g"><ol class="gl">'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div>'+
   '<div class="pp" id="pp-q"><div class="quiz" id="quiz"></div></div>'+
+  '<div class="pp" id="pp-a"><div class="aud"><p>Audio asli ujian chōkai N5 dari YouTube. Pemutar akan mulai dari menit <b>'+mmss(d.s)+'</b>. Di audio asli, pertanyaan dibacakan lebih dulu, baru dialognya, dan waktu mulainya bisa bergeser sedikit.</p><div class="aud-btns"><button class="qa" data-a="yt" style="margin-top:0">▶ Muat audio asli</button><a href="https://youtu.be/'+YT_ID+'?t='+d.s+'" target="_blank" rel="noopener">Buka di YouTube ↗</a></div><div id="ytbox"></div></div></div>'+
   '<div class="foot"><button class="donebtn" data-a="done" id="donebtn"></button><div class="pn"><button data-open="'+(idx>0?FLAT[idx-1].id:'')+'"'+(idx>0?'':' disabled')+'>← Sebelumnya</button><button data-open="'+(idx<FLAT.length-1?FLAT[idx+1].id:'')+'"'+(idx<FLAT.length-1?'':' disabled')+'>Berikutnya →</button></div></div>';
   applyRole();setDoneBtn();updateSide();
   try{history.replaceState(null,"","#"+id)}catch(e){}
@@ -442,11 +420,13 @@ function playAll(){
 
 /* ---------- LATIHAN DENGAR ---------- */
 function buildQuiz(){
-  const d=BY[cur].d,box=$("#quiz"),pick=shuf(d.l.map((_,i)=>i)).slice(0,4);
+  const d=BY[cur].d,L=d.l,box=$("#quiz"),all=L.map((_,i)=>i);
+  const long=all.filter(i=>plain(L[i][1]).length>=6),pool=long.length>=3?long:all;
+  const pick=shuf(pool).slice(0,4);
   box.dataset.n=pick.length;box.dataset.done=0;box.dataset.s=0;
   box.innerHTML='<div class="qt">聴解 Latihan Dengar</div><div class="qh" style="font-weight:400">Tekan 🔊, dengarkan kalimatnya, lalu pilih arti yang tepat.</div>'+
-  pick.map((i,q)=>'<div class="qz"><div class="qh">Soal '+(q+1)+'<button class="sp" data-say="'+esc(plain(d.l[i][1]))+'" aria-label="Putar suara">🔊</button></div>'+
-  shuf([i].concat(shuf(d.l.map((_,k)=>k).filter(k=>k!==i)).slice(0,2))).map(k=>'<button class="qo" data-ok="'+(k===i?1:0)+'">'+esc(d.l[k][2])+'</button>').join("")+'</div>').join("")+
+  pick.map((i,q)=>'<div class="qz"><div class="qh">Soal '+(q+1)+'<button class="sp" data-say="'+esc(plain(L[i][1]))+'" aria-label="Putar suara">🔊</button></div>'+
+  shuf([i].concat(shuf(all.filter(k=>k!==i&&L[k][2]!==L[i][2])).slice(0,2))).map(k=>'<button class="qo" data-ok="'+(k===i?1:0)+'">'+esc(L[k][2])+'</button>').join("")+'</div>').join("")+
   '<div class="qs"></div><button class="qa" data-a="newquiz">Acak soal baru</button>';
 }
 
@@ -478,6 +458,7 @@ document.addEventListener("click",e=>{
     else if(a==="yomi"||a==="id"){const h=$("#chat").classList.toggle(a==="yomi"?"hide-yomi":"hide-id");b.classList.toggle("on",!h)}
     else if(a==="done"){const i=done.indexOf(cur);i>-1?done.splice(i,1):done.push(cur);saveDone();setDoneBtn();updateSide()}
     else if(a==="newquiz")buildQuiz();
+    else if(a==="yt"){stopSpeech();$("#ytbox").innerHTML='<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/'+YT_ID+'?start='+BY[cur].d.s+'&rel=0" title="Audio chōkai N5" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'}
     else if(a==="side")$("#side").classList.toggle("open");
   }
 });
