@@ -35,7 +35,8 @@ button{font-family:inherit}
 /* LAYOUT */
 .wrapx{max-width:1180px;margin:0 auto;padding:0 20px}
 .crumb{margin:18px 0 12px;font-size:14px}
-.crumb a{color:var(--navy);text-decoration:none;font-weight:600}
+.crumb a{color:var(--navy);text-decoration:none;font-weight:700;border:2px solid var(--gold);border-radius:8px;padding:6px 12px;display:inline-block}
+.crumb a:hover{background:var(--gold);color:#001f3f}
 .app{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start;margin-bottom:60px}
 .side{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;border:2px solid var(--navy);border-radius:18px;background:#fff}
 .side-h{background:var(--navy);color:var(--gold);padding:14px 16px;position:sticky;top:0;z-index:2}
@@ -169,6 +170,21 @@ footer{text-align:center;padding:30px;color:#666;font-size:14px}
  .ctl{top:58px}
 }
 @media(max-width:600px){.wrapx{padding:0 12px}.head h1{font-size:22px}.k-who{width:44px}.k-who .av{width:34px;height:34px;font-size:18px}.jp{font-size:16px}.seg span{display:none}}
+
+/* SIDEBAR gaya N4 */
+#side{border:2px solid #001f3f;border-radius:16px;background:#fff}
+#side .sh{background:#001f3f;color:var(--gold);padding:14px 16px}
+#side .sh b{font-size:20px}
+#side .sh div{font-size:12.5px;color:#c9d6e8}
+#side .bar{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:6px;overflow:hidden}
+#side .bar i{display:block;height:100%;width:0;background:var(--gold)}
+#side .wk>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;color:var(--navy);border:0;border-bottom:1px solid #e3e9f2;padding:12px 14px;font-weight:800;cursor:pointer}
+#side .wk .l{display:none}#side .wk.open .l{display:block}
+#side .di{display:block;width:100%;text-align:left;border:0;border-left:4px solid transparent;background:none;color:var(--navy);padding:10px 14px 10px 18px;cursor:pointer;font-size:13.5px}
+#side .di:hover{background:#eef2f8}
+#side .di small{display:block;color:#5b6b7d;font-size:11.5px}
+#side .di.on{background:rgba(250,204,21,.25);border-left-color:var(--gold)}
+#side .di.done b::after{content:" ✓";color:#16a34a}
 </style>
 </head>
 <body>
@@ -347,11 +363,11 @@ const saveDone=()=>{try{localStorage.setItem("kaiwaChokaiN5_done",JSON.stringify
 
 /* ---------- SIDEBAR ---------- */
 function buildSide(){
-  let h='<div class="side-h"><div class="sh-t">聴解 N5</div><div class="sh-s" id="prog"></div><div class="bar-bg"><i id="progbar"></i></div></div>';
+  let h='<div class="sh"><b>聴解 N5</b><div id="prog"></div><div class="bar"><i id="progbar"></i></div></div>';
   W.forEach((w,i)=>{
     const n=i+1,list=FLAT.filter(x=>x.n===n);
-    h+='<div class="wk" data-wk="'+n+'"><button class="wk-h" data-wk-toggle="'+n+'"><span class="wn">'+n+'</span><span class="wt"><b>Bagian '+n+'</b><small>'+esc(w.t)+'</small></span><span class="wc" id="wc'+n+'"></span><span class="chev">▾</span></button><div class="wk-l">'+
-    (list.length?list.map(x=>'<button class="di" data-open="'+x.id+'"><span class="dn">'+x.k+'</span><span class="dtx"><b>'+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></span></button>').join(""):'<div class="soon">Segera hadir</div>')+'</div></div>';
+    h+='<div class="wk" data-wk="'+n+'"><button data-wk-toggle="'+n+'"><span>Bagian '+n+' · '+esc(w.t)+'</span><span>▾</span></button><div class="l">'+
+    list.map(x=>'<button class="di" data-open="'+x.id+'"><b>'+x.k+'. '+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></button>').join("")+'</div></div>';
   });
   h+='<div class="side-f"><a href="'+VOCAB_PAGE+'">Kosakata</a><a href="'+GRAM_PAGE+'">Tata Bahasa</a><a href="'+DOKKAI_PAGE+'">Dokkai</a></div>';
   $("#side").innerHTML=h;
@@ -360,8 +376,7 @@ function updateSide(){
   document.querySelectorAll(".di").forEach(b=>{b.classList.toggle("on",b.dataset.open===cur);b.classList.toggle("done",done.includes(b.dataset.open))});
   const dn=done.filter(x=>BY[x]).length;
   $("#prog").textContent=dn+" / "+FLAT.length+" dialog selesai";$("#progbar").style.width=(dn/FLAT.length*100)+"%";
-  W.forEach((w,i)=>{const n=i+1,l=FLAT.filter(x=>x.n===n),c=$("#wc"+n);if(c)c.textContent=l.filter(x=>done.includes(x.id)).length+"/"+l.length});
-  document.querySelector('.wk[data-wk="'+BY[cur].n+'"]').classList.add("open");
+  document.querySelectorAll(".wk").forEach(w=>w.classList.toggle("open",+w.dataset.wk===BY[cur].n));
 }
 
 /* ---------- DIALOG ---------- */
@@ -436,7 +451,7 @@ document.addEventListener("click",e=>{
   const t=e.target;let b=t.closest("[data-open]");
   if(b){go(b.dataset.open);return}
   b=t.closest("[data-wk-toggle]");
-  if(b){b.parentElement.classList.toggle("open");return}
+  if(b){const p=b.parentElement,o=p.classList.contains("open");document.querySelectorAll(".wk").forEach(w=>w.classList.remove("open"));if(!o)p.classList.add("open");return}
   b=t.closest("[data-say]");
   if(b){stopSpeech();say(b.dataset.say);return}
   b=t.closest(".jp.mask");
