@@ -2,7 +2,7 @@
 <html lang="id" translate="no"><head><meta charset="UTF-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>会話 Kaiwa JLPT N4 · Chōkai</title>
-<meta name="claude:search" content="Halaman belajar percakapan dan chōkai (listening) JLPT N4 dalam bahasa Indonesia. Pilih dialog, putar suara Jepang, latihan peran A/B, kosakata, pola kalimat, kuis dengar, dan soal pilihan ganda. Mirip Kaiwa N5 Tekipaki.">
+<meta name="claude:search" content="Halaman belajar percakapan dan chōkai (listening) JLPT N4 dalam bahasa Indonesia. Pilih dialog, putar suara Jepang, latihan peran, kosakata, pola kalimat, kuis dengar, dan soal pilihan ganda. Mirip Kaiwa N5 Tekipaki.">
 <style>
 :root{--navy:#001f3f;--gold:#facc15;--furi:#d97706;--bg:#f4f6fa;--card:#fff;--line:#dbe4f0;--mut:#5b6b7d}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1624;--card:#12233a;--line:#2a3f5c;--mut:#9fb0c6;--navy:#e8eef7}}
@@ -31,9 +31,9 @@ nav a{background:#e0b52a;color:#001530;text-decoration:none;padding:8px 14px;bor
 #playbtn{background:#001f3f;color:var(--gold);border-color:#001f3f}#playbtn.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
 .chat{display:flex;flex-direction:column;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
 .ln{display:flex;gap:10px}.ln.b{flex-direction:row-reverse}
-.who{width:48px;text-align:center;font-size:12px;font-weight:700;flex-shrink:0}
+.who{width:54px;text-align:center;font-size:12px;font-weight:700;flex-shrink:0}
 .av{width:38px;height:38px;border-radius:50%;background:#001f3f;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;font-size:20px}.ln.b .av{background:var(--gold)}
-.bub{background:rgba(120,150,190,.12);border:2px solid var(--line);border-radius:14px;padding:9px 13px;max-width:calc(100% - 60px)}
+.bub{background:rgba(120,150,190,.12);border:2px solid var(--line);border-radius:14px;padding:9px 13px;max-width:calc(100% - 66px)}
 .ln.say .bub{outline:3px solid var(--gold)}.ln.turn .bub{outline:3px dashed #16a34a}
 .jp{font-size:18px;font-weight:700;line-height:2.1}.id{font-size:14px;color:var(--mut);font-style:italic}
 .sp{border:0;background:none;cursor:pointer;font-size:16px;margin-left:6px}
@@ -169,6 +169,8 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
 const plain=s=>s.replace(/\[[^\]]*\]/g,"");const $=s=>document.querySelector(s);
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+/* Nama pembicara: dialog bernomor ganjil = Aurel & Alda, genap = Novi & Nadia */
+const NAMES=k=>k%2?["Aurel","Alda"]:["Novi","Nadia"];
 const FLAT=[];Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
 const BY={};FLAT.forEach(x=>BY[x.id]=x);
 let cur=FLAT[0].id,rate=.85,role=null,playing=false,qid=0,done=[];
@@ -185,13 +187,13 @@ function upd(){
  document.querySelectorAll(".wk").forEach(w=>w.classList.toggle("open",+w.dataset.n===BY[cur].n));
 }
 function render(id,u){
- stop();cur=id;const x=BY[id],d=x.d,i=FLAT.indexOf(x);
+ stop();cur=id;const x=BY[id],d=x.d,i=FLAT.indexOf(x),nm=NAMES(x.k);
  $("#main").innerHTML='<button class="pick" data-a="side">☰ Daftar dialog</button><section class="head"><span class="tag">BAGIAN '+x.n+' · '+x.k+'</span><h1>'+d.e+' '+esc(d.t)+'</h1><p>'+esc(d.d)+'</p></section>'+
  '<div class="ctl"><button id="playbtn" data-a="play">▶ Putar semua</button>'+
  [".7",".85","1"].map(r=>'<button data-rate="'+r+'">'+r+'×</button>').join("")+
- '<button data-role="">Baca</button><button data-role="0">Jadi A</button><button data-role="1">Jadi B</button><button class="on" data-a="yomi">Furigana</button><button class="on" data-a="id">Arti</button></div>'+
- '<div class="chat" id="chat">'+d.l.map(l=>'<div class="ln '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="bub"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
- '<div class="hint">Mode Jadi A/B: kalimat perananmu diburamkan; ucapkan saat giliranmu (jeda 4 detik). Pintasan: ← → dan Spasi.</div>'+
+ '<button data-role="">Baca</button><button data-role="0">Jadi '+nm[0]+'</button><button data-role="1">Jadi '+nm[1]+'</button><button class="on" data-a="yomi">Furigana</button><button class="on" data-a="id">Arti</button></div>'+
+ '<div class="chat" id="chat">'+d.l.map(l=>'<div class="ln '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="who"><div class="av">'+d.a[l[0]]+'</div>'+nm[l[0]]+'</div><div class="bub"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
+ '<div class="hint">Mode Jadi '+nm[0]+'/'+nm[1]+': kalimat perananmu diburamkan; ucapkan saat giliranmu (jeda 4 detik). Pintasan: ← → dan Spasi.</div>'+
  '<div class="pt"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="s">Soal</button><button data-pt="a">Audio Asli</button></div>'+
  '<div class="pp on" id="pp-v"><table>'+d.v.map(v=>'<tr><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</table></div>'+
  '<div class="pp" id="pp-g"><ol>'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div><div class="pp" id="pp-q"><div id="quiz"></div></div>'+
