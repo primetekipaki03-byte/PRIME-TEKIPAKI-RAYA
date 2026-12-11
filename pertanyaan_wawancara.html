@@ -3,13 +3,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>面接 Wawancara Kerja LPK Jepang</title>
 <meta name="claude:search" content="Daftar pertanyaan wawancara kerja untuk calon pekerja ke Jepang dari LPK, dalam bahasa Jepang dengan furigana dan arti Indonesia. Ada tips, contoh jawaban, suara, pencarian, kategori, mode acak, dan penanda sudah hafal. Mirip kumpulan soal mensetsu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--ink:#001f3f;--mut:#5b6b7d;--line:#dbe4f0;--gold:#facc15;--furi:#d97706;--tip:#eef6ff;--ok:#16a34a}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1624;--card:#12233a;--ink:#e8eef7;--mut:#9fb0c6;--line:#2a3f5c;--tip:#10304f}}
 :root[data-theme="dark"]{--bg:#0b1624;--card:#12233a;--ink:#e8eef7;--mut:#9fb0c6;--line:#2a3f5c;--tip:#10304f}
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
 body{background:var(--bg);color:var(--ink)}
 .w{max-width:860px;margin:0 auto;padding:0 16px 50px}
 .head{background:linear-gradient(135deg,#001f3f,#062a52);color:#fff;border-radius:0 0 18px 18px;padding:22px 20px;margin:0 -16px 14px}
@@ -37,7 +40,116 @@ ruby rt{font-size:10px;color:var(--furi);font-weight:700}.nofuri ruby rt{display
 .empty{text-align:center;color:var(--mut);padding:30px}
 .hint{font-size:12.5px;color:var(--mut);margin-top:6px}
 .var+.var{margin-top:12px;padding-top:8px;border-top:1px dotted var(--line)}
+
+/* NAVBAR (navy + emas, sama dengan halaman Daftar Kosakata) */
+#navbar{--navy:#001f3f;--navy-deep:#001530;--navy2:#022655;--gold:#e0b52a;--gold-bright:#facc15;position:sticky;top:env(safe-area-inset-top,0px);z-index:9999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#navbar,#navbar *{font-family:'Noto Sans JP',-apple-system,"Segoe UI",sans-serif}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:8px;border:2px solid var(--gold);background:none;color:var(--gold);font-size:.88rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.home-btn{background:var(--gold);border-color:var(--gold);color:var(--navy-deep)}
+.home-btn:hover{opacity:.85}
+.home-icon{width:16px;height:16px;flex:none;fill:currentColor}
+.dropdown{position:relative}
+.dropdown-btn:hover,.dropdown.open .dropdown-btn{background:var(--gold);color:var(--navy-deep)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--navy2);border:1px solid rgba(250,204,21,.25);border-radius:10px;padding:6px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;text-decoration:none;font-size:.93rem;white-space:nowrap;color:#ffd700}
+.dropdown-menu a:hover{background:var(--gold);color:var(--navy-deep)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--navy-deep);border-top:1px solid rgba(250,204,21,.2);padding:0 16px 12px}
+.mobile-menu.show{display:flex}
+.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:var(--gold-bright);text-decoration:none;font-size:.93rem;font-weight:700;padding:14px 8px;cursor:pointer}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:rgba(0,0,0,.15)}
+.mobile-acc-panel.show{display:flex}
+.mobile-acc-panel a{padding:12px 20px;text-decoration:none;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.05);color:#dbe4f0}
+.mobile-acc-panel a:hover{background:rgba(250,204,21,.12);color:var(--gold-bright)}
+#navbar a:focus-visible,#navbar button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+@media(min-width:761px){.mobile-menu{display:none!important}}
+@media(max-width:760px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}}
 </style></head><body>
+<!-- NAVBAR: menu desktop di .nav-right, menu HP di .mobile-menu. Kalau menambah menu, tambahkan di KEDUANYA. -->
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="jfta2.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materi">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button>
+        <div class="dropdown-menu" id="quiz">
+          <a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a>
+          <a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a>
+          <a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a>
+          <a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a>
+          <a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button>
+        <div class="dropdown-menu" id="kanjiquiz">
+          <a href="quizkanji1.html">QUIZ KANJI 1</a>
+          <a href="quizkanji2.html">QUIZ KANJI 2</a>
+          <a href="quizkanji3.html">QUIZ KANJI 3</a>
+          <a href="quizkanji4.html">QUIZ KANJI 4</a>
+          <a href="quizkanji5.html">QUIZ KANJI 5</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="jfta2.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+      <a href="materidokkai.html">Dokkai JLPT</a>
+      <a href="kaiwa.html">Kaiwa JLPT</a>
+      <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">QUIZ JFT</button>
+    <div class="mobile-acc-panel">
+      <a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a>
+      <a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a>
+      <a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a>
+      <a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a>
+      <a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">QUIZ KANJI</button>
+    <div class="mobile-acc-panel">
+      <a href="quizkanji1.html">QUIZ KANJI 1</a>
+      <a href="quizkanji2.html">QUIZ KANJI 2</a>
+      <a href="quizkanji3.html">QUIZ KANJI 3</a>
+      <a href="quizkanji4.html">QUIZ KANJI 4</a>
+      <a href="quizkanji5.html">QUIZ KANJI 5</a>
+    </div>
+    <a class="mobile-link" href="soaljlpt.html">QUIZ JLPT</a>
+  </div>
+</nav>
 <div class="w">
 <header class="head"><h1>面接 Wawancara Kerja LPK</h1><p>Latihan pertanyaan mensetsu untuk calon pekerja ke Jepang · furigana, arti, tips, dan contoh jawaban</p><div id="prog"></div><div class="bar"><i id="pb"></i></div></header>
 <input id="q" type="search" placeholder="Cari pertanyaan… (Jepang atau Indonesia)" autocomplete="off">
@@ -99,4 +211,41 @@ document.addEventListener("click",e=>{
 });
 $("#q").addEventListener("input",e=>{qs=e.target.value.trim().toLowerCase();list()});
 chips();list();
+
+/* PERILAKU NAVBAR */
+const byId=id=>document.getElementById(id);
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));
+}
+function toggleDropdown(id){
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+    if(m.id!==id){m.classList.remove("show","align-right");const p=m.closest(".dropdown");if(p)p.classList.remove("open")}
+  });
+  const menu=byId(id);if(!menu)return;
+  const parent=menu.closest(".dropdown");
+  if(menu.classList.contains("show")){menu.classList.remove("show","align-right");if(parent)parent.classList.remove("open");return}
+  menu.classList.add("show");if(parent)parent.classList.add("open");
+  menu.classList.remove("align-right");
+  if(menu.getBoundingClientRect().right>window.innerWidth-10)menu.classList.add("align-right");
+}
+document.addEventListener("click",e=>{if(!e.target.closest(".dropdown"))closeAllDropdowns()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAllDropdowns()});
+function toggleMobileMenu(){byId("mobileMenu").classList.toggle("show")}
+function toggleMobileAccordion(btn){
+  const panel=btn.nextElementSibling,isOpen=btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b=>{
+    if(b!==btn){b.classList.remove("open");if(b.nextElementSibling)b.nextElementSibling.classList.remove("show")}
+  });
+  btn.classList.toggle("open",!isOpen);
+  if(panel)panel.classList.toggle("show",!isOpen);
+}
+window.addEventListener("resize",()=>{
+  closeAllDropdowns();
+  if(window.innerWidth>760){
+    byId("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b=>b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p=>p.classList.remove("show"));
+  }
+});
 </script></body></html>
