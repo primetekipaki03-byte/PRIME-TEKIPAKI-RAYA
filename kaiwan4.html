@@ -27,6 +27,7 @@ nav a{background:#e0b52a;color:#001530;text-decoration:none;padding:8px 14px;bor
 .head h1{font-size:26px;margin-top:8px}.head p{color:#c9d6e8;font-size:14px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;margin:12px 0}
 .ctl button,.pt button,.pn button,.qa{border:2px solid var(--gold);background:var(--card);color:var(--navy);border-radius:8px;padding:6px 11px;font-weight:700;font-size:13px;cursor:pointer}
+.qa:disabled{opacity:.4;cursor:default}
 .ctl .on,.pt .on{background:var(--gold);color:#001f3f}
 #playbtn{background:#001f3f;color:var(--gold);border-color:#001f3f}#playbtn.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
 .chat{display:flex;flex-direction:column;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
@@ -39,7 +40,7 @@ nav a{background:#e0b52a;color:#001530;text-decoration:none;padding:8px 14px;bor
 .sp{border:0;background:none;cursor:pointer;font-size:16px;margin-left:6px}
 .jp.mask{filter:blur(8px);cursor:pointer}.chat.hy rt{display:none}.chat.hi .id{filter:blur(7px)}
 .pt{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.pp{display:none;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}.pp.on{display:block}
+.pp{display:none;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;margin-top:10px}.pp.on{display:block}
 table{width:100%;border-collapse:collapse}td{padding:8px;border-top:1px solid var(--line)}td:first-child{font-weight:700}td:nth-child(2){color:var(--furi);font-weight:600}
 .pp li{margin:8px 0 8px 18px;font-weight:600}
 .qz{margin-top:12px}.qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;padding:8px 12px;margin-top:7px;cursor:pointer}
@@ -55,14 +56,63 @@ table{width:100%;border-collapse:collapse}td{padding:8px;border-top:1px solid va
 <nav><a href="index.html">HOME</a></nav>
 <div class="w"><div class="crumb"><a href="kaiwa.html">← Pilih level</a></div><div class="app"><aside class="side" id="side"></aside><main id="main"></main></div></div>
 <script>
-/* NAMA FILE Kaiwa N4 LAMA kamu (sumber data dialog). Biarkan file itu tetap ada di folder yang sama. */
-const DATA_FILE="kaiwan4.html";
-let YT_ID,YT1,W,K,Q,FLAT=[],BY={};
+/* ================= DATA DIALOG (tertanam, tidak perlu file lain) =================
+   Format furigana: 漢字[よみ]
+   Tambah dialog baru: salin satu blok di K[bagian], lalu tambahkan soalnya di Q dengan id "d{bagian}_{urutan}"
+   l = [pembicara(0/1), kalimat Jepang, arti Indonesia]
+   v = [kata, cara baca, arti]   g = pola kalimat   s = detik mulai audio asli (YouTube)   */
+const YT_ID="";   /* isi ID video YouTube audio asli, mis. "abc123XYZ"; kosong = tombol audio asli menampilkan info */
+const W=["Transportasi & makan","Janji & kesehatan"];
+const K={
+1:[
+{t:"Di Stasiun",e:"🚉",d:"Bertanya naik kereta apa dan berapa lama.",a:["🧑","👩"],s:0,
+ l:[[0,"すみません、東京駅[とうきょうえき]へ行[い]きたいんですが、どの電車[でんしゃ]に乗[の]ればいいですか。","Permisi, saya mau ke Stasiun Tokyo, sebaiknya naik kereta yang mana?"],
+    [1,"二番線[にばんせん]の電車[でんしゃ]に乗[の]って、新宿[しんじゅく]で乗[の]り換[か]えてください。","Naik kereta jalur 2, lalu pindah kereta di Shinjuku."],
+    [0,"時間[じかん]はどのくらいかかりますか。","Kira-kira butuh waktu berapa lama?"],
+    [1,"三十分[さんじゅっぷん]ぐらいです。","Sekitar 30 menit."],
+    [0,"ありがとうございます。助[たす]かりました。","Terima kasih banyak. Sangat membantu."]],
+ v:[["乗り換える","のりかえる","pindah kereta"],["番線","ばんせん","nomor jalur"],["かかる","かかる","memakan (waktu/biaya)"],["助かる","たすかる","tertolong"]],
+ g:["〜たいんですが… : ingin … (sopan, membuka pertanyaan)","〜ばいいですか : sebaiknya … bagaimana / apa yang harus …","〜て、〜てください : lakukan …, lalu …","どのくらいかかりますか : butuh berapa lama/berapa banyak"]},
+{t:"Di Restoran",e:"🍜",d:"Memesan makanan dan minuman.",a:["🧑‍🍳","🧑"],s:60,
+ l:[[0,"いらっしゃいませ。ご注文[ちゅうもん]はお決[き]まりですか。","Selamat datang. Apakah pesanan Anda sudah ditentukan?"],
+    [1,"はい、ラーメンとギョーザをお願[ねが]いします。","Ya, saya pesan ramen dan gyoza."],
+    [0,"お飲[の]み物[もの]はいかがですか。","Bagaimana dengan minumannya?"],
+    [1,"冷[つめ]たいお茶[ちゃ]をください。","Tolong teh dingin."],
+    [0,"かしこまりました。少[すこ]しお待[ま]ちください。","Baik. Mohon tunggu sebentar."]],
+ v:[["注文","ちゅうもん","pesanan"],["飲み物","のみもの","minuman"],["冷たい","つめたい","dingin (benda)"],["かしこまりました","かしこまりました","baik, dimengerti (sangat sopan)"]],
+ g:["〜をお願いします : tolong … / saya pesan …","〜はいかがですか : bagaimana dengan … (menawarkan)","〜をください : tolong beri saya …","少しお待ちください : mohon tunggu sebentar"]}
+],
+2:[
+{t:"Mengajak Nonton",e:"🎬",d:"Mengajak teman dan menentukan waktu serta tempat.",a:["👨","👩"],s:0,
+ l:[[0,"明日[あした]、映画[えいが]を見[み]に行[い]きませんか。","Besok mau pergi nonton film?"],
+    [1,"いいですね。でも、午前[ごぜん]は用事[ようじ]があるんです。","Boleh juga. Tapi pagi hari saya ada urusan."],
+    [0,"じゃ、午後[ごご]三時[さんじ]はどうですか。","Kalau begitu, bagaimana jam 3 sore?"],
+    [1,"だいじょうぶです。駅[えき]の前[まえ]で会[あ]いましょう。","Tidak masalah. Mari bertemu di depan stasiun."],
+    [0,"わかりました。楽[たの]しみにしています。","Baik. Saya menantikannya."]],
+ v:[["用事","ようじ","urusan"],["午前","ごぜん","pagi (sebelum tengah hari)"],["午後","ごご","siang/sore (setelah tengah hari)"],["楽しみ","たのしみ","hal yang dinantikan"]],
+ g:["〜ませんか : ajakan (maukah …?)","〜んです : menjelaskan alasan/keadaan","〜はどうですか : bagaimana kalau …","〜ましょう : mari …"]},
+{t:"Sakit Kepala",e:"🤒",d:"Kondisi tubuh tidak enak dan saran dari teman.",a:["👩","🧑"],s:60,
+ l:[[0,"どうしましたか。顔色[かおいろ]が悪[わる]いですよ。","Ada apa? Wajahmu terlihat pucat."],
+    [1,"昨日[きのう]から頭[あたま]が痛[いた]くて、熱[ねつ]もあるんです。","Sejak kemarin kepala saya sakit, dan juga demam."],
+    [0,"薬[くすり]を飲[の]んで、今日[きょう]は早[はや]く帰[かえ]ったほうがいいですよ。","Minum obat, dan hari ini sebaiknya pulang lebih awal."],
+    [1,"はい、そうします。ありがとうございます。","Ya, saya akan begitu. Terima kasih."]],
+ v:[["顔色","かおいろ","warna wajah, air muka"],["頭","あたま","kepala"],["熱","ねつ","demam"],["薬","くすり","obat"]],
+ g:["〜くて、〜 : sambungan kata sifat-i (sakit dan …)","〜から : sejak/karena …","〜たほうがいい : sebaiknya …","そうします : akan begitu / akan saya lakukan"]}
+]};
+/* Soal chōkai: id => [pertanyaan Jepang, arti Indonesia, pilihan] */
+const Q={
+ d1_1:["女[おんな]の人[ひと]はどこで電車[でんしゃ]を乗[の]り換[か]えますか。","Di mana perempuan itu pindah kereta?",["東京[とうきょう]","新宿[しんじゅく]","二番線[にばんせん]","駅[えき]の前[まえ]"]],
+ d1_2:["お客[きゃく]さんは何[なに]を飲[の]みますか。","Apa yang diminum pelanggan?",["冷[つめ]たいお茶[ちゃ]","あたたかいお茶[ちゃ]","ジュース","水[みず]"]],
+ d2_1:["二人[ふたり]は何時[なんじ]にどこで会[あ]いますか。","Jam berapa dan di mana mereka bertemu?",["午前[ごぜん]、映画館[えいがかん]","午後[ごご]三時[さんじ]、駅[えき]の前[まえ]","午後[ごご]三時[さんじ]、映画館[えいがかん]","午前[ごぜん]、駅[えき]の前[まえ]"]],
+ d2_2:["男[おとこ]の人[ひと]はこれからどうしますか。","Apa yang akan dilakukan laki-laki itu?",["薬[くすり]を飲[の]んで早[はや]く帰[かえ]る","病院[びょういん]へ行[い]く","仕事[しごと]を続[つづ]ける","学校[がっこう]を休[やす]む"]]
+};
+/* ================= KODE APLIKASI ================= */
+let FLAT=[],BY={};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
 const plain=s=>s.replace(/\[[^\]]*\]/g,"");const $=s=>document.querySelector(s);
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);
-/* Nama pembicara: dialog bernomor ganjil = アウレル(Aurel) & アルダ(Alda), genap = ノビ(Novi) & チャチャ(Chacha) */
+/* Nama pembicara: dialog bernomor ganjil = アウレル & アルダ, genap = ノビ & チャチャ */
 const NAMES=k=>k%2?["アウレル","アルダ"]:["ノビ","チャチャ"];
 let cur="",rate=.85,role=null,playing=false,qid=0,done=[];
 try{done=JSON.parse(localStorage.getItem("kaiwaN4_done")||"[]")}catch(e){}
@@ -103,7 +153,7 @@ function mark(){
 function btn(){const b=$("#playbtn");if(b){b.classList.toggle("on",playing);b.textContent=playing?"■ Berhenti":"▶ Putar semua"}}
 function stop(){qid++;playing=false;au.pause();au.onended=au.onerror=null;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".ln.say,.ln.turn").forEach(l=>l.classList.remove("say","turn"));btn()}
 
-/* AUDIO: memutar mp3 (suara sama di semua perangkat); jika file belum ada, pakai suara bawaan perangkat */
+/* AUDIO: memutar mp3 di folder audio/n4/ jika ada; jika belum ada, pakai suara bawaan perangkat */
 const AUDIO_DIR="audio/n4/";
 const au=new Audio();au.preload="auto";
 function speak(t,cb){
@@ -136,7 +186,7 @@ function quiz(){
 }
 const go=id=>{if(id){render(id,true);$("#side").classList.remove("open")}};
 document.addEventListener("click",e=>{
- const t=e.target;let b=t.closest("[data-open]");if(b){go(b.dataset.open);return}
+ const t=e.target;let b=t.closest("[data-open]");if(b){if(!b.disabled)go(b.dataset.open);return}
  if(b=t.closest("[data-tg]")){const p=b.parentElement,o=p.classList.contains("open");document.querySelectorAll(".wk").forEach(w=>w.classList.remove("open"));if(!o)p.classList.add("open");return}
  if(b=t.closest("[data-say]")){stop();say(b.dataset.say,null,b.dataset.au);return}
  if(b=t.closest(".jp.mask")){b.classList.remove("mask");return}
@@ -151,24 +201,14 @@ document.addEventListener("click",e=>{
   else if(a==="yomi"||a==="id"){const h=$("#chat").classList.toggle(a==="yomi"?"hy":"hi");b.classList.toggle("on",!h)}
   else if(a==="done"){const i=done.indexOf(cur);i>-1?done.splice(i,1):done.push(cur);save();$("#dn").textContent=done.includes(cur)?"Selesai ✓":"Tandai selesai";upd()}
   else if(a==="nq")quiz();
-  else if(a==="yt"){stop();$("#yt").innerHTML='<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/'+(BY[cur].d.y||YT_ID)+'?start='+BY[cur].d.s+'&rel=0" allowfullscreen></iframe></div>'}
+  else if(a==="yt"){stop();const y=BY[cur].d.y||YT_ID;$("#yt").innerHTML=y?'<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/'+y+'?start='+BY[cur].d.s+'&rel=0" allowfullscreen></iframe></div>':'<p class="hint">ID video YouTube belum diisi. Isi variabel YT_ID di bagian data.</p>'}
   else if(a==="side")$("#side").classList.toggle("open")}
 });
 document.addEventListener("keydown",e=>{
  if(e.target.closest("button,a")&&e.key===" ")return;const i=FLAT.indexOf(BY[cur]);
  if(e.key==="ArrowRight"&&i<FLAT.length-1)go(FLAT[i+1].id);else if(e.key==="ArrowLeft"&&i>0)go(FLAT[i-1].id);else if(e.key===" "){e.preventDefault();playAll()}
 });
-async function init(){
- try{
-  const txt=await (await fetch(DATA_FILE)).text();
-  const i=txt.indexOf("const YT_ID="),j=txt.indexOf("[3,4].forEach");
-  if(i<0||j<0)throw new Error("format");
-  ({YT_ID,YT1,W,K,Q}=new Function(txt.slice(i,j)+";return {YT_ID,YT1,W,K,Q}")());
- }catch(e){
-  $("#main").innerHTML='<section class="head"><h1>Data dialog tidak ditemukan</h1><p>Pastikan file "'+esc(DATA_FILE)+'" ada di folder yang sama dan halaman dibuka lewat alamat website (bukan klik dua kali dari komputer).</p></section>';
-  return;
- }
- [3,4].forEach(n=>K[n]&&K[n].forEach(d=>d.y=YT1));
+function init(){
  Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
  FLAT.forEach(x=>BY[x.id]=x);
  if(!FLAT.length)return;
