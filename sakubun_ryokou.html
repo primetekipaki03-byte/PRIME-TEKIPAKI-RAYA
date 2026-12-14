@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id" translate="no">
 <head>
@@ -21,6 +20,8 @@
   --gold-d:#9A7418;
   --paper:#EDF2F9;
   --line:rgba(22,33,62,.13);
+  --on:#fff;
+  --menu:#fff;
 }
 
 @media(prefers-color-scheme:dark) {
@@ -33,6 +34,7 @@
     --gold-d:#E2C27A;
     --paper:#141A2A;
     --line:rgba(236,238,244,.15);
+    --menu:#171C2B;
   }
 }
 
@@ -42,11 +44,17 @@
   padding:0;
 }
 
+html {
+  scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));
+}
+
 body {
   background:var(--bg);
   color:var(--ink);
   font-family:'Noto Sans JP',sans-serif;
   line-height:1.8;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
 
 .wrap {
@@ -55,13 +63,14 @@ body {
   padding:0 22px;
 }
 
-/* NAVBAR */
+/* NAVBAR (sama dengan homepage JFT A2) */
 
 #navbar {
   position:sticky;
   top:0;
-  z-index:100;
-  background:var(--bg);
+  z-index:9999;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
 
@@ -69,54 +78,180 @@ body {
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:16px;
   padding:12px 24px;
+}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.home-btn,
+.dropdown-btn,
+.burger-btn {
+  box-sizing:border-box;
+  height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:0 18px;
+  border-radius:4px;
+  border:1px solid var(--line);
+  background:none;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
 }
 
 .home-btn {
   background:var(--navy);
-  color:white;
-  text-decoration:none;
-  padding:10px 20px;
-  border-radius:4px;
-  font-weight:700;
+  border-color:var(--navy);
+  color:var(--on);
 }
 
-.nav-links {
-  display:flex;
-  gap:20px;
+.home-btn:hover {
+  background:var(--gold-d);
+  border-color:var(--gold-d);
 }
 
-.nav-links a {
-  color:var(--ink);
-  text-decoration:none;
-  font-size:.9rem;
-  font-weight:700;
+.home-icon {
+  width:16px;
+  height:16px;
+  flex:none;
 }
 
-.burger {
+.dropdown {
+  position:relative;
+}
+
+.dropdown-btn:hover,
+.dropdown.open .dropdown-btn {
+  border-color:var(--gold);
+}
+
+.dropdown-menu {
   display:none;
-  background:none;
+  position:absolute;
+  top:calc(100% + 8px);
+  left:0;
+  min-width:220px;
+  max-width:calc(100vw - 20px);
+  background:var(--menu);
   border:1px solid var(--line);
-  padding:7px 12px;
+  border-radius:8px;
+  padding:8px;
+  box-shadow:0 16px 40px rgba(22,33,62,.15);
+}
+
+.dropdown-menu.show {
+  display:block;
+}
+
+.dropdown-menu.align-right {
+  left:auto;
+  right:0;
+}
+
+.dropdown-menu a {
+  display:block;
+  padding:10px 14px;
+  border-radius:6px;
   color:var(--ink);
-  font-size:20px;
+  text-decoration:none;
+  font-size:.93rem;
+  white-space:nowrap;
+}
+
+.dropdown-menu a:hover {
+  background:var(--alt);
+}
+
+.burger-btn {
+  display:none;
+  padding:0 12px;
+}
+
+.burger-btn svg {
+  width:20px;
+  height:20px;
 }
 
 .mobile-menu {
   display:none;
   flex-direction:column;
-  padding:10px 20px;
+  background:var(--menu);
+  border-top:1px solid var(--line);
+  padding:0 16px 12px;
 }
 
 .mobile-menu.show {
   display:flex;
 }
 
-.mobile-menu a {
-  padding:10px;
-  text-decoration:none;
-  color:var(--ink);
+.mobile-link,
+.mobile-acc-btn {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  text-align:left;
+  background:none;
+  border:0;
   border-bottom:1px solid var(--line);
+  color:var(--ink);
+  text-decoration:none;
+  font-family:inherit;
+  font-size:.93rem;
+  font-weight:600;
+  padding:14px 8px;
+  cursor:pointer;
+}
+
+.mobile-acc-btn::after {
+  content:'+';
+  font-size:1.1rem;
+}
+
+.mobile-acc-btn.open::after {
+  content:'\2212';
+}
+
+.mobile-acc-panel {
+  display:none;
+  flex-direction:column;
+  background:var(--alt);
+}
+
+.mobile-acc-panel.show {
+  display:flex;
+}
+
+.mobile-acc-panel a {
+  padding:12px 20px;
+  color:var(--ink);
+  text-decoration:none;
+  font-size:.9rem;
+  border-bottom:1px solid var(--line);
+}
+
+#navbar a:focus-visible,
+#navbar button:focus-visible {
+  outline:3px solid var(--gold-d);
+  outline-offset:2px;
+}
+
+@media(min-width:761px) {
+  .mobile-menu {
+    display:none !important;
+  }
 }
 
 /* HERO */
@@ -277,6 +412,7 @@ h2 {
   font-size:1.18rem;
   line-height:2.5;
   letter-spacing:.03em;
+  margin-bottom:10px;
 }
 
 ruby {
@@ -288,27 +424,30 @@ rt {
   color:var(--gold-d);
 }
 
-.translation {
-  display:none;
+.id-text {
   background:var(--paper);
   border-left:4px solid var(--gold);
-  padding:20px;
-  margin-top:25px;
-  border-radius:4px;
-}
-
-.translation.show {
-  display:block;
-}
-
-.translation h3 {
-  margin-bottom:10px;
-  font-size:1rem;
-}
-
-.translation p {
   color:var(--soft);
-  line-height:2;
+  font-size:.92rem;
+  font-style:italic;
+  line-height:1.9;
+  padding:12px 16px;
+  border-radius:4px;
+  margin-bottom:26px;
+}
+
+.id-text:last-child {
+  margin-bottom:0;
+}
+
+/* SEMBUNYIKAN FURIGANA DAN ARTI */
+
+.sakubun-box.hide-furi rt {
+  display:none;
+}
+
+.sakubun-box.hide-id .id-text {
+  display:none;
 }
 
 /* VOCABULARY */
@@ -411,9 +550,9 @@ footer {
 }
 
 @media(max-width:760px) {
-  .nav-links {display:none}
-  .burger {display:block}
-  .navbar-inner {padding:10px 15px}
+  .nav-right {display:none}
+  .burger-btn {display:inline-flex}
+  .navbar-inner {padding:10px 16px}
   .hero-card {grid-template-columns:1fr}
   .hero-image {height:230px}
   .hero {padding:30px 0}
@@ -433,25 +572,56 @@ footer {
 
 <body translate="no">
 
-<!-- NAVBAR -->
-
+<!-- NAVBAR: menu desktop di .nav-right, menu HP di .mobile-menu. Kalau menambah menu, tambahkan di KEDUANYA. -->
 <nav id="navbar">
   <div class="navbar-inner">
-    <a href="index.html" class="home-btn">⌂ HOME</a>
-
-    <div class="nav-links">
-      <a href="index.html">HOMEPAGE</a>
-      <a href="sakubun.html">DAFTAR SAKUBUN</a>
-      <a href="soaljft.html">QUIZ JFT</a>
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
     </div>
-
-    <button class="burger" onclick="toggleMenu()">☰</button>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
   </div>
-
   <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">HOME</a>
-    <a href="sakubun.html">DAFTAR SAKUBUN</a>
-    <a href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
   </div>
 </nav>
 
@@ -504,79 +674,64 @@ footer {
       <h2>Contoh Sakubun</h2>
       <p class="desc">
         Baca karangan berikut. Kamu bisa menampilkan atau
-        menyembunyikan Furigana dan terjemahan.
+        menyembunyikan Furigana dan arti Indonesia.
       </p>
     </div>
 
     <div class="controls">
-      <button class="control-btn active" id="furiganaBtn"
-        onclick="toggleFurigana()">
-        あ Furigana: ON
+      <button class="control-btn active" id="furiBtn" onclick="toggleFuri()">
+        あ Furigana: Tampil
       </button>
 
-      <button class="control-btn" id="translationBtn"
-        onclick="toggleTranslation()">
-        🌐 Tampilkan Terjemahan
+      <button class="control-btn active" id="idBtn" onclick="toggleId()">
+        🌐 Arti Indonesia: Tampil
+      </button>
+
+      <button class="control-btn" onclick="resetView()">
+        Tampilkan Semua
       </button>
     </div>
 
-    <div class="sakubun-box">
+    <div class="sakubun-box" id="lessonBox">
 
       <div class="sakubun-title">
         旅行の思い出
       </div>
 
-      <div class="japanese-text" id="japaneseText">
+      <p class="japanese-text">
+        <ruby>去年<rt>きょねん</rt></ruby>の<ruby>夏休<rt>なつやす</rt></ruby>みに、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にバリ<ruby>島<rt>とう</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>私<rt>わたし</rt></ruby>たちは<ruby>朝早<rt>あさはや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、<ruby>車<rt>くるま</rt></ruby>で<ruby>空港<rt>くうこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。<ruby>飛行機<rt>ひこうき</rt></ruby>で<ruby>約<rt>やく</rt></ruby><ruby>二時間<rt>にじかん</rt></ruby>かかりました。
+      </p>
 
-        <p>
-          去年の夏休みに、家族と一緒にバリ島へ旅行に行きました。
-          私たちは朝早く家を出て、車で空港へ行きました。
-          飛行機で約二時間かかりました。
-        </p>
+      <p class="id-text">
+        Pada liburan musim panas tahun lalu, saya pergi berlibur
+        ke Pulau Bali bersama keluarga. Kami berangkat dari rumah
+        pagi-pagi sekali dan pergi ke bandara menggunakan mobil.
+        Perjalanan dengan pesawat memakan waktu sekitar dua jam.
+      </p>
 
-        <p>
-          バリ島に着いてから、ホテルに荷物を置いて、
-          きれいな海を見に行きました。
-          海はとても青くて、景色もすばらしかったです。
-          そこで写真をたくさん撮りました。
-        </p>
+      <p class="japanese-text">
+        バリ<ruby>島<rt>とう</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いてから、ホテルに<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>いて、きれいな<ruby>海<rt>うみ</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>海<rt>うみ</rt></ruby>はとても<ruby>青<rt>あお</rt></ruby>くて、<ruby>景色<rt>けしき</rt></ruby>もすばらしかったです。そこで<ruby>写真<rt>しゃしん</rt></ruby>をたくさん<ruby>撮<rt>と</rt></ruby>りました。
+      </p>
 
-        <p>
-          夜はレストランでおいしい料理を食べました。
-          家族といろいろな話をして、とても楽しかったです。
-          三日間の旅行は短かったですが、
-          忘れられない思い出になりました。
-          また家族と一緒に旅行に行きたいです。
-        </p>
+      <p class="id-text">
+        Setelah tiba di Bali, kami meletakkan barang-barang
+        di hotel, kemudian pergi melihat laut yang indah.
+        Lautnya sangat biru dan pemandangannya juga luar biasa.
+        Kami mengambil banyak foto di sana.
+      </p>
 
-      </div>
+      <p class="japanese-text">
+        <ruby>夜<rt>よる</rt></ruby>はレストランでおいしい<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。<ruby>家族<rt>かぞく</rt></ruby>といろいろな<ruby>話<rt>はなし</rt></ruby>をして、とても<ruby>楽<rt>たの</rt></ruby>しかったです。<ruby>三日間<rt>みっかかん</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>は<ruby>短<rt>みじか</rt></ruby>かったですが、<ruby>忘<rt>わす</rt></ruby>れられない<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>になりました。また<ruby>家族<rt>かぞく</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいです。
+      </p>
 
-      <div class="translation" id="translation">
-        <h3>🇮🇩 Terjemahan Bahasa Indonesia</h3>
-
-        <p>
-          Pada liburan musim panas tahun lalu, saya pergi berlibur
-          ke Pulau Bali bersama keluarga. Kami berangkat dari rumah
-          pagi-pagi sekali dan pergi ke bandara menggunakan mobil.
-          Perjalanan dengan pesawat memakan waktu sekitar dua jam.
-        </p>
-
-        <p>
-          Setelah tiba di Bali, kami meletakkan barang-barang
-          di hotel, kemudian pergi melihat laut yang indah.
-          Lautnya sangat biru dan pemandangannya juga luar biasa.
-          Kami mengambil banyak foto di sana.
-        </p>
-
-        <p>
-          Pada malam hari, kami makan makanan lezat di restoran.
-          Saya berbincang tentang berbagai hal bersama keluarga
-          dan merasa sangat senang. Perjalanan selama tiga hari
-          memang singkat, tetapi menjadi kenangan yang tidak
-          akan terlupakan. Saya ingin pergi berlibur bersama
-          keluarga lagi.
-        </p>
-      </div>
+      <p class="id-text">
+        Pada malam hari, kami makan makanan lezat di restoran.
+        Saya berbincang tentang berbagai hal bersama keluarga
+        dan merasa sangat senang. Perjalanan selama tiga hari
+        memang singkat, tetapi menjadi kenangan yang tidak
+        akan terlupakan. Saya ingin pergi berlibur bersama
+        keluarga lagi.
+      </p>
 
     </div>
   </div>
@@ -788,60 +943,78 @@ footer {
 
 <script>
 
-/* FURIGANA */
+const $ = id => document.getElementById(id);
 
-let furiganaOn = true;
+/* FURIGANA & ARTI INDONESIA */
 
-const originalText = [
-  `<p><ruby>去年<rt>きょねん</rt></ruby>の<ruby>夏休<rt>なつやす</rt></ruby>みに、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にバリ<ruby>島<rt>とう</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>私<rt>わたし</rt></ruby>たちは<ruby>朝早<rt>あさはや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、<ruby>車<rt>くるま</rt></ruby>で<ruby>空港<rt>くうこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。<ruby>飛行機<rt>ひこうき</rt></ruby>で<ruby>約<rt>やく</rt></ruby><ruby>二時間<rt>にじかん</rt></ruby>かかりました。</p>`,
-  `<p>バリ<ruby>島<rt>とう</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いてから、ホテルに<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>いて、きれいな<ruby>海<rt>うみ</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>海<rt>うみ</rt></ruby>はとても<ruby>青<rt>あお</rt></ruby>くて、<ruby>景色<rt>けしき</rt></ruby>もすばらしかったです。そこで<ruby>写真<rt>しゃしん</rt></ruby>をたくさん<ruby>撮<rt>と</rt></ruby>りました。</p>`,
-  `<p><ruby>夜<rt>よる</rt></ruby>はレストランでおいしい<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。<ruby>家族<rt>かぞく</rt></ruby>といろいろな<ruby>話<rt>はなし</rt></ruby>をして、とても<ruby>楽<rt>たの</rt></ruby>しかったです。<ruby>三日間<rt>みっかかん</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>は<ruby>短<rt>みじか</rt></ruby>かったですが、<ruby>忘<rt>わす</rt></ruby>れられない<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>になりました。また<ruby>家族<rt>かぞく</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいです。</p>`
-];
+function toggleFuri() {
+  const hidden = $("lessonBox").classList.toggle("hide-furi");
+  const btn = $("furiBtn");
 
-const plainText = [
-  `<p>去年の夏休みに、家族と一緒にバリ島へ旅行に行きました。私たちは朝早く家を出て、車で空港へ行きました。飛行機で約二時間かかりました。</p>`,
-  `<p>バリ島に着いてから、ホテルに荷物を置いて、きれいな海を見に行きました。海はとても青くて、景色もすばらしかったです。そこで写真をたくさん撮りました。</p>`,
-  `<p>夜はレストランでおいしい料理を食べました。家族といろいろな話をして、とても楽しかったです。三日間の旅行は短かったですが、忘れられない思い出になりました。また家族と一緒に旅行に行きたいです。</p>`
-];
-
-function toggleFurigana() {
-  furiganaOn = !furiganaOn;
-
-  document.getElementById("japaneseText").innerHTML =
-    (furiganaOn ? originalText : plainText).join("");
-
-  const btn = document.getElementById("furiganaBtn");
-
-  btn.textContent = furiganaOn
-    ? "あ Furigana: ON"
-    : "あ Furigana: OFF";
-
-  btn.classList.toggle("active", furiganaOn);
+  btn.classList.toggle("active", !hidden);
+  btn.textContent = "あ Furigana: " + (hidden ? "Sembunyi" : "Tampil");
 }
 
-/* TERJEMAHAN */
+function toggleId() {
+  const hidden = $("lessonBox").classList.toggle("hide-id");
+  const btn = $("idBtn");
 
-function toggleTranslation() {
-  const translation = document.getElementById("translation");
-  const btn = document.getElementById("translationBtn");
-
-  translation.classList.toggle("show");
-
-  const visible = translation.classList.contains("show");
-
-  btn.textContent = visible
-    ? "🌐 Sembunyikan Terjemahan"
-    : "🌐 Tampilkan Terjemahan";
-
-  btn.classList.toggle("active", visible);
+  btn.classList.toggle("active", !hidden);
+  btn.textContent = "🌐 Arti Indonesia: " + (hidden ? "Sembunyi" : "Tampil");
 }
 
-/* MOBILE MENU */
+function resetView() {
+  $("lessonBox").classList.remove("hide-furi", "hide-id");
 
-function toggleMenu() {
-  document.getElementById("mobileMenu")
-    .classList.toggle("show");
+  $("furiBtn").classList.add("active");
+  $("idBtn").classList.add("active");
+
+  $("furiBtn").textContent = "あ Furigana: Tampil";
+  $("idBtn").textContent = "🌐 Arti Indonesia: Tampil";
 }
+
+/* PERILAKU NAVBAR (sama dengan homepage JFT A2) */
+
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("open"));
+}
+
+function toggleDropdown(id){
+  document.querySelectorAll(".dropdown-menu").forEach(m => {
+    if(m.id !== id){ m.classList.remove("show","align-right"); const p = m.closest(".dropdown"); if(p) p.classList.remove("open"); }
+  });
+  const menu = $(id); if(!menu) return;
+  const parent = menu.closest(".dropdown");
+  if(menu.classList.contains("show")){ menu.classList.remove("show","align-right"); if(parent) parent.classList.remove("open"); return; }
+  menu.classList.add("show"); if(parent) parent.classList.add("open");
+  menu.classList.remove("align-right");
+  const rect = menu.getBoundingClientRect();
+  if(rect.right > window.innerWidth - 10) menu.classList.add("align-right");
+}
+
+document.addEventListener("click", e => { if(!e.target.closest(".dropdown")) closeAllDropdowns(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAllDropdowns(); });
+
+function toggleMobileMenu(){ $("mobileMenu").classList.toggle("show"); }
+
+function toggleMobileAccordion(btn){
+  const panel = btn.nextElementSibling, isOpen = btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b => {
+    if(b !== btn){ b.classList.remove("open"); if(b.nextElementSibling) b.nextElementSibling.classList.remove("show"); }
+  });
+  btn.classList.toggle("open", !isOpen);
+  if(panel) panel.classList.toggle("show", !isOpen);
+}
+
+window.addEventListener("resize", () => {
+  closeAllDropdowns();
+  if(window.innerWidth > 760){
+    $("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p => p.classList.remove("show"));
+  }
+});
 
 /* QUIZ */
 
@@ -871,7 +1044,7 @@ function checkAnswers() {
     }
   }
 
-  const result = document.getElementById("result");
+  const result = $("result");
 
   if (unanswered) {
     result.textContent = "Silakan jawab semua pertanyaan terlebih dahulu.";
@@ -884,10 +1057,10 @@ function checkAnswers() {
 
 /* MENULIS */
 
-const essay = document.getElementById("myEssay");
+const essay = $("myEssay");
 
 essay.addEventListener("input", () => {
-  document.getElementById("charCount").textContent =
+  $("charCount").textContent =
     essay.value.length + " karakter";
 });
 
@@ -895,14 +1068,14 @@ function copyEssay() {
   const text = essay.value;
 
   if (!text.trim()) {
-    document.getElementById("copyResult").textContent =
+    $("copyResult").textContent =
       "Silakan tulis Sakubun terlebih dahulu.";
     return;
   }
 
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text).then(() => {
-      document.getElementById("copyResult").textContent =
+      $("copyResult").textContent =
         "Sakubun berhasil disalin!";
     }).catch(() => fallbackCopy(text));
   } else {
@@ -914,7 +1087,7 @@ function fallbackCopy(text) {
   essay.select();
   const success = document.execCommand("copy");
 
-  document.getElementById("copyResult").textContent =
+  $("copyResult").textContent =
     success ? "Sakubun berhasil disalin!" :
     "Silakan salin teks secara manual.";
 }
