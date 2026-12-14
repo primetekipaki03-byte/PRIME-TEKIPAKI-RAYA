@@ -4,766 +4,1100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tekipaki — Sakubun Japanese Learning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakubun | Tekipaki Japanese Learning</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#FFFFFF;
-  --alt:#F3F5F9;
-  --ink:#16213E;
-  --soft:#5E6781;
-  --navy:#1B3160;
-  --gold:#C9A24B;
-  --gold-d:#9A7418;
-  --line:rgba(22,33,62,.13);
-  --paper:#EDF2F9;
-}
-
-@media(prefers-color-scheme:dark) {
-  :root {
-    --bg:#0F1420;
-    --alt:#171C2B;
-    --ink:#ECEEF4;
-    --soft:#A6ADBE;
-    --navy:#2A4A86;
-    --gold-d:#E2C27A;
-    --paper:#141A2A;
-    --line:rgba(236,238,244,.15);
-  }
+    --navy: #10243a;
+    --navy-light: #1c3855;
+    --gold: #c9a45c;
+    --gold-light: #e4c987;
+    --white: #ffffff;
+    --bg: #f6f7f9;
+    --text: #243447;
+    --muted: #758092;
+    --shadow: 0 8px 25px rgba(16,36,58,.09);
 }
 
 * {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior:smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Noto Sans JP',sans-serif;
-  line-height:1.7;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
 }
 
-.wrap {
-  max-width:1150px;
-  margin:auto;
-  padding:0 24px;
-}
-
-/* NAVBAR */
+/* =========================
+   NAVBAR
+========================= */
 
 #navbar {
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(16,36,58,.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 15px rgba(0,0,0,.15);
 }
 
 .navbar-inner {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:12px 24px;
-  gap:15px;
-}
-
-.home-btn {
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  height:42px;
-  padding:0 20px;
-  background:var(--navy);
-  color:white;
-  text-decoration:none;
-  border-radius:4px;
-  font-weight:700;
-  font-size:.9rem;
+    max-width: 1250px;
+    margin: auto;
+    min-height: 75px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .nav-right {
-  display:flex;
-  align-items:center;
-  gap:10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
 
-.nav-link {
-  text-decoration:none;
-  border:1px solid var(--line);
-  padding:9px 17px;
-  border-radius:4px;
-  font-size:.88rem;
-  font-weight:700;
+.home-btn,
+.dropdown-btn {
+    color: white;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    padding: 14px 13px;
+    border-radius: 7px;
+    transition: .25s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
 
-.nav-link:hover {
-  border-color:var(--gold);
-  color:var(--gold-d);
+.home-btn:hover,
+.dropdown-btn:hover {
+    background: rgba(255,255,255,.12);
+    color: var(--gold-light);
 }
 
-.burger {
-  display:none;
-  background:none;
-  border:1px solid var(--line);
-  border-radius:4px;
-  padding:9px 12px;
-  color:var(--ink);
-  font-size:20px;
-  cursor:pointer;
+.home-btn svg {
+    width: 17px;
+    height: 17px;
 }
+
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-btn .arrow {
+    font-size: 10px;
+    transition: .25s;
+}
+
+.nav-dropdown.active .arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 225px;
+    padding: 8px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    display: none;
+    animation: fadeDown .2s ease;
+}
+
+.nav-dropdown.active .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    color: var(--navy);
+    text-decoration: none;
+    padding: 11px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: .2s;
+}
+
+.dropdown-menu a:hover {
+    background: #f2eee5;
+    color: #9c762e;
+    padding-left: 18px;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hamburger */
+
+.burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.burger-btn span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: white;
+    margin: 6px 0;
+    border-radius: 3px;
+    transition: .3s;
+}
+
+/* Mobile menu */
 
 .mobile-menu {
-  display:none;
-  flex-direction:column;
-  background:var(--bg);
-  padding:10px 20px;
+    display: none;
+    background: #142d47;
+    padding: 10px 20px 20px;
+    border-top: 1px solid rgba(255,255,255,.1);
 }
 
 .mobile-menu.show {
-  display:flex;
+    display: block;
+    animation: fadeDown .2s ease;
 }
 
-.mobile-menu a {
-  padding:12px;
-  text-decoration:none;
-  border-bottom:1px solid var(--line);
+.mobile-link,
+.mobile-acc-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 8px;
+    color: white;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    cursor: pointer;
+    text-align: left;
 }
 
-/* HERO */
+.mobile-link:hover,
+.mobile-acc-btn:hover {
+    color: var(--gold-light);
+}
+
+.mobile-acc-panel {
+    display: none;
+    padding: 5px 0 8px 13px;
+}
+
+.mobile-acc-panel.show {
+    display: block;
+}
+
+.mobile-acc-panel a {
+    display: block;
+    color: #d9e1eb;
+    text-decoration: none;
+    padding: 10px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.mobile-acc-panel a:hover {
+    color: var(--gold-light);
+}
+
+.mobile-acc-btn .arrow {
+    transition: .2s;
+}
+
+.mobile-acc-btn.active .arrow {
+    transform: rotate(180deg);
+}
+
+/* =========================
+   HERO
+========================= */
 
 .hero {
-  position:relative;
-  overflow:hidden;
-  background:var(--paper);
-  padding:85px 0 95px;
+    background:
+        linear-gradient(120deg, rgba(16,36,58,.96), rgba(28,56,85,.88)),
+        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600') center/cover;
+    color: white;
+    text-align: center;
+    padding: 85px 20px 90px;
+    position: relative;
+    overflow: hidden;
 }
 
 .hero::before {
-  content:"作文";
-  position:absolute;
-  right:8%;
-  top:0;
-  font-family:'Shippori Mincho',serif;
-  font-size:clamp(120px,25vw,270px);
-  color:var(--navy);
-  opacity:.045;
-  pointer-events:none;
+    content: "作文";
+    position: absolute;
+    right: 8%;
+    top: 10px;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 180px;
+    color: rgba(255,255,255,.045);
+    pointer-events: none;
 }
 
-.hero-content {
-  position:relative;
-  z-index:1;
+.hero-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 2px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Shippori Mincho', serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+    transform: rotate(-5deg);
 }
 
-.seal {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:65px;
-  height:65px;
-  border:3px solid #C8362E;
-  color:#C8362E;
-  font-family:'Shippori Mincho',serif;
-  font-size:1.5rem;
-  writing-mode:vertical-rl;
-  transform:rotate(-8deg);
-  margin-bottom:22px;
-}
-
-.eyebrow {
-  display:table;
-  background:var(--navy);
-  color:#FFD23F;
-  padding:5px 14px;
-  border-radius:4px;
-  font-size:.9rem;
-  font-weight:700;
-  margin-bottom:15px;
+.hero-subtitle {
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-  font-family:'Shippori Mincho',serif;
-  font-size:clamp(2rem,5vw,3.3rem);
-  max-width:700px;
-  line-height:1.4;
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(25px, 4vw, 43px);
+    line-height: 1.5;
+    margin-bottom: 15px;
 }
 
 .hero p {
-  color:var(--soft);
-  max-width:550px;
-  margin-top:18px;
-  font-size:1rem;
+    font-size: 13px;
+    color: #dce4ed;
+    line-height: 2;
+    max-width: 600px;
+    margin: auto;
 }
 
-.hero-btn {
-  display:inline-block;
-  margin-top:25px;
-  background:var(--navy);
-  color:white;
-  padding:12px 24px;
-  text-decoration:none;
-  border-radius:4px;
-  font-weight:700;
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 65px 25px 85px;
 }
 
-.hero-btn:hover {
-  background:var(--gold-d);
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
 }
 
-/* SECTION */
-
-section {
-  padding:70px 0;
+.section-heading .small-title {
+    color: #a27e3d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
 }
 
-section.alt {
-  background:var(--alt);
+.section-heading h2 {
+    color: var(--navy);
+    font-family: 'Shippori Mincho', serif;
+    font-size: 29px;
+    margin-bottom: 12px;
 }
 
-.section-head {
-  margin-bottom:32px;
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-.tag {
-  color:var(--gold-d);
-  font-weight:700;
-  margin-bottom:5px;
-  font-size:.9rem;
+/* Search */
+
+.search-wrapper {
+    max-width: 520px;
+    margin: 0 auto 40px;
+    position: relative;
 }
 
-.section-head h2 {
-  font-family:'Shippori Mincho',serif;
-  font-size:clamp(1.6rem,3vw,2.1rem);
+.search-wrapper input {
+    width: 100%;
+    padding: 16px 20px 16px 48px;
+    border: 1px solid #e0e4e9;
+    border-radius: 50px;
+    background: white;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    transition: .2s;
 }
 
-.desc {
-  color:var(--soft);
-  margin-top:8px;
-  max-width:650px;
+.search-wrapper input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 4px 18px rgba(201,164,92,.15);
 }
 
-/* SEARCH */
-
-.search-area {
-  display:flex;
-  gap:10px;
-  margin-bottom:25px;
+.search-icon {
+    position: absolute;
+    left: 19px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9aa3ae;
+    font-size: 17px;
 }
 
-.search-area input {
-  width:100%;
-  max-width:450px;
-  padding:12px 15px;
-  border:1px solid var(--line);
-  border-radius:5px;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:inherit;
-  font-size:.95rem;
-  outline:none;
-}
-
-.search-area input:focus {
-  border-color:var(--gold);
-}
-
-/* SAKUBUN CARDS */
+/* Cards */
 
 .sakubun-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
 .sakubun-card {
-  display:flex;
-  flex-direction:column;
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:7px;
-  overflow:hidden;
-  text-decoration:none;
-  color:var(--ink);
-  transition:.25s;
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: .3s;
+    border: 1px solid #edf0f3;
 }
 
 .sakubun-card:hover {
-  transform:translateY(-5px);
-  border-color:var(--gold);
-  box-shadow:0 10px 25px rgba(22,33,62,.10);
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(16,36,58,.15);
 }
 
-.cover {
-  position:relative;
-  height:205px;
-  overflow:hidden;
-  background:var(--paper);
+.card-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    transition: .4s;
 }
 
-.cover img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .4s;
+.sakubun-card:hover .card-image {
+    transform: scale(1.04);
 }
 
-.sakubun-card:hover .cover img {
-  transform:scale(1.06);
+.image-wrapper {
+    height: 190px;
+    overflow: hidden;
+    position: relative;
 }
 
-.cover-number {
-  position:absolute;
-  top:12px;
-  left:12px;
-  background:var(--navy);
-  color:white;
-  padding:5px 12px;
-  border-radius:3px;
-  font-size:.75rem;
-  font-weight:700;
+.card-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: var(--gold);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 30px;
 }
 
 .card-content {
-  padding:19px;
-  display:flex;
-  flex-direction:column;
-  flex:1;
+    padding: 22px;
 }
 
-.japanese-title {
-  font-family:'Shippori Mincho',serif;
-  font-size:1.3rem;
-  font-weight:700;
-  color:var(--navy);
-  margin-bottom:3px;
+.card-category {
+    color: #a27e3d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
 }
 
-@media(prefers-color-scheme:dark) {
-  .japanese-title {
-    color:var(--gold-d);
-  }
+.card-content h3 {
+    font-family: 'Shippori Mincho', serif;
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 7px;
 }
 
-.indonesia-title {
-  font-weight:700;
-  font-size:1rem;
+.card-japanese {
+    color: #8c969f;
+    font-size: 12px;
+    margin-bottom: 12px;
 }
 
-.card-desc {
-  font-size:.85rem;
-  color:var(--soft);
-  margin-top:8px;
-  min-height:48px;
+.card-content p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 43px;
+    margin-bottom: 18px;
 }
 
-.card-footer {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-top:1px solid var(--line);
-  margin-top:15px;
-  padding-top:12px;
-  font-size:.8rem;
-  font-weight:700;
-  color:var(--gold-d);
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .25s;
 }
 
-.card-footer span:last-child {
-  font-size:1.1rem;
+.card-link:hover {
+    background: var(--gold);
+    color: var(--navy);
 }
 
-/* EMPTY */
-
-.empty {
-  display:none;
-  text-align:center;
-  padding:35px;
-  color:var(--soft);
+.no-result {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 10px;
+    font-size: 14px;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
-  padding:35px 0;
-  text-align:center;
-  color:var(--soft);
-  border-top:1px solid var(--line);
-  font-size:.85rem;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:760px) {
-  .nav-right {
-    display:none;
-  }
-
-  .burger {
-    display:block;
-  }
-
-  .navbar-inner {
-    padding:10px 16px;
-  }
-
-  .wrap {
-    padding:0 17px;
-  }
-
-  .hero {
-    padding:65px 0 75px;
-  }
-
-  section {
-    padding:50px 0;
-  }
-
-  .sakubun-grid {
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
-  }
-
-  .cover {
-    height:145px;
-  }
-
-  .card-content {
-    padding:12px;
-  }
-
-  .japanese-title {
-    font-size:1.1rem;
-  }
-
-  .indonesia-title {
-    font-size:.88rem;
-  }
-
-  .card-desc {
-    font-size:.78rem;
-    min-height:65px;
-  }
+.footer-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 18px;
+    margin-bottom: 8px;
 }
 
-@media(max-width:400px) {
-  .sakubun-grid {
-    grid-template-columns:1fr;
-  }
+footer p {
+    color: #b8c4d0;
+    font-size: 11px;
+    line-height: 1.8;
+}
 
-  .cover {
-    height:190px;
-  }
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 950px) {
+    .nav-right {
+        gap: 0;
+    }
+
+    .home-btn,
+    .dropdown-btn {
+        font-size: 10px;
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar-inner {
+        min-height: 65px;
+        padding: 0 18px;
+    }
+
+    .nav-right {
+        display: none;
+    }
+
+    .burger-btn {
+        display: block;
+    }
+
+    .sakubun-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 17px;
+    }
+
+    .card-image,
+    .image-wrapper {
+        height: 155px;
+    }
+
+    .card-content {
+        padding: 16px;
+    }
+
+    .card-content h3 {
+        font-size: 16px;
+    }
+
+    .card-content p {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .hero::before {
+        font-size: 110px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sakubun-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-image,
+    .image-wrapper {
+        height: 210px;
+    }
+
+    .container {
+        padding: 45px 18px 65px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .hero-subtitle {
+        letter-spacing: 2px;
+    }
 }
 </style>
 </head>
 
-<body translate="no">
+<body>
 
-<!-- NAVBAR -->
+<!-- =========================
+     NAVBAR
+========================= -->
 
 <nav id="navbar">
-  <div class="navbar-inner">
+    <div class="navbar-inner">
 
-    <a href="index.html" class="home-btn">
-      🏠 HOME
-    </a>
+        <div class="nav-right">
 
-    <div class="nav-right">
-      <a href="index.html" class="nav-link">HOMEPAGE</a>
-      <a href="#daftar-sakubun" class="nav-link">DAFTAR SAKUBUN</a>
-      <a href="soaljft.html" class="nav-link">QUIZ JFT</a>
+            <a href="index.html" class="home-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 10 9-7 9 7"></path>
+                    <path d="M5 9v12h14V9"></path>
+                    <path d="M9 21v-7h6v7"></path>
+                </svg>
+                HOME
+            </a>
+
+            <div class="nav-dropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                    TEKIPAKI LEARNING <span class="arrow">▼</span>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="guru.html">GURU</a>
+                    <a href="siswa.html">SISWA</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                    MATERI <span class="arrow">▼</span>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="kosakata-jft.html">Kosakata JFT</a>
+                    <a href="kosakata-jlpt.html">Kosakata JLPT</a>
+                    <a href="dokkai.html">Dokkai</a>
+                    <a href="kaiwa.html">Kaiwa</a>
+                    <a href="tata-bahasa.html">Tata Bahasa</a>
+                    <a href="kanji.html">Kanji</a>
+                    <a href="sakubun.html">Sakubun</a>
+                    <a href="kanji-flash-card.html">Kanji Flash Card</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                    QUIZ JFT <span class="arrow">▼</span>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="quiz-jft.html">Mulai Quiz JFT</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                    QUIZ JLPT <span class="arrow">▼</span>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="quiz-jlpt.html">Mulai Quiz JLPT</a>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
     </div>
 
-    <button class="burger" onclick="toggleMenu()" aria-label="Buka menu">
-      ☰
-    </button>
-  </div>
+    <!-- MOBILE MENU -->
 
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">HOME</a>
-    <a href="#daftar-sakubun">DAFTAR SAKUBUN</a>
-    <a href="soaljft.html">QUIZ JFT</a>
-  </div>
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="index.html" class="mobile-link" onclick="closeMobileMenu()">
+            HOME
+        </a>
+
+        <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">
+            TEKIPAKI LEARNING <span class="arrow">▼</span>
+        </button>
+        <div class="mobile-acc-panel">
+            <a href="guru.html">GURU</a>
+            <a href="siswa.html">SISWA</a>
+        </div>
+
+        <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">
+            MATERI <span class="arrow">▼</span>
+        </button>
+        <div class="mobile-acc-panel">
+            <a href="kosakata-jft.html">Kosakata JFT</a>
+            <a href="kosakata-jlpt.html">Kosakata JLPT</a>
+            <a href="dokkai.html">Dokkai</a>
+            <a href="kaiwa.html">Kaiwa</a>
+            <a href="tata-bahasa.html">Tata Bahasa</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="sakubun.html">Sakubun</a>
+            <a href="kanji-flash-card.html">Kanji Flash Card</a>
+        </div>
+
+        <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">
+            FORMULIR <span class="arrow">▼</span>
+        </button>
+        <div class="mobile-acc-panel">
+            <a href="formulir.html">Formulir Pendaftaran</a>
+        </div>
+
+        <a href="quiz-jft.html" class="mobile-link" onclick="closeMobileMenu()">
+            QUIZ JFT
+        </a>
+
+        <a href="quiz-jlpt.html" class="mobile-link" onclick="closeMobileMenu()">
+            QUIZ JLPT
+        </a>
+
+    </div>
 </nav>
 
-<!-- HERO -->
 
-<section class="hero">
-  <div class="wrap hero-content">
+<!-- =========================
+     HERO
+========================= -->
 
-    <div class="seal">作文</div>
+<header class="hero">
 
-    <div class="eyebrow">
-      TEKIPAKI JAPANESE LEARNING
+    <div class="hero-seal">作文</div>
+
+    <div class="hero-subtitle">
+        TEKIPAKI JAPANESE LEARNING
     </div>
 
     <h1>日本語の作文を練習しましょう</h1>
 
     <p>
-      Belajar membuat karangan bahasa Jepang melalui berbagai tema
-      kehidupan sehari-hari. Lengkap dengan contoh sakubun,
-      kosakata, dan cara membaca.
+        Mari belajar menulis bahasa Jepang melalui berbagai tema Sakubun.
+        Pilih tema yang menarik dan mulailah berlatih!
     </p>
 
-    <a href="#daftar-sakubun" class="hero-btn">
-      MULAI BELAJAR →
-    </a>
+</header>
 
-  </div>
-</section>
 
-<!-- DAFTAR SAKUBUN -->
+<!-- =========================
+     SAKUBUN CONTENT
+========================= -->
 
-<section id="daftar-sakubun">
+<main class="container">
 
-  <div class="wrap">
-
-    <div class="section-head">
-      <div class="tag">作文・テーマ別</div>
-
-      <h2>Daftar Tema Sakubun</h2>
-
-      <p class="desc">
-        Pilih tema yang ingin dipelajari. Setiap tema dilengkapi
-        gambar cover dan halaman latihan sakubun tersendiri.
-      </p>
+    <div class="section-heading">
+        <div class="small-title">JAPANESE WRITING PRACTICE</div>
+        <h2>DAFTAR TEMA SAKUBUN</h2>
+        <p>
+            Pilih salah satu tema di bawah ini untuk mulai belajar menulis bahasa Jepang.
+        </p>
     </div>
 
-    <!-- PENCARIAN -->
-
-    <div class="search-area">
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="🔍 Cari tema sakubun..."
-        oninput="searchSakubun()"
-      >
+    <div class="search-wrapper">
+        <span class="search-icon">⌕</span>
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari tema Sakubun..."
+            oninput="searchSakubun()"
+        >
     </div>
-
-    <!-- KARTU SAKUBUN -->
 
     <div class="sakubun-grid" id="sakubunGrid"></div>
 
-    <div class="empty" id="emptyMessage">
-      Tema Sakubun tidak ditemukan.
+    <div class="no-result" id="noResult">
+        Tema Sakubun tidak ditemukan.
     </div>
 
-  </div>
-</section>
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
-  <div class="wrap">
-    © Prime Tekipaki Raya Japanese Learning
-    <br>
-    作文を楽しく勉強しましょう
-  </div>
+    <div class="footer-title">TEKIPAKI JAPANESE LEARNING</div>
+    <p>
+        楽しく日本語を勉強しましょう。<br>
+        Belajar bahasa Jepang dengan menyenangkan.
+    </p>
+    <p style="margin-top:12px;">
+        © 2026 PRIME TEKIPAKI RAYA. All Rights Reserved.
+    </p>
 </footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
 
 <script>
 
-/* DATA SAKUBUN
-   Ganti href sesuai nama file HTML masing-masing.
-   Ganti image jika ingin menggunakan gambar sendiri.
-*/
+/* DATA SAKUBUN */
 
 const SAKUBUN = [
 
-  {
-    href:"sakubun_nasigoreng.html",
-    image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
-    japanese:"チャーハンの作り方",
-    indonesia:"Cara Membuat Nasi Goreng",
-    desc:"Menulis langkah-langkah membuat nasi goreng."
-  },
+    {
+        number: "01",
+        title: "Nasi Goreng",
+        japanese: "チャーハンの作り方",
+        category: "MEMASAK",
+        description: "Belajar menulis langkah-langkah membuat nasi goreng dalam bahasa Jepang.",
+        image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
+        link: "sakubun-nasi-goreng.html"
+    },
 
-  {
-    href:"sakubun_sepeda.html",
-    image:"https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800",
-    japanese:"私の自転車",
-    indonesia:"Sepeda Saya",
-    desc:"Menceritakan pengalaman tentang sepeda yang bannya kempes."
-  },
+    {
+        number: "02",
+        title: "Sepeda Saya",
+        japanese: "私の自転車",
+        category: "KEHIDUPAN SEHARI-HARI",
+        description: "Ceritakan pengalaman menggunakan sepeda dan kejadian yang pernah dialami.",
+        image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800",
+        link: "sakubun-sepeda.html"
+    },
 
-  {
-    href:"sakubun_ryokou.html",
-    image:"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800",
-    japanese:"旅行の思い出",
-    indonesia:"Kenangan Liburan",
-    desc:"Menceritakan pengalaman ketika pergi berlibur."
-  },
+    {
+        number: "03",
+        title: "Kenangan Liburan",
+        japanese: "休みの日の思い出",
+        category: "PENGALAMAN",
+        description: "Tuliskan pengalaman dan kenangan menarik ketika liburan.",
+        image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800",
+        link: "sakubun-liburan.html"
+    },
 
-  {
-    href:"sakubun_kazoku.html",
-    image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800",
-    japanese:"私の家族",
-    indonesia:"Keluarga Saya",
-    desc:"Memperkenalkan anggota keluarga dan kegiatan bersama."
-  },
+    {
+        number: "04",
+        title: "Keluarga Saya",
+        japanese: "私の家族",
+        category: "KELUARGA",
+        description: "Perkenalkan anggota keluarga dan ceritakan kehidupan bersama mereka.",
+        image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800",
+        link: "sakubun-keluarga.html"
+    },
 
-  {
-    href:"sakubun_kaimono.html",
-    image:"https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800",
-    japanese:"買い物",
-    indonesia:"Pergi Berbelanja",
-    desc:"Menceritakan pengalaman pergi berbelanja."
-  },
+    {
+        number: "05",
+        title: "Pergi Berbelanja",
+        japanese: "買い物に行きます",
+        category: "KEHIDUPAN SEHARI-HARI",
+        description: "Ceritakan pengalaman pergi ke toko atau pasar untuk berbelanja.",
+        image: "https://images.unsplash.com/photo- shopping",
+        link: "sakubun-belanja.html"
+    },
 
-  {
-    href:"sakubun_asa.html",
-    image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800",
-    japanese:"私の一日",
-    indonesia:"Kegiatan Sehari-hari",
-    desc:"Menceritakan rutinitas dari pagi sampai malam."
-  },
+    {
+        number: "06",
+        title: "Kegiatan Sehari-hari",
+        japanese: "毎日の生活",
+        category: "AKTIVITAS",
+        description: "Tuliskan kegiatan yang dilakukan mulai dari bangun tidur hingga malam.",
+        image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800",
+        link: "sakubun-kegiatan.html"
+    },
 
-  {
-    href:"sakubun_ryouri.html",
-    image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800",
-    japanese:"料理をすること",
-    indonesia:"Memasak",
-    desc:"Menceritakan pengalaman memasak makanan."
-  },
+    {
+        number: "07",
+        title: "Memasak Bersama",
+        japanese: "一緒に料理をします",
+        category: "MEMASAK",
+        description: "Ceritakan pengalaman memasak bersama keluarga atau teman.",
+        image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800",
+        link: "sakubun-memasak.html"
+    },
 
-  {
-    href:"sakubun_nihon.html",
-    image:"https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800",
-    japanese:"日本について",
-    indonesia:"Tentang Jepang",
-    desc:"Menulis tentang negara Jepang dan kebudayaannya."
-  },
+    {
+        number: "08",
+        title: "Negara Jepang",
+        japanese: "日本について",
+        category: "JEPANG",
+        description: "Tuliskan hal-hal yang diketahui dan ingin dilakukan di Jepang.",
+        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800",
+        link: "sakubun-jepang.html"
+    },
 
-  {
-    href:"sakubun_shigoto.html",
-    image:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800",
-    japanese:"私の仕事",
-    indonesia:"Pekerjaan Saya",
-    desc:"Menceritakan pekerjaan dan pengalaman bekerja."
-  },
+    {
+        number: "09",
+        title: "Pekerjaan Saya",
+        japanese: "私の仕事",
+        category: "PEKERJAAN",
+        description: "Ceritakan pekerjaan, tanggung jawab, dan pengalaman bekerja.",
+        image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800",
+        link: "sakubun-pekerjaan.html"
+    },
 
-  {
-    href:"sakubun_tomodachi.html",
-    image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800",
-    japanese:"私の友達",
-    indonesia:"Teman Saya",
-    desc:"Memperkenalkan teman dan kegiatan bersama."
-  },
+    {
+        number: "10",
+        title: "Teman Saya",
+        japanese: "私の友達",
+        category: "PERSAHABATAN",
+        description: "Perkenalkan teman dan ceritakan pengalaman bersama mereka.",
+        image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800",
+        link: "sakubun-teman.html"
+    },
 
-  {
-    href:"sakubun_ame.html",
-    image:"https://images.unsplash.com/photo-1519692933481-e162a57d6721?w=800",
-    japanese:"雨の日",
-    indonesia:"Hari Hujan",
-    desc:"Menceritakan kegiatan ketika hujan turun."
-  },
+    {
+        number: "11",
+        title: "Hari Hujan",
+        japanese: "雨の日",
+        category: "PENGALAMAN",
+        description: "Ceritakan kegiatan dan pengalaman yang dilakukan ketika hujan.",
+        image: "https://images.unsplash.com/photo-1519692933481-e162a57d6721?w=800",
+        link: "sakubun-hujan.html"
+    },
 
-  {
-    href:"sakubun_yume.html",
-    image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800",
-    japanese:"私の夢",
-    indonesia:"Cita-cita Saya",
-    desc:"Menulis tentang cita-cita dan harapan masa depan."
-  }
+    {
+        number: "12",
+        title: "Cita-cita Saya",
+        japanese: "私の夢",
+        category: "MASA DEPAN",
+        description: "Tuliskan impian, cita-cita, dan usaha untuk mencapainya.",
+        image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800",
+        link: "sakubun-cita-cita.html"
+    }
 
 ];
 
 
-/* MENAMPILKAN KARTU */
+/* RENDER CARD */
 
 function renderSakubun(data) {
 
-  const grid = document.getElementById("sakubunGrid");
+    const grid = document.getElementById("sakubunGrid");
+    const noResult = document.getElementById("noResult");
 
-  grid.innerHTML = data.map((item,index) => `
+    grid.innerHTML = "";
 
-    <a href="${item.href}" class="sakubun-card">
+    if (data.length === 0) {
+        noResult.style.display = "block";
+        return;
+    }
 
-      <div class="cover">
+    noResult.style.display = "none";
 
-        <img
-          src="${item.image}"
-          alt="${item.indonesia}"
-          loading="lazy"
-        >
+    data.forEach(item => {
 
-        <span class="cover-number">
-          TEMA ${String(SAKUBUN.indexOf(item)+1).padStart(2,"0")}
-        </span>
+        const card = document.createElement("article");
+        card.className = "sakubun-card";
 
-      </div>
+        card.innerHTML = `
+            <div class="image-wrapper">
+                <img
+                    class="card-image"
+                    src="${item.image}"
+                    alt="${item.title}"
+                    loading="lazy"
+                    onerror="this.src='https://placehold.co/800x450/10243a/ffffff?text=SAKUBUN'"
+                >
+                <span class="card-number">${item.number}</span>
+            </div>
 
-      <div class="card-content">
+            <div class="card-content">
+                <div class="card-category">${item.category}</div>
 
-        <div class="japanese-title">
-          ${item.japanese}
-        </div>
+                <h3>${item.title}</h3>
 
-        <div class="indonesia-title">
-          ${item.indonesia}
-        </div>
+                <div class="card-japanese">${item.japanese}</div>
 
-        <p class="card-desc">
-          ${item.desc}
-        </p>
+                <p>${item.description}</p>
 
-        <div class="card-footer">
-          <span>PELAJARI SAKUBUN</span>
-          <span>→</span>
-        </div>
+                <a href="${item.link}" class="card-link">
+                    MULAI BELAJAR <span>→</span>
+                </a>
+            </div>
+        `;
 
-      </div>
+        grid.appendChild(card);
 
-    </a>
+    });
 
-  `).join("");
-
-  document.getElementById("emptyMessage").style.display =
-    data.length ? "none" : "block";
 }
 
 
-/* PENCARIAN */
+/* SEARCH */
 
 function searchSakubun() {
 
-  const keyword = document
-    .getElementById("searchInput")
-    .value.toLowerCase();
+    const keyword = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
 
-  const filtered = SAKUBUN.filter(item => {
+    const filtered = SAKUBUN.filter(item => {
 
-    return (
-      item.japanese.toLowerCase().includes(keyword) ||
-      item.indonesia.toLowerCase().includes(keyword) ||
-      item.desc.toLowerCase().includes(keyword)
-    );
+        return (
+            item.title.toLowerCase().includes(keyword) ||
+            item.japanese.toLowerCase().includes(keyword) ||
+            item.category.toLowerCase().includes(keyword) ||
+            item.description.toLowerCase().includes(keyword)
+        );
 
-  });
+    });
 
-  renderSakubun(filtered);
+    renderSakubun(filtered);
+
 }
+
+
+/* DESKTOP DROPDOWN */
+
+function closeAllDropdowns() {
+    document.querySelectorAll(".nav-dropdown").forEach(dropdown => {
+        dropdown.classList.remove("active");
+    });
+}
+
+function toggleDropdown(button) {
+
+    const parent = button.closest(".nav-dropdown");
+    const wasActive = parent.classList.contains("active");
+
+    closeAllDropdowns();
+
+    if (!wasActive) {
+        parent.classList.add("active");
+    }
+
+}
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".nav-dropdown")) {
+        closeAllDropdowns();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeAllDropdowns();
+        closeMobileMenu();
+    }
+
+});
 
 
 /* MOBILE MENU */
 
-function toggleMenu() {
-  document
-    .getElementById("mobileMenu")
-    .classList.toggle("show");
+function toggleMobileMenu() {
+
+    const menu = document.getElementById("mobileMenu");
+
+    menu.classList.toggle("show");
+
+}
+
+function closeMobileMenu() {
+
+    const menu = document.getElementById("mobileMenu");
+
+    menu.classList.remove("show");
+
+    document.querySelectorAll(".mobile-acc-btn").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    document.querySelectorAll(".mobile-acc-panel").forEach(panel => {
+        panel.classList.remove("show");
+    });
+
+}
+
+function toggleMobileAccordion(button) {
+
+    const panel = button.nextElementSibling;
+    const isActive = button.classList.contains("active");
+
+    button.classList.toggle("active", !isActive);
+    panel.classList.toggle("show", !isActive);
+
 }
 
 
-/* JALANKAN */
+/* CLOSE MOBILE MENU WHEN RESIZED */
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 760) {
+        closeMobileMenu();
+    }
+
+});
+
+
+/* INITIALIZE */
 
 renderSakubun(SAKUBUN);
 
