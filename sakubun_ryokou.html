@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>旅行の思い出 — Sakubun Tekipaki</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#fff;
+  --alt:#F3F5F9;
+  --ink:#16213E;
+  --soft:#5E6781;
+  --navy:#1B3160;
+  --gold:#C9A24B;
+  --gold-d:#9A7418;
+  --paper:#EDF2F9;
+  --line:rgba(22,33,62,.13);
+}
+
+@media(prefers-color-scheme:dark) {
+  :root {
+    --bg:#0F1420;
+    --alt:#171C2B;
+    --ink:#ECEEF4;
+    --soft:#A6ADBE;
+    --navy:#2A4A86;
+    --gold-d:#E2C27A;
+    --paper:#141A2A;
+    --line:rgba(236,238,244,.15);
+  }
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans JP',sans-serif;
+  line-height:1.8;
+}
+
+.wrap {
+  max-width:1050px;
+  margin:auto;
+  padding:0 22px;
+}
+
+/* NAVBAR */
+
+#navbar {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+
+.navbar-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 24px;
+}
+
+.home-btn {
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:10px 20px;
+  border-radius:4px;
+  font-weight:700;
+}
+
+.nav-links {
+  display:flex;
+  gap:20px;
+}
+
+.nav-links a {
+  color:var(--ink);
+  text-decoration:none;
+  font-size:.9rem;
+  font-weight:700;
+}
+
+.burger {
+  display:none;
+  background:none;
+  border:1px solid var(--line);
+  padding:7px 12px;
+  color:var(--ink);
+  font-size:20px;
+}
+
+.mobile-menu {
+  display:none;
+  flex-direction:column;
+  padding:10px 20px;
+}
+
+.mobile-menu.show {
+  display:flex;
+}
+
+.mobile-menu a {
+  padding:10px;
+  text-decoration:none;
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+}
+
+/* HERO */
+
+.hero {
+  background:var(--paper);
+  padding:55px 0;
+}
+
+.hero-card {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:35px;
+}
+
+.hero-image {
+  width:100%;
+  height:370px;
+  object-fit:cover;
+  border-radius:8px;
+  box-shadow:0 10px 25px rgba(22,33,62,.13);
+}
+
+.seal {
+  display:inline-block;
+  border:2px solid #C8362E;
+  color:#C8362E;
+  padding:7px 13px;
+  font-family:'Shippori Mincho',serif;
+  font-size:1.4rem;
+  writing-mode:vertical-rl;
+  transform:rotate(-7deg);
+  margin-bottom:18px;
+}
+
+.eyebrow {
+  display:table;
+  background:var(--navy);
+  color:#FFD23F;
+  padding:5px 13px;
+  border-radius:4px;
+  font-size:.85rem;
+  font-weight:700;
+  margin-bottom:14px;
+}
+
+.hero h1 {
+  font-family:'Shippori Mincho',serif;
+  font-size:clamp(2rem,4vw,3rem);
+  line-height:1.4;
+}
+
+.reading {
+  color:var(--gold-d);
+  font-weight:700;
+  margin-top:5px;
+}
+
+.hero-desc {
+  color:var(--soft);
+  margin-top:15px;
+}
+
+.info-box {
+  background:var(--bg);
+  border:1px solid var(--gold);
+  border-radius:7px;
+  padding:16px;
+  margin-top:20px;
+  font-size:.9rem;
+}
+
+.start-btn {
+  display:inline-block;
+  margin-top:20px;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:12px 25px;
+  border-radius:5px;
+  font-weight:700;
+}
+
+/* SECTION */
+
+section {
+  padding:55px 0;
+}
+
+.section-head {
+  margin-bottom:25px;
+}
+
+.tag {
+  color:var(--gold-d);
+  font-size:.9rem;
+  font-weight:700;
+}
+
+h2 {
+  font-family:'Shippori Mincho',serif;
+  font-size:1.8rem;
+}
+
+.desc {
+  color:var(--soft);
+  margin-top:5px;
+  font-size:.92rem;
+}
+
+/* BUTTONS */
+
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.control-btn {
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--line);
+  padding:10px 17px;
+  border-radius:5px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.85rem;
+  font-weight:700;
+}
+
+.control-btn.active {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+
+/* SAKUBUN */
+
+.sakubun-box {
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:7px;
+  padding:30px;
+  box-shadow:0 5px 20px rgba(22,33,62,.05);
+}
+
+.sakubun-title {
+  text-align:center;
+  font-family:'Shippori Mincho',serif;
+  font-size:1.5rem;
+  margin-bottom:25px;
+}
+
+.japanese-text {
+  font-size:1.18rem;
+  line-height:2.5;
+  letter-spacing:.03em;
+}
+
+ruby {
+  ruby-position:over;
+}
+
+rt {
+  font-size:.58em;
+  color:var(--gold-d);
+}
+
+.translation {
+  display:none;
+  background:var(--paper);
+  border-left:4px solid var(--gold);
+  padding:20px;
+  margin-top:25px;
+  border-radius:4px;
+}
+
+.translation.show {
+  display:block;
+}
+
+.translation h3 {
+  margin-bottom:10px;
+  font-size:1rem;
+}
+
+.translation p {
+  color:var(--soft);
+  line-height:2;
+}
+
+/* VOCABULARY */
+
+.alt {
+  background:var(--alt);
+}
+
+.vocab-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.vocab-card {
+  background:var(--bg);
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+.vocab-jp {
+  font-family:'Shippori Mincho',serif;
+  font-size:1.25rem;
+  font-weight:700;
+  color:var(--navy);
+}
+
+@media(prefers-color-scheme:dark) {
+  .vocab-jp {color:var(--gold-d)}
+}
+
+.vocab-reading {
+  font-size:.8rem;
+  color:var(--gold-d);
+}
+
+.vocab-id {
+  font-size:.9rem;
+  color:var(--soft);
+}
+
+/* LATIHAN */
+
+.question-box {
+  background:var(--bg);
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  margin-bottom:15px;
+}
+
+.question-box h3 {
+  font-size:1rem;
+  margin-bottom:12px;
+}
+
+.answer {
+  display:block;
+  padding:10px;
+  margin:7px 0;
+  border:1px solid var(--line);
+  border-radius:4px;
+  cursor:pointer;
+}
+
+.answer:has(input:checked) {
+  background:var(--paper);
+  border-color:var(--gold);
+}
+
+.answer input {
+  margin-right:8px;
+}
+
+.check-btn {
+  background:var(--navy);
+  color:white;
+  border:0;
+  padding:12px 22px;
+  border-radius:5px;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:700;
+}
+
+.result {
+  margin-top:15px;
+  font-weight:700;
+}
+
+/* FOOTER */
+
+footer {
+  padding:30px;
+  text-align:center;
+  color:var(--soft);
+  border-top:1px solid var(--line);
+  font-size:.85rem;
+}
+
+@media(max-width:760px) {
+  .nav-links {display:none}
+  .burger {display:block}
+  .navbar-inner {padding:10px 15px}
+  .hero-card {grid-template-columns:1fr}
+  .hero-image {height:230px}
+  .hero {padding:30px 0}
+  .wrap {padding:0 16px}
+  section {padding:40px 0}
+  .sakubun-box {padding:18px}
+  .japanese-text {font-size:1.05rem}
+  .vocab-grid {grid-template-columns:repeat(2,1fr)}
+  h2 {font-size:1.5rem}
+}
+
+@media(max-width:380px) {
+  .vocab-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body translate="no">
+
+<!-- NAVBAR -->
+
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">⌂ HOME</a>
+
+    <div class="nav-links">
+      <a href="index.html">HOMEPAGE</a>
+      <a href="sakubun.html">DAFTAR SAKUBUN</a>
+      <a href="soaljft.html">QUIZ JFT</a>
+    </div>
+
+    <button class="burger" onclick="toggleMenu()">☰</button>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">HOME</a>
+    <a href="sakubun.html">DAFTAR SAKUBUN</a>
+    <a href="soaljft.html">QUIZ JFT</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="wrap hero-card">
+
+    <img
+      class="hero-image"
+      src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1000"
+      alt="Pemandangan liburan di Jepang"
+    >
+
+    <div>
+      <div class="seal">旅行</div>
+
+      <div class="eyebrow">作文 — SAKUBUN</div>
+
+      <h1>Kenangan Liburan</h1>
+
+      <div class="reading">旅行の思い出（りょこうのおもいで）</div>
+
+      <p class="hero-desc">
+        Tuliskan pengalaman liburanmu dalam bahasa Jepang!
+        Pelajari contoh karangan berikut dan temukan
+        kosakata baru.
+      </p>
+
+      <div class="info-box">
+        <p>✏️ <b>Tugas:</b> Menulis tentang kenangan liburan</p>
+        <p>📖 <b>Level:</b> JFT A2 / JLPT N4</p>
+        <p>📝 <b>Jumlah:</b> Sekitar 150–250 karakter</p>
+        <p>⏰ <b>Waktu latihan:</b> 20 menit</p>
+      </div>
+
+      <a href="#contoh" class="start-btn">▶ Mulai Belajar</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTOH SAKUBUN -->
+
+<section id="contoh">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="tag">れいぶん・CONTOH KARANGAN</div>
+      <h2>Contoh Sakubun</h2>
+      <p class="desc">
+        Baca karangan berikut. Kamu bisa menampilkan atau
+        menyembunyikan Furigana dan terjemahan.
+      </p>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn active" id="furiganaBtn"
+        onclick="toggleFurigana()">
+        あ Furigana: ON
+      </button>
+
+      <button class="control-btn" id="translationBtn"
+        onclick="toggleTranslation()">
+        🌐 Tampilkan Terjemahan
+      </button>
+    </div>
+
+    <div class="sakubun-box">
+
+      <div class="sakubun-title">
+        旅行の思い出
+      </div>
+
+      <div class="japanese-text" id="japaneseText">
+
+        <p>
+          去年の夏休みに、家族と一緒にバリ島へ旅行に行きました。
+          私たちは朝早く家を出て、車で空港へ行きました。
+          飛行機で約二時間かかりました。
+        </p>
+
+        <p>
+          バリ島に着いてから、ホテルに荷物を置いて、
+          きれいな海を見に行きました。
+          海はとても青くて、景色もすばらしかったです。
+          そこで写真をたくさん撮りました。
+        </p>
+
+        <p>
+          夜はレストランでおいしい料理を食べました。
+          家族といろいろな話をして、とても楽しかったです。
+          三日間の旅行は短かったですが、
+          忘れられない思い出になりました。
+          また家族と一緒に旅行に行きたいです。
+        </p>
+
+      </div>
+
+      <div class="translation" id="translation">
+        <h3>🇮🇩 Terjemahan Bahasa Indonesia</h3>
+
+        <p>
+          Pada liburan musim panas tahun lalu, saya pergi berlibur
+          ke Pulau Bali bersama keluarga. Kami berangkat dari rumah
+          pagi-pagi sekali dan pergi ke bandara menggunakan mobil.
+          Perjalanan dengan pesawat memakan waktu sekitar dua jam.
+        </p>
+
+        <p>
+          Setelah tiba di Bali, kami meletakkan barang-barang
+          di hotel, kemudian pergi melihat laut yang indah.
+          Lautnya sangat biru dan pemandangannya juga luar biasa.
+          Kami mengambil banyak foto di sana.
+        </p>
+
+        <p>
+          Pada malam hari, kami makan makanan lezat di restoran.
+          Saya berbincang tentang berbagai hal bersama keluarga
+          dan merasa sangat senang. Perjalanan selama tiga hari
+          memang singkat, tetapi menjadi kenangan yang tidak
+          akan terlupakan. Saya ingin pergi berlibur bersama
+          keluarga lagi.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- KOSAKATA -->
+
+<section class="alt">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="tag">ことば・KOSAKATA</div>
+      <h2>Kosakata Penting</h2>
+      <p class="desc">
+        Pelajari kosakata yang digunakan dalam karangan.
+      </p>
+    </div>
+
+    <div class="vocab-grid">
+
+      <div class="vocab-card">
+        <div class="vocab-jp">旅行</div>
+        <div class="vocab-reading">りょこう</div>
+        <div class="vocab-id">Perjalanan / Liburan</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">夏休み</div>
+        <div class="vocab-reading">なつやすみ</div>
+        <div class="vocab-id">Liburan musim panas</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">家族</div>
+        <div class="vocab-reading">かぞく</div>
+        <div class="vocab-id">Keluarga</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">空港</div>
+        <div class="vocab-reading">くうこう</div>
+        <div class="vocab-id">Bandara</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">景色</div>
+        <div class="vocab-reading">けしき</div>
+        <div class="vocab-id">Pemandangan</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">写真</div>
+        <div class="vocab-reading">しゃしん</div>
+        <div class="vocab-id">Foto</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">忘れる</div>
+        <div class="vocab-reading">わすれる</div>
+        <div class="vocab-id">Lupa</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">思い出</div>
+        <div class="vocab-reading">おもいで</div>
+        <div class="vocab-id">Kenangan</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">一緒に</div>
+        <div class="vocab-reading">いっしょに</div>
+        <div class="vocab-id">Bersama-sama</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LATIHAN -->
+
+<section>
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="tag">もんだい・LATIHAN</div>
+      <h2>Cek Pemahaman</h2>
+      <p class="desc">
+        Jawab pertanyaan berdasarkan isi Sakubun.
+      </p>
+    </div>
+
+    <div class="question-box">
+      <h3>1. いつ旅行に行きましたか。</h3>
+
+      <label class="answer">
+        <input type="radio" name="q1" value="a">
+        去年の夏休み
+      </label>
+
+      <label class="answer">
+        <input type="radio" name="q1" value="b">
+        去年の冬休み
+      </label>
+
+      <label class="answer">
+        <input type="radio" name="q1" value="c">
+        今年の春
+      </label>
+    </div>
+
+    <div class="question-box">
+      <h3>2. どこへ旅行に行きましたか。</h3>
+
+      <label class="answer">
+        <input type="radio" name="q2" value="a">
+        日本
+      </label>
+
+      <label class="answer">
+        <input type="radio" name="q2" value="b">
+        バリ島
+      </label>
+
+      <label class="answer">
+        <input type="radio" name="q2" value="c">
+        ジャカルタ
+      </label>
+    </div>
+
+    <div class="question-box">
+      <h3>3. 旅行は何日間でしたか。</h3>
+
+      <label class="answer">
+        <input type="radio" name="q3" value="a">
+        二日間
+      </label>
+
+      <label class="answer">
+        <input type="radio" name="q3" value="b">
+        四日間
+      </label>
+
+      <label class="answer">
+        <input type="radio" name="q3" value="c">
+        三日間
+      </label>
+    </div>
+
+    <button class="check-btn" onclick="checkAnswers()">
+      Periksa Jawaban
+    </button>
+
+    <div class="result" id="result"></div>
+
+  </div>
+</section>
+
+<!-- TUGAS MENULIS -->
+
+<section class="alt" id="latihan-menulis">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="tag">じぶんで かきましょう</div>
+      <h2>Sekarang Giliran Kamu!</h2>
+      <p class="desc">
+        Tuliskan pengalaman liburanmu sendiri menggunakan
+        bahasa Jepang.
+      </p>
+    </div>
+
+    <div class="question-box">
+
+      <p><b>Petunjuk penulisan:</b></p>
+      <p>1. Kapan kamu pergi berlibur?</p>
+      <p>2. Dengan siapa kamu pergi?</p>
+      <p>3. Ke mana tujuan liburanmu?</p>
+      <p>4. Apa yang kamu lakukan di sana?</p>
+      <p>5. Bagaimana perasaanmu?</p>
+
+      <br>
+
+      <textarea
+        id="myEssay"
+        placeholder="ここに日本語で作文を書いてください..."
+        style="width:100%;min-height:220px;padding:15px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem;line-height:2;"
+      ></textarea>
+
+      <p id="charCount" style="font-size:.85rem;color:var(--soft);margin-top:8px">
+        0 karakter
+      </p>
+
+      <button class="check-btn" onclick="copyEssay()">
+        Salin Sakubun
+      </button>
+
+      <div class="result" id="copyResult"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © Prime Tekipaki Raya Japanese Learning
+  <br>
+  作文を楽しく勉強しましょう
+</footer>
+
+<script>
+
+/* FURIGANA */
+
+let furiganaOn = true;
+
+const originalText = [
+  `<p><ruby>去年<rt>きょねん</rt></ruby>の<ruby>夏休<rt>なつやす</rt></ruby>みに、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にバリ<ruby>島<rt>とう</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>私<rt>わたし</rt></ruby>たちは<ruby>朝早<rt>あさはや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、<ruby>車<rt>くるま</rt></ruby>で<ruby>空港<rt>くうこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。<ruby>飛行機<rt>ひこうき</rt></ruby>で<ruby>約<rt>やく</rt></ruby><ruby>二時間<rt>にじかん</rt></ruby>かかりました。</p>`,
+  `<p>バリ<ruby>島<rt>とう</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いてから、ホテルに<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>いて、きれいな<ruby>海<rt>うみ</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>海<rt>うみ</rt></ruby>はとても<ruby>青<rt>あお</rt></ruby>くて、<ruby>景色<rt>けしき</rt></ruby>もすばらしかったです。そこで<ruby>写真<rt>しゃしん</rt></ruby>をたくさん<ruby>撮<rt>と</rt></ruby>りました。</p>`,
+  `<p><ruby>夜<rt>よる</rt></ruby>はレストランでおいしい<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。<ruby>家族<rt>かぞく</rt></ruby>といろいろな<ruby>話<rt>はなし</rt></ruby>をして、とても<ruby>楽<rt>たの</rt></ruby>しかったです。<ruby>三日間<rt>みっかかん</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>は<ruby>短<rt>みじか</rt></ruby>かったですが、<ruby>忘<rt>わす</rt></ruby>れられない<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>になりました。また<ruby>家族<rt>かぞく</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいです。</p>`
+];
+
+const plainText = [
+  `<p>去年の夏休みに、家族と一緒にバリ島へ旅行に行きました。私たちは朝早く家を出て、車で空港へ行きました。飛行機で約二時間かかりました。</p>`,
+  `<p>バリ島に着いてから、ホテルに荷物を置いて、きれいな海を見に行きました。海はとても青くて、景色もすばらしかったです。そこで写真をたくさん撮りました。</p>`,
+  `<p>夜はレストランでおいしい料理を食べました。家族といろいろな話をして、とても楽しかったです。三日間の旅行は短かったですが、忘れられない思い出になりました。また家族と一緒に旅行に行きたいです。</p>`
+];
+
+function toggleFurigana() {
+  furiganaOn = !furiganaOn;
+
+  document.getElementById("japaneseText").innerHTML =
+    (furiganaOn ? originalText : plainText).join("");
+
+  const btn = document.getElementById("furiganaBtn");
+
+  btn.textContent = furiganaOn
+    ? "あ Furigana: ON"
+    : "あ Furigana: OFF";
+
+  btn.classList.toggle("active", furiganaOn);
+}
+
+/* TERJEMAHAN */
+
+function toggleTranslation() {
+  const translation = document.getElementById("translation");
+  const btn = document.getElementById("translationBtn");
+
+  translation.classList.toggle("show");
+
+  const visible = translation.classList.contains("show");
+
+  btn.textContent = visible
+    ? "🌐 Sembunyikan Terjemahan"
+    : "🌐 Tampilkan Terjemahan";
+
+  btn.classList.toggle("active", visible);
+}
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+  document.getElementById("mobileMenu")
+    .classList.toggle("show");
+}
+
+/* QUIZ */
+
+function checkAnswers() {
+
+  const correct = {
+    q1:"a",
+    q2:"b",
+    q3:"c"
+  };
+
+  let score = 0;
+  let unanswered = false;
+
+  for (const q in correct) {
+    const selected = document.querySelector(
+      `input[name="${q}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered = true;
+      continue;
+    }
+
+    if (selected.value === correct[q]) {
+      score++;
+    }
+  }
+
+  const result = document.getElementById("result");
+
+  if (unanswered) {
+    result.textContent = "Silakan jawab semua pertanyaan terlebih dahulu.";
+    return;
+  }
+
+  result.textContent =
+    `Hasil: ${score} dari 3 jawaban benar. Nilai: ${Math.round(score/3*100)}%`;
+}
+
+/* MENULIS */
+
+const essay = document.getElementById("myEssay");
+
+essay.addEventListener("input", () => {
+  document.getElementById("charCount").textContent =
+    essay.value.length + " karakter";
+});
+
+function copyEssay() {
+  const text = essay.value;
+
+  if (!text.trim()) {
+    document.getElementById("copyResult").textContent =
+      "Silakan tulis Sakubun terlebih dahulu.";
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => {
+      document.getElementById("copyResult").textContent =
+        "Sakubun berhasil disalin!";
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  essay.select();
+  const success = document.execCommand("copy");
+
+  document.getElementById("copyResult").textContent =
+    success ? "Sakubun berhasil disalin!" :
+    "Silakan salin teks secara manual.";
+}
+
+</script>
+
+</body>
+</html>
