@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakubun - Sepeda Saya Kempes</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f3f6fa;
+  color: #082746;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.header {
+  background: linear-gradient(130deg,#082746,#174b70);
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.photo img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: 2px solid #f4c542;
+  border-radius: 8px;
+  background: white;
+  color: #082746;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.active {
+  background: #f4c542;
+}
+
+.lesson {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  line-height: 2;
+}
+
+.jp {
+  font-family: sans-serif;
+  font-size: 19px;
+  line-height: 2.2;
+}
+
+ruby rt {
+  color: #d97706;
+  font-size: 11px;
+}
+
+.id {
+  background: #f1f5f9;
+  border-left: 4px solid #f4c542;
+  padding: 12px;
+  color: #536579;
+  margin-bottom: 25px;
+}
+
+.hide-furi rt {
+  visibility: hidden;
+}
+
+.hide-id .id {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+  <h1>私の自転車のタイヤがパンクしました</h1>
+  <p>Ban sepeda saya kempes</p>
+</header>
+
+<!-- FOTO SEPEDA -->
+<div class="photo">
+  <img src="sepeda_ban_kempes.jpg"
+       alt="Sepeda dengan ban kempes">
+</div>
+
+<!-- TOMBOL -->
+<div>
+  <button id="furiBtn" onclick="toggleFuri()">
+    Furigana: Tampil
+  </button>
+
+  <button id="idBtn" onclick="toggleId()">
+    Arti Indonesia: Tampil
+  </button>
+
+  <button onclick="showAll()">
+    Tampilkan Semua
+  </button>
+</div>
+
+<!-- SAKUBUN -->
+<article class="lesson" id="lesson">
+
+  <p class="jp">
+    <ruby>先週<rt>せんしゅう</rt></ruby>、
+    <ruby>私<rt>わたし</rt></ruby>は
+    <ruby>自転車<rt>じてんしゃ</rt></ruby>で
+    <ruby>学校<rt>がっこう</rt></ruby>へ
+    <ruby>行<rt>い</rt></ruby>きました。
+    <ruby>朝<rt>あさ</rt></ruby>は
+    <ruby>天気<rt>てんき</rt></ruby>がよくて、
+    <ruby>気持<rt>きも</rt></ruby>ちよかったです。
+  </p>
+
+  <p class="id">
+    Minggu lalu, saya pergi ke sekolah dengan sepeda.
+    Pagi itu cuacanya bagus dan terasa menyenangkan.
+  </p>
+
+  <p class="jp">
+    しかし、<ruby>途中<rt>とちゅう</rt></ruby>で
+    <ruby>自転車<rt>じてんしゃ</rt></ruby>の
+    タイヤがパンクしてしまいました。
+    <ruby>自転車<rt>じてんしゃ</rt></ruby>を
+    <ruby>止<rt>と</rt></ruby>めて、
+    タイヤを<ruby>確認<rt>かくにん</rt></ruby>しました。
+  </p>
+
+  <p class="id">
+    Namun, di tengah perjalanan ban sepeda saya kempes.
+    Saya menghentikan sepeda dan memeriksa bannya.
+  </p>
+
+  <p class="jp">
+    タイヤの<ruby>空気<rt>くうき</rt></ruby>がなくなっていて、
+    <ruby>走<rt>はし</rt></ruby>ることができませんでした。
+    <ruby>私<rt>わたし</rt></ruby>はとても
+    <ruby>困<rt>こま</rt></ruby>りました。
+  </p>
+
+  <p class="id">
+    Udara di dalam ban sudah habis sehingga sepeda tidak
+    bisa dikendarai. Saya sangat kebingungan.
+  </p>
+
+  <p class="jp">
+    <ruby>近<rt>ちか</rt></ruby>くの
+    <ruby>自転車修理店<rt>じてんしゃしゅうりてん</rt></ruby>を
+    <ruby>探<rt>さが</rt></ruby>しました。
+    そして、<ruby>自転車<rt>じてんしゃ</rt></ruby>を
+    <ruby>押<rt>お</rt></ruby>しながら
+    <ruby>修理店<rt>しゅうりてん</rt></ruby>まで
+    <ruby>行<rt>い</rt></ruby>きました。
+  </p>
+
+  <p class="id">
+    Saya mencari tempat reparasi sepeda terdekat.
+    Kemudian, saya mendorong sepeda sampai ke tempat reparasi.
+  </p>
+
+  <p class="jp">
+    <ruby>修理店<rt>しゅうりてん</rt></ruby>の
+    <ruby>人<rt>ひと</rt></ruby>にタイヤを
+    <ruby>直<rt>なお</rt></ruby>してもらいました。
+    <ruby>修理<rt>しゅうり</rt></ruby>が
+    <ruby>終<rt>お</rt></ruby>わったあと、
+    <ruby>私<rt>わたし</rt></ruby>は
+    <ruby>学校<rt>がっこう</rt></ruby>へ
+    <ruby>行<rt>い</rt></ruby>きました。
+  </p>
+
+  <p class="id">
+    Orang di tempat reparasi memperbaiki ban sepeda saya.
+    Setelah selesai diperbaiki, saya pergi ke sekolah.
+  </p>
+
+  <p class="jp">
+    この<ruby>経験<rt>けいけん</rt></ruby>から、
+    <ruby>自転車<rt>じてんしゃ</rt></ruby>に
+    <ruby>乗<rt>の</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に
+    タイヤの<ruby>状態<rt>じょうたい</rt></ruby>を
+    <ruby>確認<rt>かくにん</rt></ruby>することが
+    <ruby>大切<rt>たいせつ</rt></ruby>だと
+    <ruby>思<rt>おも</rt></ruby>いました。
+  </p>
+
+  <p class="id">
+    Dari pengalaman ini, saya berpikir bahwa memeriksa
+    kondisi ban sebelum naik sepeda itu penting.
+  </p>
+
+</article>
+</div>
+
+<script>
+const lesson = document.getElementById("lesson");
+
+function toggleFuri() {
+  const hidden = lesson.classList.toggle("hide-furi");
+  document.getElementById("furiBtn").textContent =
+    "Furigana: " + (hidden ? "Sembunyi" : "Tampil");
+}
+
+function toggleId() {
+  const hidden = lesson.classList.toggle("hide-id");
+  document.getElementById("idBtn").textContent =
+    "Arti Indonesia: " + (hidden ? "Sembunyi" : "Tampil");
+}
+
+function showAll() {
+  lesson.classList.remove("hide-furi", "hide-id");
+  document.getElementById("furiBtn").textContent =
+    "Furigana: Tampil";
+  document.getElementById("idBtn").textContent =
+    "Arti Indonesia: Tampil";
+}
+</script>
+
+</body>
+</html>
