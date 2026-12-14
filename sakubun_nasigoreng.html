@@ -4,560 +4,568 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>作文 Sakubun JLPT N4 · ナシゴレン</title>
+<title>ナシゴレンの作り方 — Sakubun Tekipaki</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy: #001f3f;
-  --gold: #facc15;
-  --furigana: #d97706;
-  --bg: #f4f6fa;
-  --card: #fff;
-  --line: #dbe4f0;
-  --mut: #5b6b7d;
+  --bg:#fff;
+  --alt:#F3F5F9;
+  --ink:#16213E;
+  --soft:#5E6781;
+  --navy:#1B3160;
+  --gold:#C9A24B;
+  --gold-d:#9A7418;
+  --paper:#EDF2F9;
+  --line:rgba(22,33,62,.13);
+  --on:#fff;
+  --menu:#fff;
+}
+
+@media(prefers-color-scheme:dark) {
+  :root {
+    --bg:#0F1420;
+    --alt:#171C2B;
+    --ink:#ECEEF4;
+    --soft:#A6ADBE;
+    --navy:#2A4A86;
+    --gold-d:#E2C27A;
+    --paper:#141A2A;
+    --line:rgba(236,238,244,.15);
+    --menu:#171C2B;
+  }
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 html {
-  scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+  scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));
 }
 
 body {
-  background: var(--bg);
-  color: var(--navy);
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans JP',sans-serif;
+  line-height:1.8;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
 
-ruby rt {
-  font-size: 10px;
-  color: var(--furigana);
-  font-weight: 700;
+.wrap {
+  max-width:1050px;
+  margin:auto;
+  padding:0 22px;
 }
 
-/* =========================
-   NAVBAR (sama dengan homepage JFT A2)
-   Warna dibatasi di #navbar supaya
-   warna bagian halaman lain tidak berubah.
-========================= */
+/* NAVBAR (sama dengan homepage JFT A2) */
 
 #navbar {
-  --nb-bg: #FFFFFF;
-  --nb-alt: #F3F5F9;
-  --nb-ink: #16213E;
-  --nb-navy: #1B3160;
-  --nb-gold: #C9A24B;
-  --nb-gold-d: #9A7418;
-  --nb-line: rgba(22,33,62,.13);
-  --nb-on: #fff;
-  --nb-menu: #fff;
-
-  position: sticky;
-  top: 0;
-  z-index: 9999;
-  background: color-mix(in srgb, var(--nb-bg) 90%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--nb-line);
-}
-
-#navbar * {
-  font-family: 'Noto Sans JP', -apple-system, sans-serif;
+  position:sticky;
+  top:0;
+  z-index:9999;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
 }
 
 .navbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:12px 24px;
 }
 
 .nav-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
 .home-btn,
 .dropdown-btn,
 .burger-btn {
-  box-sizing: border-box;
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 18px;
-  border-radius: 4px;
-  border: 1px solid var(--nb-line);
-  background: none;
-  color: var(--nb-ink);
-  font-size: .88rem;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
+  box-sizing:border-box;
+  height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:0 18px;
+  border-radius:4px;
+  border:1px solid var(--line);
+  background:none;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
 }
 
 .home-btn {
-  background: var(--nb-navy);
-  border-color: var(--nb-navy);
-  color: var(--nb-on);
+  background:var(--navy);
+  border-color:var(--navy);
+  color:var(--on);
 }
 
 .home-btn:hover {
-  background: var(--nb-gold-d);
-  border-color: var(--nb-gold-d);
+  background:var(--gold-d);
+  border-color:var(--gold-d);
 }
 
 .home-icon {
-  width: 16px;
-  height: 16px;
-  flex: none;
+  width:16px;
+  height:16px;
+  flex:none;
 }
 
 .dropdown {
-  position: relative;
+  position:relative;
 }
 
 .dropdown-btn:hover,
 .dropdown.open .dropdown-btn {
-  border-color: var(--nb-gold);
+  border-color:var(--gold);
 }
 
 .dropdown-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  min-width: 220px;
-  max-width: calc(100vw - 20px);
-  background: var(--nb-menu);
-  border: 1px solid var(--nb-line);
-  border-radius: 8px;
-  padding: 8px;
-  box-shadow: 0 16px 40px rgba(22,33,62,.15);
+  display:none;
+  position:absolute;
+  top:calc(100% + 8px);
+  left:0;
+  min-width:220px;
+  max-width:calc(100vw - 20px);
+  background:var(--menu);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px;
+  box-shadow:0 16px 40px rgba(22,33,62,.15);
 }
 
 .dropdown-menu.show {
-  display: block;
+  display:block;
 }
 
 .dropdown-menu.align-right {
-  left: auto;
-  right: 0;
+  left:auto;
+  right:0;
 }
 
 .dropdown-menu a {
-  display: block;
-  padding: 10px 14px;
-  border-radius: 6px;
-  color: var(--nb-ink);
-  text-decoration: none;
-  font-size: .93rem;
-  white-space: nowrap;
+  display:block;
+  padding:10px 14px;
+  border-radius:6px;
+  color:var(--ink);
+  text-decoration:none;
+  font-size:.93rem;
+  white-space:nowrap;
 }
 
 .dropdown-menu a:hover {
-  background: var(--nb-alt);
+  background:var(--alt);
 }
 
 .burger-btn {
-  display: none;
-  padding: 0 12px;
+  display:none;
+  padding:0 12px;
 }
 
 .burger-btn svg {
-  width: 20px;
-  height: 20px;
+  width:20px;
+  height:20px;
 }
 
 .mobile-menu {
-  display: none;
-  flex-direction: column;
-  background: var(--nb-menu);
-  border-top: 1px solid var(--nb-line);
-  padding: 0 16px 12px;
+  display:none;
+  flex-direction:column;
+  background:var(--menu);
+  border-top:1px solid var(--line);
+  padding:0 16px 12px;
 }
 
 .mobile-menu.show {
-  display: flex;
+  display:flex;
 }
 
 .mobile-link,
 .mobile-acc-btn {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--nb-line);
-  color: var(--nb-ink);
-  text-decoration: none;
-  font-size: .93rem;
-  font-weight: 600;
-  padding: 14px 8px;
-  cursor: pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  text-align:left;
+  background:none;
+  border:0;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  text-decoration:none;
+  font-family:inherit;
+  font-size:.93rem;
+  font-weight:600;
+  padding:14px 8px;
+  cursor:pointer;
 }
 
 .mobile-acc-btn::after {
-  content: '+';
-  font-size: 1.1rem;
+  content:'+';
+  font-size:1.1rem;
 }
 
 .mobile-acc-btn.open::after {
-  content: '\2212';
+  content:'\2212';
 }
 
 .mobile-acc-panel {
-  display: none;
-  flex-direction: column;
-  background: var(--nb-alt);
+  display:none;
+  flex-direction:column;
+  background:var(--alt);
 }
 
 .mobile-acc-panel.show {
-  display: flex;
+  display:flex;
 }
 
 .mobile-acc-panel a {
-  padding: 12px 20px;
-  color: var(--nb-ink);
-  text-decoration: none;
-  font-size: .9rem;
-  border-bottom: 1px solid var(--nb-line);
+  padding:12px 20px;
+  color:var(--ink);
+  text-decoration:none;
+  font-size:.9rem;
+  border-bottom:1px solid var(--line);
 }
 
 #navbar a:focus-visible,
 #navbar button:focus-visible {
-  outline: 3px solid var(--nb-gold-d);
-  outline-offset: 2px;
+  outline:3px solid var(--gold-d);
+  outline-offset:2px;
 }
 
-@media (min-width: 761px) {
+@media(min-width:761px) {
   .mobile-menu {
-    display: none !important;
+    display:none !important;
   }
 }
 
-@media (max-width: 760px) {
-  .nav-right {
-    display: none;
-  }
+/* HERO */
 
-  .burger-btn {
-    display: inline-flex;
-  }
-
-  .navbar-inner {
-    padding: 10px 16px;
-  }
+.hero {
+  background:var(--paper);
+  padding:55px 0;
 }
 
-/* =========================
-   KONTEN
-========================= */
-
-.w {
-  max-width: 1180px;
-  margin: auto;
-  padding: 16px;
+.hero-card {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:35px;
 }
 
-.crumb {
-  margin: 10px 0;
+.hero-image {
+  width:100%;
+  height:370px;
+  object-fit:cover;
+  border-radius:8px;
+  box-shadow:0 10px 25px rgba(22,33,62,.13);
 }
 
-.crumb a {
-  color: var(--navy);
-  text-decoration: none;
-  font-weight: bold;
-  border: 2px solid var(--gold);
-  border-radius: 8px;
-  padding: 6px 12px;
-  display: inline-block;
+.seal {
+  display:inline-block;
+  border:2px solid #C8362E;
+  color:#C8362E;
+  padding:7px 13px;
+  font-family:'Shippori Mincho',serif;
+  font-size:1.4rem;
+  writing-mode:vertical-rl;
+  transform:rotate(-7deg);
+  margin-bottom:18px;
 }
 
-.app {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 20px;
-  margin: 12px 0 50px;
+.eyebrow {
+  display:table;
+  background:var(--navy);
+  color:#FFD23F;
+  padding:5px 13px;
+  border-radius:4px;
+  font-size:.85rem;
+  font-weight:700;
+  margin-bottom:14px;
 }
 
-/* SIDEBAR TEMA */
-.side {
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 84px;
-  align-self: start;
-  max-height: calc(100vh - 104px);
-  border: 2px solid var(--navy);
-  border-radius: 16px;
-  background: var(--card);
-  overflow: hidden;
+.hero h1 {
+  font-family:'Shippori Mincho',serif;
+  font-size:clamp(2rem,4vw,3rem);
+  line-height:1.4;
 }
 
-.sh {
-  flex: none;
-  background: var(--navy);
-  color: var(--gold);
-  padding: 14px;
+.reading {
+  color:var(--gold-d);
+  font-weight:700;
+  margin-top:5px;
 }
 
-.sh b {
-  font-size: 20px;
+.hero-desc {
+  color:var(--soft);
+  margin-top:15px;
 }
 
-.side-list {
-  overflow-y: auto;
+.info-box {
+  background:var(--bg);
+  border:1px solid var(--gold);
+  border-radius:7px;
+  padding:16px;
+  margin-top:20px;
+  font-size:.9rem;
 }
 
-.item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  text-decoration: none;
-  background: var(--card);
-  color: var(--navy);
-  border-bottom: 1px solid var(--line);
-  border-left: 4px solid transparent;
-  padding: 12px 14px;
-  font-weight: bold;
+.start-btn {
+  display:inline-block;
+  margin-top:20px;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:12px 25px;
+  border-radius:5px;
+  font-weight:700;
 }
 
-.item:last-child {
-  border-bottom: 0;
+/* SECTION */
+
+section {
+  padding:55px 0;
 }
 
-.item:hover {
-  background: var(--bg);
-}
-
-.item.active {
-  background: #fff7d1;
-  border-left-color: var(--gold);
-}
-
-.item small {
-  display: block;
-  color: var(--mut);
-  font-weight: normal;
-}
-
-.head {
-  background: linear-gradient(135deg, #001f3f, #062a52);
-  color: white;
-  border-radius: 16px;
-  padding: 20px;
+.section-head {
+  margin-bottom:25px;
 }
 
 .tag {
-  background: var(--gold);
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: bold;
-  padding: 5px 10px;
-  border-radius: 7px;
+  color:var(--gold-d);
+  font-size:.9rem;
+  font-weight:700;
 }
 
-.head h1 {
-  font-size: 26px;
-  margin-top: 12px;
+h2 {
+  font-family:'Shippori Mincho',serif;
+  font-size:1.8rem;
 }
 
-.head p {
-  color: #c9d6e8;
-  margin-top: 5px;
+.desc {
+  color:var(--soft);
+  margin-top:5px;
+  font-size:.92rem;
 }
 
-/* FOTO NASI GORENG */
-.food-photo {
-  margin: 14px 0;
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 5px 18px #001f3f12;
+/* BUTTONS */
+
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
 }
 
-.food-photo img {
-  display: block;
-  width: 100%;
-  max-height: 360px;
-  object-fit: cover;
+.control-btn {
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--line);
+  padding:10px 17px;
+  border-radius:5px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.85rem;
+  font-weight:700;
 }
 
-.food-photo figcaption {
-  padding: 10px;
-  color: var(--mut);
-  font-size: 13px;
-  text-align: center;
+.control-btn.active {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
 }
 
-/* TOMBOL */
-.ctl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  padding: 10px;
-  margin: 12px 0;
+/* SAKUBUN */
+
+.sakubun-box {
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:7px;
+  padding:30px;
+  box-shadow:0 5px 20px rgba(22,33,62,.05);
 }
 
-.ctl button {
-  border: 2px solid var(--gold);
-  background: var(--card);
-  color: var(--navy);
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-weight: bold;
-  cursor: pointer;
+.sakubun-title {
+  text-align:center;
+  font-family:'Shippori Mincho',serif;
+  font-size:1.5rem;
+  margin-bottom:25px;
 }
 
-.ctl button.on {
-  background: var(--gold);
-  color: var(--navy);
+.japanese-text {
+  font-size:1.18rem;
+  line-height:2.5;
+  letter-spacing:.03em;
+  margin-bottom:10px;
 }
 
-/* MATERI SAKUBUN */
-.lesson {
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  padding: 20px;
-  line-height: 2.2;
+ruby {
+  ruby-position:over;
 }
 
-.jp {
-  font-family: "Noto Sans JP", sans-serif;
-  font-size: 19px;
-  line-height: 2.25;
-  margin-bottom: 16px;
+rt {
+  font-size:.58em;
+  color:var(--gold-d);
 }
 
-.id {
-  font-size: 14px;
-  color: var(--mut);
-  font-style: italic;
-  line-height: 1.8;
-  padding: 10px 14px;
-  background: #7896be14;
-  border-left: 3px solid var(--gold);
-  border-radius: 6px;
-  margin: -6px 0 20px;
+.id-text {
+  background:var(--paper);
+  border-left:4px solid var(--gold);
+  color:var(--soft);
+  font-size:.92rem;
+  font-style:italic;
+  line-height:1.9;
+  padding:12px 16px;
+  border-radius:4px;
+  margin-bottom:26px;
+}
+
+.id-text:last-child {
+  margin-bottom:0;
 }
 
 /* SEMBUNYIKAN FURIGANA DAN ARTI */
-.lesson.hide-furi rt {
-  display: none;
+
+.sakubun-box.hide-furi rt {
+  display:none;
 }
 
-.lesson.hide-id .id {
-  display: none;
+.sakubun-box.hide-id .id-text {
+  display:none;
 }
 
-.hint {
-  font-size: 13px;
-  color: var(--mut);
-  margin-top: 12px;
-}
+/* VOCABULARY */
 
-/* KOSAKATA BARU */
-.vocab {
-  margin-top: 22px;
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.vocab-head {
-  background: var(--navy);
-  color: var(--gold);
-  padding: 14px 18px;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.vocab-head b {
-  font-size: 19px;
-}
-
-.vocab-head span {
-  font-size: 13px;
-  color: #c9d6e8;
+.alt {
+  background:var(--alt);
 }
 
 .vocab-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
-  padding: 16px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
 }
 
-.vc {
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--gold);
-  border-radius: 10px;
-  padding: 10px 14px;
-  background: #fbfcfe;
+.vocab-card {
+  background:var(--bg);
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:5px;
 }
 
-.vw {
-  font-family: "Noto Sans JP", sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.4;
+.vocab-jp {
+  font-family:'Shippori Mincho',serif;
+  font-size:1.25rem;
+  font-weight:700;
+  color:var(--navy);
 }
 
-.vr {
-  font-family: "Noto Sans JP", sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--furigana);
+@media(prefers-color-scheme:dark) {
+  .vocab-jp {color:var(--gold-d)}
 }
 
-.vm {
-  font-size: 14px;
-  color: var(--mut);
-  margin-top: 2px;
+.vocab-reading {
+  font-size:.8rem;
+  color:var(--gold-d);
 }
 
-@media(max-width: 900px) {
-  .app {
-    grid-template-columns: 1fr;
-  }
-
-  .side {
-    display: none;
-  }
+.vocab-id {
+  font-size:.9rem;
+  color:var(--soft);
 }
 
-@media(max-width: 600px) {
-  .food-photo img {
-    max-height: 240px;
-  }
+/* LATIHAN */
 
-  .jp {
-    font-size: 17px;
-  }
+.question-box {
+  background:var(--bg);
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  margin-bottom:15px;
+}
+
+.question-box h3 {
+  font-size:1rem;
+  margin-bottom:12px;
+}
+
+.answer {
+  display:block;
+  padding:10px;
+  margin:7px 0;
+  border:1px solid var(--line);
+  border-radius:4px;
+  cursor:pointer;
+}
+
+.answer:has(input:checked) {
+  background:var(--paper);
+  border-color:var(--gold);
+}
+
+.answer input {
+  margin-right:8px;
+}
+
+.check-btn {
+  background:var(--navy);
+  color:white;
+  border:0;
+  padding:12px 22px;
+  border-radius:5px;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:700;
+}
+
+.result {
+  margin-top:15px;
+  font-weight:700;
+}
+
+/* FOOTER */
+
+footer {
+  padding:30px;
+  text-align:center;
+  color:var(--soft);
+  border-top:1px solid var(--line);
+  font-size:.85rem;
+}
+
+@media(max-width:760px) {
+  .nav-right {display:none}
+  .burger-btn {display:inline-flex}
+  .navbar-inner {padding:10px 16px}
+  .hero-card {grid-template-columns:1fr}
+  .hero-image {height:230px}
+  .hero {padding:30px 0}
+  .wrap {padding:0 16px}
+  section {padding:40px 0}
+  .sakubun-box {padding:18px}
+  .japanese-text {font-size:1.05rem}
+  .vocab-grid {grid-template-columns:repeat(2,1fr)}
+  h2 {font-size:1.5rem}
+}
+
+@media(max-width:380px) {
+  .vocab-grid {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -617,345 +625,368 @@ ruby rt {
   </div>
 </nav>
 
-<div class="w">
+<!-- HERO -->
 
-  <div class="crumb">
-    <a href="sakubun.html">← Pilih Sakubun</a>
-  </div>
+<section class="hero">
+  <div class="wrap hero-card">
 
-  <div class="app">
+    <img
+      class="hero-image"
+      src="nasi_goreng_photo.jpg"
+      alt="Sepiring nasi goreng dengan telur dan sayuran"
+    >
 
-    <aside class="side">
-      <div class="sh">
-        <b>作文 Sakubun</b>
-        <div>JLPT N4 · Latihan menulis</div>
-      </div>
+    <div>
+      <div class="seal">料理</div>
 
-      <div class="side-list">
+      <div class="eyebrow">作文 — SAKUBUN</div>
 
-        <a class="item active" href="sakubun_nasigoreng.html" aria-current="page">
-          テーマ 1
-          <small>ナシゴレンの作り方 · Cara membuat nasi goreng</small>
-        </a>
+      <h1>Cara Membuat Nasi Goreng</h1>
 
-        <a class="item" href="sakubun_sepeda.html">
-          テーマ 2
-          <small>私の自転車 · Sepeda Saya</small>
-        </a>
+      <div class="reading">ナシゴレンの作り方（ナシゴレンのつくりかた）</div>
 
-        <a class="item" href="sakubun_ryokou.html">
-          テーマ 3
-          <small>休みの日の思い出 · Kenangan Liburan</small>
-        </a>
-
-        <a class="item" href="sakubun_keluarga.html">
-          テーマ 4
-          <small>私の家族 · Keluarga Saya</small>
-        </a>
-
-        <a class="item" href="sakubun-belanja.html">
-          テーマ 5
-          <small>買い物に行きます · Pergi Berbelanja</small>
-        </a>
-
-        <a class="item" href="sakubun-kegiatan.html">
-          テーマ 6
-          <small>毎日の生活 · Kegiatan Sehari-hari</small>
-        </a>
-
-        <a class="item" href="sakubun-memasak.html">
-          テーマ 7
-          <small>一緒に料理をします · Memasak Bersama</small>
-        </a>
-
-        <a class="item" href="sakubun-jepang.html">
-          テーマ 8
-          <small>日本について · Negara Jepang</small>
-        </a>
-
-        <a class="item" href="sakubun-pekerjaan.html">
-          テーマ 9
-          <small>私の仕事 · Pekerjaan Saya</small>
-        </a>
-
-        <a class="item" href="sakubun-teman.html">
-          テーマ 10
-          <small>私の友達 · Teman Saya</small>
-        </a>
-
-        <a class="item" href="sakubun-hujan.html">
-          テーマ 11
-          <small>雨の日 · Hari Hujan</small>
-        </a>
-
-        <a class="item" href="sakubun-cita-cita.html">
-          テーマ 12
-          <small>私の夢 · Cita-cita Saya</small>
-        </a>
-
-      </div>
-    </aside>
-
-    <main>
-
-      <section class="head">
-        <span class="tag">SAKUBUN · JLPT N4</span>
-        <h1>🍳 ナシゴレンの作り方</h1>
-        <p>Cara Membuat Nasi Goreng</p>
-      </section>
-
-      <!-- FOTO NASI GORENG -->
-      <figure class="food-photo">
-        <img
-          src="https://1001resepnusantara.com/_next/image?q=75&url=https%3A%2F%2Fstorage.1001resepnusantara.com%2Fimages%2Frecipe%2FxZgJGfnaaGIFo0udtizUjeZJdpXqFs2n9i2inZTH.webp&w=3840",
-          alt="Sepiring nasi goreng dengan telur dan sayuran"
-        >
-        <figcaption>
-          ナシゴレン · Nasi goreng khas Indonesia
-        </figcaption>
-      </figure>
-
-      <!-- TOMBOL PENGATUR TAMPILAN -->
-      <div class="ctl">
-
-        <button class="on" id="furiBtn" onclick="toggleFuri()">
-          漢字の読み方 · Furigana: Tampil
-        </button>
-
-        <button class="on" id="idBtn" onclick="toggleId()">
-          Arti Indonesia: Tampil
-        </button>
-
-        <button onclick="resetView()">
-          Tampilkan Semua
-        </button>
-
-      </div>
-
-      <!-- ISI SAKUBUN -->
-      <article class="lesson" id="lesson">
-
-        <p class="jp">
-          <ruby>私<rt>わたし</rt></ruby>は
-          インドネシアの<ruby>料理<rt>りょうり</rt></ruby>が
-          <ruby>好<rt>す</rt></ruby>きです。
-          <ruby>特<rt>とく</rt></ruby>に
-          ナシゴレンが<ruby>好<rt>す</rt></ruby>きです。
-          ナシゴレンはインドネシアの
-          <ruby>有名<rt>ゆうめい</rt></ruby>な
-          <ruby>料理<rt>りょうり</rt></ruby>です。
-          <ruby>家<rt>いえ</rt></ruby>でも
-          <ruby>簡単<rt>かんたん</rt></ruby>に
-          <ruby>作<rt>つく</rt></ruby>ることができます。
-        </p>
-
-        <p class="id">
-          Saya suka masakan Indonesia. Terutama saya suka nasi goreng.
-          Nasi goreng adalah masakan Indonesia yang terkenal.
-          Kita juga bisa membuatnya dengan mudah di rumah.
-        </p>
-
-        <p class="jp">
-          まず、ご<ruby>飯<rt>はん</rt></ruby>、
-          <ruby>卵<rt>たまご</rt></ruby>、
-          <ruby>玉<rt>たま</rt></ruby>ねぎ、
-          にんにく、<ruby>鶏肉<rt>とりにく</rt></ruby>を
-          <ruby>用意<rt>ようい</rt></ruby>します。
-          それから、<ruby>塩<rt>しお</rt></ruby>、
-          <ruby>砂糖<rt>さとう</rt></ruby>、
-          <ruby>油<rt>あぶら</rt></ruby>、
-          ケチャップと<ruby>少<rt>すこ</rt></ruby>しの
-          <ruby>唐辛子<rt>とうがらし</rt></ruby>も
-          <ruby>準備<rt>じゅんび</rt></ruby>します。
-        </p>
-
-        <p class="id">
-          Pertama, siapkan nasi, telur, bawang bombai,
-          bawang putih, dan ayam. Setelah itu, siapkan garam,
-          gula, minyak, saus tomat, dan sedikit cabai.
-        </p>
-
-        <p class="jp">
-          <ruby>次<rt>つぎ</rt></ruby>に、
-          <ruby>玉<rt>たま</rt></ruby>ねぎとにんにくを
-          <ruby>小<rt>ちい</rt></ruby>さく
-          <ruby>切<rt>き</rt></ruby>ります。
-          <ruby>鶏肉<rt>とりにく</rt></ruby>も
-          <ruby>食<rt>た</rt></ruby>べやすい
-          <ruby>大<rt>おお</rt></ruby>きさに
-          <ruby>切<rt>き</rt></ruby>ります。
-          フライパンに<ruby>油<rt>あぶら</rt></ruby>を
-          <ruby>入<rt>い</rt></ruby>れて、
-          にんにくと<ruby>玉<rt>たま</rt></ruby>ねぎを
-          <ruby>炒<rt>いた</rt></ruby>めます。
-        </p>
-
-        <p class="id">
-          Selanjutnya, potong bawang bombai dan bawang putih
-          menjadi kecil. Potong ayam dengan ukuran yang mudah
-          dimakan. Masukkan minyak ke wajan, lalu tumis bawang
-          putih dan bawang bombai.
-        </p>
-
-        <p class="jp">
-          <ruby>鶏肉<rt>とりにく</rt></ruby>を
-          <ruby>入<rt>い</rt></ruby>れて、
-          よく<ruby>火<rt>ひ</rt></ruby>を
-          <ruby>通<rt>とお</rt></ruby>します。
-          そのあと、ご<ruby>飯<rt>はん</rt></ruby>と
-          <ruby>卵<rt>たまご</rt></ruby>を
-          <ruby>入<rt>い</rt></ruby>れて、
-          よく<ruby>混<rt>ま</rt></ruby>ぜながら
-          <ruby>炒<rt>いた</rt></ruby>めます。
-          ケチャップ、<ruby>塩<rt>しお</rt></ruby>、
-          <ruby>砂糖<rt>さとう</rt></ruby>、
-          <ruby>唐辛子<rt>とうがらし</rt></ruby>を
-          <ruby>入<rt>い</rt></ruby>れて、
-          <ruby>味<rt>あじ</rt></ruby>を
-          <ruby>調<rt>ととの</rt></ruby>えます。
-        </p>
-
-        <p class="id">
-          Masukkan ayam dan masak sampai matang.
-          Setelah itu, masukkan nasi dan telur, lalu tumis
-          sambil diaduk rata. Tambahkan saus tomat, garam,
-          gula, dan cabai, kemudian sesuaikan rasanya.
-        </p>
-
-        <p class="jp">
-          <ruby>最後<rt>さいご</rt></ruby>に、
-          お<ruby>皿<rt>さら</rt></ruby>に
-          <ruby>盛<rt>も</rt></ruby>りつけます。
-          <ruby>好<rt>す</rt></ruby>きな
-          <ruby>人<rt>ひと</rt></ruby>は、
-          きゅうりや<ruby>目玉焼<rt>めだまや</rt></ruby>きを
-          <ruby>一緒<rt>いっしょ</rt></ruby>に
-          <ruby>食<rt>た</rt></ruby>べてもいいです。
-          ナシゴレンはおいしくて、
-          <ruby>作<rt>つく</rt></ruby>り<ruby>方<rt>かた</rt></ruby>も
-          <ruby>簡単<rt>かんたん</rt></ruby>です。
-          ぜひ<ruby>家<rt>いえ</rt></ruby>で
-          <ruby>作<rt>つく</rt></ruby>ってみてください。
-        </p>
-
-        <p class="id">
-          Terakhir, sajikan di piring. Jika suka, bisa dimakan
-          bersama mentimun atau telur mata sapi. Nasi goreng
-          enak dan cara membuatnya juga mudah. Cobalah
-          membuatnya di rumah.
-        </p>
-
-      </article>
-
-      <p class="hint">
-        Tip belajar: baca satu paragraf bahasa Jepang,
-        lalu sembunyikan artinya dan coba pahami sendiri.
+      <p class="hero-desc">
+        Tuliskan cara membuat nasi goreng dalam bahasa Jepang!
+        Pelajari contoh karangan berikut dan temukan
+        kosakata baru.
       </p>
 
+      <div class="info-box">
+        <p>✏️ <b>Tugas:</b> Menulis tentang cara membuat masakan</p>
+        <p>📖 <b>Level:</b> JFT A2 / JLPT N4</p>
+        <p>📝 <b>Jumlah:</b> Sekitar 150–250 karakter</p>
+        <p>⏰ <b>Waktu latihan:</b> 20 menit</p>
+      </div>
 
-      <!-- KOSAKATA BARU -->
-      <section class="vocab">
-        <div class="vocab-head">
-          <b>語彙 Kosakata Baru</b>
-          <span>10 kata penting dari sakubun ini</span>
-        </div>
-        <div class="vocab-grid">
-          <div class="vc">
-            <div class="vw">鶏肉</div>
-            <div class="vr">とりにく</div>
-            <div class="vm">daging ayam</div>
-          </div>
-          <div class="vc">
-            <div class="vw">用意する</div>
-            <div class="vr">よういする</div>
-            <div class="vm">menyiapkan</div>
-          </div>
-          <div class="vc">
-            <div class="vw">ケチャップ</div>
-            <div class="vr">ケチャップ</div>
-            <div class="vm">saus tomat</div>
-          </div>
-          <div class="vc">
-            <div class="vw">唐辛子</div>
-            <div class="vr">とうがらし</div>
-            <div class="vm">cabai</div>
-          </div>
-          <div class="vc">
-            <div class="vw">炒める</div>
-            <div class="vr">いためる</div>
-            <div class="vm">menumis</div>
-          </div>
-          <div class="vc">
-            <div class="vw">火を通す</div>
-            <div class="vr">ひをとおす</div>
-            <div class="vm">memasak sampai matang</div>
-          </div>
-          <div class="vc">
-            <div class="vw">混ぜる</div>
-            <div class="vr">まぜる</div>
-            <div class="vm">mengaduk, mencampur</div>
-          </div>
-          <div class="vc">
-            <div class="vw">調える</div>
-            <div class="vr">ととのえる</div>
-            <div class="vm">menyesuaikan, mengatur</div>
-          </div>
-          <div class="vc">
-            <div class="vw">盛りつける</div>
-            <div class="vr">もりつける</div>
-            <div class="vm">menata di piring</div>
-          </div>
-          <div class="vc">
-            <div class="vw">目玉焼き</div>
-            <div class="vr">めだまやき</div>
-            <div class="vm">telur mata sapi</div>
-          </div>
-        </div>
-      </section>
+      <a href="#contoh" class="start-btn">▶ Mulai Belajar</a>
+    </div>
 
-    </main>
   </div>
-</div>
+</section>
+
+<!-- CONTOH SAKUBUN -->
+
+<section id="contoh">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="tag">れいぶん・CONTOH KARANGAN</div>
+      <h2>Contoh Sakubun</h2>
+      <p class="desc">
+        Baca karangan berikut. Kamu bisa menampilkan atau
+        menyembunyikan Furigana dan arti Indonesia.
+      </p>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn active" id="furiBtn" onclick="toggleFuri()">
+        あ Furigana: Tampil
+      </button>
+
+      <button class="control-btn active" id="idBtn" onclick="toggleId()">
+        🌐 Arti Indonesia: Tampil
+      </button>
+
+      <button class="control-btn" onclick="resetView()">
+        Tampilkan Semua
+      </button>
+    </div>
+
+    <div class="sakubun-box" id="lessonBox">
+
+      <div class="sakubun-title">
+        ナシゴレンの作り方
+      </div>
+
+      <p class="japanese-text">
+        <ruby>私<rt>わたし</rt></ruby>はインドネシアの<ruby>料理<rt>りょうり</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。<ruby>特<rt>とく</rt></ruby>にナシゴレンが<ruby>好<rt>す</rt></ruby>きです。ナシゴレンはインドネシアの<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>料理<rt>りょうり</rt></ruby>です。<ruby>家<rt>いえ</rt></ruby>でも<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>作<rt>つく</rt></ruby>ることができます。
+      </p>
+
+      <p class="id-text">
+        Saya suka masakan Indonesia. Terutama saya suka nasi goreng. Nasi goreng adalah masakan Indonesia yang terkenal. Kita juga bisa membuatnya dengan mudah di rumah.
+      </p>
+
+      <p class="japanese-text">
+        まず、ご<ruby>飯<rt>はん</rt></ruby>、<ruby>卵<rt>たまご</rt></ruby>、<ruby>玉<rt>たま</rt></ruby>ねぎ、にんにく、<ruby>鶏肉<rt>とりにく</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>します。それから、<ruby>塩<rt>しお</rt></ruby>、<ruby>砂糖<rt>さとう</rt></ruby>、<ruby>油<rt>あぶら</rt></ruby>、ケチャップと<ruby>少<rt>すこ</rt></ruby>しの<ruby>唐辛子<rt>とうがらし</rt></ruby>も<ruby>準備<rt>じゅんび</rt></ruby>します。
+      </p>
+
+      <p class="id-text">
+        Pertama, siapkan nasi, telur, bawang bombai, bawang putih, dan ayam. Setelah itu, siapkan garam, gula, minyak, saus tomat, dan sedikit cabai.
+      </p>
+
+      <p class="japanese-text">
+        <ruby>次<rt>つぎ</rt></ruby>に、<ruby>玉<rt>たま</rt></ruby>ねぎとにんにくを<ruby>小<rt>ちい</rt></ruby>さく<ruby>切<rt>き</rt></ruby>ります。<ruby>鶏肉<rt>とりにく</rt></ruby>も<ruby>食<rt>た</rt></ruby>べやすい<ruby>大<rt>おお</rt></ruby>きさに<ruby>切<rt>き</rt></ruby>ります。フライパンに<ruby>油<rt>あぶら</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて、にんにくと<ruby>玉<rt>たま</rt></ruby>ねぎを<ruby>炒<rt>いた</rt></ruby>めます。
+      </p>
+
+      <p class="id-text">
+        Selanjutnya, potong bawang bombai dan bawang putih menjadi kecil. Potong ayam dengan ukuran yang mudah dimakan. Masukkan minyak ke wajan, lalu tumis bawang putih dan bawang bombai.
+      </p>
+
+      <p class="japanese-text">
+        <ruby>鶏肉<rt>とりにく</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて、よく<ruby>火<rt>ひ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>します。そのあと、ご<ruby>飯<rt>はん</rt></ruby>と<ruby>卵<rt>たまご</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて、よく<ruby>混<rt>ま</rt></ruby>ぜながら<ruby>炒<rt>いた</rt></ruby>めます。ケチャップ、<ruby>塩<rt>しお</rt></ruby>、<ruby>砂糖<rt>さとう</rt></ruby>、<ruby>唐辛子<rt>とうがらし</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて、<ruby>味<rt>あじ</rt></ruby>を<ruby>調<rt>ととの</rt></ruby>えます。
+      </p>
+
+      <p class="id-text">
+        Masukkan ayam dan masak sampai matang. Setelah itu, masukkan nasi dan telur, lalu tumis sambil diaduk rata. Tambahkan saus tomat, garam, gula, dan cabai, kemudian sesuaikan rasanya.
+      </p>
+
+      <p class="japanese-text">
+        <ruby>最後<rt>さいご</rt></ruby>に、お<ruby>皿<rt>さら</rt></ruby>に<ruby>盛<rt>も</rt></ruby>りつけます。<ruby>好<rt>す</rt></ruby>きな<ruby>人<rt>ひと</rt></ruby>は、きゅうりや<ruby>目玉焼<rt>めだまや</rt></ruby>きを<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>食<rt>た</rt></ruby>べてもいいです。ナシゴレンはおいしくて、<ruby>作<rt>つく</rt></ruby>り<ruby>方<rt>かた</rt></ruby>も<ruby>簡単<rt>かんたん</rt></ruby>です。ぜひ<ruby>家<rt>いえ</rt></ruby>で<ruby>作<rt>つく</rt></ruby>ってみてください。
+      </p>
+
+      <p class="id-text">
+        Terakhir, sajikan di piring. Jika suka, bisa dimakan bersama mentimun atau telur mata sapi. Nasi goreng enak dan cara membuatnya juga mudah. Cobalah membuatnya di rumah.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- KOSAKATA -->
+
+<section class="alt">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="tag">ことば・KOSAKATA</div>
+      <h2>Kosakata Penting</h2>
+      <p class="desc">
+        Pelajari kosakata yang digunakan dalam karangan.
+      </p>
+    </div>
+
+    <div class="vocab-grid">
+
+      <div class="vocab-card">
+        <div class="vocab-jp">鶏肉</div>
+        <div class="vocab-reading">とりにく</div>
+        <div class="vocab-id">daging ayam</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">用意する</div>
+        <div class="vocab-reading">よういする</div>
+        <div class="vocab-id">menyiapkan</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">ケチャップ</div>
+        <div class="vocab-reading">ケチャップ</div>
+        <div class="vocab-id">saus tomat</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">唐辛子</div>
+        <div class="vocab-reading">とうがらし</div>
+        <div class="vocab-id">cabai</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">炒める</div>
+        <div class="vocab-reading">いためる</div>
+        <div class="vocab-id">menumis</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">火を通す</div>
+        <div class="vocab-reading">ひをとおす</div>
+        <div class="vocab-id">memasak sampai matang</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">混ぜる</div>
+        <div class="vocab-reading">まぜる</div>
+        <div class="vocab-id">mengaduk, mencampur</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">調える</div>
+        <div class="vocab-reading">ととのえる</div>
+        <div class="vocab-id">menyesuaikan, mengatur</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">盛りつける</div>
+        <div class="vocab-reading">もりつける</div>
+        <div class="vocab-id">menata di piring</div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-jp">目玉焼き</div>
+        <div class="vocab-reading">めだまやき</div>
+        <div class="vocab-id">telur mata sapi</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LATIHAN -->
+
+<section>
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="tag">もんだい・LATIHAN</div>
+      <h2>Cek Pemahaman</h2>
+      <p class="desc">
+        Jawab pertanyaan berdasarkan isi Sakubun.
+      </p>
+    </div>
+
+    <div class="question-box">
+      <h3>1. ナシゴレンを作るとき、まず何を用意しますか。</h3>
+
+      <label class="answer">
+        <input type="radio" name="q1" value="a">
+        ご飯、卵、玉ねぎ、にんにく、鶏肉
+      </label>
+
+
+      <label class="answer">
+        <input type="radio" name="q1" value="b">
+        魚と野菜
+      </label>
+
+
+      <label class="answer">
+        <input type="radio" name="q1" value="c">
+        パンと牛乳
+      </label>
+    </div>
+
+    <div class="question-box">
+      <h3>2. 玉ねぎとにんにくをどうしますか。</h3>
+
+      <label class="answer">
+        <input type="radio" name="q2" value="a">
+        大きく切ります
+      </label>
+
+
+      <label class="answer">
+        <input type="radio" name="q2" value="b">
+        小さく切ります
+      </label>
+
+
+      <label class="answer">
+        <input type="radio" name="q2" value="c">
+        煮ます
+      </label>
+    </div>
+
+    <div class="question-box">
+      <h3>3. 最後に、好きな人は何を一緒に食べてもいいですか。</h3>
+
+      <label class="answer">
+        <input type="radio" name="q3" value="a">
+        ケチャップ
+      </label>
+
+
+      <label class="answer">
+        <input type="radio" name="q3" value="b">
+        スープ
+      </label>
+
+
+      <label class="answer">
+        <input type="radio" name="q3" value="c">
+        きゅうりや目玉焼き
+      </label>
+    </div>
+
+    <button class="check-btn" onclick="checkAnswers()">
+      Periksa Jawaban
+    </button>
+
+    <div class="result" id="result"></div>
+
+  </div>
+</section>
+
+<!-- TUGAS MENULIS -->
+
+<section class="alt" id="latihan-menulis">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="tag">じぶんで かきましょう</div>
+      <h2>Sekarang Giliran Kamu!</h2>
+      <p class="desc">
+        Tuliskan cara membuat masakan favoritmu menggunakan bahasa Jepang.
+      </p>
+    </div>
+
+    <div class="question-box">
+
+      <p><b>Petunjuk penulisan:</b></p>
+      <p>1. Kamu ingin membuat masakan apa?</p>
+      <p>2. Bahan apa saja yang disiapkan?</p>
+      <p>3. Apa langkah pertamanya?</p>
+      <p>4. Apa langkah berikutnya?</p>
+      <p>5. Bagaimana cara menyajikannya dan bagaimana rasanya?</p>
+
+      <br>
+
+      <textarea
+        id="myEssay"
+        placeholder="ここに日本語で作文を書いてください..."
+        style="width:100%;min-height:220px;padding:15px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem;line-height:2;"
+      ></textarea>
+
+      <p id="charCount" style="font-size:.85rem;color:var(--soft);margin-top:8px">
+        0 karakter
+      </p>
+
+      <button class="check-btn" onclick="copyEssay()">
+        Salin Sakubun
+      </button>
+
+      <div class="result" id="copyResult"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © Prime Tekipaki Raya Japanese Learning
+  <br>
+  作文を楽しく勉強しましょう
+</footer>
 
 <script>
-const gid = id => document.getElementById(id);
+
+const $ = id => document.getElementById(id);
+
+/* FURIGANA & ARTI INDONESIA */
 
 function toggleFuri() {
-  const lesson = gid("lesson");
-  const hidden = lesson.classList.toggle("hide-furi");
+  const hidden = $("lessonBox").classList.toggle("hide-furi");
+  const btn = $("furiBtn");
 
-  gid("furiBtn").classList.toggle("on", !hidden);
-
-  gid("furiBtn").textContent =
-    "漢字の読み方 · Furigana: " +
-    (hidden ? "Sembunyi" : "Tampil");
+  btn.classList.toggle("active", !hidden);
+  btn.textContent = "あ Furigana: " + (hidden ? "Sembunyi" : "Tampil");
 }
 
 function toggleId() {
-  const lesson = gid("lesson");
-  const hidden = lesson.classList.toggle("hide-id");
+  const hidden = $("lessonBox").classList.toggle("hide-id");
+  const btn = $("idBtn");
 
-  gid("idBtn").classList.toggle("on", !hidden);
-
-  gid("idBtn").textContent =
-    "Arti Indonesia: " +
-    (hidden ? "Sembunyi" : "Tampil");
+  btn.classList.toggle("active", !hidden);
+  btn.textContent = "🌐 Arti Indonesia: " + (hidden ? "Sembunyi" : "Tampil");
 }
 
 function resetView() {
-  gid("lesson").classList.remove(
-    "hide-furi",
-    "hide-id"
-  );
+  $("lessonBox").classList.remove("hide-furi", "hide-id");
 
-  gid("furiBtn").classList.add("on");
-  gid("idBtn").classList.add("on");
+  $("furiBtn").classList.add("active");
+  $("idBtn").classList.add("active");
 
-  gid("furiBtn").textContent =
-    "漢字の読み方 · Furigana: Tampil";
-
-  gid("idBtn").textContent =
-    "Arti Indonesia: Tampil";
+  $("furiBtn").textContent = "あ Furigana: Tampil";
+  $("idBtn").textContent = "🌐 Arti Indonesia: Tampil";
 }
 
 /* PERILAKU NAVBAR (sama dengan homepage JFT A2) */
@@ -969,7 +1000,7 @@ function toggleDropdown(id){
   document.querySelectorAll(".dropdown-menu").forEach(m => {
     if(m.id !== id){ m.classList.remove("show","align-right"); const p = m.closest(".dropdown"); if(p) p.classList.remove("open"); }
   });
-  const menu = gid(id); if(!menu) return;
+  const menu = $(id); if(!menu) return;
   const parent = menu.closest(".dropdown");
   if(menu.classList.contains("show")){ menu.classList.remove("show","align-right"); if(parent) parent.classList.remove("open"); return; }
   menu.classList.add("show"); if(parent) parent.classList.add("open");
@@ -981,7 +1012,7 @@ function toggleDropdown(id){
 document.addEventListener("click", e => { if(!e.target.closest(".dropdown")) closeAllDropdowns(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeAllDropdowns(); });
 
-function toggleMobileMenu(){ gid("mobileMenu").classList.toggle("show"); }
+function toggleMobileMenu(){ $("mobileMenu").classList.toggle("show"); }
 
 function toggleMobileAccordion(btn){
   const panel = btn.nextElementSibling, isOpen = btn.classList.contains("open");
@@ -995,11 +1026,88 @@ function toggleMobileAccordion(btn){
 window.addEventListener("resize", () => {
   closeAllDropdowns();
   if(window.innerWidth > 760){
-    gid("mobileMenu").classList.remove("show");
+    $("mobileMenu").classList.remove("show");
     document.querySelectorAll(".mobile-acc-btn").forEach(b => b.classList.remove("open"));
     document.querySelectorAll(".mobile-acc-panel").forEach(p => p.classList.remove("show"));
   }
 });
+
+/* QUIZ */
+
+function checkAnswers() {
+
+  const correct = {
+    q1:"a",
+    q2:"b",
+    q3:"c"
+  };
+
+  let score = 0;
+  let unanswered = false;
+
+  for (const q in correct) {
+    const selected = document.querySelector(
+      `input[name="${q}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered = true;
+      continue;
+    }
+
+    if (selected.value === correct[q]) {
+      score++;
+    }
+  }
+
+  const result = $("result");
+
+  if (unanswered) {
+    result.textContent = "Silakan jawab semua pertanyaan terlebih dahulu.";
+    return;
+  }
+
+  result.textContent =
+    `Hasil: ${score} dari 3 jawaban benar. Nilai: ${Math.round(score/3*100)}%`;
+}
+
+/* MENULIS */
+
+const essay = $("myEssay");
+
+essay.addEventListener("input", () => {
+  $("charCount").textContent =
+    essay.value.length + " karakter";
+});
+
+function copyEssay() {
+  const text = essay.value;
+
+  if (!text.trim()) {
+    $("copyResult").textContent =
+      "Silakan tulis Sakubun terlebih dahulu.";
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => {
+      $("copyResult").textContent =
+        "Sakubun berhasil disalin!";
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  essay.select();
+  const success = document.execCommand("copy");
+
+  $("copyResult").textContent =
+    success ? "Sakubun berhasil disalin!" :
+    "Silakan salin teks secara manual.";
+}
+
 </script>
 
 </body>
