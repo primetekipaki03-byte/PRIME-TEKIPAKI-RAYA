@@ -1,236 +1,983 @@
-
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" translate="no">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sakubun - Sepeda Saya Kempes</title>
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>作文 Sakubun JLPT N4 · 私の自転車</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
-body {
+:root {
+  --navy: #001f3f;
+  --gold: #facc15;
+  --furigana: #d97706;
+  --bg: #f4f6fa;
+  --card: #fff;
+  --line: #dbe4f0;
+  --mut: #5b6b7d;
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  padding: 20px;
-  background: #f3f6fa;
-  color: #082746;
-  font-family: Arial, sans-serif;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.container {
-  max-width: 1000px;
+html {
+  scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+}
+
+body {
+  background: var(--bg);
+  color: var(--navy);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+ruby rt {
+  font-size: 10px;
+  color: var(--furigana);
+  font-weight: 700;
+}
+
+/* =========================
+   NAVBAR (sama dengan homepage JFT A2)
+   Warna dibatasi di #navbar supaya
+   warna bagian halaman lain tidak berubah.
+========================= */
+
+#navbar {
+  --nb-bg: #FFFFFF;
+  --nb-alt: #F3F5F9;
+  --nb-ink: #16213E;
+  --nb-navy: #1B3160;
+  --nb-gold: #C9A24B;
+  --nb-gold-d: #9A7418;
+  --nb-line: rgba(22,33,62,.13);
+  --nb-on: #fff;
+  --nb-menu: #fff;
+
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: color-mix(in srgb, var(--nb-bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--nb-line);
+}
+
+#navbar * {
+  font-family: 'Noto Sans JP', -apple-system, sans-serif;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-btn,
+.dropdown-btn,
+.burger-btn {
+  box-sizing: border-box;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 4px;
+  border: 1px solid var(--nb-line);
+  background: none;
+  color: var(--nb-ink);
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.home-btn {
+  background: var(--nb-navy);
+  border-color: var(--nb-navy);
+  color: var(--nb-on);
+}
+
+.home-btn:hover {
+  background: var(--nb-gold-d);
+  border-color: var(--nb-gold-d);
+}
+
+.home-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-btn:hover,
+.dropdown.open .dropdown-btn {
+  border-color: var(--nb-gold);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  max-width: calc(100vw - 20px);
+  background: var(--nb-menu);
+  border: 1px solid var(--nb-line);
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 16px 40px rgba(22,33,62,.15);
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-menu.align-right {
+  left: auto;
+  right: 0;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: var(--nb-ink);
+  text-decoration: none;
+  font-size: .93rem;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+  background: var(--nb-alt);
+}
+
+.burger-btn {
+  display: none;
+  padding: 0 12px;
+}
+
+.burger-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--nb-menu);
+  border-top: 1px solid var(--nb-line);
+  padding: 0 16px 12px;
+}
+
+.mobile-menu.show {
+  display: flex;
+}
+
+.mobile-link,
+.mobile-acc-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--nb-line);
+  color: var(--nb-ink);
+  text-decoration: none;
+  font-size: .93rem;
+  font-weight: 600;
+  padding: 14px 8px;
+  cursor: pointer;
+}
+
+.mobile-acc-btn::after {
+  content: '+';
+  font-size: 1.1rem;
+}
+
+.mobile-acc-btn.open::after {
+  content: '\2212';
+}
+
+.mobile-acc-panel {
+  display: none;
+  flex-direction: column;
+  background: var(--nb-alt);
+}
+
+.mobile-acc-panel.show {
+  display: flex;
+}
+
+.mobile-acc-panel a {
+  padding: 12px 20px;
+  color: var(--nb-ink);
+  text-decoration: none;
+  font-size: .9rem;
+  border-bottom: 1px solid var(--nb-line);
+}
+
+#navbar a:focus-visible,
+#navbar button:focus-visible {
+  outline: 3px solid var(--nb-gold-d);
+  outline-offset: 2px;
+}
+
+@media (min-width: 761px) {
+  .mobile-menu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-right {
+    display: none;
+  }
+
+  .burger-btn {
+    display: inline-flex;
+  }
+
+  .navbar-inner {
+    padding: 10px 16px;
+  }
+}
+
+/* =========================
+   KONTEN
+========================= */
+
+.w {
+  max-width: 1180px;
   margin: auto;
+  padding: 16px;
 }
 
-.header {
-  background: linear-gradient(130deg,#082746,#174b70);
+.crumb {
+  margin: 10px 0;
+}
+
+.crumb a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  margin: 12px 0 50px;
+}
+
+/* SIDEBAR TEMA */
+.side {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  max-height: calc(100vh - 104px);
+  border: 2px solid var(--navy);
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.sh {
+  flex: none;
+  background: var(--navy);
+  color: var(--gold);
+  padding: 14px;
+}
+
+.sh b {
+  font-size: 20px;
+}
+
+.side-list {
+  overflow-y: auto;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  background: var(--card);
+  color: var(--navy);
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid transparent;
+  padding: 12px 14px;
+  font-weight: bold;
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item:hover {
+  background: var(--bg);
+}
+
+.item.active {
+  background: #fff7d1;
+  border-left-color: var(--gold);
+}
+
+.item small {
+  display: block;
+  color: var(--mut);
+  font-weight: normal;
+}
+
+.head {
+  background: linear-gradient(135deg, #001f3f, #062a52);
   color: white;
-  padding: 25px;
-  border-radius: 15px;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.tag {
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+
+.head h1 {
+  font-size: 26px;
+  margin-top: 12px;
+}
+
+.head p {
+  color: #c9d6e8;
+  margin-top: 5px;
+}
+
+/* FOTO SEPEDA */
+.photo {
+  margin: 14px 0;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px #001f3f12;
 }
 
 .photo img {
+  display: block;
   width: 100%;
-  max-height: 350px;
+  max-height: 360px;
   object-fit: cover;
-  border-radius: 15px;
-  margin-top: 15px;
 }
 
-button {
-  padding: 10px 15px;
-  margin: 5px;
-  border: 2px solid #f4c542;
+.photo figcaption {
+  padding: 10px;
+  color: var(--mut);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* TOMBOL */
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  margin: 12px 0;
+}
+
+.ctl button {
+  border: 2px solid var(--gold);
+  background: var(--card);
+  color: var(--navy);
   border-radius: 8px;
-  background: white;
-  color: #082746;
+  padding: 9px 12px;
   font-weight: bold;
   cursor: pointer;
 }
 
-button.active {
-  background: #f4c542;
+.ctl button.on {
+  background: var(--gold);
+  color: var(--navy);
 }
 
+/* MATERI SAKUBUN */
 .lesson {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  line-height: 2;
-}
-
-.jp {
-  font-family: sans-serif;
-  font-size: 19px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
   line-height: 2.2;
 }
 
-ruby rt {
-  color: #d97706;
-  font-size: 11px;
+.jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 19px;
+  line-height: 2.25;
+  margin-bottom: 16px;
 }
 
 .id {
-  background: #f1f5f9;
-  border-left: 4px solid #f4c542;
-  padding: 12px;
-  color: #536579;
-  margin-bottom: 25px;
+  font-size: 14px;
+  color: var(--mut);
+  font-style: italic;
+  line-height: 1.8;
+  padding: 10px 14px;
+  background: #7896be14;
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  margin: -6px 0 20px;
 }
 
-.hide-furi rt {
-  visibility: hidden;
-}
-
-.hide-id .id {
+/* SEMBUNYIKAN FURIGANA DAN ARTI */
+.lesson.hide-furi rt {
   display: none;
+}
+
+.lesson.hide-id .id {
+  display: none;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--mut);
+  margin-top: 12px;
+}
+
+/* KOSAKATA BARU */
+.vocab {
+  margin-top: 22px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.vocab-head {
+  background: var(--navy);
+  color: var(--gold);
+  padding: 14px 18px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vocab-head b {
+  font-size: 19px;
+}
+
+.vocab-head span {
+  font-size: 13px;
+  color: #c9d6e8;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.vc {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #fbfcfe;
+}
+
+.vw {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.vr {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--furigana);
+}
+
+.vm {
+  font-size: 14px;
+  color: var(--mut);
+  margin-top: 2px;
+}
+
+@media(max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    display: none;
+  }
+}
+
+@media(max-width: 600px) {
+  .photo img {
+    max-height: 240px;
+  }
+
+  .jp {
+    font-size: 17px;
+  }
 }
 </style>
 </head>
 
-<body>
-<div class="container">
+<body translate="no">
 
-<header class="header">
-  <h1>私の自転車のタイヤがパンクしました</h1>
-  <p>Ban sepeda saya kempes</p>
-</header>
+<!-- NAVBAR: menu desktop di .nav-right, menu HP di .mobile-menu. Kalau menambah menu, tambahkan di KEDUANYA. -->
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+</nav>
 
-<!-- FOTO SEPEDA -->
-<div class="photo">
-  <img src="https://www.sueddeutsche.de/2022/07/25/e44981db-051a-4f1e-a958-d658572d7849.jpeg?fm=webp&q=60&rect=0%2C140%2C1350%2C759&width=1200",
-       alt="Sepeda dengan ban kempes">
-</div>
+<div class="w">
 
-<!-- TOMBOL -->
-<div>
-  <button id="furiBtn" onclick="toggleFuri()">
-    Furigana: Tampil
-  </button>
+  <div class="crumb">
+    <a href="materisakubun.html">← Pilih Sakubun</a>
+  </div>
 
-  <button id="idBtn" onclick="toggleId()">
-    Arti Indonesia: Tampil
-  </button>
+  <div class="app">
 
-  <button onclick="showAll()">
-    Tampilkan Semua
-  </button>
-</div>
+    <aside class="side">
+      <div class="sh">
+        <b>作文 Sakubun</b>
+        <div>JLPT N4 · Latihan menulis</div>
+      </div>
 
-<!-- SAKUBUN -->
-<article class="lesson" id="lesson">
+      <div class="side-list">
 
-  <p class="jp">
-    <ruby>先週<rt>せんしゅう</rt></ruby>、
-    <ruby>私<rt>わたし</rt></ruby>は
-    <ruby>自転車<rt>じてんしゃ</rt></ruby>で
-    <ruby>学校<rt>がっこう</rt></ruby>へ
-    <ruby>行<rt>い</rt></ruby>きました。
-    <ruby>朝<rt>あさ</rt></ruby>は
-    <ruby>天気<rt>てんき</rt></ruby>がよくて、
-    <ruby>気持<rt>きも</rt></ruby>ちよかったです。
-  </p>
+        <a class="item" href="sakubun_nasigoreng.html">
+          テーマ 1
+          <small>ナシゴレンの作り方 · Cara membuat nasi goreng</small>
+        </a>
 
-  <p class="id">
-    Minggu lalu, saya pergi ke sekolah dengan sepeda.
-    Pagi itu cuacanya bagus dan terasa menyenangkan.
-  </p>
+        <a class="item active" href="sakubun_sepeda.html" aria-current="page">
+          テーマ 2
+          <small>私の自転車 · Sepeda Saya</small>
+        </a>
 
-  <p class="jp">
-    しかし、<ruby>途中<rt>とちゅう</rt></ruby>で
-    <ruby>自転車<rt>じてんしゃ</rt></ruby>の
-    タイヤがパンクしてしまいました。
-    <ruby>自転車<rt>じてんしゃ</rt></ruby>を
-    <ruby>止<rt>と</rt></ruby>めて、
-    タイヤを<ruby>確認<rt>かくにん</rt></ruby>しました。
-  </p>
+        <a class="item" href="sakubun_ryokou.html">
+          テーマ 3
+          <small>休みの日の思い出 · Kenangan Liburan</small>
+        </a>
 
-  <p class="id">
-    Namun, di tengah perjalanan ban sepeda saya kempes.
-    Saya menghentikan sepeda dan memeriksa bannya.
-  </p>
+        <a class="item" href="sakubun_keluarga.html">
+          テーマ 4
+          <small>私の家族 · Keluarga Saya</small>
+        </a>
 
-  <p class="jp">
-    タイヤの<ruby>空気<rt>くうき</rt></ruby>がなくなっていて、
-    <ruby>走<rt>はし</rt></ruby>ることができませんでした。
-    <ruby>私<rt>わたし</rt></ruby>はとても
-    <ruby>困<rt>こま</rt></ruby>りました。
-  </p>
+        <a class="item" href="sakubun-belanja.html">
+          テーマ 5
+          <small>買い物に行きます · Pergi Berbelanja</small>
+        </a>
 
-  <p class="id">
-    Udara di dalam ban sudah habis sehingga sepeda tidak
-    bisa dikendarai. Saya sangat kebingungan.
-  </p>
+        <a class="item" href="sakubun-kegiatan.html">
+          テーマ 6
+          <small>毎日の生活 · Kegiatan Sehari-hari</small>
+        </a>
 
-  <p class="jp">
-    <ruby>近<rt>ちか</rt></ruby>くの
-    <ruby>自転車修理店<rt>じてんしゃしゅうりてん</rt></ruby>を
-    <ruby>探<rt>さが</rt></ruby>しました。
-    そして、<ruby>自転車<rt>じてんしゃ</rt></ruby>を
-    <ruby>押<rt>お</rt></ruby>しながら
-    <ruby>修理店<rt>しゅうりてん</rt></ruby>まで
-    <ruby>行<rt>い</rt></ruby>きました。
-  </p>
+        <a class="item" href="sakubun-memasak.html">
+          テーマ 7
+          <small>一緒に料理をします · Memasak Bersama</small>
+        </a>
 
-  <p class="id">
-    Saya mencari tempat reparasi sepeda terdekat.
-    Kemudian, saya mendorong sepeda sampai ke tempat reparasi.
-  </p>
+        <a class="item" href="sakubun-jepang.html">
+          テーマ 8
+          <small>日本について · Negara Jepang</small>
+        </a>
 
-  <p class="jp">
-    <ruby>修理店<rt>しゅうりてん</rt></ruby>の
-    <ruby>人<rt>ひと</rt></ruby>にタイヤを
-    <ruby>直<rt>なお</rt></ruby>してもらいました。
-    <ruby>修理<rt>しゅうり</rt></ruby>が
-    <ruby>終<rt>お</rt></ruby>わったあと、
-    <ruby>私<rt>わたし</rt></ruby>は
-    <ruby>学校<rt>がっこう</rt></ruby>へ
-    <ruby>行<rt>い</rt></ruby>きました。
-  </p>
+        <a class="item" href="sakubun-pekerjaan.html">
+          テーマ 9
+          <small>私の仕事 · Pekerjaan Saya</small>
+        </a>
 
-  <p class="id">
-    Orang di tempat reparasi memperbaiki ban sepeda saya.
-    Setelah selesai diperbaiki, saya pergi ke sekolah.
-  </p>
+        <a class="item" href="sakubun-teman.html">
+          テーマ 10
+          <small>私の友達 · Teman Saya</small>
+        </a>
 
-  <p class="jp">
-    この<ruby>経験<rt>けいけん</rt></ruby>から、
-    <ruby>自転車<rt>じてんしゃ</rt></ruby>に
-    <ruby>乗<rt>の</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に
-    タイヤの<ruby>状態<rt>じょうたい</rt></ruby>を
-    <ruby>確認<rt>かくにん</rt></ruby>することが
-    <ruby>大切<rt>たいせつ</rt></ruby>だと
-    <ruby>思<rt>おも</rt></ruby>いました。
-  </p>
+        <a class="item" href="sakubun-hujan.html">
+          テーマ 11
+          <small>雨の日 · Hari Hujan</small>
+        </a>
 
-  <p class="id">
-    Dari pengalaman ini, saya berpikir bahwa memeriksa
-    kondisi ban sebelum naik sepeda itu penting.
-  </p>
+        <a class="item" href="sakubun-cita-cita.html">
+          テーマ 12
+          <small>私の夢 · Cita-cita Saya</small>
+        </a>
 
-</article>
+      </div>
+    </aside>
+
+    <main>
+
+      <section class="head">
+        <span class="tag">SAKUBUN · JLPT N4</span>
+        <h1>🚲 私の自転車のタイヤがパンクしました</h1>
+        <p>Ban sepeda saya kempes</p>
+      </section>
+
+      <!-- FOTO SEPEDA -->
+      <figure class="photo">
+        <img
+          src="sepeda_ban_kempes.jpg"
+          alt="Sepeda dengan ban kempes"
+        >
+        <figcaption>
+          自転車 · Sepeda dengan ban kempes
+        </figcaption>
+      </figure>
+
+      <!-- TOMBOL PENGATUR TAMPILAN -->
+      <div class="ctl">
+
+        <button class="on" id="furiBtn" onclick="toggleFuri()">
+          漢字の読み方 · Furigana: Tampil
+        </button>
+
+        <button class="on" id="idBtn" onclick="toggleId()">
+          Arti Indonesia: Tampil
+        </button>
+
+        <button onclick="resetView()">
+          Tampilkan Semua
+        </button>
+
+      </div>
+
+      <!-- ISI SAKUBUN -->
+      <article class="lesson" id="lesson">
+
+        <p class="jp">
+          <ruby>先週<rt>せんしゅう</rt></ruby>、
+          <ruby>私<rt>わたし</rt></ruby>は
+          <ruby>自転車<rt>じてんしゃ</rt></ruby>で
+          <ruby>学校<rt>がっこう</rt></ruby>へ
+          <ruby>行<rt>い</rt></ruby>きました。
+          <ruby>朝<rt>あさ</rt></ruby>は
+          <ruby>天気<rt>てんき</rt></ruby>がよくて、
+          <ruby>気持<rt>きも</rt></ruby>ちよかったです。
+        </p>
+
+        <p class="id">
+          Minggu lalu, saya pergi ke sekolah dengan sepeda.
+          Pagi itu cuacanya bagus dan terasa menyenangkan.
+        </p>
+
+        <p class="jp">
+          しかし、<ruby>途中<rt>とちゅう</rt></ruby>で
+          <ruby>自転車<rt>じてんしゃ</rt></ruby>の
+          タイヤがパンクしてしまいました。
+          <ruby>自転車<rt>じてんしゃ</rt></ruby>を
+          <ruby>止<rt>と</rt></ruby>めて、
+          タイヤを<ruby>確認<rt>かくにん</rt></ruby>しました。
+        </p>
+
+        <p class="id">
+          Namun, di tengah perjalanan ban sepeda saya kempes.
+          Saya menghentikan sepeda dan memeriksa bannya.
+        </p>
+
+        <p class="jp">
+          タイヤの<ruby>空気<rt>くうき</rt></ruby>がなくなっていて、
+          <ruby>走<rt>はし</rt></ruby>ることができませんでした。
+          <ruby>私<rt>わたし</rt></ruby>はとても
+          <ruby>困<rt>こま</rt></ruby>りました。
+        </p>
+
+        <p class="id">
+          Udara di dalam ban sudah habis sehingga sepeda tidak
+          bisa dikendarai. Saya sangat kebingungan.
+        </p>
+
+        <p class="jp">
+          <ruby>近<rt>ちか</rt></ruby>くの
+          <ruby>自転車修理店<rt>じてんしゃしゅうりてん</rt></ruby>を
+          <ruby>探<rt>さが</rt></ruby>しました。
+          そして、<ruby>自転車<rt>じてんしゃ</rt></ruby>を
+          <ruby>押<rt>お</rt></ruby>しながら
+          <ruby>修理店<rt>しゅうりてん</rt></ruby>まで
+          <ruby>行<rt>い</rt></ruby>きました。
+        </p>
+
+        <p class="id">
+          Saya mencari tempat reparasi sepeda terdekat.
+          Kemudian, saya mendorong sepeda sampai ke tempat reparasi.
+        </p>
+
+        <p class="jp">
+          <ruby>修理店<rt>しゅうりてん</rt></ruby>の
+          <ruby>人<rt>ひと</rt></ruby>にタイヤを
+          <ruby>直<rt>なお</rt></ruby>してもらいました。
+          <ruby>修理<rt>しゅうり</rt></ruby>が
+          <ruby>終<rt>お</rt></ruby>わったあと、
+          <ruby>私<rt>わたし</rt></ruby>は
+          <ruby>学校<rt>がっこう</rt></ruby>へ
+          <ruby>行<rt>い</rt></ruby>きました。
+        </p>
+
+        <p class="id">
+          Orang di tempat reparasi memperbaiki ban sepeda saya.
+          Setelah selesai diperbaiki, saya pergi ke sekolah.
+        </p>
+
+        <p class="jp">
+          この<ruby>経験<rt>けいけん</rt></ruby>から、
+          <ruby>自転車<rt>じてんしゃ</rt></ruby>に
+          <ruby>乗<rt>の</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に
+          タイヤの<ruby>状態<rt>じょうたい</rt></ruby>を
+          <ruby>確認<rt>かくにん</rt></ruby>することが
+          <ruby>大切<rt>たいせつ</rt></ruby>だと
+          <ruby>思<rt>おも</rt></ruby>いました。
+        </p>
+
+        <p class="id">
+          Dari pengalaman ini, saya berpikir bahwa memeriksa
+          kondisi ban sebelum naik sepeda itu penting.
+        </p>
+
+      </article>
+
+      <p class="hint">
+        Tip belajar: baca satu paragraf bahasa Jepang,
+        lalu sembunyikan artinya dan coba pahami sendiri.
+      </p>
+
+
+      <!-- KOSAKATA BARU -->
+      <section class="vocab">
+        <div class="vocab-head">
+          <b>語彙 Kosakata Baru</b>
+          <span>10 kata penting dari sakubun ini</span>
+        </div>
+        <div class="vocab-grid">
+          <div class="vc">
+            <div class="vw">途中</div>
+            <div class="vr">とちゅう</div>
+            <div class="vm">di tengah jalan</div>
+          </div>
+          <div class="vc">
+            <div class="vw">パンクする</div>
+            <div class="vr">パンクする</div>
+            <div class="vm">ban kempes / bocor</div>
+          </div>
+          <div class="vc">
+            <div class="vw">確認する</div>
+            <div class="vr">かくにんする</div>
+            <div class="vm">memeriksa, memastikan</div>
+          </div>
+          <div class="vc">
+            <div class="vw">空気</div>
+            <div class="vr">くうき</div>
+            <div class="vm">udara</div>
+          </div>
+          <div class="vc">
+            <div class="vw">困る</div>
+            <div class="vr">こまる</div>
+            <div class="vm">kebingungan, kesulitan</div>
+          </div>
+          <div class="vc">
+            <div class="vw">自転車修理店</div>
+            <div class="vr">じてんしゃしゅうりてん</div>
+            <div class="vm">tempat reparasi sepeda</div>
+          </div>
+          <div class="vc">
+            <div class="vw">押す</div>
+            <div class="vr">おす</div>
+            <div class="vm">mendorong</div>
+          </div>
+          <div class="vc">
+            <div class="vw">直す</div>
+            <div class="vr">なおす</div>
+            <div class="vm">memperbaiki</div>
+          </div>
+          <div class="vc">
+            <div class="vw">経験</div>
+            <div class="vr">けいけん</div>
+            <div class="vm">pengalaman</div>
+          </div>
+          <div class="vc">
+            <div class="vw">状態</div>
+            <div class="vr">じょうたい</div>
+            <div class="vm">kondisi, keadaan</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
 </div>
 
 <script>
-const lesson = document.getElementById("lesson");
+const gid = id => document.getElementById(id);
 
 function toggleFuri() {
+  const lesson = gid("lesson");
   const hidden = lesson.classList.toggle("hide-furi");
-  document.getElementById("furiBtn").textContent =
-    "Furigana: " + (hidden ? "Sembunyi" : "Tampil");
+
+  gid("furiBtn").classList.toggle("on", !hidden);
+
+  gid("furiBtn").textContent =
+    "漢字の読み方 · Furigana: " +
+    (hidden ? "Sembunyi" : "Tampil");
 }
 
 function toggleId() {
+  const lesson = gid("lesson");
   const hidden = lesson.classList.toggle("hide-id");
-  document.getElementById("idBtn").textContent =
-    "Arti Indonesia: " + (hidden ? "Sembunyi" : "Tampil");
+
+  gid("idBtn").classList.toggle("on", !hidden);
+
+  gid("idBtn").textContent =
+    "Arti Indonesia: " +
+    (hidden ? "Sembunyi" : "Tampil");
 }
 
-function showAll() {
-  lesson.classList.remove("hide-furi", "hide-id");
-  document.getElementById("furiBtn").textContent =
-    "Furigana: Tampil";
-  document.getElementById("idBtn").textContent =
+function resetView() {
+  gid("lesson").classList.remove(
+    "hide-furi",
+    "hide-id"
+  );
+
+  gid("furiBtn").classList.add("on");
+  gid("idBtn").classList.add("on");
+
+  gid("furiBtn").textContent =
+    "漢字の読み方 · Furigana: Tampil";
+
+  gid("idBtn").textContent =
     "Arti Indonesia: Tampil";
 }
+
+/* PERILAKU NAVBAR (sama dengan homepage JFT A2) */
+
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("open"));
+}
+
+function toggleDropdown(id){
+  document.querySelectorAll(".dropdown-menu").forEach(m => {
+    if(m.id !== id){ m.classList.remove("show","align-right"); const p = m.closest(".dropdown"); if(p) p.classList.remove("open"); }
+  });
+  const menu = gid(id); if(!menu) return;
+  const parent = menu.closest(".dropdown");
+  if(menu.classList.contains("show")){ menu.classList.remove("show","align-right"); if(parent) parent.classList.remove("open"); return; }
+  menu.classList.add("show"); if(parent) parent.classList.add("open");
+  menu.classList.remove("align-right");
+  const rect = menu.getBoundingClientRect();
+  if(rect.right > window.innerWidth - 10) menu.classList.add("align-right");
+}
+
+document.addEventListener("click", e => { if(!e.target.closest(".dropdown")) closeAllDropdowns(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAllDropdowns(); });
+
+function toggleMobileMenu(){ gid("mobileMenu").classList.toggle("show"); }
+
+function toggleMobileAccordion(btn){
+  const panel = btn.nextElementSibling, isOpen = btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b => {
+    if(b !== btn){ b.classList.remove("open"); if(b.nextElementSibling) b.nextElementSibling.classList.remove("show"); }
+  });
+  btn.classList.toggle("open", !isOpen);
+  if(panel) panel.classList.toggle("show", !isOpen);
+}
+
+window.addEventListener("resize", () => {
+  closeAllDropdowns();
+  if(window.innerWidth > 760){
+    gid("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p => p.classList.remove("show"));
+  }
+});
 </script>
 
 </body>
