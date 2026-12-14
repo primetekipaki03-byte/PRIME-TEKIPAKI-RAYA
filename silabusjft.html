@@ -82,11 +82,35 @@ footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:v
 .bt.ts{background:none;border-color:var(--red);color:var(--red)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bt.kw,:root:not([data-theme="light"]) .bt.kj{color:#16213E}}
 :root[data-theme="dark"] .bt.kw,:root[data-theme="dark"] .bt.kj{color:#16213E}
+.calwrap{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+.cal{background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:16px}
+.calhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calhd b{font-family:'Shippori Mincho',serif;font-size:1.05rem}
+.calhd button{background:none;border:0;color:var(--soft);font-size:.9rem;cursor:pointer;padding:4px 10px;border-radius:4px}
+.calhd button:hover{background:var(--line)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.ch{font-size:.74rem;font-weight:700;color:var(--soft);padding:6px 0}
+.cd{position:relative;aspect-ratio:1;border:0;background:none;border-radius:50%;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer}
+.cd:hover{background:var(--line)}
+.cd.oth{color:var(--soft);opacity:.5}
+.cd.sl{background:var(--line);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cd.tdy{background:var(--navy);color:#fff;font-weight:700}
+.cd.st::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+.calft{display:flex;justify-content:flex-end;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.bts-s{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;padding:6px 14px;border-radius:5px;cursor:pointer}
+.calside{background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:6px;padding:18px}
+.calside h3{font-size:1.1rem}
+.calsm{color:var(--soft);font-size:.8rem}
+@media(max-width:760px){.calwrap{grid-template-columns:1fr}}
 .gr{margin-top:10px;padding:10px 12px;background:var(--alt);border-radius:5px;font-size:.78rem;color:var(--soft)}
 .gr b{display:block;color:var(--gold-d);font-size:.76rem;margin-bottom:4px}
 .gr ul{list-style:none;display:block;margin:0}
 .gr li{padding:2px 0;line-height:1.5}
 .gr em{font-style:normal;font-weight:700;color:var(--ink);margin-right:4px}
+.todaybar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-left:3px solid var(--gold);background:var(--paper);padding:10px 16px;border-radius:0 4px 4px 0;margin-bottom:16px;font-size:.88rem}
+.todaybar span{color:var(--soft)}
+.day.today{border-color:var(--gold);border-top-width:4px;box-shadow:0 0 0 2px var(--gold)}
+.badge{display:inline-block;vertical-align:middle;background:var(--gold);color:#16213E;font-family:'Noto Sans JP',sans-serif;font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:3px;margin-left:4px}
 .gt{margin-top:8px;font-size:.78rem;color:var(--soft);line-height:1.5}
 .wk .rv{font-size:.8rem;color:var(--soft);width:100%}
 a:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
@@ -114,6 +138,18 @@ a:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
   <div class="sh"><div class="tag">いっしゅうかん</div><h2>Pola satu minggu</h2><div class="desc">Lima hari belajar, Senin sampai Jumat. Jumat tetap ada kelas seperti hari lain, lalu ditutup dengan tes evaluasi. Lingkaran penuh berarti ada kegiatan itu di hari tersebut.</div></div>
   <div class="scroll"><div class="pat" id="pat"></div></div>
   <div class="btn-row" id="res"></div>
+</div></section>
+
+<section id="kalender"><div class="wrap">
+  <div class="sh"><div class="tag">カレンダー</div><h2>Kalender belajar</h2><div class="desc">Klik tanggal untuk melihat materi hari itu. Titik emas di bawah angka berarti ada kelas (Senin sampai Jumat). Tanggal mulai diatur lewat <b>START_DATE</b> di script.</div></div>
+  <div class="calwrap">
+    <div class="cal">
+      <div class="calhd"><b id="calttl"></b><span><button type="button" id="prev" aria-label="Bulan sebelumnya">▲</button><button type="button" id="next" aria-label="Bulan berikutnya">▼</button></span></div>
+      <div class="calgrid" id="calgrid"></div>
+      <div class="calft"><button type="button" id="todayBtn" class="bts-s">Hari ini</button></div>
+    </div>
+    <div class="calside" id="calside"></div>
+  </div>
 </div></section>
 
 <section id="minggu1"><div class="wrap">
@@ -225,6 +261,11 @@ const $ = id => document.getElementById(id);
 /* PENGATURAN: ubah angka di sini jika jumlah hari berbeda */
 const N5 = 22, N4 = 35, PER = 20, HARI = 5, MINGGU = 12;
 
+/* TANGGAL MULAI KELAS (TAHUN-BULAN-TANGGAL). Jika bukan Senin, otomatis dihitung dari Senin pada minggu itu. */
+const START_DATE = "2026-12-14";
+const NOW = new Date();
+const NAMA = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+
 const B = (c,u,t) => `<li><a class="bt ${c}" href="${u}" target="_blank" rel="noopener">${t}</a></li>`;
 const A = (c,u,t) => `<a class="bt ${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
@@ -298,6 +339,77 @@ $("d1").innerHTML = DAYS.map((n,i) => {
     ${i===4 ? B("ts",LINKS.ts,"Tes Evaluasi") : ""}
   </ul></article>`;
 }).join("");
+
+/* KALENDER BELAJAR */
+const _p = START_DATE.split("-").map(Number);
+const MON0 = new Date(_p[0], _p[1]-1, _p[2]);
+MON0.setDate(MON0.getDate() - ((MON0.getDay()+6) % 7));
+const DAYMS = 864e5, ymd = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+function studyDay(d){
+  const diff = Math.round((ymd(d) - MON0) / DAYMS);
+  if(diff < 0) return 0;
+  const w = Math.floor(diff/7), wd = diff % 7;
+  if(wd > 4) return 0;
+  const n = w*HARI + wd + 1;
+  return n <= HARI*MINGGU ? n : 0;
+}
+const same = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const HDR = ["Mg","Sn","Sl","Rb","Km","Jm","Sb"];
+let sel = ymd(NOW), view = new Date(sel.getFullYear(), sel.getMonth(), 1);
+
+function sideHTML(d){
+  const n = studyDay(d);
+  const head = `<h3>${d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h3>`;
+  if(!n){
+    const diff = Math.round((ymd(d) - MON0) / DAYMS);
+    const msg = diff < 0 ? "Belum mulai kelas."
+      : (diff % 7 > 4 ? "Akhir pekan, tidak ada kelas." : "Program 12 minggu sudah selesai.");
+    return head + `<p class="desc">${msg}</p>`;
+  }
+  const wd = (n-1) % HARI, wk = Math.floor((n-1)/HARI) + 1;
+  const lv = n <= N5 ? 5 : n <= N5+N4 ? 4 : 0;
+  const set = lv===5 ? n : n-N5;
+  const gr = lv ? GRAMMAR["n"+lv][set-1] : "Review semua pola N5 dan N4";
+  return head
+    + `<small class="calsm">Minggu ${wk} · Hari ${n}</small>`
+    + `<div class="gt" style="font-size:.9rem;margin-top:10px"><b>Tata bahasa${lv ? " N"+lv : ""}:</b> ${gr || "(isi di GRAMMAR)"}</div>`
+    + (lv ? `<div class="gt" style="font-size:.9rem;margin-top:4px"><b>Kosakata N${lv}:</b> Set ${set} (${PER} kata)</div>` : `<div class="gt" style="font-size:.9rem;margin-top:4px"><b>Kosakata:</b> Review semua set</div>`)
+    + `<ul class="btn-row">`
+    + (lv ? B("tb", lv===5 ? LINKS.tb5 : LINKS.tb4, `Tata Bahasa N${lv}`) + B("kk", lv===5 ? LINKS.kk5 : LINKS.kk4, `Kosakata N${lv} · Set ${set}`) : "")
+    + B("kj", LINKS.kanji, "PR Kanji")
+    + (KAIWA[wd] ? B("kw", LINKS.kw, "Kaiwa") : "")
+    + (DOK[wd] ? B("dk", LINKS.dk, "Dokkai") : "")
+    + (wd===4 ? B("ts", LINKS.ts, n===HARI*MINGGU ? "Simulasi Akhir" : "Tes Evaluasi") : "")
+    + `</ul>`;
+}
+function drawCal(){
+  $("calttl").textContent = BULAN[view.getMonth()] + " " + view.getFullYear();
+  const first = new Date(view.getFullYear(), view.getMonth(), 1);
+  const start = new Date(first); start.setDate(1 - first.getDay());
+  let h = HDR.map(x => `<div class="ch">${x}</div>`).join("");
+  for(let i=0; i<42; i++){
+    const d = new Date(start); d.setDate(start.getDate()+i);
+    const cls = ["cd"];
+    if(d.getMonth() !== view.getMonth()) cls.push("oth");
+    if(same(d, NOW)) cls.push("tdy");
+    if(same(d, sel)) cls.push("sl");
+    if(studyDay(d)) cls.push("st");
+    h += `<button type="button" class="${cls.join(" ")}" data-t="${d.getTime()}">${d.getDate()}</button>`;
+  }
+  $("calgrid").innerHTML = h;
+  $("calside").innerHTML = sideHTML(sel);
+}
+$("calgrid").addEventListener("click", e => {
+  const b = e.target.closest("button.cd"); if(!b) return;
+  sel = ymd(new Date(+b.dataset.t));
+  view = new Date(sel.getFullYear(), sel.getMonth(), 1);
+  drawCal();
+});
+$("prev").onclick = () => { view = new Date(view.getFullYear(), view.getMonth()-1, 1); drawCal(); };
+$("next").onclick = () => { view = new Date(view.getFullYear(), view.getMonth()+1, 1); drawCal(); };
+$("todayBtn").onclick = () => { sel = ymd(NOW); view = new Date(sel.getFullYear(), sel.getMonth(), 1); drawCal(); };
+drawCal();
 
 /* GRAFIK KUMULATIF */
 const MAX = (N5+N4)*PER;
