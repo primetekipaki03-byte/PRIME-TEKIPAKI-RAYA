@@ -187,6 +187,22 @@ const LINKS = {
 };
 
 /* ============================================================
+   POLA LINK LANGSUNG KE UNIT / HARI
+   Isi jika halaman materi punya alamat per unit. Kosong "" = pakai link halaman biasa di atas.
+   Kode yang bisa dipakai di dalam pola:
+     {n}    = nomor unit di levelnya (N5: 1-22, N4: 1-35)
+     {hari} = hari belajar ke- (1-60)
+   Contoh: "https://.../tatabahasajlptn5.html#unit-{n}"
+           "https://.../tatabahasajlptn4.html?unit={n}"
+   Link khusus per hari di HARI_LINK tetap paling diutamakan.
+   ============================================================ */
+const UNIT_PATTERN = {
+  tb5:   "",   // Tata Bahasa N5 per unit
+  tb4:   "",   // Tata Bahasa N4 per unit
+  kanji: ""    // PR Kanji per hari (pakai {hari})
+};
+
+/* ============================================================
    LINK PER HARI. Isi di dalam tanda kutip "" pada hari yang diinginkan.
    Boleh nama file saja (contoh: "tatabahasa-hari1.html") atau alamat lengkap (https://...).
    Dikosongkan ("") = otomatis pakai link standar dari blok LINKS di atas.
@@ -366,16 +382,18 @@ const A = (c,u,t) => `<a class="bt ${c}" href="${u}" target="_blank" rel="noopen
 
 const KAIWA = [1,0,1,0,0], DOK = [0,1,0,1,0];
 const toUrl = (v, def) => { v = (v||"").trim(); if(!v) return def; return /^https?:\/\//i.test(v) ? v : BASE_URL + v.replace(/^\/+/, ""); };
+const fillPat = (t, set, n) => t.replace(/\{n\}/g, set).replace(/\{hari\}/g, n);
 function dayInfo(n){
   const wd = (n-1) % HARI, lv = n <= N5 ? 5 : n <= N5+N4 ? 4 : 0;
   const set = lv===5 ? n : n-N5, c = HARI_LINK[n] || {};
   const topic = lv ? `N${lv}: ${GRAMMAR["n"+lv][set-1] || "(isi di GRAMMAR)"}` : "Review semua pola N5 dan N4";
   const btns = [];
   if(lv){
-    btns.push(["tb", toUrl(c.tb, lv===5 ? LINKS.tb5 : LINKS.tb4), "Tata Bahasa"]);
+    const tbPat = lv===5 ? UNIT_PATTERN.tb5 : UNIT_PATTERN.tb4;
+    btns.push(["tb", toUrl(c.tb, tbPat ? fillPat(tbPat, set, n) : (lv===5 ? LINKS.tb5 : LINKS.tb4)), "Tata Bahasa"]);
     btns.push(["kk", toUrl(c.kk, lv===5 ? LINKS.kk5 : LINKS.kk4), `Kosakata Set ${set}`]);
   }
-  btns.push(["kj", toUrl(c.kj, LINKS.kanji), "PR Kanji"]);
+  btns.push(["kj", toUrl(c.kj, UNIT_PATTERN.kanji ? fillPat(UNIT_PATTERN.kanji, set, n) : LINKS.kanji), "PR Kanji"]);
   if(KAIWA[wd]) btns.push(["kw", toUrl(c.kw, LINKS.kw), "Kaiwa"]);
   if(DOK[wd])   btns.push(["dk", toUrl(c.dk, LINKS.dk), "Dokkai"]);
   if(wd===4)    btns.push(["ts", toUrl(c.ts, LINKS.ts), n===HARI*MINGGU ? "Simulasi Akhir" : "Tes Evaluasi"]);
