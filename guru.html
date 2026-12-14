@@ -150,6 +150,7 @@ header{
 }
 .nav:hover{ background:rgba(255,255,255,.06); }
 .nav.active{ background:rgba(224,181,42,.14); color:var(--gold); font-weight:700; }
+.navLink{ text-decoration:none; }
 
 .main{ flex:1; padding:30px; max-width:1100px; width:100%; margin:0 auto; }
 .title{ color:var(--navy); margin:0 0 6px; }
@@ -451,6 +452,7 @@ table.studentTable tr:hover td{ background:#fffdf6; }
       <button class="nav active" data-page="dashboard" type="button">🏠 Dashboard</button>
       <button class="nav" data-page="students" type="button">👥 Daftar Siswa</button>
       <button class="nav" data-page="addstudent" type="button">➕ Tambah Siswa</button>
+      <a class="nav navLink" href="silabusjft.html">📋 Silabus JFT</a>
     </aside>
 
     <main class="main" id="mainArea"></main>
@@ -656,7 +658,7 @@ function openApp(){
   document.getElementById("loginPage").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
 
-  document.querySelectorAll(".nav").forEach(nav => {
+  document.querySelectorAll(".nav[data-page]").forEach(nav => {
     nav.onclick = function(){ showPage(this.dataset.page); };
   });
 
@@ -756,6 +758,14 @@ function renderGuruDashboard(){
         <div class="number">${totalFail}</div>
         <div class="label">Perlu perhatian</div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <h2 style="color:var(--navy);margin-bottom:4px;">Silabus JFT A2</h2>
+        <p class="desc" style="margin:0;">Jadwal harian 12 minggu: tata bahasa, 20 kosakata, dokkai, kaiwa, dan tes evaluasi.</p>
+      </div>
+      <a class="btn" href="silabusjft.html" style="text-decoration:none;display:inline-block;">📋 Buka Silabus</a>
     </div>
 
     <div class="card">
