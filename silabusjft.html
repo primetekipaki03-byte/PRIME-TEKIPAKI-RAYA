@@ -102,6 +102,19 @@ footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:v
 .calside h3{font-size:1.1rem}
 .calsm{color:var(--soft);font-size:.8rem}
 @media(max-width:760px){.calwrap{grid-template-columns:1fr}}
+.wk ul.wb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.wb li{min-width:0}
+.wb li:has(.tb),.wb li:has(.kk),.wb li:has(.kj),.wb li:has(.ts),.wb li.rv{grid-column:1/-1}
+.wb .bt{display:block;width:100%;text-align:center;padding:7px 8px;font-size:.76rem}
+.wb li.rv{padding:0}
+.dy{padding:10px 0;border-top:1px dashed var(--line)}
+.dy:first-of-type{border-top:0;padding-top:4px}
+.dh{font-size:.8rem;color:var(--soft);margin-bottom:6px;line-height:1.5}
+.dh em{font-style:normal;font-weight:700;color:var(--ink);display:block}
+.wk ul.dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.dl li{min-width:0}
+.dl li:last-child:nth-child(odd){grid-column:1/-1}
+.dl .bt{display:block;width:100%;text-align:center;padding:6px 8px;font-size:.74rem}
 .gr{margin-top:10px;padding:10px 12px;background:var(--alt);border-radius:5px;font-size:.78rem;color:var(--soft)}
 .gr b{display:block;color:var(--gold-d);font-size:.76rem;margin-bottom:4px}
 .gr ul{list-style:none;display:block;margin:0}
@@ -124,13 +137,6 @@ a:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
     <div class="seal" aria-hidden="true">合格</div><div class="eyebrow">Tekipaki Japanese Learning</div>
     <h1>Silabus JFT A2: jadwal harian 12 minggu</h1>
     <p>Setiap hari belajar satu materi tata bahasa, 20 kosakata, dan PR kanji. Setiap minggu ada dua kali dokkai, dua kali kaiwa, dan satu tes evaluasi.</p>
-    <div class="facts">
-      <div class="fact"><b>1</b> hari: tata bahasa + 20 kosakata</div>
-      <div class="fact"><b>PR</b> kanji harian</div>
-      <div class="fact"><b>2×</b> dokkai per minggu</div>
-      <div class="fact"><b>2×</b> kaiwa per minggu</div>
-      <div class="fact"><b>1×</b> tes evaluasi per minggu</div>
-    </div>
   </div>
 </header>
 
@@ -151,12 +157,6 @@ a:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
     <div class="calside" id="calside"></div>
   </div>
 </div></section>
-
-<section id="minggu1"><div class="wrap">
-  <div class="sh"><div class="tag">だいいっしゅう</div><h2>Jadwal Minggu 1</h2><div class="desc">Kegiatan tiap hari beserta tombol link materinya.</div></div>
-  <div class="days" id="d1"></div>
-</div></section>
-
 <section class="alt"><div class="wrap">
   <div class="sh"><div class="tag">ごい・るいけい</div><h2>Kosakata yang terkumpul</h2><div class="desc">Jumlah kosakata kumulatif di akhir tiap minggu. N5 dipelajari lebih dulu, lalu N4.</div></div>
   <div class="chart" id="chart" role="img" aria-label="Grafik kosakata kumulatif per minggu"></div>
@@ -185,6 +185,101 @@ const LINKS = {
   kanji: "https://primetekipaki03-byte.github.io/PRIME-TEKIPAKI-RAYA/daftarkosakata.html",     // PR Kanji harian
   ts:    "https://primetekipaki03-byte.github.io/PRIME-TEKIPAKI-RAYA/soaljlpt.html"            // Tes Evaluasi (Quiz)
 };
+
+/* ============================================================
+   LINK PER HARI. Isi di dalam tanda kutip "" pada hari yang diinginkan.
+   Boleh nama file saja (contoh: "tatabahasa-hari1.html") atau alamat lengkap (https://...).
+   Dikosongkan ("") = otomatis pakai link standar dari blok LINKS di atas.
+     tb = Tata Bahasa   kk = Kosakata   kj = PR Kanji
+     kw = Kaiwa         dk = Dokkai     ts = Tes Evaluasi
+   ============================================================ */
+const BASE_URL = "https://primetekipaki03-byte.github.io/PRIME-TEKIPAKI-RAYA/";
+const HARI_LINK = {
+  /* ---- MINGGU 1 ---- */
+  1: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: です・じゃありません (kalimat benda)
+  2: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: これ・それ・あれ dan この・その・あの
+  3: {tb:"", kk:"", kj:"", kw:""},   // Rab · N5: Partikel は・も・の
+  4: {tb:"", kk:"", kj:"", dk:""},   // Kam · N5: Partikel が・を・に
+  5: {tb:"", kk:"", kj:"", ts:""},   // Jum · N5: Partikel で・へ・と
+
+  /* ---- MINGGU 2 ---- */
+  6: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: Kata kerja bentuk ます
+  7: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: ます: negatif dan lampau
+  8: {tb:"", kk:"", kj:"", kw:""},   // Rab · N5: Partikel から・まで・ね・よ
+  9: {tb:"", kk:"", kj:"", dk:""},   // Kam · N5: あります・います (ada)
+  10: {tb:"", kk:"", kj:"", ts:""},   // Jum · N5: Kata sifat い
+
+  /* ---- MINGGU 3 ---- */
+  11: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: Kata sifat な
+  12: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: Angka, waktu, dan penghitung
+  13: {tb:"", kk:"", kj:"", kw:""},   // Rab · N5: Kata kerja bentuk て
+  14: {tb:"", kk:"", kj:"", dk:""},   // Kam · N5: ～ています
+  15: {tb:"", kk:"", kj:"", ts:""},   // Jum · N5: ～てください・～てもいいです
+
+  /* ---- MINGGU 4 ---- */
+  16: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: ～ないでください・～てはいけません
+  17: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: Kata kerja bentuk ない
+  18: {tb:"", kk:"", kj:"", kw:""},   // Rab · N5: Bentuk kamus・～ことができます
+  19: {tb:"", kk:"", kj:"", dk:""},   // Kam · N5: ～たいです・～に行く
+  20: {tb:"", kk:"", kj:"", ts:""},   // Jum · N5: ～ましょう・～ませんか
+
+  /* ---- MINGGU 5 ---- */
+  21: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: Bentuk た・～たことがあります
+  22: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: より・ほうが・いちばん dan ～から
+  23: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: Bentuk potensial (～ことができる / ～られる)
+  24: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～ながら
+  25: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～たり～たりする
+
+  /* ---- MINGGU 6 ---- */
+  26: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: ～たほうがいい・～ないほうがいい
+  27: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: Bentuk biasa (futsuukei)
+  28: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: ～と思う・～と言う
+  29: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～かもしれない
+  30: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～でしょう・～だろう
+
+  /* ---- MINGGU 7 ---- */
+  31: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: Bentuk ajakan ～よう (volisional)
+  32: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: ～つもりだ・～予定だ
+  33: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: ～ておく・～てある
+  34: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～てしまう
+  35: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～てみる・～ていく・～てくる
+
+  /* ---- MINGGU 8 ---- */
+  36: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: Kondisional ～ば
+  37: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: Kondisional ～たら
+  38: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: Kondisional ～と
+  39: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: Kondisional ～なら
+  40: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～ても・～のに
+
+  /* ---- MINGGU 9 ---- */
+  41: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: ～ので・～ために (sebab)
+  42: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: ～すぎる・～やすい・～にくい
+  43: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: ～そうだ (tampaknya)
+  44: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～そうだ (kabarnya)・～らしい
+  45: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～ようだ・～みたい
+
+  /* ---- MINGGU 10 ---- */
+  46: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: Bentuk pasif (受身)
+  47: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: Bentuk kausatif (使役)
+  48: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: Kausatif-pasif
+  49: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: Keigo: sonkeigo
+  50: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: Keigo: kenjougo
+
+  /* ---- MINGGU 11 ---- */
+  51: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: ～てあげる・～てくれる・～てもらう
+  52: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: ～ことにする・～ことになる
+  53: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: ～ようにする・～ようになる
+  54: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～はずだ・～べきだ
+  55: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～ところだ・～ばかり
+
+  /* ---- MINGGU 12 ---- */
+  56: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: ～ために・～ように (tujuan)
+  57: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: Ringkasan pola N4
+  58: {kj:"", kw:""},   // Rab · Review
+  59: {kj:"", dk:""},   // Kam · Review
+  60: {kj:"", ts:""}    // Jum · Review
+};
+/* ============================================================ */
 /* ============================================================ */
 
 /* ============================================================
@@ -269,6 +364,24 @@ const NAMA = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
 const B = (c,u,t) => `<li><a class="bt ${c}" href="${u}" target="_blank" rel="noopener">${t}</a></li>`;
 const A = (c,u,t) => `<a class="bt ${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
+const KAIWA = [1,0,1,0,0], DOK = [0,1,0,1,0];
+const toUrl = (v, def) => { v = (v||"").trim(); if(!v) return def; return /^https?:\/\//i.test(v) ? v : BASE_URL + v.replace(/^\/+/, ""); };
+function dayInfo(n){
+  const wd = (n-1) % HARI, lv = n <= N5 ? 5 : n <= N5+N4 ? 4 : 0;
+  const set = lv===5 ? n : n-N5, c = HARI_LINK[n] || {};
+  const topic = lv ? `N${lv}: ${GRAMMAR["n"+lv][set-1] || "(isi di GRAMMAR)"}` : "Review semua pola N5 dan N4";
+  const btns = [];
+  if(lv){
+    btns.push(["tb", toUrl(c.tb, lv===5 ? LINKS.tb5 : LINKS.tb4), "Tata Bahasa"]);
+    btns.push(["kk", toUrl(c.kk, lv===5 ? LINKS.kk5 : LINKS.kk4), `Kosakata Set ${set}`]);
+  }
+  btns.push(["kj", toUrl(c.kj, LINKS.kanji), "PR Kanji"]);
+  if(KAIWA[wd]) btns.push(["kw", toUrl(c.kw, LINKS.kw), "Kaiwa"]);
+  if(DOK[wd])   btns.push(["dk", toUrl(c.dk, LINKS.dk), "Dokkai"]);
+  if(wd===4)    btns.push(["ts", toUrl(c.ts, LINKS.ts), n===HARI*MINGGU ? "Simulasi Akhir" : "Tes Evaluasi"]);
+  return {n, wd, lv, set, topic, btns};
+}
+
 /* POLA MINGGUAN */
 const ROWS = [["Tata bahasa","11111","var(--navy)"],["Kosakata 20 kata","11111","var(--gold)"],["PR Kanji","11111","var(--plum)"],["Kaiwa","10100","var(--red)"],["Dokkai","01010","var(--teal)"],["Tes evaluasi","00001",""]];
 let p = '<div class="h" style="justify-content:flex-start;padding-left:14px">Kegiatan</div>' + ["Sen","Sel","Rab","Kam","Jum"].map(d => `<div class="h">${d}</div>`).join("");
@@ -307,38 +420,14 @@ for(let w=1; w<=MINGGU; w++){
   const rv = S.find(s => !s.lv);
   for(let d=a; d<=Math.min(b,N5+N4); d++){ if(d<=N5) w5++; else w4++; }
   cum.push([w5*PER, w4*PER]);
-  html += `<article class="wk" style="--c:${col}"><header><b>Minggu ${w}</b><span>Hari ${a}–${b}</span></header>`
-    + `<div class="gr"><b>Tata bahasa minggu ini</b><ul>`
-    + S.map(s => {
-        if(!s.lv) return `<li><em>Hari ${range(s.d0,s.dn)}</em> Review semua pola N5 dan N4</li>`;
-        let r = "";
-        for(let i=s.from; i<=s.to; i++) r += `<li><em>H${s.d0+(i-s.from)}</em> N${s.lv}: ${GRAMMAR["n"+s.lv][i-1] || "(isi di GRAMMAR)"}</li>`;
-        return r;
-      }).join("")
-    + `</ul></div><ul>`
-    + LS.map(s => B("tb", s.lv===5 ? LINKS.tb5 : LINKS.tb4, `Tata Bahasa N${s.lv} · H${range(s.from,s.to)}`)).join("")
-    + LS.map(s => B("kk", s.lv===5 ? LINKS.kk5 : LINKS.kk4, `Kosakata N${s.lv} · Set ${range(s.from,s.to)}`)).join("")
-    + (rv ? `<li class="rv">Review semua materi, ${rv.dn-rv.d0+1} hari terakhir</li>` : "")
-    + B("kj", LINKS.kanji, "PR Kanji")
-    + B("kw", LINKS.kw, "Kaiwa 2×") + B("dk", LINKS.dk, "Dokkai 2×")
-    + B("ts", LINKS.ts, w===MINGGU ? "Jumat: Simulasi Akhir" : "Jumat: Tes Evaluasi")
-    + `</ul></article>`;
+  let body = "";
+  for(let d=a; d<=b; d++){
+    const di = dayInfo(d);
+    body += `<div class="dy"><div class="dh"><em>Hari ${d} · ${NAMA[di.wd].slice(0,3)}</em> ${di.topic}</div><ul class="dl">${di.btns.map(x => B(x[0], x[1], x[2])).join("")}</ul></div>`;
+  }
+  html += `<article class="wk" style="--c:${col}"><header><b>Minggu ${w}</b><span>Hari ${a}–${b}</span></header>${body}</article>`;
 }
 $("weeks").innerHTML = html;
-
-/* JADWAL MINGGU 1 */
-const DAYS = ["Senin","Selasa","Rabu","Kamis","Jumat"], KAIWA = [1,0,1,0,0], DOK = [0,1,0,1,0];
-$("d1").innerHTML = DAYS.map((n,i) => {
-  const d = i+1;
-  return `<article class="day"><h3>${n}</h3><small>Hari ${d}</small><div class="gt">${GRAMMAR.n5[i] || ""}</div><ul>
-    ${B("tb",LINKS.tb5,"Tata Bahasa N5")}
-    ${B("kk",LINKS.kk5,`Kosakata N5 · Set ${d}`)}
-    ${B("kj",LINKS.kanji,"PR Kanji")}
-    ${KAIWA[i] ? B("kw",LINKS.kw,"Kaiwa") : ""}
-    ${DOK[i] ? B("dk",LINKS.dk,"Dokkai") : ""}
-    ${i===4 ? B("ts",LINKS.ts,"Tes Evaluasi") : ""}
-  </ul></article>`;
-}).join("");
 
 /* KALENDER BELAJAR */
 const _p = START_DATE.split("-").map(Number);
@@ -367,21 +456,12 @@ function sideHTML(d){
       : (diff % 7 > 4 ? "Akhir pekan, tidak ada kelas." : "Program 12 minggu sudah selesai.");
     return head + `<p class="desc">${msg}</p>`;
   }
-  const wd = (n-1) % HARI, wk = Math.floor((n-1)/HARI) + 1;
-  const lv = n <= N5 ? 5 : n <= N5+N4 ? 4 : 0;
-  const set = lv===5 ? n : n-N5;
-  const gr = lv ? GRAMMAR["n"+lv][set-1] : "Review semua pola N5 dan N4";
+  const di = dayInfo(n), wk = Math.floor((n-1)/HARI) + 1;
   return head
     + `<small class="calsm">Minggu ${wk} · Hari ${n}</small>`
-    + `<div class="gt" style="font-size:.9rem;margin-top:10px"><b>Tata bahasa${lv ? " N"+lv : ""}:</b> ${gr || "(isi di GRAMMAR)"}</div>`
-    + (lv ? `<div class="gt" style="font-size:.9rem;margin-top:4px"><b>Kosakata N${lv}:</b> Set ${set} (${PER} kata)</div>` : `<div class="gt" style="font-size:.9rem;margin-top:4px"><b>Kosakata:</b> Review semua set</div>`)
-    + `<ul class="btn-row">`
-    + (lv ? B("tb", lv===5 ? LINKS.tb5 : LINKS.tb4, `Tata Bahasa N${lv}`) + B("kk", lv===5 ? LINKS.kk5 : LINKS.kk4, `Kosakata N${lv} · Set ${set}`) : "")
-    + B("kj", LINKS.kanji, "PR Kanji")
-    + (KAIWA[wd] ? B("kw", LINKS.kw, "Kaiwa") : "")
-    + (DOK[wd] ? B("dk", LINKS.dk, "Dokkai") : "")
-    + (wd===4 ? B("ts", LINKS.ts, n===HARI*MINGGU ? "Simulasi Akhir" : "Tes Evaluasi") : "")
-    + `</ul>`;
+    + `<div class="gt" style="font-size:.9rem;margin-top:10px"><b>Tata bahasa:</b> ${di.topic}</div>`
+    + (di.lv ? `<div class="gt" style="font-size:.9rem;margin-top:4px"><b>Kosakata N${di.lv}:</b> Set ${di.set} (${PER} kata)</div>` : "")
+    + `<ul class="btn-row">${di.btns.map(x => B(x[0], x[1], x[2])).join("")}</ul>`;
 }
 function drawCal(){
   $("calttl").textContent = BULAN[view.getMonth()] + " " + view.getFullYear();
