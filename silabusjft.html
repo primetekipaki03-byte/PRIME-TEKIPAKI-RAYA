@@ -187,118 +187,112 @@ const LINKS = {
 };
 
 /* ============================================================
-   POLA LINK LANGSUNG KE UNIT / HARI
-   Isi jika halaman materi punya alamat per unit. Kosong "" = pakai link halaman biasa di atas.
-   Kode yang bisa dipakai di dalam pola:
+   ATURAN LINK OTOMATIS (isi sekali saja, berlaku untuk semua hari)
+   Kosong "" = pakai link halaman biasa dari blok LINKS di atas.
+   Kode yang otomatis diganti:
+     {slug} = kata dari daftar TB_SLUG di bawah (khusus tata bahasa)
+     {w}    = nomor minggu (1-12)
+     {d}    = hari dalam minggu (1=Senin ... 5=Jumat)
      {n}    = nomor unit di levelnya (N5: 1-22, N4: 1-35)
      {hari} = hari belajar ke- (1-60)
-   Contoh: "https://.../tatabahasajlptn5.html#unit-{n}"
-           "https://.../tatabahasajlptn4.html?unit={n}"
-   Link khusus per hari di HARI_LINK tetap paling diutamakan.
+   Contoh kaiwa: "kaiwan5.html#d{w}_{d}"  menjadi  kaiwan5.html#d1_1, #d1_3, #d2_1, dst.
+   Boleh nama file saja atau alamat lengkap https://...
    ============================================================ */
-const UNIT_PATTERN = {
-  tb5:   "",   // Tata Bahasa N5 per unit
-  tb4:   "",   // Tata Bahasa N4 per unit
-  kk5:   "",   // Kosakata N5 per set (hari)
-  kk4:   "",   // Kosakata N4 per set (hari)
-  kanji: ""    // PR Kanji per hari (pakai {hari})
+const BASE_URL = "https://primetekipaki03-byte.github.io/PRIME-TEKIPAKI-RAYA/";
+const POLA = {
+  n5: {
+    tb: "tatabahasan5_{slug}.html",     // Tata Bahasa (lihat TB_SLUG)
+    kk: "kosakatajlptn5.html",          // Kosakata
+    kj: "daftarkanjijlptn5.html",       // PR Kanji
+    kw: "kaiwan5.html#d{w}_{d}",        // Kaiwa
+    dk: "soal_dokkai_n5"                // Dokkai
+  },
+  n4: {                                  // N4 (dan hari review): kosong = pakai halaman biasa
+    tb: "",                              // contoh: "tatabahasan4_{slug}.html"
+    kk: "kosakatajlptn4.html",
+    kj: "",                              // contoh: "daftarkanjijlptn4.html"
+    kw: "",                              // contoh: "kaiwan4.html#d{w}_{d}"
+    dk: ""                               // contoh: "soal_dokkai_n4"
+  }
 };
 
 /* ============================================================
-   LINK PER HARI. Isi di dalam tanda kutip "" pada hari yang diinginkan.
-   Boleh nama file saja (contoh: "tatabahasa-hari1.html") atau alamat lengkap (https://...).
-   Dikosongkan ("") = otomatis pakai link standar dari blok LINKS di atas.
-     tb = Tata Bahasa   kk = Kosakata   kj = PR Kanji
-     kw = Kaiwa         dk = Dokkai     ts = Tes Evaluasi
+   TATA BAHASA: ketik 1 kata saja per hari (bagian tengah nama file)
+   Contoh: "wadesu"  menjadi  tatabahasan5_wadesu.html
+   Dikosongkan "" = tombol membuka halaman tata bahasa biasa.
    ============================================================ */
-const BASE_URL = "https://primetekipaki03-byte.github.io/PRIME-TEKIPAKI-RAYA/";
-const HARI_LINK = {
-  /* ---- MINGGU 1 ---- */
-  1: {tb:"tatabahasan5_wadesu.html", kk:"kosakatajlptn5.html", kj:"daftarkanjijlptn5.html", kw:"https://primetekipaki03-byte.github.io/PRIME-TEKIPAKI-RAYA/kaiwan5.html#d1_1"},   // Sen · N5: です・じゃありません (kalimat benda)
-  2: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: これ・それ・あれ dan この・その・あの
-  3: {tb:"", kk:"", kj:"", kw:""},   // Rab · N5: Partikel は・も・の
-  4: {tb:"", kk:"", kj:"", dk:""},   // Kam · N5: Partikel が・を・に
-  5: {tb:"", kk:"", kj:"", ts:""},   // Jum · N5: Partikel で・へ・と
-
-  /* ---- MINGGU 2 ---- */
-  6: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: Kata kerja bentuk ます
-  7: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: ます: negatif dan lampau
-  8: {tb:"", kk:"", kj:"", kw:""},   // Rab · N5: Partikel から・まで・ね・よ
-  9: {tb:"", kk:"", kj:"", dk:""},   // Kam · N5: あります・います (ada)
-  10: {tb:"", kk:"", kj:"", ts:""},   // Jum · N5: Kata sifat い
-
-  /* ---- MINGGU 3 ---- */
-  11: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: Kata sifat な
-  12: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: Angka, waktu, dan penghitung
-  13: {tb:"", kk:"", kj:"", kw:""},   // Rab · N5: Kata kerja bentuk て
-  14: {tb:"", kk:"", kj:"", dk:""},   // Kam · N5: ～ています
-  15: {tb:"", kk:"", kj:"", ts:""},   // Jum · N5: ～てください・～てもいいです
-
-  /* ---- MINGGU 4 ---- */
-  16: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: ～ないでください・～てはいけません
-  17: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: Kata kerja bentuk ない
-  18: {tb:"", kk:"", kj:"", kw:""},   // Rab · N5: Bentuk kamus・～ことができます
-  19: {tb:"", kk:"", kj:"", dk:""},   // Kam · N5: ～たいです・～に行く
-  20: {tb:"", kk:"", kj:"", ts:""},   // Jum · N5: ～ましょう・～ませんか
-
-  /* ---- MINGGU 5 ---- */
-  21: {tb:"", kk:"", kj:"", kw:""},   // Sen · N5: Bentuk た・～たことがあります
-  22: {tb:"", kk:"", kj:"", dk:""},   // Sel · N5: より・ほうが・いちばん dan ～から
-  23: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: Bentuk potensial (～ことができる / ～られる)
-  24: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～ながら
-  25: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～たり～たりする
-
-  /* ---- MINGGU 6 ---- */
-  26: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: ～たほうがいい・～ないほうがいい
-  27: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: Bentuk biasa (futsuukei)
-  28: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: ～と思う・～と言う
-  29: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～かもしれない
-  30: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～でしょう・～だろう
-
-  /* ---- MINGGU 7 ---- */
-  31: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: Bentuk ajakan ～よう (volisional)
-  32: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: ～つもりだ・～予定だ
-  33: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: ～ておく・～てある
-  34: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～てしまう
-  35: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～てみる・～ていく・～てくる
-
-  /* ---- MINGGU 8 ---- */
-  36: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: Kondisional ～ば
-  37: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: Kondisional ～たら
-  38: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: Kondisional ～と
-  39: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: Kondisional ～なら
-  40: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～ても・～のに
-
-  /* ---- MINGGU 9 ---- */
-  41: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: ～ので・～ために (sebab)
-  42: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: ～すぎる・～やすい・～にくい
-  43: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: ～そうだ (tampaknya)
-  44: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～そうだ (kabarnya)・～らしい
-  45: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～ようだ・～みたい
-
-  /* ---- MINGGU 10 ---- */
-  46: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: Bentuk pasif (受身)
-  47: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: Bentuk kausatif (使役)
-  48: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: Kausatif-pasif
-  49: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: Keigo: sonkeigo
-  50: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: Keigo: kenjougo
-
-  /* ---- MINGGU 11 ---- */
-  51: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: ～てあげる・～てくれる・～てもらう
-  52: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: ～ことにする・～ことになる
-  53: {tb:"", kk:"", kj:"", kw:""},   // Rab · N4: ～ようにする・～ようになる
-  54: {tb:"", kk:"", kj:"", dk:""},   // Kam · N4: ～はずだ・～べきだ
-  55: {tb:"", kk:"", kj:"", ts:""},   // Jum · N4: ～ところだ・～ばかり
-
-  /* ---- MINGGU 12 ---- */
-  56: {tb:"", kk:"", kj:"", kw:""},   // Sen · N4: ～ために・～ように (tujuan)
-  57: {tb:"", kk:"", kj:"", dk:""},   // Sel · N4: Ringkasan pola N4
-  58: {kj:"", kw:""},   // Rab · Review
-  59: {kj:"", dk:""},   // Kam · Review
-  60: {kj:"", ts:""}    // Jum · Review
+const TB_SLUG = {
+  n5: [
+    "wadesu",             // 1. です・じゃありません (kalimat benda)
+    "korearesore",        // 2. これ・それ・あれ dan この・その・あの
+    "",                   // 3. Partikel は・も・の
+    "",                   // 4. Partikel が・を・に
+    "",                   // 5. Partikel で・へ・と
+    "",                   // 6. Kata kerja bentuk ます
+    "",                   // 7. ます: negatif dan lampau
+    "",                   // 8. Partikel から・まで・ね・よ
+    "",                   // 9. あります・います (ada)
+    "",                   // 10. Kata sifat い
+    "",                   // 11. Kata sifat な
+    "",                   // 12. Angka, waktu, dan penghitung
+    "",                   // 13. Kata kerja bentuk て
+    "",                   // 14. ～ています
+    "",                   // 15. ～てください・～てもいいです
+    "",                   // 16. ～ないでください・～てはいけません
+    "",                   // 17. Kata kerja bentuk ない
+    "",                   // 18. Bentuk kamus・～ことができます
+    "",                   // 19. ～たいです・～に行く
+    "",                   // 20. ～ましょう・～ませんか
+    "",                   // 21. Bentuk た・～たことがあります
+    ""                    // 22. より・ほうが・いちばん dan ～から
+  ],
+  n4: [
+    "",                   // 1. Bentuk potensial (～ことができる / ～られる)
+    "",                   // 2. ～ながら
+    "",                   // 3. ～たり～たりする
+    "",                   // 4. ～たほうがいい・～ないほうがいい
+    "",                   // 5. Bentuk biasa (futsuukei)
+    "",                   // 6. ～と思う・～と言う
+    "",                   // 7. ～かもしれない
+    "",                   // 8. ～でしょう・～だろう
+    "",                   // 9. Bentuk ajakan ～よう (volisional)
+    "",                   // 10. ～つもりだ・～予定だ
+    "",                   // 11. ～ておく・～てある
+    "",                   // 12. ～てしまう
+    "",                   // 13. ～てみる・～ていく・～てくる
+    "",                   // 14. Kondisional ～ば
+    "",                   // 15. Kondisional ～たら
+    "",                   // 16. Kondisional ～と
+    "",                   // 17. Kondisional ～なら
+    "",                   // 18. ～ても・～のに
+    "",                   // 19. ～ので・～ために (sebab)
+    "",                   // 20. ～すぎる・～やすい・～にくい
+    "",                   // 21. ～そうだ (tampaknya)
+    "",                   // 22. ～そうだ (kabarnya)・～らしい
+    "",                   // 23. ～ようだ・～みたい
+    "",                   // 24. Bentuk pasif (受身)
+    "",                   // 25. Bentuk kausatif (使役)
+    "",                   // 26. Kausatif-pasif
+    "",                   // 27. Keigo: sonkeigo
+    "",                   // 28. Keigo: kenjougo
+    "",                   // 29. ～てあげる・～てくれる・～てもらう
+    "",                   // 30. ～ことにする・～ことになる
+    "",                   // 31. ～ようにする・～ようになる
+    "",                   // 32. ～はずだ・～べきだ
+    "",                   // 33. ～ところだ・～ばかり
+    "",                   // 34. ～ために・～ように (tujuan)
+    ""                    // 35. Ringkasan pola N4
+  ]
 };
-/* ============================================================ */
-/* ============================================================ */
+
+/* ============================================================
+   KHUSUS (opsional): ganti link untuk SATU hari saja.
+   Biasanya TIDAK PERLU diisi. Contoh:
+     3: {kj:"kanji_khusus.html", dk:"https://..."},
+   Kode: tb kk kj kw dk ts
+   ============================================================ */
+const HARI_LINK = {
+};
 
 /* ============================================================
    TOPIK TATA BAHASA PER HARI (urutan = Hari 1, Hari 2, dst.)
@@ -384,21 +378,27 @@ const A = (c,u,t) => `<a class="bt ${c}" href="${u}" target="_blank" rel="noopen
 
 const KAIWA = [1,0,1,0,0], DOK = [0,1,0,1,0];
 const toUrl = (v, def) => { v = (v||"").trim(); if(!v) return def; return /^https?:\/\//i.test(v) ? v : BASE_URL + v.replace(/^\/+/, ""); };
-const fillPat = (t, set, n) => t.replace(/\{n\}/g, set).replace(/\{hari\}/g, n);
+const fillPat = (t, x) => t.replace(/\{(\w+)\}/g, (m,k) => x[k] !== undefined ? x[k] : m);
 function dayInfo(n){
   const wd = (n-1) % HARI, lv = n <= N5 ? 5 : n <= N5+N4 ? 4 : 0;
   const set = lv===5 ? n : n-N5, c = HARI_LINK[n] || {};
   const topic = lv ? `N${lv}: ${GRAMMAR["n"+lv][set-1] || "(isi di GRAMMAR)"}` : "Review semua pola N5 dan N4";
+  const pol = POLA[lv===5 ? "n5" : "n4"];
+  const x = {n:set, hari:n, w:Math.floor((n-1)/HARI)+1, d:wd+1, slug: lv ? String((TB_SLUG["n"+lv]||[])[set-1] || "").trim() : ""};
+  const pick = (key, def) => {
+    if(c[key]) return toUrl(c[key], def);
+    const pt = (pol[key] || "").trim();
+    if(!pt || (pt.indexOf("{slug}") > -1 && !x.slug)) return def;
+    return toUrl(fillPat(pt, x), def);
+  };
   const btns = [];
   if(lv){
-    const tbPat = lv===5 ? UNIT_PATTERN.tb5 : UNIT_PATTERN.tb4;
-    btns.push(["tb", toUrl(c.tb, tbPat ? fillPat(tbPat, set, n) : (lv===5 ? LINKS.tb5 : LINKS.tb4)), "Tata Bahasa"]);
-    const kkPat = lv===5 ? UNIT_PATTERN.kk5 : UNIT_PATTERN.kk4;
-    btns.push(["kk", toUrl(c.kk, kkPat ? fillPat(kkPat, set, n) : (lv===5 ? LINKS.kk5 : LINKS.kk4)), `Kosakata Set ${set}`]);
+    btns.push(["tb", pick("tb", lv===5 ? LINKS.tb5 : LINKS.tb4), "Tata Bahasa"]);
+    btns.push(["kk", pick("kk", lv===5 ? LINKS.kk5 : LINKS.kk4), `Kosakata Set ${set}`]);
   }
-  btns.push(["kj", toUrl(c.kj, UNIT_PATTERN.kanji ? fillPat(UNIT_PATTERN.kanji, set, n) : LINKS.kanji), "PR Kanji"]);
-  if(KAIWA[wd]) btns.push(["kw", toUrl(c.kw, LINKS.kw), "Kaiwa"]);
-  if(DOK[wd])   btns.push(["dk", toUrl(c.dk, LINKS.dk), "Dokkai"]);
+  btns.push(["kj", pick("kj", LINKS.kanji), "PR Kanji"]);
+  if(KAIWA[wd]) btns.push(["kw", pick("kw", LINKS.kw), "Kaiwa"]);
+  if(DOK[wd])   btns.push(["dk", pick("dk", LINKS.dk), "Dokkai"]);
   if(wd===4)    btns.push(["ts", toUrl(c.ts, LINKS.ts), n===HARI*MINGGU ? "Simulasi Akhir" : "Tes Evaluasi"]);
   return {n, wd, lv, set, topic, btns};
 }
