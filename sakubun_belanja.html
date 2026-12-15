@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>買い物 — Sakubun Tekipaki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#F3F5F9;--ink:#16213E;--soft:#5E6781;--navy:#1B3160;--gold:#C9A24B;--gold-d:#9A7418;--paper:#EDF2F9;--line:rgba(22,33,62,.13);--on:#fff;--menu:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--gold-d:#E2C27A;--paper:#141A2A;--line:rgba(236,238,244,.15);--menu:#171C2B}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;line-height:1.8;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1050px;margin:auto;padding:0 22px}
+/* NAVBAR */
+#navbar{position:sticky;top:0;z-index:9999;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.home-btn{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.home-btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.home-icon{width:16px;height:16px;flex:none}
+.dropdown{position:relative}
+.dropdown-btn:hover,.dropdown.open .dropdown-btn{border-color:var(--gold)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--menu);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.dropdown-menu a:hover{background:var(--alt)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--menu);border-top:1px solid var(--line);padding:0 16px 12px}
+.mobile-menu.show{display:flex}
+.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:inherit;font-size:.93rem;font-weight:600;padding:14px 8px;cursor:pointer}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:var(--alt)}
+.mobile-acc-panel.show{display:flex}
+.mobile-acc-panel a{padding:12px 20px;color:var(--ink);text-decoration:none;font-size:.9rem;border-bottom:1px solid var(--line)}
+#navbar a:focus-visible,#navbar button:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
+@media(min-width:761px){.mobile-menu{display:none !important}}
+/* HERO */
+.hero{background:var(--paper);padding:55px 0}
+.hero-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
+.hero-image{width:100%;height:370px;object-fit:cover;border-radius:8px;box-shadow:0 10px 25px rgba(22,33,62,.13)}
+.hero-visual{height:370px;border-radius:8px;box-shadow:0 10px 25px rgba(22,33,62,.13);background:linear-gradient(135deg,var(--navy),var(--gold-d));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hero-visual .big{font-size:5.5rem;line-height:1.2}
+.hero-visual .jp{font-family:'Shippori Mincho',serif;font-size:2.2rem;font-weight:700;margin-top:10px}
+.seal{display:inline-block;border:2px solid #C8362E;color:#C8362E;padding:7px 13px;font-family:'Shippori Mincho',serif;font-size:1.4rem;writing-mode:vertical-rl;transform:rotate(-7deg);margin-bottom:18px}
+.eyebrow{display:table;background:var(--navy);color:#FFD23F;padding:5px 13px;border-radius:4px;font-size:.85rem;font-weight:700;margin-bottom:14px}
+.hero h1{font-family:'Shippori Mincho',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.4}
+.reading{color:var(--gold-d);font-weight:700;margin-top:5px}
+.hero-desc{color:var(--soft);margin-top:15px}
+.info-box{background:var(--bg);border:1px solid var(--gold);border-radius:7px;padding:16px;margin-top:20px;font-size:.9rem}
+.start-btn{display:inline-block;margin-top:20px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 25px;border-radius:5px;font-weight:700}
+/* SECTION */
+section{padding:55px 0}
+.section-head{margin-bottom:25px}
+.tag{color:var(--gold-d);font-size:.9rem;font-weight:700}
+h2{font-family:'Shippori Mincho',serif;font-size:1.8rem}
+.desc{color:var(--soft);margin-top:5px;font-size:.92rem}
+.alt{background:var(--alt)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.control-btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 17px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700}
+.control-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* SAKUBUN */
+.sakubun-box{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:7px;padding:30px;box-shadow:0 5px 20px rgba(22,33,62,.05)}
+.sakubun-title{text-align:center;font-family:'Shippori Mincho',serif;font-size:1.5rem;margin-bottom:25px}
+.japanese-text{font-size:1.18rem;line-height:2.5;letter-spacing:.03em;margin-bottom:10px}
+ruby{ruby-position:over}
+rt{font-size:.58em;color:var(--gold-d)}
+.id-text{background:var(--paper);border-left:4px solid var(--gold);color:var(--soft);font-size:.92rem;font-style:italic;line-height:1.9;padding:12px 16px;border-radius:4px;margin-bottom:26px}
+.id-text:last-child{margin-bottom:0}
+.sakubun-box.hide-furi rt{display:none}
+.sakubun-box.hide-id .id-text{display:none}
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vocab-card{background:var(--bg);padding:17px;border:1px solid var(--line);border-radius:5px}
+.vocab-jp{font-family:'Shippori Mincho',serif;font-size:1.25rem;font-weight:700;color:var(--navy)}
+@media(prefers-color-scheme:dark){.vocab-jp{color:var(--gold-d)}}
+.vocab-reading{font-size:.8rem;color:var(--gold-d)}
+.vocab-id{font-size:.9rem;color:var(--soft)}
+/* LATIHAN */
+.question-box{background:var(--bg);padding:22px;border:1px solid var(--line);border-radius:6px;margin-bottom:15px}
+.question-box h3{font-size:1rem;margin-bottom:12px}
+.answer{display:block;padding:10px;margin:7px 0;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.answer:has(input:checked){background:var(--paper);border-color:var(--gold)}
+.answer input{margin-right:8px}
+.check-btn{background:var(--navy);color:#fff;border:0;padding:12px 22px;border-radius:5px;cursor:pointer;font-family:inherit;font-weight:700}
+.result{margin-top:15px;font-weight:700}
+footer{padding:30px;text-align:center;color:var(--soft);border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:760px){
+.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}
+.hero-card{grid-template-columns:1fr}.hero-image{height:230px}.hero-visual{height:230px}.hero-visual .big{font-size:3.5rem}.hero-visual .jp{font-size:1.6rem}.hero{padding:30px 0}
+.wrap{padding:0 16px}section{padding:40px 0}.sakubun-box{padding:18px}.japanese-text{font-size:1.05rem}
+.vocab-grid{grid-template-columns:repeat(2,1fr)}h2{font-size:1.5rem}}
+@media(max-width:380px){.vocab-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body translate="no">
+
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-card">
+   <img class="hero-image" src="https://www.ism.life/uploads/img_oshisupa_002-14.jpg" alt="Belanja">
+    <div class="hero-visual">
+      <div class="big">🛒🛍️🏪</div>
+      <div class="jp">買い物</div>
+    </div>
+    <div>
+      <div class="seal">買物</div>
+      <div class="eyebrow">作文 — SAKUBUN</div>
+      <h1>Berbelanja</h1>
+      <div class="reading">買い物（かいもの）</div>
+      <p class="hero-desc">Ceritakan pengalaman berbelanjamu dalam bahasa Jepang! Pelajari contoh karangan berikut dan temukan kosakata baru.</p>
+      <div class="info-box">
+        <p>✏️ <b>Tugas:</b> Menulis tentang pengalaman belanja</p>
+        <p>📖 <b>Level:</b> JFT A2 / JLPT N4</p>
+        <p>📝 <b>Jumlah:</b> Sekitar 200–300 karakter</p>
+        <p>⏰ <b>Waktu latihan:</b> 20 menit</p>
+      </div>
+      <a href="#contoh" class="start-btn">▶ Mulai Belajar</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTOH SAKUBUN -->
+<section id="contoh">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">れいぶん・CONTOH KARANGAN</div>
+      <h2>Contoh Sakubun</h2>
+      <p class="desc">Baca karangan berikut. Kamu bisa menampilkan atau menyembunyikan Furigana dan arti Indonesia.</p>
+    </div>
+    <div class="controls">
+      <button class="control-btn active" id="furiBtn" onclick="toggleFuri()">あ Furigana: Tampil</button>
+      <button class="control-btn active" id="idBtn" onclick="toggleId()">🌐 Arti Indonesia: Tampil</button>
+      <button class="control-btn" onclick="resetView()">Tampilkan Semua</button>
+    </div>
+
+    <div class="sakubun-box" id="lessonBox">
+      <div class="sakubun-title">日曜日の買い物</div>
+
+      <p class="japanese-text"><ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>日曜日<rt>にちようび</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>は<ruby>母<rt>はは</rt></ruby>といっしょにスーパーへ<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。</p>
+      <p class="id-text">Minggu lalu, saya pergi berbelanja ke supermarket bersama ibu.</p>
+
+      <p class="japanese-text">スーパーは<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くにあって、<ruby>野菜<rt>やさい</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>が<ruby>安<rt>やす</rt></ruby>いです。まず、トマトとりんごを<ruby>買<rt>か</rt></ruby>いました。</p>
+      <p class="id-text">Supermarket itu dekat stasiun, dan sayur serta buahnya murah. Pertama, kami membeli tomat dan apel.</p>
+
+      <p class="japanese-text"><ruby>次<rt>つぎ</rt></ruby>に、<ruby>洋服<rt>ようふく</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。<ruby>白<rt>しろ</rt></ruby>いシャツが<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>りましたが、ちょっと<ruby>高<rt>たか</rt></ruby>かったので、<ruby>買<rt>か</rt></ruby>いませんでした。</p>
+      <p class="id-text">Selanjutnya, kami pergi ke toko pakaian. Saya suka kemeja putih, tetapi agak mahal, jadi saya tidak membelinya.</p>
+
+      <p class="japanese-text"><ruby>母<rt>はは</rt></ruby>は「あの<ruby>店<rt>みせ</rt></ruby>は<ruby>来週<rt>らいしゅう</rt></ruby>セールですよ」と<ruby>言<rt>い</rt></ruby>いました。だから、<ruby>来週<rt>らいしゅう</rt></ruby>もう<ruby>一度<rt>いちど</rt></ruby><ruby>行<rt>い</rt></ruby>くつもりです。</p>
+      <p class="id-text">Ibu berkata, "Toko itu minggu depan ada obral." Karena itu, saya berencana pergi lagi sekali minggu depan.</p>
+
+      <p class="japanese-text"><ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>のあとで、カフェでお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みました。レジでお<ruby>金<rt>かね</rt></ruby>を<ruby>払<rt>はら</rt></ruby>って、エコバッグに<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れました。</p>
+      <p class="id-text">Setelah berbelanja, kami minum teh di kafe. Di kasir saya membayar, lalu memasukkan barang belanjaan ke tas belanja ramah lingkungan.</p>
+
+      <p class="japanese-text"><ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しいですが、お<ruby>金<rt>かね</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いすぎないように、いつも<ruby>計画<rt>けいかく</rt></ruby>を<ruby>立<rt>た</rt></ruby>てます。</p>
+      <p class="id-text">Berbelanja itu menyenangkan, tetapi agar tidak menghabiskan terlalu banyak uang, saya selalu membuat rencana.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KOSAKATA -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">ことば・KOSAKATA</div>
+      <h2>Kosakata Penting</h2>
+      <p class="desc">Pelajari kosakata yang digunakan dalam karangan.</p>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-card"><div class="vocab-jp">買い物</div><div class="vocab-reading">かいもの</div><div class="vocab-id">belanja</div></div>
+      <div class="vocab-card"><div class="vocab-jp">野菜</div><div class="vocab-reading">やさい</div><div class="vocab-id">sayuran</div></div>
+      <div class="vocab-card"><div class="vocab-jp">果物</div><div class="vocab-reading">くだもの</div><div class="vocab-id">buah-buahan</div></div>
+      <div class="vocab-card"><div class="vocab-jp">安い</div><div class="vocab-reading">やすい</div><div class="vocab-id">murah</div></div>
+      <div class="vocab-card"><div class="vocab-jp">高い</div><div class="vocab-reading">たかい</div><div class="vocab-id">mahal, tinggi</div></div>
+      <div class="vocab-card"><div class="vocab-jp">洋服</div><div class="vocab-reading">ようふく</div><div class="vocab-id">pakaian (gaya Barat)</div></div>
+      <div class="vocab-card"><div class="vocab-jp">気に入る</div><div class="vocab-reading">きにいる</div><div class="vocab-id">menyukai, cocok di hati</div></div>
+      <div class="vocab-card"><div class="vocab-jp">セール</div><div class="vocab-reading">せーる</div><div class="vocab-id">obral, diskon</div></div>
+      <div class="vocab-card"><div class="vocab-jp">レジ</div><div class="vocab-reading">れじ</div><div class="vocab-id">kasir</div></div>
+      <div class="vocab-card"><div class="vocab-jp">払う</div><div class="vocab-reading">はらう</div><div class="vocab-id">membayar</div></div>
+      <div class="vocab-card"><div class="vocab-jp">荷物</div><div class="vocab-reading">にもつ</div><div class="vocab-id">barang bawaan</div></div>
+      <div class="vocab-card"><div class="vocab-jp">計画を立てる</div><div class="vocab-reading">けいかくをたてる</div><div class="vocab-id">membuat rencana</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LATIHAN -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">もんだい・LATIHAN</div>
+      <h2>Cek Pemahaman</h2>
+      <p class="desc">Jawab pertanyaan berdasarkan isi Sakubun.</p>
+    </div>
+
+    <div class="question-box">
+      <h3>1. 先週の日曜日、だれと買い物に行きましたか。</h3>
+      <label class="answer"><input type="radio" name="q1" value="a">父</label>
+      <label class="answer"><input type="radio" name="q1" value="b">母</label>
+      <label class="answer"><input type="radio" name="q1" value="c">兄</label>
+    </div>
+
+    <div class="question-box">
+      <h3>2. 白いシャツを買いませんでした。どうしてですか。</h3>
+      <label class="answer"><input type="radio" name="q2" value="a">ちょっと高かったからです</label>
+      <label class="answer"><input type="radio" name="q2" value="b">小さかったからです</label>
+      <label class="answer"><input type="radio" name="q2" value="c">好きじゃなかったからです</label>
+    </div>
+
+    <div class="question-box">
+      <h3>3. 買い物のあとで、どこでお茶を飲みましたか。</h3>
+      <label class="answer"><input type="radio" name="q3" value="a">スーパー</label>
+      <label class="answer"><input type="radio" name="q3" value="b">洋服の店</label>
+      <label class="answer"><input type="radio" name="q3" value="c">カフェ</label>
+    </div>
+
+    <div class="question-box">
+      <h3>4. 来週、もう一度どこへ行くつもりですか。</h3>
+      <label class="answer"><input type="radio" name="q4" value="a">駅</label>
+      <label class="answer"><input type="radio" name="q4" value="b">洋服の店</label>
+      <label class="answer"><input type="radio" name="q4" value="c">学校</label>
+    </div>
+
+    <button class="check-btn" onclick="checkAnswers()">Periksa Jawaban</button>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<footer>
+  © Prime Tekipaki Raya Japanese Learning
+  <br>作文を楽しく勉強しましょう
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* FURIGANA & ARTI INDONESIA */
+function toggleFuri(){
+  const hidden = $("lessonBox").classList.toggle("hide-furi");
+  $("furiBtn").classList.toggle("active", !hidden);
+  $("furiBtn").textContent = "あ Furigana: " + (hidden ? "Sembunyi" : "Tampil");
+}
+function toggleId(){
+  const hidden = $("lessonBox").classList.toggle("hide-id");
+  $("idBtn").classList.toggle("active", !hidden);
+  $("idBtn").textContent = "🌐 Arti Indonesia: " + (hidden ? "Sembunyi" : "Tampil");
+}
+function resetView(){
+  $("lessonBox").classList.remove("hide-furi","hide-id");
+  $("furiBtn").classList.add("active");
+  $("idBtn").classList.add("active");
+  $("furiBtn").textContent = "あ Furigana: Tampil";
+  $("idBtn").textContent = "🌐 Arti Indonesia: Tampil";
+}
+
+/* NAVBAR */
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("open"));
+}
+function toggleDropdown(id){
+  document.querySelectorAll(".dropdown-menu").forEach(m => {
+    if(m.id !== id){ m.classList.remove("show","align-right"); const p = m.closest(".dropdown"); if(p) p.classList.remove("open"); }
+  });
+  const menu = $(id); if(!menu) return;
+  const parent = menu.closest(".dropdown");
+  if(menu.classList.contains("show")){ menu.classList.remove("show","align-right"); if(parent) parent.classList.remove("open"); return; }
+  menu.classList.add("show"); if(parent) parent.classList.add("open");
+  menu.classList.remove("align-right");
+  if(menu.getBoundingClientRect().right > window.innerWidth - 10) menu.classList.add("align-right");
+}
+document.addEventListener("click", e => { if(!e.target.closest(".dropdown")) closeAllDropdowns(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAllDropdowns(); });
+function toggleMobileMenu(){ $("mobileMenu").classList.toggle("show"); }
+function toggleMobileAccordion(btn){
+  const panel = btn.nextElementSibling, isOpen = btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b => {
+    if(b !== btn){ b.classList.remove("open"); if(b.nextElementSibling) b.nextElementSibling.classList.remove("show"); }
+  });
+  btn.classList.toggle("open", !isOpen);
+  if(panel) panel.classList.toggle("show", !isOpen);
+}
+window.addEventListener("resize", () => {
+  closeAllDropdowns();
+  if(window.innerWidth > 760){
+    $("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p => p.classList.remove("show"));
+  }
+});
+
+/* QUIZ */
+function checkAnswers(){
+  const correct = {q1:"b", q2:"a", q3:"c", q4:"b"};
+  const total = Object.keys(correct).length;
+  let score = 0, unanswered = false;
+  for(const q in correct){
+    const sel = document.querySelector(`input[name="${q}"]:checked`);
+    if(!sel){ unanswered = true; continue; }
+    if(sel.value === correct[q]) score++;
+  }
+  $("result").textContent = unanswered
+    ? "Silakan jawab semua pertanyaan terlebih dahulu."
+    : `Hasil: ${score} dari ${total} jawaban benar. Nilai: ${Math.round(score/total*100)}%`;
+}
+
+</script>
+</body>
+</html>
