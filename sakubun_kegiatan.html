@@ -54,6 +54,11 @@ body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif
 .hero-desc{color:var(--soft);margin-top:15px}
 .info-box{background:var(--bg);border:1px solid var(--gold);border-radius:7px;padding:16px;margin-top:20px;font-size:.9rem}
 .start-btn{display:inline-block;margin-top:20px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 25px;border-radius:5px;font-weight:700}
+.hero-visual{position:relative;overflow:hidden}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sakubun-fig{margin:4px 0 28px}
+.sakubun-fig img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.sakubun-fig figcaption{margin-top:6px;text-align:center;font-size:.8rem;color:var(--soft)}
 /* SECTION */
 section{padding:55px 0}
 .section-head{margin-bottom:25px}
@@ -155,7 +160,8 @@ footer{padding:30px;text-align:center;color:var(--soft);border-top:1px solid var
 <!-- HERO -->
 <section class="hero">
   <div class="wrap hero-card">
-    <div class="hero-visual" aria-hidden="true">
+    <div class="hero-visual">
+      <img class="hero-image" src="images/mainichi-hero.webp" alt="Rutinitas sehari-hari pelajar" width="800" height="370" onerror="this.remove()">
       <div class="big">🌅 🚌 📚 🌙</div>
       <div class="jp">私の一日</div>
     </div>
@@ -198,12 +204,16 @@ footer{padding:30px;text-align:center;color:var(--soft);border-top:1px solid var
 
       <p class="japanese-text"><ruby>七時<rt>しちじ</rt></ruby>に<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、バスで<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。<ruby>学校<rt>がっこう</rt></ruby>は<ruby>八時<rt>はちじ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まります。</p>
       <p class="id-text">Pukul tujuh saya keluar rumah dan pergi ke sekolah naik bus. Sekolah dimulai pukul delapan.</p>
+      <figure class="sakubun-fig"><img src="images/mainichi-bus.webp" alt="Pelajar naik bus ke sekolah" loading="lazy" width="800" height="400" onerror="this.closest('figure').remove()"><figcaption>バスで学校へ行きます</figcaption></figure>
+
 
       <p class="japanese-text"><ruby>学校<rt>がっこう</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>や<ruby>英語<rt>えいご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。<ruby>昼<rt>ひる</rt></ruby>ごはんは<ruby>友達<rt>ともだち</rt></ruby>と<ruby>食堂<rt>しょくどう</rt></ruby>で<ruby>食<rt>た</rt></ruby>べます。</p>
       <p class="id-text">Di sekolah saya belajar bahasa Jepang dan bahasa Inggris. Makan siang saya makan bersama teman di kantin.</p>
 
       <p class="japanese-text"><ruby>学校<rt>がっこう</rt></ruby>が<ruby>終<rt>お</rt></ruby>わってから、<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>宿題<rt>しゅくだい</rt></ruby>をします。<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>るのは<ruby>五時<rt>ごじ</rt></ruby>ごろです。</p>
       <p class="id-text">Setelah sekolah selesai, saya mengerjakan PR di perpustakaan. Saya pulang ke rumah sekitar pukul lima.</p>
+      <figure class="sakubun-fig"><img src="images/mainichi-toshokan.webp" alt="Belajar di perpustakaan" loading="lazy" width="800" height="400" onerror="this.closest('figure').remove()"><figcaption>図書館で宿題をします</figcaption></figure>
+
 
       <p class="japanese-text"><ruby>夜<rt>よる</rt></ruby>は<ruby>家族<rt>かぞく</rt></ruby>と<ruby>晩<rt>ばん</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べます。それから、シャワーをあびて、<ruby>少<rt>すこ</rt></ruby>し<ruby>休<rt>やす</rt></ruby>みます。<ruby>十時<rt>じゅうじ</rt></ruby>ごろ<ruby>寝<rt>ね</rt></ruby>ます。</p>
       <p class="id-text">Malam hari saya makan malam bersama keluarga. Setelah itu, saya mandi dan beristirahat sebentar. Sekitar pukul sepuluh saya tidur.</p>
