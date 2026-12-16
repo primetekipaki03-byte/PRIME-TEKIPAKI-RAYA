@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelas Driver — Tekipaki</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#F3F5F9;--ink:#16213E;--soft:#5E6781;--navy:#1B3160;--gold:#C9A24B;--paper:#EDF2F9;--red:#C8362E;--line:rgba(22,33,62,.13);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--paper:#141A2A;--red:#F0746A;--line:rgba(236,238,244,.15);color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;line-height:1.7}
+h1,h2,h3{font-family:'Shippori Mincho',serif;line-height:1.35}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;flex-wrap:wrap;gap:8px}
+nav a,.btn{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font-weight:700;font-size:.85rem}
+nav a.home,.btn{background:var(--navy);color:#fff;border-color:var(--navy)}
+header{background:var(--paper);padding:72px 0}
+.seal{display:inline-block;border:3px solid var(--red);color:var(--red);border-radius:6px;padding:4px 12px;font:700 1.5rem 'Shippori Mincho',serif;transform:rotate(-6deg);margin-bottom:20px}
+h1{font-size:clamp(2rem,5vw,3.2rem);max-width:18ch}
+header p{max-width:50ch;color:var(--soft);margin:16px 0 26px}
+section{padding:56px 0}
+section.alt{background:var(--alt)}
+h2{font-size:1.8rem;margin-bottom:6px}
+.desc{color:var(--soft);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:6px;padding:20px}
+a.card{text-decoration:none;color:var(--ink)}
+.card b{display:block;font:700 1.5rem 'Shippori Mincho',serif}
+.card small{display:block;color:var(--soft)}
+.q button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.q button.ok{background:#1F7A4D;color:#fff}
+.q button.no{background:#B4302A;color:#fff}
+#score{margin-top:20px;font-weight:700}
+footer{padding:32px;text-align:center;color:var(--soft);border-top:1px solid var(--line);font-size:.85rem}
+</style>
+</head>
+<body translate="no">
+<nav>
+  <a href="index.html" class="home">HOME</a>
+  <div><a href="#kosakata">Kosakata</a><a href="#rambu">Rambu</a><a href="#kaiwa">Percakapan</a><a href="#quiz">Quiz</a></div>
+</nav>
+
+<header><div class="wrap">
+  <div class="seal">運転</div>
+  <h1>Kelas Driver: siap bekerja sebagai pengemudi di Jepang</h1>
+  <p>Belajar kosakata kendaraan, rambu lalu lintas, dan percakapan kerja untuk calon driver.</p>
+  <a href="#kosakata" class="btn">Mulai Belajar</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Materi Belajar</h2><p class="desc">Pilih materi yang mau dipelajari.</p>
+  <div class="grid">
+    <a class="card" href="#kosakata"><h3>🚚 Kosakata Kendaraan</h3><small>Bagian mobil dan truk</small></a>
+    <a class="card" href="#rambu"><h3>🚸 Rambu Lalu Lintas</h3><small>Tulisan yang sering terlihat di jalan</small></a>
+    <a class="card" href="#kaiwa"><h3>💬 Percakapan Kerja</h3><small>Kalimat saat mengantar barang</small></a>
+    <a class="card" href="#quiz"><h3>📝 Quiz Driver</h3><small>Cek hafalanmu</small></a>
+  </div>
+</div></section>
+
+<section class="alt" id="kosakata"><div class="wrap"><h2>Kosakata Kendaraan</h2><p class="desc">Kanji, cara baca, dan arti.</p><div class="grid" data-list="kosakata"></div></div></section>
+<section id="rambu"><div class="wrap"><h2>Rambu Lalu Lintas</h2><p class="desc">Kenali tulisannya sebelum turun ke jalan.</p><div class="grid" data-list="rambu"></div></div></section>
+<section class="alt" id="kaiwa"><div class="wrap"><h2>Percakapan Kerja</h2><p class="desc">Ucapkan dengan jelas dan sopan.</p><div class="grid" data-list="kaiwa"></div></div></section>
+<section id="quiz"><div class="wrap"><h2>Quiz Driver</h2><p class="desc">Pilih arti yang tepat.</p><div class="grid" id="quizBox"></div><p id="score" role="status"></p></div></section>
+
+<footer>© Prime Tekipaki Raya Japanese Learning</footer>
+
+<script>
+const DATA = {
+  kosakata: [["運転手","うんてんしゅ","Pengemudi"],["車両","しゃりょう","Kendaraan"],["荷物","にもつ","Barang muatan"],["燃料","ねんりょう","Bahan bakar"],["点検","てんけん","Pemeriksaan"],["車庫","しゃこ","Garasi"],["荷台","にだい","Bak muatan"],["免許証","めんきょしょう","SIM"]],
+  rambu: [["止まれ","とまれ","Berhenti"],["徐行","じょこう","Jalan pelan"],["一方通行","いっぽうつうこう","Satu arah"],["進入禁止","しんにゅうきんし","Dilarang masuk"],["駐車禁止","ちゅうしゃきんし","Dilarang parkir"],["通行止め","つうこうどめ","Jalan ditutup"]],
+  kaiwa: [["お荷物をお届けに参りました。","おにもつを おとどけに まいりました","Saya datang mengantar barang Anda."],["こちらにサインをお願いします。","こちらに サインを おねがいします","Mohon tanda tangan di sini."],["道が混んでいて、少し遅れます。","みちが こんでいて、すこし おくれます","Jalan macet, saya agak terlambat."],["出発前の点検をします。","しゅっぱつまえの てんけんを します","Saya akan cek sebelum berangkat."]]
+};
+document.querySelectorAll("[data-list]").forEach(el => {
+  el.innerHTML = DATA[el.dataset.list].map(([jp, baca, arti]) =>
+    `<div class="card"><b lang="ja">${jp}</b><small>${baca}</small>${arti}</div>`).join("");
+});
+
+const QUIZ = [
+  ["止まれ",["Berhenti","Jalan terus","Belok"],0],
+  ["荷物",["Garasi","Barang muatan","SIM"],1],
+  ["駐車禁止",["Dilarang masuk","Satu arah","Dilarang parkir"],2],
+  ["点検",["Pemeriksaan","Bahan bakar","Pengemudi"],0],
+  ["徐行",["Berhenti total","Jalan pelan","Jalan ditutup"],1]
+];
+const box = document.getElementById("quizBox");
+let benar = 0, dijawab = 0;
+box.innerHTML = QUIZ.map(([q, opsi], i) =>
+  `<div class="card q" data-i="${i}"><b lang="ja">${q}</b>${opsi.map((o, j) => `<button data-j="${j}">${o}</button>`).join("")}</div>`).join("");
+box.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const card = b.closest(".q"), kunci = QUIZ[card.dataset.i][2], semua = card.querySelectorAll("button");
+  if (card.dataset.done) return;
+  card.dataset.done = 1; dijawab++;
+  semua[kunci].classList.add("ok");
+  if (+b.dataset.j === kunci) benar++; else b.classList.add("no");
+  document.getElementById("score").textContent = `Skor: ${benar} dari ${dijawab} soal dijawab`;
+});
+</script>
+</body>
+</html>
