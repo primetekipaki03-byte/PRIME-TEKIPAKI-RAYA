@@ -36,15 +36,25 @@ a.card{text-decoration:none;color:var(--ink)}
 .q button.no{background:#B4302A;color:#fff}
 #score{margin-top:20px;font-weight:700}
 footer{padding:32px;text-align:center;color:var(--soft);border-top:1px solid var(--line);font-size:.85rem}
+nav .desk{align-items:center}
+nav button,nav summary{font:700 .85rem 'Noto Sans JP',sans-serif;color:var(--ink);background:none;cursor:pointer}
+.dd{position:relative}
+.dd>button,#burger{border:1px solid var(--line);border-radius:4px;padding:8px 14px}
+nav .menu{display:none;position:absolute;top:calc(100% + 8px);left:0;flex-direction:column;min-width:220px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+nav .dd.open .menu{display:flex}
+nav .menu a,#hp a,#hp summary{border:0;padding:10px 14px;display:block;color:var(--ink);text-decoration:none}
+#burger,#hp{display:none}
+#hp{width:100%;max-height:70vh;overflow-y:auto}
+#hp summary{font-size:.85rem}
+#hp details a{padding-left:28px;background:var(--alt);font-weight:400}
+@media(max-width:900px){nav .desk{display:none}#burger{display:block}nav #hp.show{display:block}}
+header{position:relative;overflow:hidden}header .wave{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.15) 70%,transparent 90%);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.15) 70%,transparent 90%)}header .wrap{position:relative}
 </style>
 </head>
 <body translate="no">
-<nav>
-  <a href="index.html" class="home">HOME</a>
-  <div><a href="#kosakata">Kosakata</a><a href="#rambu">Rambu</a><a href="#kaiwa">Percakapan</a><a href="#quiz">Quiz</a></div>
-</nav>
+<nav><a href="index.html" class="home">HOME</a><div class="desk"><div class="dd"><button type="button" aria-expanded="false">TEKIPAKI LEARNING ▼</button><div class="menu"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div></div><div class="dd"><button type="button" aria-expanded="false">MATERI ▼</button><div class="menu"><a href="daftarkosakata.html">Kosakata JFT</a><a href="materikosakata.html">Materi Kosakata JLPT</a><a href="materidokkai.html">Dokkai JLPT</a><a href="kaiwa.html">Kaiwa JLPT</a><a href="materitatabahasa.html">Tata Bahasa JLPT</a><a href="materikanji.html">Materi Kanji JLPT</a><a href="materisakubun.html">Sakubun Kanji JLPT</a><a href="kanjidasar.html">Kanji Flash Card</a><a href="kelasdriver.html">Kelas Driver</a></div></div><a href="kelasdriver.html">KELAS DRIVER</a><a href="soaljft.html">QUIZ JFT</a><a href="soaljlpt.html">QUIZ JLPT</a></div><button type="button" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button><div id="hp"><a href="index.html">HOME</a><details name="acc"><summary>TEKIPAKI LEARNING</summary><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></details><details name="acc"><summary>MATERI</summary><a href="daftarkosakata.html">Kosakata JFT</a><a href="materitatabahasa.html">Tata Bahasa</a><a href="materikanji.html">Materi Kanji JLPT</a><a href="kanjidasar.html">Kanji Flash Card</a><a href="materikosakata.html">Materi Kosakata JLPT</a><a href="kelasdriver.html">Kelas Driver</a></details><details name="acc"><summary>FORMULIR</summary><a href="formulir.html">Formulir Pendaftaran</a></details><a href="kelasdriver.html">KELAS DRIVER</a><a href="soaljft.html">QUIZ JFT</a><a href="soalkanji.html">QUIZ KANJI</a></div></nav>
 
-<header><div class="wrap">
+<header><svg class="wave" aria-hidden="true"><defs><pattern id="sg" width="40" height="20" patternUnits="userSpaceOnUse"><g style="fill:var(--paper);stroke:var(--navy);stroke-opacity:.2" stroke-width="1"><g id="r"><circle cx="0" cy="-10" r="20"/><circle cx="0" cy="-10" r="15"/><circle cx="0" cy="-10" r="10"/><circle cx="0" cy="-10" r="5"/></g><use href="#r" x="40" y="0"/><use href="#r" x="20" y="10"/><use href="#r" x="0" y="20"/><use href="#r" x="40" y="20"/><use href="#r" x="20" y="30"/><use href="#r" x="0" y="40"/><use href="#r" x="40" y="40"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sg)"/></svg><div class="wrap">
   <div class="seal">運転</div>
   <h1>Kelas Driver: siap bekerja sebagai pengemudi di Jepang</h1>
   <p>Belajar kosakata kendaraan, rambu lalu lintas, dan percakapan kerja untuk calon driver.</p>
@@ -57,14 +67,12 @@ footer{padding:32px;text-align:center;color:var(--soft);border-top:1px solid var
     <a class="card" href="#kosakata"><h3>🚚 Kosakata Kendaraan</h3><small>Bagian mobil dan truk</small></a>
     <a class="card" href="#rambu"><h3>🚸 Rambu Lalu Lintas</h3><small>Tulisan yang sering terlihat di jalan</small></a>
     <a class="card" href="#kaiwa"><h3>💬 Percakapan Kerja</h3><small>Kalimat saat mengantar barang</small></a>
-    <a class="card" href="#quiz"><h3>📝 Quiz Driver</h3><small>Cek hafalanmu</small></a>
   </div>
 </div></section>
 
 <section class="alt" id="kosakata"><div class="wrap"><h2>Kosakata Kendaraan</h2><p class="desc">Kanji, cara baca, dan arti.</p><div class="grid" data-list="kosakata"></div></div></section>
 <section id="rambu"><div class="wrap"><h2>Rambu Lalu Lintas</h2><p class="desc">Kenali tulisannya sebelum turun ke jalan.</p><div class="grid" data-list="rambu"></div></div></section>
 <section class="alt" id="kaiwa"><div class="wrap"><h2>Percakapan Kerja</h2><p class="desc">Ucapkan dengan jelas dan sopan.</p><div class="grid" data-list="kaiwa"></div></div></section>
-<section id="quiz"><div class="wrap"><h2>Quiz Driver</h2><p class="desc">Pilih arti yang tepat.</p><div class="grid" id="quizBox"></div><p id="score" role="status"></p></div></section>
 
 <footer>© Prime Tekipaki Raya Japanese Learning</footer>
 
@@ -79,26 +87,9 @@ document.querySelectorAll("[data-list]").forEach(el => {
     `<div class="card"><b lang="ja">${jp}</b><small>${baca}</small>${arti}</div>`).join("");
 });
 
-const QUIZ = [
-  ["止まれ",["Berhenti","Jalan terus","Belok"],0],
-  ["荷物",["Garasi","Barang muatan","SIM"],1],
-  ["駐車禁止",["Dilarang masuk","Satu arah","Dilarang parkir"],2],
-  ["点検",["Pemeriksaan","Bahan bakar","Pengemudi"],0],
-  ["徐行",["Berhenti total","Jalan pelan","Jalan ditutup"],1]
-];
-const box = document.getElementById("quizBox");
-let benar = 0, dijawab = 0;
-box.innerHTML = QUIZ.map(([q, opsi], i) =>
-  `<div class="card q" data-i="${i}"><b lang="ja">${q}</b>${opsi.map((o, j) => `<button data-j="${j}">${o}</button>`).join("")}</div>`).join("");
-box.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  const card = b.closest(".q"), kunci = QUIZ[card.dataset.i][2], semua = card.querySelectorAll("button");
-  if (card.dataset.done) return;
-  card.dataset.done = 1; dijawab++;
-  semua[kunci].classList.add("ok");
-  if (+b.dataset.j === kunci) benar++; else b.classList.add("no");
-  document.getElementById("score").textContent = `Skor: ${benar} dari ${dijawab} soal dijawab`;
-});
+const burger=document.getElementById("burger");
+burger.addEventListener("click",()=>burger.setAttribute("aria-expanded",document.getElementById("hp").classList.toggle("show")));
+document.addEventListener("click",e=>{const d=e.target.closest(".dd");document.querySelectorAll(".dd").forEach(x=>{const o=x===d&&!x.classList.contains("open");x.classList.toggle("open",o);x.firstElementChild.setAttribute("aria-expanded",o)})});
 </script>
 </body>
 </html>
