@@ -4,445 +4,124 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kosakata 安全運転の基本 · Kelas Driver</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<title>Contoh Kalimat SSW Driver · Tekipaki</title>
 <style>
-:root{
-    --navy:#001f3f;
-    --navy-deep:#001530;
-    --navy2:#022655;
-    --gold:#e0b52a;
-    --gold-bright:#facc15;
-    --paper:#fffdf7;
-    --ink:#001f3f;
-    --muted:#5b6b7d;
-}
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins","Segoe UI",Arial,sans-serif;}
-.jp{font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif;}
-html{scroll-behavior:smooth;}
-body{background:#f6f5f1;color:var(--ink);overflow-x:hidden;}
-
-/* NAVBAR */
-#navbar{position:sticky;top:0;z-index:999;background:var(--navy-deep);border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
-.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;}
-.nav-left{display:flex;align-items:center;}
-.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
-.home-btn{display:flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy-deep);text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;}
-.home-btn:hover{opacity:.85;}
-.home-icon{width:24px;height:24px;object-fit:cover;border-radius:4px;}
-.dropdown{position:relative;}
-.dropdown-btn{background:none;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;}
-.dropdown-btn:hover{background:var(--gold);color:var(--navy-deep);}
-.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:var(--navy2);border-radius:10px;overflow:hidden;min-width:220px;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.4);}
-.dropdown-menu.align-right{left:auto;right:0;}
-.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none;}
-.dropdown-menu a:hover{background:var(--gold);color:var(--navy-deep);}
-.show{display:block;}
-.nav-link-btn{display:inline-block;text-decoration:none;padding:8px 14px;border:2px solid var(--gold-bright);background:var(--gold-bright);color:var(--navy-deep);border-radius:8px;font-weight:bold;}
-.nav-link-btn:hover{background:transparent;color:var(--gold-bright);}
-.hamburger-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:2px solid var(--gold);border-radius:8px;cursor:pointer;padding:0;}
-.hamburger-btn span{display:block;width:20px;height:2px;background:var(--gold);margin:0 auto;border-radius:2px;transition:transform .25s ease,opacity .25s ease;}
-.hamburger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger-btn.open span:nth-child(2){opacity:0;}
-.hamburger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.mobile-menu{display:none;background:var(--navy-deep);border-top:1px solid rgba(250,204,21,.2);max-height:0;overflow:hidden;transition:max-height .3s ease;}
-.mobile-menu.open{max-height:80vh;overflow-y:auto;}
-.mobile-section{border-bottom:1px solid rgba(255,255,255,.08);}
-.mobile-section-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:var(--gold-bright);font-weight:700;font-size:14px;letter-spacing:.06em;padding:14px 20px;cursor:pointer;}
-.mobile-section-btn .chevron{transition:transform .2s ease;}
-.mobile-section-btn.open .chevron{transform:rotate(180deg);}
-.mobile-section-links{display:none;flex-direction:column;background:rgba(0,0,0,.15);}
-.mobile-section-links.show{display:flex;}
-.mobile-section-links a{padding:12px 30px;color:#dbe4f0;text-decoration:none;font-size:13.5px;border-top:1px solid rgba(255,255,255,.05);}
-.mobile-section-links a:hover{background:rgba(250,204,21,.12);color:var(--gold-bright);}
-.mobile-link{display:block;padding:14px 20px;color:var(--navy-deep);background:var(--gold-bright);font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;}
-.mobile-link:hover{opacity:.9;}
-@media(max-width:600px){.nav-right{display:none;}.hamburger-btn{display:flex;}.mobile-menu{display:block;}}
-
-/* HEADER */
-header{position:relative;background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,#003366 100%);color:#fff;padding:50px 20px 40px;text-align:center;overflow:hidden;}
-header .kanji-watermark{position:absolute;font-size:min(40vw,320px);font-weight:900;color:rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-46%);line-height:1;pointer-events:none;user-select:none;white-space:nowrap;}
-.header-inner{position:relative;z-index:2;}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 14px;border-radius:999px;margin-bottom:16px;}
-header h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px;}
-header p{color:#cdd8ea;max-width:680px;margin:0 auto;font-size:14.5px;line-height:1.7;}
-.search-wrap{max-width:520px;margin:22px auto 0;position:relative;z-index:2;}
-.search-wrap input{width:100%;padding:13px 18px 13px 42px;border-radius:12px;border:none;font-size:14.5px;color:var(--navy);background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);}
-.search-wrap input:focus{outline:2px solid var(--gold-bright);}
-.search-wrap::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;z-index:3;}
-.search-count{text-align:center;color:#cdd8ea;font-size:12.5px;margin-top:10px;min-height:18px;}
-.empty{display:none;text-align:center;color:var(--muted);padding:50px 20px;font-size:14px;}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40px;}
-
-/* TOOLBAR + TABEL */
-.toolbar{position:sticky;top:62px;z-index:900;background:#f6f5f1;padding:12px 20px;border-bottom:1px solid rgba(0,31,63,.1);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;}
-.tool-btn{padding:10px 18px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:var(--gold-bright);font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;transition:.15s;}
-.tool-btn:hover{background:transparent;color:var(--navy);}
-.tool-btn.off{background:var(--gold-bright);border-color:var(--gold-bright);color:var(--navy-deep);}
-.table-wrap{max-width:1200px;margin:20px auto;padding:0 20px;}
-.scroll{overflow-x:auto;border-radius:14px;box-shadow:0 6px 18px rgba(0,31,63,.1);}
-table{width:100%;border-collapse:collapse;background:var(--paper);min-width:640px;}
-th{background:var(--navy-deep);color:var(--gold-bright);text-align:left;padding:14px 16px;font-size:13px;letter-spacing:.06em;position:sticky;top:0;}
-td{padding:14px 16px;border-top:1px solid rgba(0,31,63,.08);vertical-align:top;}
-tr:hover td{background:#fff8dc;}
-tr.grp td,tr.grp:hover td{background:var(--navy2);color:var(--gold-bright);font-weight:800;font-size:14px;letter-spacing:.03em;padding:12px 16px;border-top:none;}
-tr.grp .grp-id{color:#cdd8ea;font-weight:600;margin-left:8px;font-size:13px;}
-.c-no{width:56px;color:#b8bfcb;font-weight:700;font-size:12px;}
-.c-word{width:280px;}
-.t-kanji{font-size:1.5rem;font-weight:700;color:var(--navy);line-height:2;}
-.t-mean{font-size:12.5px;color:var(--muted);margin-top:2px;}
-.s-jp{font-size:1.05rem;color:var(--navy);line-height:2.1;}
-rt{font-size:.55em;color:#a4780a;font-weight:600;}
-.s-id{font-size:12.5px;color:var(--muted);margin-top:4px;}
-body.hide-sent .c-sent{display:none;}
-body.hide-sent .c-word{width:auto;}
-tr.hide{display:none;}
-@media(max-width:600px){.toolbar{top:60px;}.t-kanji{font-size:1.25rem;}}
+:root{--navy:#001f3f;--deep:#001530;--gold:#facc15;--muted:#5b6b7d}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins","Noto Sans JP","Segoe UI",Arial,sans-serif}
+body{background:#f6f5f1;color:var(--navy)}
+nav{position:sticky;top:0;z-index:9;background:var(--deep);display:flex;justify-content:space-between;padding:10px 20px;border-bottom:2px solid #facc1540}
+nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none}
+header{background:linear-gradient(160deg,var(--deep),var(--navy) 55%,#036);color:#fff;text-align:center;padding:40px 20px}
+.chapters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chapters button{border:2px solid var(--gold);background:none;color:var(--gold);border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer}
+.chapters button.on{background:var(--gold);color:var(--deep)}
+.chapters small{display:block;font-weight:500;font-size:11px}
+h1{font-size:clamp(1.5rem,4vw,2.2rem)}
+#q{width:100%;max-width:520px;margin-top:18px;padding:13px 18px;border-radius:12px;border:0;font-size:14.5px}
+#count{font-size:12.5px;color:#cdd8ea;margin-top:8px}
+.bar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:14px}
+.bar button,.bar a{border:2px solid var(--navy);background:var(--navy);color:var(--gold);border-radius:10px;padding:10px 16px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer}
+.wrap{max-width:1200px;margin:auto;padding:0 16px;overflow-x:auto}
+table{width:100%;min-width:600px;border-collapse:collapse;background:#fffdf7}
+th{background:var(--deep);color:var(--gold);text-align:left;padding:13px 16px;font-size:13px}
+td{padding:12px 16px;border-top:1px solid #001f3f14;vertical-align:top}
+.no{width:56px;color:#a9b1c0;font-weight:700;font-size:12px}
+.w{font-size:1.4rem;font-weight:700;line-height:2}
+.s{font-size:1.05rem;line-height:2.1}
+.m{font-size:12.5px;color:var(--muted)}
+rt{font-size:.55em;color:#a4780a;font-weight:600}
+body.hide .sent{display:none}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
-
-<nav id="navbar">
-<div class="navbar-inner">
-<div class="nav-left">
-<a href="index.html" class="home-btn">
-<svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>
-HOME
-</a>
-</div>
-
-<div class="nav-right">
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
-<div class="dropdown-menu" id="materi">
-<a href="daftarkosakata.html">Kosakata JFT</a>
-<a href="kosakatan5.html">Kosakata JLPT N5</a>
-<a href="materitatabahasa.html">Tata Bahasa</a>
-<a href="daftarkanji.html">Daftar Kanji N5</a>
-<a href="daftarkanjin4.html">Daftar Kanji N4</a>
-<a href="kanjidasar.html">Kanji Flash Card</a>
-</div>
-</div>
-
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button>
-<div class="dropdown-menu" id="quiz">
-<a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a>
-<a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a>
-<a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a>
-<a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a>
-<a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a>
-</div>
-</div>
-
-<div class="dropdown">
-<button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button>
-<div class="dropdown-menu" id="kanjiquiz">
-<a href="quizkanji1.html">QUIZ KANJI 1</a>
-<a href="quizkanji2.html">QUIZ KANJI 2</a>
-<a href="quizkanji3.html">QUIZ KANJI 3</a>
-<a href="quizkanji4.html">QUIZ KANJI 4</a>
-<a href="quizkanji5.html">QUIZ KANJI 5</a>
-</div>
-</div>
-
-<a href="kanjidasar.html" class="nav-link-btn">FLASH CARD</a>
-</div>
-
-<button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
-<span></span><span></span><span></span>
-</button>
-</div>
-
-<div class="mobile-menu" id="mobileMenu">
-
-<a href="kanjidasar.html" class="mobile-link">🃏 KANJI FLASH CARD</a>
-
-<div class="mobile-section">
-<button class="mobile-section-btn" onclick="toggleMobileSection('m-materi')">MATERI <span class="chevron">▼</span></button>
-<div class="mobile-section-links" id="m-materi">
-<a href="daftarkosakata.html">Kosakata JFT</a>
-<a href="kosakatan5.html">Kosakata JLPT N5</a>
-<a href="materitatabahasa.html">Tata Bahasa</a>
-<a href="daftarkanji.html">Daftar Kanji N5</a>
-<a href="daftarkanjin4.html">Daftar Kanji N4</a>
-<a href="kanjidasar.html">Kanji Flash Card</a>
-</div>
-</div>
-
-<div class="mobile-section">
-<button class="mobile-section-btn" onclick="toggleMobileSection('m-quiz')">QUIZ JFT <span class="chevron">▼</span></button>
-<div class="mobile-section-links" id="m-quiz">
-<a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a>
-<a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a>
-<a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a>
-<a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a>
-<a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a>
-</div>
-</div>
-
-<div class="mobile-section">
-<button class="mobile-section-btn" onclick="toggleMobileSection('m-kanjiquiz')">QUIZ KANJI <span class="chevron">▼</span></button>
-<div class="mobile-section-links" id="m-kanjiquiz">
-<a href="quizkanji1.html">QUIZ KANJI 1</a>
-<a href="quizkanji2.html">QUIZ KANJI 2</a>
-<a href="quizkanji3.html">QUIZ KANJI 3</a>
-<a href="quizkanji4.html">QUIZ KANJI 4</a>
-<a href="quizkanji5.html">QUIZ KANJI 5</a>
-</div>
-</div>
-
-</div>
-</nav>
-
+<nav><a href="index.html">HOME</a><a href="kosakata-driver_homepage.html">← Daftar Bab</a></nav>
 <header>
-  <div class="kanji-watermark jp">安全</div>
-  <div class="header-inner">
-    <div class="eyebrow">🚚 KELAS DRIVER · KESELAMATAN BERKENDARA</div>
-    <h1>Kosakata 安全運転の基本</h1>
-    <p>Aturan keselamatan berkendara dan kewajiban pengemudi. Cara baca ditulis sebagai furigana di atas kanji, lengkap dengan contoh kalimat. Tekan tombol di bawah untuk menyembunyikan contoh kalimat saat ingin menguji ingatanmu.</p>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Cari kosakata, cara baca, arti, atau kalimat..." oninput="filterRows()">
-    </div>
-    <div class="search-count" id="searchCount"></div>
-  </div>
+<div class="chapters" id="chapters"></div>
+<h1 id="title"></h1>
+<input id="q" placeholder="Cari kosakata, arti, atau kalimat...">
+<div id="count"></div>
 </header>
-
-<div class="toolbar">
-  <button class="tool-btn" id="toggleBtn" onclick="toggleSent()">🙈 Sembunyikan Contoh Kalimat</button>
-  <a class="tool-btn" href="kelas_driver.html">← Kelas Driver</a>
-</div>
-
-<div class="table-wrap">
-  <div class="scroll">
-    <table>
-      <thead><tr><th>NO</th><th>KOSAKATA</th><th class="c-sent">CONTOH KALIMAT</th></tr></thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-  <div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
-</div>
-
-<footer>© 2026 Tekipaki Japanese Learning | Kosakata 安全運転の基本 · Kelas Driver</footer>
-
+<div class="bar"><button id="toggle">🙈 Sembunyikan Contoh Kalimat</button><a href="kelas_driver.html">← Kelas Driver</a></div>
+<div class="wrap"><table><thead><tr><th>NO</th><th>KOSAKATA</th><th class="sent">CONTOH KALIMAT</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<footer>© 2026 Tekipaki Japanese Learning | Contoh Kalimat SSW Driver</footer>
 <script>
-/* Format kata : kata[furigana] | arti | kalimat[furigana] | terjemahan
-   Baris yang diawali # adalah judul kelompok: #judul Jepang | judul Indonesia */
-const DATA = `
-#基本的な安全運転|Dasar Keselamatan Berkendara
-安全運転[あんぜんうんてん]|Berkendara dengan aman|私[わたし]たちは、いつも安全運転[あんぜんうんてん]を心[こころ]がけます。|Kami selalu berusaha mengemudi dengan aman.
-交通安全[こうつうあんぜん]|Keselamatan lalu lintas|春[はる]に交通安全[こうつうあんぜん]の講習[こうしゅう]があります。|Pada musim semi ada penyuluhan keselamatan lalu lintas.
-運転者[うんてんしゃ]|Pengemudi|運転者[うんてんしゃ]は、シートベルトを必[かなら]ず着[つ]けなければなりません。|Pengemudi wajib memakai sabuk pengaman.
-運転技術[うんてんぎじゅつ]|Teknik mengemudi|毎日[まいにち]の練習[れんしゅう]で、運転技術[うんてんぎじゅつ]が上達[じょうたつ]しました。|Berkat latihan setiap hari, teknik mengemudi saya meningkat.
-交通[こうつう]ルール|Peraturan lalu lintas|日本[にほん]の交通[こうつう]ルールをしっかり覚[おぼ]えてください。|Tolong hafalkan peraturan lalu lintas Jepang dengan baik.
-運転[うんてん]マナー|Etika berkendara|運転[うんてん]マナーを守[まも]ることは、事故[じこ]を防[ふせ]ぐことにつながります。|Menjaga etika berkendara berkaitan dengan pencegahan kecelakaan.
-交通事故[こうつうじこ]|Kecelakaan lalu lintas|雨[あめ]の日[ひ]は、交通事故[こうつうじこ]が増[ふ]えます。|Pada hari hujan, kecelakaan lalu lintas bertambah.
-事故防止[じこぼうし]|Pencegahan kecelakaan|会社[かいしゃ]で事故防止[じこぼうし]のミーティングをしました。|Di perusahaan kami mengadakan pertemuan pencegahan kecelakaan.
-安全確認[あんぜんかくにん]|Memastikan keselamatan|出発[しゅっぱつ]する前[まえ]に、車[くるま]の周[まわ]りの安全確認[あんぜんかくにん]をします。|Sebelum berangkat, saya memastikan keselamatan di sekitar mobil.
-危険予知[きけんよち]|Prediksi bahaya|危険予知[きけんよち]の訓練[くんれん]で、危[あぶ]ない場所[ばしょ]を考[かんが]えました。|Dalam pelatihan prediksi bahaya, kami memikirkan tempat-tempat yang berbahaya.
-危険[きけん]|Bahaya|この道[みち]は夜[よる]、とても危険[きけん]です。|Jalan ini sangat berbahaya pada malam hari.
-注意[ちゅうい]|Perhatian / waspada|雨[あめ]の日[ひ]は、スピードに注意[ちゅうい]してください。|Pada hari hujan, waspadai kecepatan.
-運転中[うんてんちゅう]|Saat mengemudi|運転中[うんてんちゅう]は、携帯電話[けいたいでんわ]を使[つか]ってはいけません。|Saat mengemudi, tidak boleh menggunakan telepon genggam.
-道路[どうろ]|Jalan raya|雪[ゆき]で道路[どうろ]が滑[すべ]りやすくなっています。|Karena salju, jalan raya menjadi licin.
-車両[しゃりょう]|Kendaraan|この車両[しゃりょう]は、毎朝[まいあさ]点検[てんけん]します。|Kendaraan ini diperiksa setiap pagi.
-#健康管理|Manajemen Kesehatan Pengemudi
-健康管理[けんこうかんり]|Manajemen kesehatan|ドライバーにとって、健康管理[けんこうかんり]はとても大切[たいせつ]です。|Bagi pengemudi, manajemen kesehatan sangat penting.
-日常[にちじょう]|Sehari-hari|日常[にちじょう]の生活[せいかつ]から、健康[けんこう]に気[き]をつけましょう。|Mari menjaga kesehatan sejak kehidupan sehari-hari.
-休日[きゅうじつ]|Hari libur|休日[きゅうじつ]は、ゆっくり休[やす]んで疲[つか]れをとります。|Pada hari libur, saya beristirahat dengan tenang untuk memulihkan rasa lelah.
-睡眠[すいみん]|Tidur|運転[うんてん]の前[まえ]に、十分[じゅうぶん]な睡眠[すいみん]をとってください。|Sebelum mengemudi, tolong tidur dengan cukup.
-睡眠不足[すいみんぶそく]|Kurang tidur|睡眠不足[すいみんぶそく]のまま運転[うんてん]するのは危険[きけん]です。|Mengemudi dalam keadaan kurang tidur itu berbahaya.
-疲労[ひろう]|Kelelahan|疲労[ひろう]がたまったら、すぐに休[やす]みましょう。|Kalau kelelahan sudah menumpuk, segera beristirahat.
-過労運転[かろううんてん]|Mengemudi saat terlalu lelah|過労運転[かろううんてん]は大[おお]きな事故[じこ]の原因[げんいん]になります。|Mengemudi saat terlalu lelah menjadi penyebab kecelakaan besar.
-体調[たいちょう]|Kondisi tubuh|毎朝[まいあさ]、運転[うんてん]の前[まえ]に体調[たいちょう]を確認[かくにん]します。|Setiap pagi sebelum mengemudi, saya memeriksa kondisi tubuh.
-体調不良[たいちょうふりょう]|Kondisi badan tidak sehat|体調不良[たいちょうふりょう]のときは、運行管理者[うんこうかんりしゃ]に連絡[れんらく]します。|Saat badan tidak sehat, saya menghubungi pengelola operasional.
-飲酒運転[いんしゅうんてん]|Mengemudi dalam pengaruh alkohol|飲酒運転[いんしゅうんてん]は法律[ほうりつ]で厳[きび]しく禁止[きんし]されています。|Mengemudi dalam pengaruh alkohol dilarang keras oleh hukum.
-酒気[しゅき]|Pengaruh alkohol|酒気[しゅき]を帯[お]びた状態[じょうたい]で運転[うんてん]してはいけません。|Tidak boleh mengemudi dalam keadaan terpengaruh alkohol.
-禁止[きんし]|Larangan|ここでの駐車[ちゅうしゃ]は禁止[きんし]です。|Parkir di sini dilarang.
-報告[ほうこく]|Melaporkan|事故[じこ]があったら、すぐに会社[かいしゃ]へ報告[ほうこく]します。|Kalau terjadi kecelakaan, segera laporkan ke perusahaan.
-#交通ルール|Peraturan Lalu Lintas
-最高速度[さいこうそくど]|Kecepatan maksimum|この道路[どうろ]の最高速度[さいこうそくど]は時速[じそく]五十[ごじゅう]キロです。|Kecepatan maksimum jalan ini adalah 50 km per jam.
-制限速度[せいげんそくど]|Batas kecepatan|制限速度[せいげんそくど]を守[まも]って走[はし]ります。|Saya berkendara sesuai batas kecepatan.
-速度[そくど]|Kecepatan|カーブの前[まえ]で速度[そくど]を落[お]とします。|Sebelum tikungan, saya mengurangi kecepatan.
-速度計[そくどけい]|Speedometer|ときどき速度計[そくどけい]を見[み]て、スピードを確認[かくにん]します。|Sesekali saya melihat speedometer untuk memeriksa kecepatan.
-交差点[こうさてん]|Persimpangan|交差点[こうさてん]では、左右[さゆう]をよく見[み]てください。|Di persimpangan, perhatikan kiri dan kanan dengan baik.
-通行[つうこう]|Melintas|この道[みち]は大型[おおがた]トラックの通行[つうこう]ができません。|Jalan ini tidak bisa dilintasi truk besar.
-車間距離[しゃかんきょり]|Jarak antar kendaraan|雨[あめ]の日[ひ]は、車間距離[しゃかんきょり]を長[なが]くとります。|Pada hari hujan, saya mengambil jarak antar kendaraan lebih panjang.
-保持[ほじ]|Mempertahankan|安全[あんぜん]な車間距離[しゃかんきょり]を保持[ほじ]してください。|Tolong pertahankan jarak aman antar kendaraan.
-急停止[きゅうていし]|Berhenti mendadak|前[まえ]の車[くるま]が急停止[きゅうていし]したので、驚[おどろ]きました。|Karena mobil di depan berhenti mendadak, saya terkejut.
-急減速[きゅうげんそく]|Mengurangi kecepatan mendadak|急減速[きゅうげんそく]すると、後[うし]ろの車[くるま]がぶつかる危険[きけん]があります。|Kalau mengurangi kecepatan mendadak, ada bahaya ditabrak mobil di belakang.
-追突[ついとつ]|Tabrakan dari belakang|信号待[しんごうま]ちで、後[うし]ろの車[くるま]に追突[ついとつ]されました。|Saat menunggu lampu lalu lintas, saya ditabrak dari belakang oleh mobil.
-一時停止[いちじていし]|Berhenti sementara|この標識[ひょうしき]の前[まえ]で一時停止[いちじていし]します。|Saya berhenti sementara di depan rambu ini.
-信号[しんごう]|Lampu lalu lintas|信号[しんごう]が赤[あか]のときは、止[と]まります。|Saat lampu merah, saya berhenti.
-遵守[じゅんしゅ]|Mematuhi|交通[こうつう]ルールの遵守[じゅんしゅ]は、運転者[うんてんしゃ]の義務[ぎむ]です。|Mematuhi peraturan lalu lintas adalah kewajiban pengemudi.
-歩行者[ほこうしゃ]|Pejalan kaki|横断歩道[おうだんほどう]では、歩行者[ほこうしゃ]が優先[ゆうせん]です。|Di zebra cross, pejalan kaki mendapat prioritas.
-自転車[じてんしゃ]|Sepeda|右折[うせつ]するとき、自転車[じてんしゃ]に注意[ちゅうい]してください。|Saat belok kanan, waspadai sepeda.
-保護[ほご]|Perlindungan|子[こ]どもや高齢者[こうれいしゃ]を保護[ほご]するのは、運転者[うんてんしゃ]の責任[せきにん]です。|Melindungi anak-anak dan lansia adalah tanggung jawab pengemudi.
-#運転時の危険|Bahaya Saat Berkendara
-携帯電話[けいたいでんわ]|Telepon genggam|運転中[うんてんちゅう]に携帯電話[けいたいでんわ]を使[つか]うのは禁止[きんし]です。|Menggunakan telepon genggam saat mengemudi dilarang.
-スマートフォン|Smartphone|スマートフォンの画面[がめん]を見[み]ながら運転[うんてん]してはいけません。|Tidak boleh mengemudi sambil melihat layar smartphone.
-使用[しよう]|Penggunaan|この機械[きかい]の使用[しよう]には、許可[きょか]が必要[ひつよう]です。|Untuk penggunaan mesin ini diperlukan izin.
-緊急自動車[きんきゅうじどうしゃ]|Kendaraan darurat|緊急自動車[きんきゅうじどうしゃ]が来[き]たら、道[みち]をゆずります。|Kalau kendaraan darurat datang, saya memberi jalan.
-優先[ゆうせん]|Mendapat prioritas|救急車[きゅうきゅうしゃ]は、ほかの車[くるま]より優先[ゆうせん]されます。|Ambulans mendapat prioritas dibanding kendaraan lain.
-踏切[ふみきり]|Perlintasan kereta|踏切[ふみきり]の前[まえ]で、必[かなら]ず一時停止[いちじていし]します。|Di depan perlintasan kereta, saya pasti berhenti sementara.
-高速道路[こうそくどうろ]|Jalan tol|高速道路[こうそくどうろ]に入[はい]る前[まえ]に、タイヤの空気圧[くうきあつ]を確認[かくにん]します。|Sebelum masuk jalan tol, saya memeriksa tekanan udara ban.
-坂道[さかみち]|Jalan menanjak/menurun|重[おも]い荷物[にもつ]を積[つ]んで坂道[さかみち]を下[くだ]るときは、ゆっくり走[はし]ります。|Saat menuruni jalan menurun dengan muatan berat, saya berkendara perlahan.
-カーブ|Tikungan|この先[さき]にカーブがあるので、速度[そくど]を落[お]としてください。|Di depan ada tikungan, jadi tolong kurangi kecepatan.
-トンネル|Terowongan|トンネルに入[はい]るときは、ライトをつけます。|Saat masuk terowongan, saya menyalakan lampu.
-異常気象[いじょうきしょう]|Cuaca ekstrem|異常気象[いじょうきしょう]のときは、無理[むり]に運転[うんてん]しません。|Saat cuaca ekstrem, saya tidak memaksakan diri mengemudi.
-大雨[おおあめ]|Hujan deras|大雨[おおあめ]で前[まえ]がよく見[み]えません。|Karena hujan deras, bagian depan tidak terlihat jelas.
-強風[きょうふう]|Angin kencang|強風[きょうふう]の日[ひ]は、橋[はし]の上[うえ]で特[とく]に注意[ちゅうい]します。|Pada hari angin kencang, saya sangat berhati-hati di atas jembatan.
-運行中止[うんこうちゅうし]|Penghentian operasional|台風[たいふう]のため、今日[きょう]は運行中止[うんこうちゅうし]になりました。|Karena topan, hari ini operasional dihentikan.
-安全[あんぜん]な場所[ばしょ]|Tempat yang aman|車[くるま]が故障[こしょう]したら、安全[あんぜん]な場所[ばしょ]に止[と]めます。|Kalau mobil rusak, saya menghentikannya di tempat yang aman.
-#運転者の義務|Kewajiban Pengemudi
-義務[ぎむ]|Kewajiban|シートベルトをつけるのは、運転者[うんてんしゃ]の義務[ぎむ]です。|Memakai sabuk pengaman adalah kewajiban pengemudi.
-責任[せきにん]|Tanggung jawab|荷物[にもつ]を安全[あんぜん]に運[はこ]ぶのは、私[わたし]たちの責任[せきにん]です。|Mengangkut barang dengan aman adalah tanggung jawab kami.
-日常点検[にちじょうてんけん]|Pemeriksaan harian kendaraan|出発[しゅっぱつ]の前[まえ]に、日常点検[にちじょうてんけん]をします。|Sebelum berangkat, saya melakukan pemeriksaan harian kendaraan.
-点検[てんけん]|Pemeriksaan|ブレーキを点検[てんけん]してから、出発[しゅっぱつ]します。|Setelah memeriksa rem, saya berangkat.
-実施[じっし]|Pelaksanaan|毎月[まいつき]、安全[あんぜん]講習[こうしゅう]を実施[じっし]します。|Setiap bulan diadakan penyuluhan keselamatan.
-確認[かくにん]|Memastikan|タイヤの空気圧[くうきあつ]を確認[かくにん]しました。|Saya sudah memastikan tekanan udara ban.
-点呼[てんこ]|Pemeriksaan dan pengarahan sebelum/sesudah tugas|出発[しゅっぱつ]の前[まえ]に、運行管理者[うんこうかんりしゃ]の点呼[てんこ]を受[う]けます。|Sebelum berangkat, saya menjalani tenko (pemeriksaan dan pengarahan) oleh pengelola operasional.
-運行管理者[うんこうかんりしゃ]|Pengelola operasional|わからないことは、運行管理者[うんこうかんりしゃ]に相談[そうだん]してください。|Kalau ada yang tidak dimengerti, konsultasikan dengan pengelola operasional.
-過積載[かせきさい]|Muatan berlebih|過積載[かせきさい]は、とても危険[きけん]なので禁止[きんし]されています。|Muatan berlebih sangat berbahaya sehingga dilarang.
-運行指示[うんこうしじ]|Instruksi operasional|運行指示[うんこうしじ]に従[したが]って、荷物[にもつ]を届[とど]けます。|Mengikuti instruksi operasional, saya mengantar barang.
-指示[しじ]|Instruksi|先輩[せんぱい]の指示[しじ]をよく聞[き]いてください。|Dengarkan baik-baik instruksi dari senior.
-従[したが]う|Mengikuti / mematuhi|会社[かいしゃ]の規則[きそく]に従[したが]います。|Saya mematuhi peraturan perusahaan.
-記録[きろく]|Catatan / merekam|運転[うんてん]の時間[じかん]を毎日[まいにち]記録[きろく]します。|Saya mencatat waktu mengemudi setiap hari.
-保存[ほぞん]|Menyimpan|運行記録[うんこうきろく]は、決[き]められた期間[きかん]、保存[ほぞん]します。|Catatan operasional disimpan selama jangka waktu yang ditentukan.
-安全意識[あんぜんいしき]|Kesadaran keselamatan|みんなで安全意識[あんぜんいしき]を高[たか]めましょう。|Mari bersama-sama meningkatkan kesadaran keselamatan.
+/* kata[furigana]|arti|kalimat[furigana]|terjemahan  ·  baris # = judul bab */
+const DATA=`
+#トラック運転者の基本
+生活[せいかつ]|Kehidupan|トラックは人々[ひとびと]の生活[せいかつ]を支[ささ]えています。|Truk mendukung kehidupan masyarakat.
+役割[やくわり]|Peran|運転者[うんてんしゃ]は大切[たいせつ]な役割[やくわり]を持[も]っています。|Pengemudi memiliki peran penting.
+大型免許[おおがためんきょ]|SIM kendaraan besar|大型免許[おおがためんきょ]を取[と]りたいです。|Saya ingin mendapatkan SIM kendaraan besar.
+荷物[にもつ]|Muatan|荷物[にもつ]を安全[あんぜん]に運[はこ]びます。|Mengangkut muatan dengan aman.
+挨拶[あいさつ]|Salam|お客様[きゃくさま]に元気[げんき]に挨拶[あいさつ]します。|Memberi salam kepada pelanggan dengan semangat.
+身[み]だしなみ|Penampilan diri|出発[しゅっぱつ]の前[まえ]に身[み]だしなみを整[ととの]えます。|Merapikan penampilan sebelum berangkat.
+睡眠[すいみん]|Tidur|前[まえ]の日[ひ]は十分[じゅうぶん]な睡眠[すいみん]をとります。|Hari sebelumnya saya tidur cukup.
+飲酒運転[いんしゅうんてん]|Mengemudi saat mabuk|飲酒運転[いんしゅうんてん]は犯罪[はんざい]です。|Mengemudi saat mabuk adalah kejahatan.
+車間距離[しゃかんきょり]|Jarak antarkendaraan|車間距離[しゃかんきょり]を十分[じゅうぶん]に取[と]ります。|Menjaga jarak antarkendaraan yang cukup.
+踏切[ふみきり]|Perlintasan kereta|踏切[ふみきり]の前[まえ]で一時停止[いちじていし]します。|Berhenti sementara di depan perlintasan.
+高速道路[こうそくどうろ]|Jalan tol|高速道路[こうそくどうろ]に入[はい]る前[まえ]に車[くるま]を点検[てんけん]します。|Memeriksa kendaraan sebelum masuk jalan tol.
+駐車[ちゅうしゃ]|Parkir|ここに駐車[ちゅうしゃ]してはいけません。|Tidak boleh parkir di sini.
+#運行業務
+出勤[しゅっきん]|Masuk kerja|毎朝[まいあさ]六時[ろくじ]に出勤[しゅっきん]します。|Setiap pagi masuk kerja jam 6.
+営業所[えいぎょうしょ]|Kantor operasional|営業所[えいぎょうしょ]で点呼[てんこ]を受[う]けます。|Menjalani tenko di kantor operasional.
+日常点検[にちじょうてんけん]|Pemeriksaan harian|出発[しゅっぱつ]の前[まえ]に日常点検[にちじょうてんけん]をします。|Melakukan pemeriksaan harian sebelum berangkat.
+点呼[てんこ]|Apel pengemudi|点呼[てんこ]は対面[たいめん]で行[おこな]います。|Tenko dilakukan dengan bertatap muka.
+運行管理者[うんこうかんりしゃ]|Pengelola operasional|運行管理者[うんこうかんりしゃ]に体調[たいちょう]を伝[つた]えます。|Menyampaikan kondisi tubuh kepada pengelola operasional.
+指示[しじ]|Instruksi|会社[かいしゃ]の指示[しじ]に従[したが]います。|Mengikuti instruksi perusahaan.
+復唱[ふくしょう]|Mengulangi ucapan|大切[たいせつ]な指示[しじ]は復唱[ふくしょう]します。|Instruksi penting saya ulangi.
+異常[いじょう]|Ketidaknormalan|ブレーキに異常[いじょう]はありません。|Tidak ada masalah pada rem.
+報告[ほうこく]|Melaporkan|事故[じこ]はすぐに報告[ほうこく]します。|Kecelakaan segera dilaporkan.
+到着[とうちゃく]|Kedatangan|到着[とうちゃく]が遅[おく]れそうです。|Sepertinya saya akan terlambat tiba.
+帰社[きしゃ]|Kembali ke kantor|帰社[きしゃ]したら車[くるま]を清掃[せいそう]します。|Setelah kembali, saya membersihkan kendaraan.
+業務記録[ぎょうむきろく]|Catatan pekerjaan|最後[さいご]に業務記録[ぎょうむきろく]を書[か]きます。|Terakhir, menulis catatan pekerjaan.
+#荷役業務
+積[つ]み込[こ]む|Memuat|荷物[にもつ]をトラックに積[つ]み込[こ]みます。|Memuat barang ke truk.
+卸[おろ]す|Menurunkan barang|倉庫[そうこ]で荷物[にもつ]を卸[おろ]します。|Menurunkan barang di gudang.
+荷主[にぬし]|Pemilik barang|荷主[にぬし]に数量[すうりょう]を確認[かくにん]します。|Memastikan jumlah kepada pemilik barang.
+荷台[にだい]|Bak kendaraan|荷台[にだい]をきれいにします。|Membersihkan bak truk.
+天地無用[てんちむよう]|Jangan dibalik|天地無用[てんちむよう]の箱[はこ]は逆[さか]さまにしません。|Kotak bertanda ini tidak boleh dibalik.
+積[つ]み付[つ]け|Penyusunan muatan|積[つ]み付[つ]けの方法[ほうほう]を習[なら]います。|Mempelajari cara menyusun muatan.
+荷崩[にくず]れ|Muatan runtuh|荷崩[にくず]れを防[ふせ]ぎます。|Mencegah muatan runtuh.
+隙間[すきま]|Celah|荷物[にもつ]の隙間[すきま]を小[ちい]さくします。|Memperkecil celah antarbarang.
+固定[こてい]|Mengikat|ロープで荷物[にもつ]を固定[こてい]します。|Mengikat barang dengan tali.
+偏荷重[へんかじゅう]|Beban tidak merata|偏荷重[へんかじゅう]は危険[きけん]です。|Beban tidak merata itu berbahaya.
+過積載[かせきさい]|Kelebihan muatan|過積載[かせきさい]は違反[いはん]です。|Kelebihan muatan adalah pelanggaran.
+フォークリフト|Forklift|フォークリフトでパレットを運[はこ]びます。|Memindahkan palet dengan forklift.
+#危険予知トレーニング
+危険予知[きけんよち]|Prediksi bahaya|みんなで危険予知[きけんよち]の訓練[くんれん]をします。|Berlatih prediksi bahaya bersama-sama.
+予測[よそく]する|Memperkirakan|次[つぎ]の動[うご]きを予測[よそく]します。|Memperkirakan gerakan berikutnya.
+避[さ]ける|Menghindari|早[はや]めに危険[きけん]を避[さ]けます。|Menghindari bahaya lebih awal.
+左折[させつ]|Belok kiri|左折[させつ]の時[とき]は自転車[じてんしゃ]に注意[ちゅうい]します。|Saat belok kiri, waspadai sepeda.
+巻[ま]き込[こ]む|Menyeret|歩行者[ほこうしゃ]を巻[ま]き込[こ]まないようにします。|Berhati-hati agar tidak menyeret pejalan kaki.
+対向車[たいこうしゃ]|Kendaraan lawan arah|対向車[たいこうしゃ]の通過[つうか]を待[ま]ちます。|Menunggu kendaraan lawan arah lewat.
+見通[みとお]し|Jarak pandang|この交差点[こうさてん]は見通[みとお]しが悪[わる]いです。|Jarak pandang di persimpangan ini buruk.
+徐行[じょこう]|Melaju perlahan|狭[せま]い道[みち]では徐行[じょこう]します。|Di jalan sempit, melaju perlahan.
+後方[こうほう]|Arah belakang|ミラーで後方[こうほう]を確認[かくにん]します。|Memeriksa bagian belakang dengan spion.
+周囲[しゅうい]|Sekitar|発進[はっしん]の前[まえ]に周囲[しゅうい]を見[み]ます。|Melihat sekitar sebelum mulai berjalan.
+渋滞[じゅうたい]|Kemacetan|渋滞[じゅうたい]では追突[ついとつ]に気[き]をつけます。|Saat macet, hati-hati tabrakan dari belakang.
+譲[ゆず]る|Memberi jalan|救急車[きゅうきゅうしゃ]に道[みち]を譲[ゆず]ります。|Memberi jalan kepada ambulans.
 `;
-
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-function ruby(t){ return esc(t).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>"); }
-function plain(t){ return t.replace(/\[[^\]]*\]/g,""); }
-function spaced(t){ return t.replace(/[\[\]]/g," "); }
-
-let total = 0, grpNo = 0, html = "";
-DATA.split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
-  if(l.startsWith("#")){
-    const [jp,id] = l.slice(1).split("|").map(s=>s.trim());
-    grpNo++;
-    html += `<tr class="grp"><td colspan="3"><span class="jp">${grpNo}. ${esc(jp)}</span><span class="grp-id">– ${esc(id)}</span></td></tr>`;
-    return;
-  }
-  const [w,m,j,t] = l.split("|").map(s=>s.trim());
-  total++;
-  const search = (plain(w)+" "+spaced(w)+" "+m+" "+plain(j)+" "+spaced(j)+" "+t).toLowerCase();
-  html += `<tr data-s="${esc(search)}">
-    <td class="c-no">${total}</td>
-    <td class="c-word"><div class="t-kanji jp">${ruby(w)}</div><div class="t-mean">${esc(m)}</div></td>
-    <td class="c-sent"><div class="s-jp jp">${ruby(j)}</div><div class="s-id">${esc(t)}</div></td>
-  </tr>`;
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+const $=i=>document.getElementById(i);
+const BAB=DATA.split("#").slice(1).map(b=>{const[t,...r]=b.trim().split("\n");return{t,rows:r.map(x=>x.split("|"))}});
+let cur=0;
+function render(){
+  const q=$("q").value.trim().toLowerCase(),b=BAB[cur];
+  const rows=b.rows.filter(r=>!q||(r.join(" ")+" "+r.join(" ").replace(/\[[^\]]*\]/g,"")).toLowerCase().includes(q));
+  $("title").textContent="Bab "+(cur+1)+": "+b.t;
+  $("tbody").innerHTML=rows.map(r=>`<tr><td class="no">${b.rows.indexOf(r)+1}</td><td><div class="w">${F(r[0])}</div><div class="m">${r[1]}</div></td><td class="sent"><div class="s">${F(r[2])}</div><div class="m">${r[3]}</div></td></tr>`).join("")||'<tr><td colspan="3">Tidak ada kosakata yang cocok.</td></tr>';
+  $("count").textContent=rows.length+" dari "+b.rows.length+" kata";
+  [...$("chapters").children].forEach((x,i)=>x.classList.toggle("on",i===cur));
+}
+BAB.forEach((b,i)=>{
+  const x=document.createElement("button");
+  x.innerHTML="Bab "+(i+1)+"<small>"+b.t+"</small>";
+  x.onclick=()=>{cur=i;$("q").value="";render()};
+  $("chapters").appendChild(x);
 });
-document.getElementById("tbody").innerHTML = html;
-
-function toggleSent(){
-  const hidden = document.body.classList.toggle("hide-sent");
-  const b = document.getElementById("toggleBtn");
-  b.classList.toggle("off", hidden);
-  b.textContent = hidden ? "👁️ Tampilkan Contoh Kalimat" : "🙈 Sembunyikan Contoh Kalimat";
-}
-
-function filterRows(){
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
-  let v = 0, grp = null, grpVisible = 0;
-  const flush = () => { if(grp) grp.classList.toggle("hide", grpVisible === 0); };
-  document.querySelectorAll("#tbody tr").forEach(tr=>{
-    if(tr.classList.contains("grp")){
-      flush(); grp = tr; grpVisible = 0; return;
-    }
-    const ok = !q || tr.dataset.s.includes(q);
-    tr.classList.toggle("hide", !ok);
-    if(ok){ v++; grpVisible++; }
-  });
-  flush();
-  document.getElementById("emptyMsg").style.display = v===0 ? "block" : "none";
-  document.getElementById("searchCount").textContent = q ? (v+" dari "+total+" kata ditemukan") : (total+" kata · "+total+" contoh kalimat");
-}
-filterRows();
-
-/* PERILAKU NAVBAR */
-function toggleDropdown(id){
-  document.querySelectorAll('.dropdown-menu').forEach(m=>{
-    if(m.id!==id){ m.classList.remove('show'); m.classList.remove('align-right'); m.closest('.dropdown').classList.remove('open'); }
-  });
-  const menu = document.getElementById(id);
-  const wrap = menu.closest('.dropdown');
-  const willShow = !menu.classList.contains('show');
-  menu.classList.toggle('show');
-  wrap.classList.toggle('open');
-  if(willShow){
-    menu.classList.remove('align-right');
-    const rect = menu.getBoundingClientRect();
-    if(rect.right > window.innerWidth - 8){ menu.classList.add('align-right'); }
-    const rect2 = menu.getBoundingClientRect();
-    if(rect2.left < 8){
-      menu.style.left = (8 - wrap.getBoundingClientRect().left) + 'px';
-      menu.style.right = 'auto';
-    }
-  }
-}
-window.addEventListener('resize', ()=>{
-  document.querySelectorAll('.dropdown-menu.show').forEach(m=>{
-    m.classList.remove('show'); m.classList.remove('align-right');
-    m.style.left = ''; m.style.right = '';
-    m.closest('.dropdown').classList.remove('open');
-  });
-  if(window.innerWidth > 600){ closeMobileMenu(); }
-});
-function toggleMobileMenu(){
-  const menu = document.getElementById('mobileMenu');
-  const btn = document.getElementById('hamburgerBtn');
-  const willOpen = !menu.classList.contains('open');
-  menu.classList.toggle('open');
-  btn.classList.toggle('open');
-  if(!willOpen){
-    document.querySelectorAll('.mobile-section-links.show').forEach(l=>l.classList.remove('show'));
-    document.querySelectorAll('.mobile-section-btn.open').forEach(b=>b.classList.remove('open'));
-  }
-}
-function closeMobileMenu(){
-  document.getElementById('mobileMenu').classList.remove('open');
-  document.getElementById('hamburgerBtn').classList.remove('open');
-  document.querySelectorAll('.mobile-section-links.show').forEach(l=>l.classList.remove('show'));
-  document.querySelectorAll('.mobile-section-btn.open').forEach(b=>b.classList.remove('open'));
-}
-function toggleMobileSection(id){
-  const links = document.getElementById(id);
-  const btn = links.previousElementSibling;
-  const willShow = !links.classList.contains('show');
-  links.classList.toggle('show');
-  btn.classList.toggle('open');
-  if(willShow){
-    document.querySelectorAll('.mobile-section-links.show').forEach(l=>{
-      if(l.id !== id){ l.classList.remove('show'); l.previousElementSibling.classList.remove('open'); }
-    });
-  }
-}
-document.addEventListener('click', e=>{
-  if(!e.target.closest('.dropdown')){
-    document.querySelectorAll('.dropdown-menu').forEach(m=>{
-      m.classList.remove('show'); m.classList.remove('align-right');
-      m.style.left = ''; m.style.right = '';
-    });
-    document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open'));
-  }
-});
-
-/* Proteksi salin */
-document.addEventListener('contextmenu', e => { if(!e.target.closest('input')) e.preventDefault(); });
-document.addEventListener('copy',        e => { if(!e.target.closest('input')) e.preventDefault(); });
-document.addEventListener('cut',         e => { if(!e.target.closest('input')) e.preventDefault(); });
-document.addEventListener('selectstart', e => { if(!e.target.closest('input')) e.preventDefault(); });
-document.addEventListener('dragstart',   e => e.preventDefault());
-document.addEventListener('keydown', e => {
-  if(e.target.closest && e.target.closest('input')) return;
-  if((e.ctrlKey && ['c','u','s','p','a'].includes(e.key.toLowerCase())) || e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase()))){ e.preventDefault(); }
-});
+$("q").oninput=render;
+$("toggle").onclick=()=>{const h=document.body.classList.toggle("hide");$("toggle").textContent=h?"👁️ Tampilkan Contoh Kalimat":"🙈 Sembunyikan Contoh Kalimat"};
+render();
 </script>
-
 </body>
 </html>
