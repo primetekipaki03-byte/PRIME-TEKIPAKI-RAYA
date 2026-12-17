@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>荷役業務 — Dokkai Tekipaki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#F3F5F9;--ink:#16213E;--soft:#5E6781;--navy:#1B3160;--gold:#C9A24B;--gold-d:#9A7418;--paper:#EDF2F9;--line:rgba(22,33,62,.13);--on:#fff;--menu:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--gold-d:#E2C27A;--paper:#141A2A;--line:rgba(236,238,244,.15);--menu:#171C2B}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;line-height:1.8;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1050px;margin:auto;padding:0 22px}
+#navbar{position:sticky;top:0;z-index:9999;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.home-btn{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.home-btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.home-icon{width:16px;height:16px;flex:none}
+.dropdown{position:relative}
+.dropdown-btn:hover,.dropdown.open .dropdown-btn{border-color:var(--gold)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--menu);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.dropdown-menu a:hover{background:var(--alt)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--menu);border-top:1px solid var(--line);padding:0 16px 12px}
+.mobile-menu.show{display:flex}
+.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:inherit;font-size:.93rem;font-weight:600;padding:14px 8px;cursor:pointer}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:var(--alt)}
+.mobile-acc-panel.show{display:flex}
+.mobile-acc-panel a{padding:12px 20px;color:var(--ink);text-decoration:none;font-size:.9rem;border-bottom:1px solid var(--line)}
+#navbar a:focus-visible,#navbar button:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
+@media(min-width:761px){.mobile-menu{display:none !important}}
+.hero{background:var(--paper);padding:55px 0}
+.hero-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
+.hero-visual{height:370px;border-radius:8px;box-shadow:0 10px 25px rgba(22,33,62,.13);background:linear-gradient(135deg,var(--navy),var(--gold-d));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;position:relative;overflow:hidden}
+.hero-visual .big{font-size:5.5rem;line-height:1.2}
+.hero-visual .jp{font-family:'Shippori Mincho',serif;font-size:2.2rem;font-weight:700;margin-top:10px}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seal{display:inline-block;border:2px solid #C8362E;color:#C8362E;padding:7px 13px;font-family:'Shippori Mincho',serif;font-size:1.4rem;writing-mode:vertical-rl;transform:rotate(-7deg);margin-bottom:18px}
+.eyebrow{display:table;background:var(--navy);color:#FFD23F;padding:5px 13px;border-radius:4px;font-size:.85rem;font-weight:700;margin-bottom:14px}
+.hero h1{font-family:'Shippori Mincho',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.4}
+.reading{color:var(--gold-d);font-weight:700;margin-top:5px}
+.hero-desc{color:var(--soft);margin-top:15px}
+.info-box{background:var(--bg);border:1px solid var(--gold);border-radius:7px;padding:16px;margin-top:20px;font-size:.9rem}
+.start-btn{display:inline-block;margin-top:20px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 25px;border-radius:5px;font-weight:700}
+section{padding:55px 0}
+.section-head{margin-bottom:25px}
+.tag{color:var(--gold-d);font-size:.9rem;font-weight:700}
+h2{font-family:'Shippori Mincho',serif;font-size:1.8rem}
+.desc{color:var(--soft);margin-top:5px;font-size:.92rem}
+.alt{background:var(--alt)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.control-btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 17px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700}
+.control-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dk-controls{margin:0 0 12px}
+.sakubun-box{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:7px;padding:30px;box-shadow:0 5px 20px rgba(22,33,62,.05);margin-bottom:24px}
+.sakubun-title{text-align:center;font-family:'Shippori Mincho',serif;font-size:1.5rem;margin:4px 0 4px}
+.sub{text-align:center;color:var(--soft);font-size:.9rem;margin-bottom:24px}
+.dk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.dk-num{color:var(--gold-d);font-weight:700;font-size:1rem}
+.dk-materi{background:var(--navy);color:#FFD23F;padding:5px 14px;border-radius:4px;font-size:.85rem;font-weight:700;letter-spacing:.03em}
+.japanese-text{font-size:1.18rem;line-height:2.5;letter-spacing:.03em;margin-bottom:10px}
+ruby{ruby-position:over}
+rt{font-size:.58em;color:var(--gold-d)}
+.id-text{background:var(--paper);border-left:4px solid var(--gold);color:var(--soft);font-size:.92rem;font-style:italic;line-height:1.9;padding:12px 16px;border-radius:4px;margin-bottom:26px}
+.inti{background:var(--alt);border:1px dashed var(--gold);border-radius:6px;padding:14px 18px;font-size:.92rem}
+.inti b{color:var(--gold-d)}
+.inti ul{margin:6px 0 0 20px}
+.inti rt{font-size:.6em}
+.vocab-block{margin-top:22px}
+.vocab-block>b{color:var(--gold-d);font-size:.95rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.vocab-card{background:var(--bg);padding:12px 14px;border:1px solid var(--line);border-radius:5px}
+.vocab-jp{font-family:'Shippori Mincho',serif;font-size:1.15rem;font-weight:700;color:var(--navy);line-height:1.4}
+@media(prefers-color-scheme:dark){.vocab-jp{color:var(--gold-d)}}
+.vocab-reading{font-size:.8rem;color:var(--gold-d)}
+.vocab-id{font-size:.88rem;color:var(--soft)}
+@media(max-width:760px){.vocab-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.vocab-grid{grid-template-columns:1fr}}
+.dokkai.hide-furi rt{display:none}
+.dokkai.hide-id .id-text,.dokkai.hide-id .inti,.dokkai.hide-id .vocab-id{display:none}
+.question-box{background:var(--bg);padding:22px;border:1px solid var(--line);border-radius:6px;margin-bottom:15px}
+.question-box h3{font-size:1rem;margin-bottom:12px}
+.answer{display:block;padding:10px;margin:7px 0;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.answer:has(input:checked){background:var(--paper);border-color:var(--gold)}
+.answer input{margin-right:8px}
+.answer.correct{background:#E3F4E6;border-color:#2E8B47;color:#14532D}
+.answer.correct::after{content:" ✔ Jawaban benar";font-size:.8rem;font-weight:700}
+.answer.wrong{background:#FBE4E2;border-color:#C8362E;color:#7A1C16}
+.answer.wrong::after{content:" ✘ Jawabanmu";font-size:.8rem;font-weight:700}
+.check-btn{background:var(--navy);color:#fff;border:0;padding:12px 22px;border-radius:5px;cursor:pointer;font-family:inherit;font-weight:700}
+.result{margin-top:15px;font-weight:700}
+.quiz-wrap{margin:0 0 48px;padding:0 4px}
+.quiz-wrap .tag{margin-bottom:8px}
+footer{padding:30px;text-align:center;color:var(--soft);border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:760px){
+.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}
+.hero-card{grid-template-columns:1fr}.hero-visual{height:230px}.hero-visual .big{font-size:3.5rem}.hero-visual .jp{font-size:1.6rem}.hero{padding:30px 0}
+.wrap{padding:0 16px}section{padding:40px 0}.sakubun-box{padding:18px}.japanese-text{font-size:1.05rem}h2{font-size:1.5rem}}
+</style>
+</head>
+<body translate="no">
+
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-card">
+    <div class="hero-visual">
+      <img class="hero-image" src="images/dokkai-bab3-hero.webp" alt="Bongkar muat barang dari truk" width="800" height="370" onerror="this.remove()">
+      <div class="big">📦 🚛 🏭</div>
+      <div class="jp">荷役業務</div>
+    </div>
+    <div>
+      <div class="seal">読解</div>
+      <div class="eyebrow">読解 — DOKKAI</div>
+      <h1>Kegiatan Bongkar Muat</h1>
+      <div class="reading">荷役業務（にやくぎょうむ）</div>
+      <p class="hero-desc">Baca 6 teks pendek tentang bongkar muat, pemeriksaan barang, pencegahan muatan runtuh, forklift, keselamatan kerja, dan penyerahan barang. Materi ini mengacu pada tema SSW Driver BAB 3.</p>
+      <a href="#bacaan" class="start-btn">▶ Mulai Belajar</a>
+    </div>
+  </div>
+</section>
+
+<section id="bacaan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">ぶんしょう・BACAAN</div>
+      <h2>Dokkai BAB 3</h2>
+      <p class="desc">Baca teks Jepang lebih dulu. Kamu bisa menampilkan atau menyembunyikan Furigana dan arti Indonesia di setiap bacaan.</p>
+    </div>
+    <div id="lessonBox">
+<div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 1</span><span class="dk-materi">BAB 3 · 1</span></div><div class="sakubun-title">荷役業務とは</div><p class="sub">Apa Itu Pekerjaan Bongkar Muat</p><p class="japanese-text"><ruby>荷役<rt>にやく</rt></ruby>とは、トラックに<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>積<rt>つ</rt></ruby>んだり、トラックから<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>降<rt>お</rt></ruby>ろしたりする<ruby>作業<rt>さぎょう</rt></ruby>です。</p><p class="id-text">Bongkar muat adalah pekerjaan memuat barang ke truk dan menurunkan barang dari truk.</p><p class="japanese-text"><ruby>荷役業務<rt>にやくぎょうむ</rt></ruby>には、<ruby>手<rt>て</rt></ruby>で<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>ぶ<ruby>作業<rt>さぎょう</rt></ruby>と、フォークリフトなどの<ruby>機械<rt>きかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>作業<rt>さぎょう</rt></ruby>があります。</p><p class="id-text">Pekerjaan bongkar muat terdiri dari pekerjaan mengangkut barang dengan tangan dan pekerjaan menggunakan mesin seperti forklift.</p><p class="japanese-text">トラック<ruby>運転者<rt>うんてんしゃ</rt></ruby>は、<ruby>運転<rt>うんてん</rt></ruby>だけでなく、<ruby>荷役<rt>にやく</rt></ruby>も<ruby>行<rt>おこな</rt></ruby>います。<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>積<rt>つ</rt></ruby>むことは、<ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために<ruby>大切<rt>たいせつ</rt></ruby>です。</p><p class="id-text">Pengemudi truk tidak hanya mengemudi, tetapi juga melakukan bongkar muat. Memuat barang dengan aman penting untuk mencegah kecelakaan.</p><div class="inti"><b>Inti bacaan</b><ul><li><ruby>荷役<rt>にやく</rt></ruby>：Bongkar muat (memuat dan menurunkan barang).</li><li>Ada pekerjaan manual dan pekerjaan dengan mesin.</li><li>Pengemudi juga melakukan bongkar muat.</li><li>Memuat barang dengan aman mencegah kecelakaan.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">荷役</div><div class="vocab-reading">にやく</div><div class="vocab-id">bongkar muat</div></div><div class="vocab-card"><div class="vocab-jp">積む</div><div class="vocab-reading">つむ</div><div class="vocab-id">memuat, menumpuk</div></div><div class="vocab-card"><div class="vocab-jp">降ろす</div><div class="vocab-reading">おろす</div><div class="vocab-id">menurunkan</div></div><div class="vocab-card"><div class="vocab-jp">作業</div><div class="vocab-reading">さぎょう</div><div class="vocab-id">pekerjaan, kerja</div></div><div class="vocab-card"><div class="vocab-jp">機械</div><div class="vocab-reading">きかい</div><div class="vocab-id">mesin</div></div><div class="vocab-card"><div class="vocab-jp">フォークリフト</div><div class="vocab-id">forklift</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 1</div><div id="quiz0"></div><button class="check-btn" onclick="checkOne(0)">Periksa Jawaban</button><div class="result" id="result0"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 2</span><span class="dk-materi">BAB 3 · 2</span></div><div class="sakubun-title">積み込み前の確認</div><p class="sub">Pemeriksaan Sebelum Memuat Barang</p><p class="japanese-text"><ruby>荷物<rt>にもつ</rt></ruby>を<ruby>積<rt>つ</rt></ruby>む<ruby>前<rt>まえ</rt></ruby>に、<ruby>伝票<rt>でんぴょう</rt></ruby>と<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じかどうか<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>荷物<rt>にもつ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>や<ruby>種類<rt>しゅるい</rt></ruby>、<ruby>届<rt>とど</rt></ruby>け<ruby>先<rt>さき</rt></ruby>を<ruby>見<rt>み</rt></ruby>ます。</p><p class="id-text">Sebelum memuat barang, periksa apakah surat jalan sesuai dengan barangnya. Lihat jumlah barang, jenisnya, dan tujuan pengiriman.</p><p class="japanese-text">また、<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>壊<rt>こわ</rt></ruby>れていないか、<ruby>濡<rt>ぬ</rt></ruby>れていないかも<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>問題<rt>もんだい</rt></ruby>があるときは、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>判断<rt>はんだん</rt></ruby>しないで、<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>します。</p><p class="id-text">Periksa juga apakah barang rusak atau basah. Jika ada masalah, jangan memutuskan sendiri, tetapi hubungi perusahaan.</p><p class="japanese-text">トラックには、<ruby>決<rt>き</rt></ruby>められた<ruby>重<rt>おも</rt></ruby>さまでしか<ruby>積<rt>つ</rt></ruby>むことができません。<ruby>最大積載量<rt>さいだいせきさいりょう</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えてはいけません。</p><p class="id-text">Truk hanya boleh memuat barang sampai batas berat yang ditentukan. Tidak boleh melebihi muatan maksimum.</p><div class="inti"><b>Inti bacaan</b><ul><li><ruby>伝票<rt>でんぴょう</rt></ruby>：Surat jalan (dokumen pengiriman).</li><li>Periksa jumlah, jenis, dan tujuan barang.</li><li>Jika ada masalah, hubungi perusahaan.</li><li><ruby>最大積載量<rt>さいだいせきさいりょう</rt></ruby>：Muatan maksimum, tidak boleh dilampaui.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">伝票</div><div class="vocab-reading">でんぴょう</div><div class="vocab-id">surat jalan, nota</div></div><div class="vocab-card"><div class="vocab-jp">届け先</div><div class="vocab-reading">とどけさき</div><div class="vocab-id">tujuan pengiriman</div></div><div class="vocab-card"><div class="vocab-jp">種類</div><div class="vocab-reading">しゅるい</div><div class="vocab-id">jenis</div></div><div class="vocab-card"><div class="vocab-jp">壊れる</div><div class="vocab-reading">こわれる</div><div class="vocab-id">rusak</div></div><div class="vocab-card"><div class="vocab-jp">濡れる</div><div class="vocab-reading">ぬれる</div><div class="vocab-id">basah</div></div><div class="vocab-card"><div class="vocab-jp">最大積載量</div><div class="vocab-reading">さいだいせきさいりょう</div><div class="vocab-id">muatan maksimum</div></div><div class="vocab-card"><div class="vocab-jp">超える</div><div class="vocab-reading">こえる</div><div class="vocab-id">melebihi</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 2</div><div id="quiz1"></div><button class="check-btn" onclick="checkOne(1)">Periksa Jawaban</button><div class="result" id="result1"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 3</span><span class="dk-materi">BAB 3 · 3</span></div><div class="sakubun-title">荷崩れの防止</div><p class="sub">Mencegah Muatan Runtuh</p><p class="japanese-text"><ruby>荷物<rt>にもつ</rt></ruby>が<ruby>崩<rt>くず</rt></ruby>れると、<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>道路<rt>どうろ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちて、<ruby>大<rt>おお</rt></ruby>きな<ruby>事故<rt>じこ</rt></ruby>になる<ruby>可能性<rt>かのうせい</rt></ruby>があります。</p><p class="id-text">Jika muatan runtuh, barang dapat jatuh ke jalan dan berpotensi menyebabkan kecelakaan besar.</p><p class="japanese-text"><ruby>荷物<rt>にもつ</rt></ruby>を<ruby>積<rt>つ</rt></ruby>むときは、<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>下<rt>した</rt></ruby>に、<ruby>軽<rt>かる</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>上<rt>うえ</rt></ruby>に<ruby>置<rt>お</rt></ruby>きます。また、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>荷台<rt>にだい</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>に<ruby>寄<rt>よ</rt></ruby>せて、<ruby>高<rt>たか</rt></ruby>く<ruby>積<rt>つ</rt></ruby>みすぎないようにします。</p><p class="id-text">Saat memuat, letakkan barang berat di bawah dan barang ringan di atas. Selain itu, kumpulkan barang di tengah bak dan jangan menumpuk terlalu tinggi.</p><p class="japanese-text"><ruby>最後<rt>さいご</rt></ruby>に、ロープやシートを<ruby>使<rt>つか</rt></ruby>って、<ruby>荷物<rt>にもつ</rt></ruby>をしっかり<ruby>固定<rt>こてい</rt></ruby>します。<ruby>出発<rt>しゅっぱつ</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に、もう<ruby>一度<rt>いちど</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>です。</p><p class="id-text">Terakhir, ikat barang dengan kuat menggunakan tali atau terpal. Penting untuk memeriksa sekali lagi sebelum berangkat.</p><div class="inti"><b>Inti bacaan</b><ul><li>Muatan runtuh bisa menyebabkan kecelakaan.</li><li>Barang berat di bawah, barang ringan di atas.</li><li>Jangan menumpuk terlalu tinggi.</li><li>Ikat dengan tali atau terpal, lalu periksa lagi sebelum berangkat.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">荷崩れ</div><div class="vocab-reading">にくずれ</div><div class="vocab-id">muatan runtuh</div></div><div class="vocab-card"><div class="vocab-jp">荷台</div><div class="vocab-reading">にだい</div><div class="vocab-id">bak truk</div></div><div class="vocab-card"><div class="vocab-jp">固定</div><div class="vocab-reading">こてい</div><div class="vocab-id">mengikat, memasang tetap</div></div><div class="vocab-card"><div class="vocab-jp">ロープ</div><div class="vocab-id">tali</div></div><div class="vocab-card"><div class="vocab-jp">シート</div><div class="vocab-id">terpal</div></div><div class="vocab-card"><div class="vocab-jp">寄せる</div><div class="vocab-reading">よせる</div><div class="vocab-id">merapatkan, menggeser ke</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 3</div><div id="quiz2"></div><button class="check-btn" onclick="checkOne(2)">Periksa Jawaban</button><div class="result" id="result2"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 4</span><span class="dk-materi">BAB 3 · 4</span></div><div class="sakubun-title">フォークリフトの使用</div><p class="sub">Penggunaan Forklift</p><p class="japanese-text">フォークリフトは、<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げて<ruby>運<rt>はこ</rt></ruby>ぶ<ruby>機械<rt>きかい</rt></ruby>です。<ruby>荷役<rt>にやく</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>でよく<ruby>使<rt>つか</rt></ruby>われます。</p><p class="id-text">Forklift adalah mesin yang mengangkat dan memindahkan barang berat. Sering digunakan dalam pekerjaan bongkar muat.</p><p class="japanese-text">フォークリフトを<ruby>運転<rt>うんてん</rt></ruby>するときは、<ruby>資格<rt>しかく</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。<ruby>最大荷重<rt>さいだいかじゅう</rt></ruby>が1トン<ruby>以上<rt>いじょう</rt></ruby>のフォークリフトは、<ruby>技能講習<rt>ぎのうこうしゅう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<ruby>人<rt>ひと</rt></ruby>だけが<ruby>運転<rt>うんてん</rt></ruby>できます。</p><p class="id-text">Untuk mengoperasikan forklift diperlukan kualifikasi. Forklift dengan beban maksimum 1 ton atau lebih hanya boleh dioperasikan oleh orang yang telah mengikuti pelatihan keterampilan.</p><p class="japanese-text"><ruby>運転中<rt>うんてんちゅう</rt></ruby>は、<ruby>周<rt>まわ</rt></ruby>りに<ruby>人<rt>ひと</rt></ruby>がいないか<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>高<rt>たか</rt></ruby>く<ruby>上<rt>あ</rt></ruby>げたまま<ruby>走<rt>はし</rt></ruby>ってはいけません。また、フォークの<ruby>上<rt>うえ</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>を<ruby>乗<rt>の</rt></ruby>せてはいけません。</p><p class="id-text">Saat mengoperasikan, pastikan tidak ada orang di sekitar. Jangan berjalan dengan barang terangkat tinggi. Selain itu, jangan menaikkan orang di atas garpu (fork).</p><div class="inti"><b>Inti bacaan</b><ul><li>Forklift mengangkat dan memindahkan barang berat.</li><li>Diperlukan kualifikasi (1 ton atau lebih: pelatihan keterampilan).</li><li>Pastikan tidak ada orang di sekitar.</li><li>Dilarang berjalan dengan muatan terangkat tinggi dan menaikkan orang di fork.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">持ち上げる</div><div class="vocab-reading">もちあげる</div><div class="vocab-id">mengangkat</div></div><div class="vocab-card"><div class="vocab-jp">資格</div><div class="vocab-reading">しかく</div><div class="vocab-id">kualifikasi</div></div><div class="vocab-card"><div class="vocab-jp">最大荷重</div><div class="vocab-reading">さいだいかじゅう</div><div class="vocab-id">beban maksimum</div></div><div class="vocab-card"><div class="vocab-jp">技能講習</div><div class="vocab-reading">ぎのうこうしゅう</div><div class="vocab-id">pelatihan keterampilan</div></div><div class="vocab-card"><div class="vocab-jp">周り</div><div class="vocab-reading">まわり</div><div class="vocab-id">sekitar</div></div><div class="vocab-card"><div class="vocab-jp">乗せる</div><div class="vocab-reading">のせる</div><div class="vocab-id">menaikkan (ke atas)</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 4</div><div id="quiz3"></div><button class="check-btn" onclick="checkOne(3)">Periksa Jawaban</button><div class="result" id="result3"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 5</span><span class="dk-materi">BAB 3 · 5</span></div><div class="sakubun-title">荷役作業中の安全</div><p class="sub">Keselamatan Saat Bongkar Muat</p><p class="japanese-text"><ruby>荷役作業<rt>にやくさぎょう</rt></ruby>をするときは、ヘルメットや<ruby>安全靴<rt>あんぜんぐつ</rt></ruby>、<ruby>手袋<rt>てぶくろ</rt></ruby>などを<ruby>身<rt>み</rt></ruby>につけます。</p><p class="id-text">Saat melakukan bongkar muat, kenakan helm, sepatu keselamatan, sarung tangan, dan sebagainya.</p><p class="japanese-text"><ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つときは、<ruby>腰<rt>こし</rt></ruby>を<ruby>曲<rt>ま</rt></ruby>げないで、ひざを<ruby>曲<rt>ま</rt></ruby>げて<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げます。<ruby>一人<rt>ひとり</rt></ruby>で<ruby>持<rt>も</rt></ruby>てない<ruby>荷物<rt>にもつ</rt></ruby>は、ほかの<ruby>人<rt>ひと</rt></ruby>に<ruby>手伝<rt>てつだ</rt></ruby>ってもらいます。</p><p class="id-text">Saat mengangkat barang berat, jangan membungkukkan pinggang, tetapi tekuk lutut saat mengangkat. Barang yang tidak bisa diangkat sendiri harus dibantu orang lain.</p><p class="japanese-text"><ruby>荷台<rt>にだい</rt></ruby>から<ruby>降<rt>お</rt></ruby>りるときは、<ruby>飛<rt>と</rt></ruby>び<ruby>降<rt>お</rt></ruby>りてはいけません。ステップを<ruby>使<rt>つか</rt></ruby>って、ゆっくり<ruby>降<rt>お</rt></ruby>ります。</p><p class="id-text">Saat turun dari bak truk, jangan melompat. Gunakan pijakan (step) dan turunlah perlahan.</p><div class="inti"><b>Inti bacaan</b><ul><li>Pakai helm, sepatu keselamatan, dan sarung tangan.</li><li>Angkat barang berat dengan menekuk lutut.</li><li>Minta bantuan jika barang terlalu berat.</li><li>Jangan melompat turun dari bak truk.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">安全靴</div><div class="vocab-reading">あんぜんぐつ</div><div class="vocab-id">sepatu keselamatan</div></div><div class="vocab-card"><div class="vocab-jp">手袋</div><div class="vocab-reading">てぶくろ</div><div class="vocab-id">sarung tangan</div></div><div class="vocab-card"><div class="vocab-jp">身につける</div><div class="vocab-reading">みにつける</div><div class="vocab-id">mengenakan</div></div><div class="vocab-card"><div class="vocab-jp">腰</div><div class="vocab-reading">こし</div><div class="vocab-id">pinggang</div></div><div class="vocab-card"><div class="vocab-jp">ひざ</div><div class="vocab-id">lutut</div></div><div class="vocab-card"><div class="vocab-jp">飛び降りる</div><div class="vocab-reading">とびおりる</div><div class="vocab-id">melompat turun</div></div><div class="vocab-card"><div class="vocab-jp">手伝う</div><div class="vocab-reading">てつだう</div><div class="vocab-id">membantu</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 5</div><div id="quiz4"></div><button class="check-btn" onclick="checkOne(4)">Periksa Jawaban</button><div class="result" id="result4"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 6</span><span class="dk-materi">BAB 3 · 6</span></div><div class="sakubun-title">荷物の受け渡し</div><p class="sub">Penyerahan Barang kepada Penerima</p><p class="japanese-text"><ruby>届<rt>とど</rt></ruby>け<ruby>先<rt>さき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたら、まず<ruby>担当者<rt>たんとうしゃ</rt></ruby>に<ruby>挨拶<rt>あいさつ</rt></ruby>をします。<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>降<rt>お</rt></ruby>ろす<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>してから、<ruby>作業<rt>さぎょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めます。</p><p class="id-text">Setelah tiba di tujuan, pertama-tama sapa petugas penerima. Pastikan tempat menurunkan barang, lalu mulai bekerja.</p><p class="japanese-text"><ruby>荷物<rt>にもつ</rt></ruby>を<ruby>降<rt>お</rt></ruby>ろしたら、<ruby>伝票<rt>でんぴょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ながら、<ruby>受取人<rt>うけとりにん</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>荷物<rt>にもつ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>や<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。そして、<ruby>受取人<rt>うけとりにん</rt></ruby>のサインやはんこをもらいます。</p><p class="id-text">Setelah menurunkan barang, periksa jumlah dan kondisi barang bersama penerima sambil melihat surat jalan. Lalu minta tanda tangan atau stempel penerima.</p><p class="japanese-text"><ruby>荷物<rt>にもつ</rt></ruby>が<ruby>壊<rt>こわ</rt></ruby>れていたり、<ruby>数<rt>かず</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>っていたりしたときは、すぐに<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>します。</p><p class="id-text">Jika barang rusak atau jumlahnya tidak sesuai, segera laporkan kepada perusahaan.</p><div class="inti"><b>Inti bacaan</b><ul><li>Sapa petugas penerima.</li><li>Periksa jumlah dan kondisi barang bersama penerima.</li><li>Minta tanda tangan atau stempel.</li><li>Jika ada masalah, segera lapor ke perusahaan.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">担当者</div><div class="vocab-reading">たんとうしゃ</div><div class="vocab-id">petugas penanggung jawab</div></div><div class="vocab-card"><div class="vocab-jp">挨拶</div><div class="vocab-reading">あいさつ</div><div class="vocab-id">salam, menyapa</div></div><div class="vocab-card"><div class="vocab-jp">受取人</div><div class="vocab-reading">うけとりにん</div><div class="vocab-id">penerima</div></div><div class="vocab-card"><div class="vocab-jp">状態</div><div class="vocab-reading">じょうたい</div><div class="vocab-id">kondisi</div></div><div class="vocab-card"><div class="vocab-jp">サイン</div><div class="vocab-id">tanda tangan</div></div><div class="vocab-card"><div class="vocab-jp">はんこ</div><div class="vocab-id">stempel</div></div><div class="vocab-card"><div class="vocab-jp">違う</div><div class="vocab-reading">ちがう</div><div class="vocab-id">berbeda, tidak sesuai</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 6</div><div id="quiz5"></div><button class="check-btn" onclick="checkOne(5)">Periksa Jawaban</button><div class="result" id="result5"></div></div>
+    </div>
+    <p class="desc"><b>Saran belajar:</b> baca teks Jepang, pahami artinya, cari informasi penting, lalu jawab soal tanpa melihat terjemahan.</p>
+  </div>
+</section>
+
+<footer>
+  © Prime Tekipaki Raya Japanese Learning
+  <br>読解を楽しく勉強しましょう
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function boxOf(btn){ return btn.closest(".dk-controls").nextElementSibling; }
+function toggleFuri(btn){
+  const box = boxOf(btn);
+  const h = box.classList.toggle("hide-furi");
+  btn.classList.toggle("active", !h);
+  btn.textContent = "あ Furigana: " + (h ? "Sembunyi" : "Tampil");
+}
+function toggleId(btn){
+  const box = boxOf(btn);
+  const h = box.classList.toggle("hide-id");
+  btn.classList.toggle("active", !h);
+  btn.textContent = "🌐 Arti Indonesia: " + (h ? "Sembunyi" : "Tampil");
+}
+function resetView(btn){
+  const box = boxOf(btn);
+  box.classList.remove("hide-furi","hide-id");
+  const [f, i] = btn.closest(".dk-controls").querySelectorAll(".control-btn");
+  f.classList.add("active"); f.textContent = "あ Furigana: Tampil";
+  i.classList.add("active"); i.textContent = "🌐 Arti Indonesia: Tampil";
+}
+/* Sisipkan tombol di atas setiap kotak bacaan */
+document.querySelectorAll(".dokkai").forEach(box => {
+  box.insertAdjacentHTML("beforebegin",
+    '<div class="controls dk-controls">' +
+    '<button class="control-btn active" onclick="toggleFuri(this)">あ Furigana: Tampil</button>' +
+    '<button class="control-btn active" onclick="toggleId(this)">🌐 Arti Indonesia: Tampil</button>' +
+    '<button class="control-btn" onclick="resetView(this)">Tampilkan Semua</button>' +
+    '</div>');
+});
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("open"));
+}
+function toggleDropdown(id){
+  document.querySelectorAll(".dropdown-menu").forEach(m => {
+    if(m.id !== id){ m.classList.remove("show","align-right"); const p = m.closest(".dropdown"); if(p) p.classList.remove("open"); }
+  });
+  const menu = $(id); if(!menu) return;
+  const parent = menu.closest(".dropdown");
+  if(menu.classList.contains("show")){ menu.classList.remove("show","align-right"); if(parent) parent.classList.remove("open"); return; }
+  menu.classList.add("show"); if(parent) parent.classList.add("open");
+  menu.classList.remove("align-right");
+  if(menu.getBoundingClientRect().right > window.innerWidth - 10) menu.classList.add("align-right");
+}
+document.addEventListener("click", e => { if(!e.target.closest(".dropdown")) closeAllDropdowns(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAllDropdowns(); });
+function toggleMobileMenu(){ $("mobileMenu").classList.toggle("show"); }
+function toggleMobileAccordion(btn){
+  const panel = btn.nextElementSibling, isOpen = btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b => {
+    if(b !== btn){ b.classList.remove("open"); if(b.nextElementSibling) b.nextElementSibling.classList.remove("show"); }
+  });
+  btn.classList.toggle("open", !isOpen);
+  if(panel) panel.classList.toggle("show", !isOpen);
+}
+window.addEventListener("resize", () => {
+  closeAllDropdowns();
+  if(window.innerWidth > 760){
+    $("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p => p.classList.remove("show"));
+  }
+});
+
+/* QUIZ */
+const Q = [
+ [["荷役とは何ですか。",["トラックに荷物を積んだり、降ろしたりする作業","荷物を作る作業","トラックを洗う作業"],0],
+  ["荷役業務には、どんな作業がありますか。",["運転する作業だけ","手で運ぶ作業と、機械を使う作業","荷物を売る作業"],1],
+  ["荷物を安全に積むことは、なぜ大切ですか。",["荷物を重くするため","仕事を休むため","事故を防ぐため"],2]],
+ [["荷物を積む前に、荷物と同じか確認するものは何ですか。",["伝票","ナンバープレート","地図"],0],
+  ["荷物に問題があるとき、どうしますか。",["自分で判断して積む","会社に連絡する","荷物を捨てる"],1],
+  ["トラックの積み方について、正しいのはどれですか。",["好きなだけ積んでもいい","軽い荷物しか積めない","最大積載量を超えてはいけない"],2]],
+ [["荷物が崩れると、どうなる可能性がありますか。",["荷物が道路に落ちて、大きな事故になる","荷物が軽くなる","会社が休みになる"],0],
+  ["荷物を積むとき、重い荷物はどこに置きますか。",["上","下","運転席"],1],
+  ["出発する前に、何をすることが大切ですか。",["荷物を高く積む","荷物を減らす","荷物をもう一度確認する"],2]],
+ [["フォークリフトは、何をする機械ですか。",["重い荷物を持ち上げて運ぶ","道を作る","荷物を洗う"],0],
+  ["最大荷重が1トン以上のフォークリフトは、だれが運転できますか。",["だれでも","技能講習を受けた人だけ","お客様だけ"],1],
+  ["フォークリフトの運転中にしてはいけないことはどれですか。",["周りの人を確認する","ゆっくり走る","荷物を高く上げたまま走る"],2]],
+ [["荷役作業をするとき、何を身につけますか。",["ヘルメットや安全靴、手袋","サンダル","スーツ"],0],
+  ["重い荷物を持つとき、どうしますか。",["腰を曲げて持ち上げる","ひざを曲げて持ち上げる","片手で持つ"],1],
+  ["荷台から降りるとき、してはいけないことは何ですか。",["ゆっくり降りる","ステップを使う","飛び降りる"],2]],
+ [["届け先に着いたら、まず何をしますか。",["担当者に挨拶をする","すぐに帰る","荷物を捨てる"],0],
+  ["荷物を降ろしたあと、だれと一緒に荷物を確認しますか。",["警察","受取人","会社の社長"],1],
+  ["荷物が壊れていたとき、どうしますか。",["黙って帰る","自分で捨てる","すぐに会社に報告する"],2]]
+];
+Q.forEach((set,i) => {
+  $("quiz"+i).innerHTML = set.map((q,k) => `<div class="question-box"><h3>${k+1}. ${q[0]}</h3>` +
+    q[1].map((o,j) => `<label class="answer"><input type="radio" name="q${i}_${k}" value="${j}">${o}</label>`).join("") + `</div>`).join("");
+});
+function checkOne(i){
+  const set = Q[i], r = $("result"+i); let score = 0, wrong = [];
+  const box = $("quiz"+i);
+  box.querySelectorAll(".answer").forEach(l => l.classList.remove("correct","wrong"));
+  for(let k = 0; k < set.length; k++){
+    if(!document.querySelector(`input[name="q${i}_${k}"]:checked`)){ r.textContent = "Silakan jawab semua pertanyaan terlebih dahulu."; return; }
+  }
+  for(let k = 0; k < set.length; k++){
+    const radios = document.getElementsByName(`q${i}_${k}`);
+    const sel = document.querySelector(`input[name="q${i}_${k}"]:checked`);
+    radios[set[k][2]].closest(".answer").classList.add("correct");
+    if(+sel.value === set[k][2]) score++;
+    else { wrong.push(k+1); sel.closest(".answer").classList.add("wrong"); }
+  }
+  r.textContent = `Hasil: ${score} dari ${set.length} jawaban benar. Nilai: ${Math.round(score/set.length*100)}%` +
+    (wrong.length ? ` — Cek lagi soal nomor ${wrong.join(", ")}.` : " 🎉");
+}
+Q.forEach((set,i) => $("quiz"+i).addEventListener("change", () => {
+  $("quiz"+i).querySelectorAll(".answer").forEach(l => l.classList.remove("correct","wrong"));
+  $("result"+i).textContent = "";
+}));
+</script>
+</body>
+</html>
