@@ -151,11 +151,78 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 <header>
 <a href="kosakata_driver.html" class="back-link">← Kembali ke Daftar Bab</a>
 <div class="kanji-watermark jp">運転</div>
-<div class="header-inner"><div class="eyebrow">🚚 KELAS DRIVER · SSW</div><h1>Bab 3: 荷役業務</h1><p>Kosakata bab ini sedang disiapkan.</p></div>
+<div class="header-inner">
+<div class="eyebrow">🚚 KELAS DRIVER · SSW</div>
+<h1>Bab 3: 荷役業務</h1>
+<p id="subtitle"></p>
+<div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kanji, cara baca, atau arti..." oninput="filterVocab()"></div>
+<div class="search-count" id="searchCount"></div>
+</div>
 </header>
-<div class="container"></div>
-<footer>© 2026 Tekipaki Japanese Learning | Bab 3 Kosakata Driver</footer>
+
+<div class="tabs" id="dayNav"></div>
+<div class="container">
+<div id="daySections"></div>
+<div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<footer>© 2026 Tekipaki Japanese Learning | Kosakata SSW Driver</footer>
+
 <script>
+const JUDUL=[];
+const BAB=[["荷役業務",[["荷役業務","にやくぎょうむ","Kegiatan bongkar muat"],["荷物","にもつ","Barang / muatan"],["積む","つむ","Memuat / menaikkan barang"],["積み込む","つみこむ","Memuat ke dalam kendaraan"],["積み卸し","つみおろし","Bongkar muat"],["卸す","おろす","Menurunkan barang"],["荷扱い","にあつかい","Penanganan barang"],["荷主","にぬし","Pemilik barang"],["お客様","おきゃくさま","Pelanggan"],["運搬","うんぱん","Pengangkutan"],["運ぶ","はこぶ","Mengangkut / membawa"],["積載","せきさい","Pemuatan / muatan kendaraan"],["積載量","せきさいりょう","Kapasitas muatan"],["荷台","にだい","Bak kendaraan"],["荷物事故","にもつじこ","Kecelakaan yang berkaitan dengan muatan"],["種類","しゅるい","Jenis"],["形","かたち","Bentuk"],["大きさ","おおきさ","Ukuran"],["特徴","とくちょう","Karakteristik"],["袋物","ふくろもの","Barang berbentuk karung / kantong"],["ダンボール","ダンボール","Kardus"],["缶類","かんるい","Barang berbentuk kaleng"],["バラ積み荷物","バラづみにもつ","Barang muatan curah / satuan tanpa palet"],["箱型","はこがた","Berbentuk kotak"],["木箱","きばこ","Peti kayu"],["包装","ほうそう","Kemasan"],["外側","そとがわ","Bagian luar"],["重さ","おもさ","Berat"],["サイズ","サイズ","Ukuran"],["変形","へんけい","Perubahan bentuk / deformasi"],["荷扱い指示マーク","にあつかいしじマーク","Tanda petunjuk penanganan barang"],["ケアマーク","ケアマーク","Tanda penanganan barang"],["指示","しじ","Instruksi"],["表示","ひょうじ","Tampilan / penandaan"],["文字","もじ","Huruf"],["記号","きごう","Simbol"],["注意事項","ちゅういじこう","Hal-hal yang perlu diperhatikan"],["天地無用","てんちむよう","Jangan dibalik"],["取扱方法","とりあつかいほうほう","Cara penanganan"],["従う","したがう","Mengikuti / mematuhi"],["守る","まもる","Menjaga / mematuhi"],["安全確保","あんぜんかくほ","Menjamin keselamatan"],["バーコード","バーコード","Kode batang"],["種類を確認する","しゅるいをかくにんする","Memeriksa jenis"],["数量","すうりょう","Jumlah / kuantitas"],["パレット","パレット","Palet"],["種類","しゅるい","Jenis"],["利用","りよう","Penggunaan"],["役割","やくわり","Peran / fungsi"],["積み付け","つみつけ","Penyusunan muatan"],["積み付け方法","つみつけほうほう","Cara menyusun muatan"],["積み付けパターン","つみつけパターン","Pola penyusunan muatan"],["棒積み","ぼうづみ","Susunan blok lurus"],["交互積み","こうごづみ","Susunan berselang-seling"],["煉瓦積み","れんがづみ","Susunan seperti batu bata"],["ピンホイール積み","ピンホイールづみ","Susunan pola pinwheel"],["配列","はいれつ","Susunan / pengaturan"],["段","だん","Tingkat / lapisan"],["段積み","だんづみ","Penyusunan bertingkat"],["効率化","こうりつか","Efisiensi"],["活用","かつよう","Pemanfaatan"],["一致する","いっちする","Sesuai / cocok"],["担当者","たんとうしゃ","Petugas penanggung jawab"],["物流拠点","ぶつりゅうきょてん","Pusat logistik"],["積み方","つみかた","Cara menyusun / memuat"],["荷崩れ","にくずれ","Muatan bergeser / berantakan"],["荷崩れ防止","にくずれぼうし","Pencegahan muatan bergeser"],["防ぐ","ふせぐ","Mencegah"],["起きる","おきる","Terjadi"],["原因","げんいん","Penyebab"],["振動","しんどう","Getaran"],["衝撃","しょうげき","Benturan"],["隙間","すきま","Celah"],["固定","こてい","Mengikat / mengunci agar tidak bergerak"],["固縛","こばく","Pengikatan muatan"],["ゆるみ","ゆるみ","Kelonggaran"],["落下","らっか","Jatuh"],["落下防止","らっかぼうし","Pencegahan barang jatuh"],["動く","うごく","Bergerak"],["耐える","たえる","Menahan"],["分散","ぶんさん","Penyebaran / pembagian beban"],["重さを分散する","おもさをぶんさんする","Membagi beban berat"],["前後左右","ぜんごさゆう","Depan, belakang, kiri, kanan"],["小さくする","ちいさくする","Memperkecil"],["予想以上","よそういじょう","Lebih dari perkiraan"],["ロープ","ロープ","Tali"],["シート","シート","Terpal"],["資材","しざい","Bahan / perlengkapan"],["機材","きざい","Peralatan"],["器具","きぐ","Alat / perlengkapan"],["荷扱い器具","にあつかいきぐ","Alat penanganan barang"],["ベニヤ板","ベニヤいた","Papan tripleks"],["鳥居","とりい","Pelindung di belakang kabin truk"],["ガード","ガード","Pelindung"],["フォークリフト","フォークリフト","Forklift"],["使用する","しようする","Menggunakan"],["取り付ける","とりつける","Memasang"],["くくりつける","くくりつける","Mengikat erat"],["十分に使う","じゅうぶんにつかう","Menggunakan secukupnya"],["固定する","こていする","Mengamankan / mengikat"],["偏荷重","へんかじゅう","Beban tidak merata"],["危険性","きけんせい","Tingkat bahaya"],["発生","はっせい","Terjadinya / timbulnya"],["要因","よういん","Faktor penyebab"],["過積載","かせきさい","Kelebihan muatan"],["過積載運転","かせきさいうんてん","Mengemudi dengan muatan berlebih"],["重量","じゅうりょう","Berat"],["荷重","かじゅう","Beban"],["バランス","バランス","Keseimbangan"],["片寄る","かたよる","Condong ke satu sisi"],["均等","きんとう","Merata / sama rata"],["積み込む","つみこむ","Memuat barang"],["確実","かくじつ","Pasti / benar-benar"],["対策","たいさく","Langkah penanganan"],["義務","ぎむ","Kewajiban"]]]];
+let WORDS=[],totalDays=0,currentDay=0;
+const navEl=document.getElementById("dayNav");
+function build(){
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let htmlSec="",htmlNav="",no=0,d=0;
+const judul=BAB[0][0];
+[BAB.flatMap(x=>x[1])].forEach(list=>{
+  list.forEach(([w,r,m])=>WORDS.push({w,r,m}));
+  for(let i=0;i<list.length;i+=20,d++){
+    const chunk=list.slice(i,i+20);
+    JUDUL.push("Bab 3: "+judul);
+    htmlNav+=`<button class="tab" data-day="${d+1}" onclick="showDay(${d})">HARI ${d+1}</button>`;
+    htmlSec+=`<section class="day-section" id="hari${d+1}" data-day="${d+1}"><div class="day-head"><span class="day-num">HARI ${d+1}</span><span class="day-title">${esc(JUDUL[d])}</span><span class="day-count" data-total="${chunk.length}">${chunk.length} kata</span></div><div class="vocab-grid">${chunk.map(([w,r,m])=>`<div class="vocab-card"><span class="v-no">${++no}</span><div class="v-word jp">${esc(w)}</div><div class="v-reading jp">${esc(r)}</div><div class="v-meaning">${esc(m)}</div></div>`).join("")}</div></section>`;
+  }
+});
+totalDays=d;
+document.getElementById("subtitle").textContent="Kosakata SSW Driver lengkap dengan cara baca dan arti. Total "+WORDS.length+" kata dalam "+totalDays+" hari.";
+document.getElementById("daySections").innerHTML=htmlSec;
+navEl.innerHTML=htmlNav;
+}
+
+function filterVocab(){
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".day-section").forEach(sec=>{
+    let sv=0;
+    sec.querySelectorAll(".vocab-card").forEach(c=>{
+      const ok=!q||c.textContent.toLowerCase().includes(q);
+      c.classList.toggle("hide",!ok);
+      if(ok)sv++;
+    });
+    sec.classList.toggle("hide",sv===0||(!q&&+sec.dataset.day!==currentDay+1));
+    const cnt=sec.querySelector(".day-count");
+    cnt.textContent=q?(sv+" / "+cnt.dataset.total+" kata"):(cnt.dataset.total+" kata");
+    const chip=navEl.querySelector('[data-day="'+sec.dataset.day+'"]');
+    if(chip){chip.classList.toggle("hide",sv===0);chip.classList.toggle("on",!q&&+sec.dataset.day===currentDay+1);}
+    visible+=sv;
+  });
+  document.getElementById("emptyMsg").style.display=visible===0?"block":"none";
+  document.getElementById("searchCount").textContent=q?(visible+" dari "+WORDS.length+" kata ditemukan"):(WORDS.length+" kata · "+totalDays+" hari");
+}
+function showDay(i){
+  currentDay=i;
+  document.querySelector("header h1").textContent=JUDUL[0];
+  document.getElementById("searchInput").value="";
+  filterVocab();
+  document.getElementById("hari"+(i+1)).scrollIntoView({behavior:"smooth",block:"start"});
+}
+build();filterVocab();
+
 function closeAllDropdowns(){
   document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
   document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));
@@ -191,6 +258,22 @@ window.addEventListener("resize",()=>{
   }
 });
 
+const backToTopBtn=document.getElementById('backToTop');
+function updateBackToTop(){backToTopBtn.classList.toggle('visible',window.scrollY>400);}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+updateBackToTop();
+
+const inInput=e=>e.target.closest&&e.target.closest('input');
+document.addEventListener('contextmenu',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('copy',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('cut',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(inInput(e))return;
+  if((e.ctrlKey&&['c','u','s','p','a'].includes(e.key.toLowerCase()))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();}
+});
 </script>
 </body>
 </html>
