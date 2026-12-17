@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rambu Lalu Lintas Jepang 道路標識 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{background:#fff;color:var(--navy)}
+nav{position:sticky;top:0;z-index:99;background:#001530;border-bottom:2px solid #facc1540;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 20px}
+nav a{text-decoration:none;font-weight:700;border:2px solid var(--gold);border-radius:8px;padding:7px 14px;color:var(--gold);font-size:14px}
+nav a:first-child{background:var(--gold);color:#001530}
+header{text-align:center;padding:50px 20px 56px;background:linear-gradient(180deg,var(--navy),#062a52);color:#fff;position:relative;overflow:hidden}
+header::before{content:"標識";position:absolute;font-size:min(60vw,320px);font-weight:900;color:#facc150d;top:-60px;left:50%;transform:translateX(-50%);white-space:nowrap}
+header *{position:relative}
+header h1{font-size:36px}header h1 span{display:block;color:var(--gold);font-size:24px}
+header p{color:#c9d6e8;max-width:600px;margin:10px auto 0}
+.search{max-width:600px;margin:-26px auto 0;padding:0 20px;position:relative}
+#q{width:100%;padding:16px 22px;border-radius:16px;border:2px solid var(--navy);font-size:16px}
+.filters,.grid{max-width:1200px;margin:18px auto;padding:0 20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{padding:8px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;font-weight:700;cursor:pointer}
+.filters button.on{background:var(--navy);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:2px solid var(--navy);border-radius:15px;overflow:hidden}
+.pic{height:170px;display:flex;align-items:center;justify-content:center;background:#f3f7fc;border-bottom:2px solid var(--navy)}
+.pic svg{width:140px;height:140px}.pic img{width:100%;height:100%;object-fit:contain}
+.body{padding:16px 18px}
+.kj{font-size:22px;font-weight:700}.ro{font-size:13px;color:#8892a3}.rd{font-size:13px;color:#b8860b;font-weight:600}
+.mn{font-weight:700;margin:6px 0 10px}
+.ex{background:#f5f8fc;border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px}
+.ex b{display:block;font-size:15px}.ex small{display:block;color:#8892a3}
+.quiz{max-width:700px;margin:40px auto;padding:22px;border:2px solid var(--navy);border-radius:18px;background:#fafcff;text-align:center}
+.quiz svg{width:160px;height:160px;margin:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button,#next{padding:13px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);font-weight:600;cursor:pointer}
+.opts .ok{background:#e6f7ec;border-color:#86efac}.opts .no{background:#fdeaea;border-color:#fca5a5}
+#next{background:var(--navy);color:var(--gold);margin-top:14px}
+footer{text-align:center;padding:30px;color:#666;font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid,.opts{grid-template-columns:1fr}header h1{font-size:28px}}
+.ex b{line-height:2.1}rt{font-size:9px;color:#d97706}
+</style>
+</head>
+<body>
+<nav><a href="index.html">HOME</a><a href="kosakata-driver_homepage.html">Kosakata Driver</a></nav>
+<header>
+<h1>道路標識 <span>Rambu Lalu Lintas untuk Driver</span></h1>
+<p>Rambu larangan, peringatan, dan petunjuk di Jepang, lengkap dengan cara baca, contoh kalimat, dan latihan.</p>
+<p id="count"></p>
+</header>
+<div class="search"><input id="q" placeholder="🔍 Cari... (contoh: parkir, 止まれ, fumikiri)"></div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<div class="quiz"><h2>Apa arti rambu ini?</h2><div id="qpic"></div><div class="opts" id="opts"></div><p id="score">Skor: 0 / 0</p><button id="next">Soal berikutnya</button></div>
+<footer>© Tekipaki Japanese Learning · Gambar rambu adalah ilustrasi sederhana</footer>
+<script>
+/* bentuk dasar rambu */
+const R="#d6202a",B="#1557b0";
+const wrap=s=>`<svg viewBox="0 0 100 100">${s}</svg>`;
+const tx=(t,y,s,c)=>`<text x="50" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
+const ring=(inner,bg="#fff")=>wrap(`<circle cx="50" cy="50" r="44" fill="${bg}" stroke="${R}" stroke-width="9"/>${inner}`);
+const line=d=>`<path d="${d}" stroke="${R}" stroke-width="9"/>`;
+const SL="M20 20L80 80",X=SL+"M80 20L20 80";
+const blue=inner=>wrap(`<circle cx="50" cy="50" r="48" fill="${B}"/>${inner}`);
+const arrow=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="10"/>`;
+const warn=inner=>wrap(`<path d="M50 3L97 50L50 97L3 50Z" fill="#ffd200" stroke="#000" stroke-width="4"/>${inner}`);
+const em=e=>warn(tx(e,62,34,"#000"));
+const inv=(fill,t,c)=>wrap(`<path d="M3 12H97L50 94Z" fill="${fill}" stroke="${R}" stroke-width="5"/>${tx(t,42,22,c)}`);
+
+/* [kategori, Jepang, kana, romaji, arti, gambar, contoh Jepang, contoh arti, namafile] */
+const S=[
+["larang","通行止め","つうこうどめ","tsuukoudome","Dilarang melintas (semua)",ring(line(X)+tx("通行止",57,19,B)),"この先[さき]は通行止[つうこうど]めです。","Di depan jalan ditutup.","tsuukoudome"],
+["larang","車両通行止め","しゃりょうつうこうどめ","sharyou tsuukoudome","Kendaraan dilarang melintas",ring(line(SL)),"車両通行止[しゃりょうつうこうど]めの道[みち]には入[はい]れません。","Tidak bisa masuk jalan yang tertutup bagi kendaraan.","sharyou"],
+["larang","車両進入禁止","しゃりょうしんにゅうきんし","sharyou shinnyuu kinshi","Dilarang masuk",wrap(`<circle cx="50" cy="50" r="48" fill="${R}"/><rect x="18" y="42" width="64" height="16" fill="#fff"/>`),"出口[でぐち]から進入[しんにゅう]してはいけません。","Tidak boleh masuk dari pintu keluar.","shinnyuu"],
+["larang","大型貨物自動車等通行止め","おおがたかもつじどうしゃとうつうこうどめ","oogata kamotsu tsuukoudome","Truk besar dilarang melintas",ring(tx("🚚",63,36,B)+line(SL)),"大型[おおがた]トラックはこの道[みち]を通[とお]れません。","Truk besar tidak bisa lewat jalan ini.","oogata"],
+["larang","駐停車禁止","ちゅうていしゃきんし","chuuteisha kinshi","Dilarang parkir dan berhenti",ring(line(X),B),"ここは駐停車禁止[ちゅうていしゃきんし]です。","Di sini dilarang parkir dan berhenti.","chuuteisha"],
+["larang","駐車禁止","ちゅうしゃきんし","chuusha kinshi","Dilarang parkir",ring(line(SL),B),"駐車禁止[ちゅうしゃきんし]の場所[ばしょ]に車[くるま]を止[と]めません。","Tidak memarkir kendaraan di tempat terlarang.","chuusha"],
+["larang","最高速度","さいこうそくど","saikou sokudo","Kecepatan maksimum",ring(tx("40",64,40,B)),"最高速度[さいこうそくど]を守[まも]ります。","Mematuhi kecepatan maksimum.","saikou"],
+["larang","最低速度","さいていそくど","saitei sokudo","Kecepatan minimum",ring(tx("30",60,38,B)+`<path d="M28 70H72" stroke="${B}" stroke-width="6"/>`),"最低速度[さいていそくど]より遅[おそ]く走[はし]りません。","Tidak melaju di bawah kecepatan minimum.","saitei"],
+["larang","重量制限","じゅうりょうせいげん","juuryou seigen","Batas berat",ring(tx("5.5t",62,32,B)),"重量制限[じゅうりょうせいげん]を超[こ]えてはいけません。","Tidak boleh melebihi batas berat.","juuryou"],
+["larang","高さ制限","たかさせいげん","takasa seigen","Batas ketinggian",ring(tx("3.3m",60,27,B)+`<path d="M40 14H60L50 28ZM40 86H60L50 72Z" fill="${B}"/>`),"高[たか]さ制限[せいげん]を確認[かくにん]します。","Memeriksa batas ketinggian.","takasa"],
+["larang","最大幅","さいだいはば","saidai haba","Batas lebar kendaraan",ring(tx("2.2m",59,23,B)+`<path d="M13 40V60L24 50ZM87 40V60L76 50Z" fill="${B}"/>`),"最大幅[さいだいはば]より広[ひろ]い車[くるま]は通[とお]れません。","Kendaraan yang lebih lebar tidak bisa lewat.","haba"],
+["larang","転回禁止","てんかいきんし","tenkai kinshi","Dilarang putar balik",ring(`<path d="M35 74V44a15 15 0 0 1 30 0V58" fill="none" stroke="${B}" stroke-width="9"/><path d="M54 56H76L65 72Z" fill="${B}"/>`+line(SL)),"ここでは転回[てんかい]できません。","Di sini tidak bisa putar balik.","tenkai"],
+["larang","一時停止","いちじていし","ichiji teishi","Berhenti sementara (STOP)",inv(R,"止まれ","#fff"),"停止線[ていしせん]の直前[ちょくぜん]で止[と]まります。","Berhenti tepat sebelum garis henti.","tomare"],
+["larang","徐行","じょこう","jokou","Jalan perlahan",inv("#fff","徐行",B),"すぐ止[と]まれる速度[そくど]で徐行[じょこう]します。","Melaju pelan agar bisa segera berhenti.","jokou"],
+["tunjuk","指定方向外進行禁止","していほうこうがいしんこうきんし","shitei houkou","Hanya boleh ke arah panah",blue(arrow("M50 85V30")+`<path d="M32 36L50 12L68 36Z" fill="#fff"/>`),"矢印[やじるし]の方向[ほうこう]に進[すす]みます。","Melaju ke arah panah.","shitei"],
+["tunjuk","一方通行","いっぽうつうこう","ippou tsuukou","Jalan satu arah",wrap(`<rect x="3" y="30" width="94" height="40" rx="4" fill="${B}"/>`+arrow("M14 50H66")+`<path d="M62 36L88 50L62 64Z" fill="#fff"/>`),"この道[みち]は一方通行[いっぽうつうこう]です。","Jalan ini satu arah.","ippou"],
+["tunjuk","横断歩道","おうだんほどう","oudan hodou","Zebra cross",wrap(`<path d="M50 3L97 38V96H3V38Z" fill="${B}"/><path d="M50 16L88 84H12Z" fill="#fff"/>`+tx("🚶",76,32,"#000")),"横断歩道[おうだんほどう]の前[まえ]で歩行者[ほこうしゃ]を確認[かくにん]します。","Memeriksa pejalan kaki di depan zebra cross.","oudan"],
+["ingat","踏切あり","ふみきりあり","fumikiri ari","Ada perlintasan kereta",em("🚆"),"踏切[ふみきり]の前[まえ]で一時停止[いちじていし]します。","Berhenti sebentar di depan perlintasan.","fumikiri"],
+["ingat","信号機あり","しんごうきあり","shingouki ari","Ada lampu lalu lintas",em("🚦"),"この先[さき]に信号機[しんごうき]があります。","Di depan ada lampu lalu lintas.","shingou"],
+["ingat","すべりやすい","すべりやすい","suberiyasui","Jalan licin",em("🚗"),"雨[あめ]の日[ひ]はすべりやすいです。","Saat hujan jalan licin.","suberi"],
+["ingat","落石のおそれあり","らくせきのおそれあり","rakuseki","Rawan batu jatuh",em("🪨"),"落石[らくせき]に注意[ちゅうい]して走[はし]ります。","Melaju dengan waspada batu jatuh.","rakuseki"],
+["ingat","横風注意","よこかぜちゅうい","yokokaze chuui","Awas angin samping",em("🎏"),"横風[よこかぜ]が強[つよ]いので速度[そくど]を落[お]とします。","Angin samping kencang, jadi kurangi kecepatan.","yokokaze"],
+["ingat","動物注意","どうぶつちゅうい","doubutsu chuui","Awas hewan melintas",em("🦌"),"夜[よる]は動物[どうぶつ]に注意[ちゅうい]します。","Malam hari waspada hewan.","doubutsu"],
+["ingat","道路工事中","どうろこうじちゅう","douro kouji chuu","Ada perbaikan jalan",em("👷"),"工事中[こうじちゅう]なので車線[しゃせん]が減[へ]ります。","Ada perbaikan, jadi lajur berkurang.","kouji"],
+["ingat","学校・幼稚園あり","がっこう・ようちえんあり","gakkou ari","Ada sekolah / TK",em("🚸"),"子[こ]どもの飛[と]び出[だ]しに注意[ちゅうい]します。","Waspada anak yang tiba-tiba keluar.","gakkou"],
+["ingat","下り急勾配あり","くだりきゅうこうばいあり","kudari kyuukoubai","Turunan curam",warn(`<path d="M22 46L78 66H22Z"/>`+tx("10%",42,18,"#000")),"下[くだ]り坂[ざか]ではエンジンブレーキを使[つか]います。","Di turunan gunakan rem mesin.","kudari"],
+["ingat","その他の危険","そのたのきけん","sonota no kiken","Bahaya lainnya",warn(tx("!",68,52,"#000")),"危険[きけん]を予測[よそく]して運転[うんてん]します。","Mengemudi sambil memperkirakan bahaya.","kiken"],
+["istilah","道路標識","どうろひょうしき","douro hyoushiki","Rambu jalan",'<span style="font-size:80px">🪧</span>',"道路標識[どうろひょうしき]をよく見[み]ます。","Melihat rambu jalan dengan saksama.","x0"],
+["istilah","道路標示","どうろひょうじ","douro hyouji","Marka jalan",'<span style="font-size:80px">🛣️</span>',"道路標示[どうろひょうじ]に従[したが]います。","Mengikuti marka jalan.","x1"],
+["istilah","交通規制","こうつうきせい","koutsuu kisei","Peraturan lalu lintas",'<span style="font-size:80px">👮</span>',"今日[きょう]は交通規制[こうつうきせい]があります。","Hari ini ada pengaturan lalu lintas.","x2"],
+["istilah","標示板","ひょうじばん","hyoujiban","Papan penunjuk",'<span style="font-size:80px">📋</span>',"標示板[ひょうじばん]を確認[かくにん]します。","Memeriksa papan penunjuk.","x3"],
+["istilah","路面","ろめん","romen","Permukaan jalan",'<span style="font-size:80px">🛤️</span>',"路面[ろめん]がぬれています。","Permukaan jalan basah.","x4"],
+["istilah","道路鋲","どうろびょう","douro byou","Paku jalan",'<span style="font-size:80px">🔩</span>',"道路鋲[どうろびょう]が光[ひか]っています。","Paku jalan menyala.","x5"],
+["istilah","規制標示","きせいひょうじ","kisei hyouji","Marka larangan",'<span style="font-size:80px">⛔</span>',"規制標示[きせいひょうじ]を守[まも]ります。","Mematuhi marka larangan.","x6"],
+["istilah","指示標示","しじひょうじ","shiji hyouji","Marka petunjuk",'<span style="font-size:80px">➡️</span>',"指示標示[しじひょうじ]を確認[かくにん]します。","Memeriksa marka petunjuk.","x7"],
+["istilah","速度規制標識","そくどきせいひょうしき","sokudo kisei hyoushiki","Rambu pembatas kecepatan",'<span style="font-size:80px">🔢</span>',"速度規制標識[そくどきせいひょうしき]に注意[ちゅうい]します。","Memperhatikan rambu batas kecepatan.","x8"],
+["istilah","時速","じそく","jisoku","Kecepatan per jam",'<span style="font-size:80px">⏱️</span>',"時速[じそく]40キロで走[はし]ります。","Melaju 40 km per jam.","x9"],
+["istilah","制限","せいげん","seigen","Batasan",'<span style="font-size:80px">🚫</span>',"この道[みち]には高[たか]さの制限[せいげん]があります。","Jalan ini memiliki batas ketinggian.","x10"],
+["istilah","自転車横断帯","じてんしゃおうだんたい","jitensha oudantai","Jalur penyeberangan sepeda",'<span style="font-size:80px">🚲</span>',"自転車横断帯[じてんしゃおうだんたい]の前[まえ]で減速[げんそく]します。","Mengurangi kecepatan di depan jalur sepeda.","x11"],
+["istilah","情報源","じょうほうげん","jouhougen","Sumber informasi",'<span style="font-size:80px">ℹ️</span>',"標識[ひょうしき]は大切[たいせつ]な情報源[じょうほうげん]です。","Rambu adalah sumber informasi penting.","x12"],
+["istilah","危険","きけん","kiken","Bahaya",'<span style="font-size:80px">⚠️</span>',"この先[さき]は危険[きけん]です。","Di depan berbahaya.","x13"],
+["istilah","安全運転","あんぜんうんてん","anzen unten","Mengemudi dengan aman",'<span style="font-size:80px">🚚</span>',"毎日[まいにち]、安全運転[あんぜんうんてん]をします。","Setiap hari mengemudi dengan aman.","x14"]
+];
+const CAT={larang:"Larangan 規制",tunjuk:"Petunjuk 指示",ingat:"Peringatan 警戒",istilah:"Istilah Modul 用語"};
+const $=i=>document.getElementById(i);
+/* Pakai foto sendiri: isi FOTO, contoh {tomare:"images/rambu/tomare.jpg"} */
+const FOTO={};
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+const pic=s=>FOTO[s[8]]?`<img src="${FOTO[s[8]]}" alt="${s[1]}">`:s[5];
+let cat="all",score=0,total=0;
+$("count").textContent=S.length+" kartu (rambu & istilah)";
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const items=S.filter(s=>(cat==="all"||s[0]===cat)&&(!q||[s[1],s[2],s[3],s[4]].join(" ").toLowerCase().includes(q)));
+  $("grid").innerHTML=items.map(s=>`<div class="card"><div class="pic">${pic(s)}</div><div class="body"><div class="kj">${s[1]}</div><div class="ro">${s[3]}</div><div class="rd">${s[2]}</div><div class="mn">${s[4]}</div><div class="ex"><b>${F(s[6])}</b><small>${s[7]}</small></div></div></div>`).join("")||"<p>Rambu tidak ditemukan.</p>";
+}
+[["all","Semua"],...Object.entries(CAT)].forEach(([k,n])=>{
+  const b=document.createElement("button");b.textContent=n;if(k==="all")b.className="on";
+  b.onclick=()=>{cat=k;[...$("filters").children].forEach(x=>x.className="");b.className="on";render()};
+  $("filters").appendChild(b);
+});
+$("q").oninput=render;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function quiz(){
+  const [ans,...rest]=mix(S.filter(s=>s[0]!=="istilah"));let done=false;
+  $("qpic").innerHTML=pic(ans);$("opts").innerHTML="";
+  mix([ans,...rest.slice(0,3)]).forEach(o=>{
+    const b=document.createElement("button");b.textContent=o[4];
+    b.onclick=()=>{
+      if(done)return;done=true;total++;
+      if(o===ans){score++;b.className="ok"}else{b.className="no";[...$("opts").children].find(x=>x.textContent===ans[4]).className="ok"}
+      $("score").textContent=`Skor: ${score} / ${total} · ${ans[1]} (${ans[2]})`;
+    };
+    $("opts").appendChild(b);
+  });
+}
+$("next").onclick=quiz;
+render();quiz();
+</script>
+</body>
+</html>
