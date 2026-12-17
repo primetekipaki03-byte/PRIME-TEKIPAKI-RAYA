@@ -62,7 +62,7 @@ h2{font-family:'Shippori Mincho',serif;font-size:1.8rem}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .control-btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 17px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700}
 .control-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.dk-controls{margin:0 0 20px;justify-content:center}
+.dk-controls{margin:0 0 12px}
 .sakubun-box{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:7px;padding:30px;box-shadow:0 5px 20px rgba(22,33,62,.05);margin-bottom:24px}
 .sakubun-title{text-align:center;font-family:'Shippori Mincho',serif;font-size:1.5rem;margin:4px 0 4px}
 .sub{text-align:center;color:var(--soft);font-size:.9rem;margin-bottom:24px}
@@ -202,30 +202,29 @@ footer{padding:30px;text-align:center;color:var(--soft);border-top:1px solid var
 
 <script>
 const $ = id => document.getElementById(id);
+function boxOf(btn){ return btn.closest(".dk-controls").nextElementSibling; }
 function toggleFuri(btn){
-  const box = btn.closest(".dokkai");
+  const box = boxOf(btn);
   const h = box.classList.toggle("hide-furi");
   btn.classList.toggle("active", !h);
   btn.textContent = "あ Furigana: " + (h ? "Sembunyi" : "Tampil");
 }
 function toggleId(btn){
-  const box = btn.closest(".dokkai");
+  const box = boxOf(btn);
   const h = box.classList.toggle("hide-id");
   btn.classList.toggle("active", !h);
   btn.textContent = "🌐 Arti Indonesia: " + (h ? "Sembunyi" : "Tampil");
 }
 function resetView(btn){
-  const box = btn.closest(".dokkai");
+  const box = boxOf(btn);
   box.classList.remove("hide-furi","hide-id");
-  const [f, i] = box.querySelectorAll(".dk-controls .control-btn");
+  const [f, i] = btn.closest(".dk-controls").querySelectorAll(".control-btn");
   f.classList.add("active"); f.textContent = "あ Furigana: Tampil";
   i.classList.add("active"); i.textContent = "🌐 Arti Indonesia: Tampil";
 }
-/* Sisipkan tombol di setiap bacaan (di bawah subjudul) */
+/* Sisipkan tombol di atas setiap kotak bacaan */
 document.querySelectorAll(".dokkai").forEach(box => {
-  const sub = box.querySelector(".sub");
-  if(!sub) return;
-  sub.insertAdjacentHTML("afterend",
+  box.insertAdjacentHTML("beforebegin",
     '<div class="controls dk-controls">' +
     '<button class="control-btn active" onclick="toggleFuri(this)">あ Furigana: Tampil</button>' +
     '<button class="control-btn active" onclick="toggleId(this)">🌐 Arti Indonesia: Tampil</button>' +
