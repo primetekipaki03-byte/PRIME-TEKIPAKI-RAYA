@@ -149,13 +149,80 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 </nav>
 
 <header>
-<a href="kosakata_driver.html" class="back-link">← Kembali ke Daftar Bab</a>
+<a href="kosakata-driver_homepage.html" class="back-link">← Kembali ke Daftar Bab</a>
 <div class="kanji-watermark jp">運転</div>
-<div class="header-inner"><div class="eyebrow">🚚 KELAS DRIVER · SSW</div><h1>Bab 4: 危険予知トレーニング</h1><p>Kosakata bab ini sedang disiapkan.</p></div>
+<div class="header-inner">
+<div class="eyebrow">🚚 KELAS DRIVER · SSW</div>
+<h1>Bab 4: 危険予知トレーニング</h1>
+<p id="subtitle"></p>
+<div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kanji, cara baca, atau arti..." oninput="filterVocab()"></div>
+<div class="search-count" id="searchCount"></div>
+</div>
 </header>
-<div class="container"></div>
-<footer>© 2026 Tekipaki Japanese Learning | Bab 4 Kosakata Driver</footer>
+
+<div class="tabs" id="dayNav"></div>
+<div class="container">
+<div id="daySections"></div>
+<div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<footer>© 2026 Tekipaki Japanese Learning | Kosakata SSW Driver</footer>
+
 <script>
+const JUDUL=[];
+const BAB=[["危険予知トレーニング",[["危険","きけん","Bahaya"],["予知","よち","Prediksi / mengetahui sebelumnya"],["危険予知","きけんよち","Prediksi bahaya"],["トレーニング","トレーニング","Pelatihan"],["危険予知トレーニング","きけんよちトレーニング","Pelatihan prediksi bahaya"],["訓練","くんれん","Latihan"],["運転","うんてん","Mengemudi"],["運転場面","うんてんばめん","Situasi mengemudi"],["予測する","よそくする","Memperkirakan"],["避ける","さける","Menghindari"],["運転方法","うんてんほうほう","Cara mengemudi"],["考える","かんがえる","Berpikir"],["KYT","ケーワイティー","Pelatihan prediksi bahaya"],["安全","あんぜん","Keselamatan"],["事故","じこ","Kecelakaan"],["交通","こうつう","Lalu lintas"],["交通状況","こうつうじょうきょう","Situasi lalu lintas"],["道路","どうろ","Jalan raya"],["交差点","こうさてん","Persimpangan"],["信号機","しんごうき","Lampu lalu lintas"],["信号","しんごう","Sinyal / lampu lalu lintas"],["左折","させつ","Belok kiri"],["右折","うせつ","Belok kanan"],["直進","ちょくしん","Jalan lurus"],["横断歩道","おうだんほどう","Zebra cross"],["歩行者","ほこうしゃ","Pejalan kaki"],["自転車","じてんしゃ","Sepeda"],["二輪車","にりんしゃ","Kendaraan roda dua"],["対向車","たいこうしゃ","Kendaraan dari arah berlawanan"],["後続車","こうぞくしゃ","Kendaraan di belakang"],["前方","ぜんぽう","Arah depan"],["後方","こうほう","Arah belakang"],["左側","ひだりがわ","Sisi kiri"],["右側","みぎがわ","Sisi kanan"],["周囲","しゅうい","Sekitar / lingkungan"],["黄信号","きしんごう","Lampu kuning"],["赤信号","あかしんごう","Lampu merah"],["青信号","あおしんごう","Lampu hijau"],["接近","せっきん","Mendekat"],["見通し","みとおし","Jarak pandang"],["見通しが悪い","みとおしがわるい","Pandangan terhalang"],["狭い道路","せまいどうろ","Jalan sempit"],["センターライン","センターライン","Garis tengah jalan"],["下り坂","くだりざか","Jalan menurun"],["カーブ","カーブ","Tikungan"],["高速道路","こうそくどうろ","Jalan tol"],["雨","あめ","Hujan"],["渋滞","じゅうたい","Kemacetan"],["駐車場","ちゅうしゃじょう","Tempat parkir"],["車道","しゃどう","Jalur kendaraan"],["踏切","ふみきり","Perlintasan kereta"],["通行","つうこう","Melintas"],["進入","しんにゅう","Memasuki"],["進行","しんこう","Bergerak maju"],["進路","しんろ","Arah perjalanan"],["危険要因","きけんよういん","Faktor penyebab bahaya"],["事故パターン","じこパターン","Pola kecelakaan"],["巻き込む","まきこむ","Menyeret / melibatkan dalam kecelakaan"],["ぶつかる","ぶつかる","Bertabrakan"],["はねる","はねる","Menabrak hingga terpental"],["停止","ていし","Berhenti"],["停止する","ていしする","Menghentikan"],["駐車する","ちゅうしゃする","Memarkir kendaraan"],["対向車","たいこうしゃ","Kendaraan dari arah berlawanan"],["接近する","せっきんする","Mendekat"],["左後方","ひだりこうほう","Belakang kiri"],["正面","しょうめん","Bagian depan / berhadapan"],["向こう側","むこうがわ","Sisi seberang"],["脇","わき","Sisi / samping"],["想定","そうてい","Perkiraan / asumsi"],["予想","よそう","Perkiraan"],["状況","じょうきょう","Kondisi / situasi"],["見える","みえる","Terlihat"],["映る","うつる","Terlihat pada pantulan / cermin"],["横断","おうだん","Menyeberang"],["安全運転","あんぜんうんてん","Mengemudi dengan aman"],["安全運転の方法","あんぜんうんてんのほうほう","Cara mengemudi yang aman"],["注意する","ちゅういする","Berhati-hati"],["確認する","かくにんする","Memastikan / memeriksa"],["周囲を確認する","しゅういをかくにんする","Memeriksa keadaan sekitar"],["速度","そくど","Kecepatan"],["速度を落とす","そくどをおとす","Mengurangi kecepatan"],["徐行","じょこう","Melaju perlahan"],["待つ","まつ","Menunggu"],["通過","つうか","Melewati"],["車間距離","しゃかんきょり","Jarak antarkendaraan"],["車間距離を取る","しゃかんきょりをとる","Menjaga jarak antarkendaraan"],["停止できる","ていしできる","Dapat berhenti"],["予測する","よそくする","Memperkirakan"],["避ける","さける","Menghindari"],["進む","すすむ","Maju"],["譲る","ゆずる","Memberi jalan"],["安全を確保する","あんぜんをかくほする","Memastikan keselamatan"],["慎重","しんちょう","Berhati-hati"],["十分","じゅうぶん","Cukup"],["どのような危険がありますか。","どのようなきけんがありますか。","Bahaya apa yang mungkin terjadi?"],["どのような運転をすれば安全ですか。","どのようなうんてんをすればあんぜんですか。","Bagaimana cara mengemudi agar aman?"],["危険を予測する","きけんをよそくする","Memperkirakan bahaya"],["危険を避ける","きけんをさける","Menghindari bahaya"],["周囲の状況を確認する","しゅういのじょうきょうをかくにんする","Memeriksa keadaan sekitar"],["安全を確認してから進む","あんぜんをかくにんしてからすすむ","Melaju setelah memastikan keselamatan"],["いつでも停止できる速度で進む","いつでもていしできるそくどですすむ","Melaju dengan kecepatan yang memungkinkan berhenti kapan saja"],["対向車の通過を待つ","たいこうしゃのつうかをまつ","Menunggu kendaraan dari arah berlawanan lewat"],["歩行者に注意する","ほこうしゃにちゅういする","Berhati-hati terhadap pejalan kaki"],["自転車に注意する","じてんしゃにちゅういする","Berhati-hati terhadap sepeda"],["信号機のある交差点の左折","しんごうきのあるこうさてんのさせつ","Belok kiri di persimpangan berlampu lalu lintas"],["黄信号の交差点への接近","きしんごうのこうさてんへのせっきん","Mendekati persimpangan saat lampu kuning"],["見通しの悪い交差点への接近","みとおしのわるいこうさてんへのせっきん","Mendekati persimpangan dengan pandangan terbatas"],["センターラインのない道路の走行","センターラインのないどうろのそうこう","Berkendara di jalan tanpa garis tengah"],["下り坂のカーブの走行","くだりざかのカーブのそうこう","Berkendara di tikungan jalan menurun"],["前方に横断歩道のある道路の走行","ぜんぽうにおうだんほどうのあるどうろのそうこう","Berkendara di jalan yang memiliki zebra cross di depan"],["駐車場から右折して車道へ進入","ちゅうしゃじょうからうせつしてしゃどうへしんにゅう","Belok kanan dari tempat parkir menuju jalan raya"],["踏切の通行","ふみきりのつうこう","Melintasi perlintasan kereta"],["雨の高速道路の走行","あめのこうそくどうろのそうこう","Berkendara di jalan tol saat hujan"],["渋滞している高速道路の走行","じゅうたいしているこうそくどうろのそうこう","Berkendara di jalan tol yang macet"]]]];
+let WORDS=[],totalDays=0,currentDay=0;
+const navEl=document.getElementById("dayNav");
+function build(){
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let htmlSec="",htmlNav="",no=0,d=0;
+const judul=BAB[0][0];
+[BAB.flatMap(x=>x[1])].forEach(list=>{
+  list.forEach(([w,r,m])=>WORDS.push({w,r,m}));
+  for(let i=0;i<list.length;i+=20,d++){
+    const chunk=list.slice(i,i+20);
+    JUDUL.push("Bab 4: "+judul);
+    htmlNav+=`<button class="tab" data-day="${d+1}" onclick="showDay(${d})">HARI ${d+1}</button>`;
+    htmlSec+=`<section class="day-section" id="hari${d+1}" data-day="${d+1}"><div class="day-head"><span class="day-num">HARI ${d+1}</span><span class="day-title">${esc(JUDUL[d])}</span><span class="day-count" data-total="${chunk.length}">${chunk.length} kata</span></div><div class="vocab-grid">${chunk.map(([w,r,m])=>`<div class="vocab-card"><span class="v-no">${++no}</span><div class="v-word jp">${esc(w)}</div><div class="v-reading jp">${esc(r)}</div><div class="v-meaning">${esc(m)}</div></div>`).join("")}</div></section>`;
+  }
+});
+totalDays=d;
+document.getElementById("subtitle").textContent="Kosakata SSW Driver lengkap dengan cara baca dan arti. Total "+WORDS.length+" kata dalam "+totalDays+" hari.";
+document.getElementById("daySections").innerHTML=htmlSec;
+navEl.innerHTML=htmlNav;
+}
+
+function filterVocab(){
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".day-section").forEach(sec=>{
+    let sv=0;
+    sec.querySelectorAll(".vocab-card").forEach(c=>{
+      const ok=!q||c.textContent.toLowerCase().includes(q);
+      c.classList.toggle("hide",!ok);
+      if(ok)sv++;
+    });
+    sec.classList.toggle("hide",sv===0||(!q&&+sec.dataset.day!==currentDay+1));
+    const cnt=sec.querySelector(".day-count");
+    cnt.textContent=q?(sv+" / "+cnt.dataset.total+" kata"):(cnt.dataset.total+" kata");
+    const chip=navEl.querySelector('[data-day="'+sec.dataset.day+'"]');
+    if(chip){chip.classList.toggle("hide",sv===0);chip.classList.toggle("on",!q&&+sec.dataset.day===currentDay+1);}
+    visible+=sv;
+  });
+  document.getElementById("emptyMsg").style.display=visible===0?"block":"none";
+  document.getElementById("searchCount").textContent=q?(visible+" dari "+WORDS.length+" kata ditemukan"):(WORDS.length+" kata · "+totalDays+" hari");
+}
+function showDay(i){
+  currentDay=i;
+  document.querySelector("header h1").textContent=JUDUL[0];
+  document.getElementById("searchInput").value="";
+  filterVocab();
+  document.getElementById("hari"+(i+1)).scrollIntoView({behavior:"smooth",block:"start"});
+}
+build();filterVocab();
+
 function closeAllDropdowns(){
   document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
   document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));
@@ -191,6 +258,22 @@ window.addEventListener("resize",()=>{
   }
 });
 
+const backToTopBtn=document.getElementById('backToTop');
+function updateBackToTop(){backToTopBtn.classList.toggle('visible',window.scrollY>400);}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+updateBackToTop();
+
+const inInput=e=>e.target.closest&&e.target.closest('input');
+document.addEventListener('contextmenu',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('copy',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('cut',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(inInput(e))return;
+  if((e.ctrlKey&&['c','u','s','p','a'].includes(e.key.toLowerCase()))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();}
+});
 </script>
 </body>
 </html>
