@@ -1,317 +1,292 @@
 <!DOCTYPE html>
-<html lang="id" translate="no">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tekipaki — Belajar & Ujian JFT A2</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="description" content="PRIME TEKIPAKI RAYA, lembaga pelatihan dan penyalur kerja Indonesia–Jepang (Tokutei Ginou &amp; Jisshusei), Bekasi.">
+<link rel="apple-touch-icon" href="images/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>TEKIPAKI | Lembaga Penyalur Kerja Indonesia–Jepang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFFFFF;--alt:#F3F5F9;--ink:#16213E;--soft:#5E6781;--navy:#1B3160;--gold:#C9A24B;--gold-d:#9A7418;--paper:#EDF2F9;--red:#C8362E;--line:rgba(22,33,62,.13);--on:#fff;--menu:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--gold-d:#E2C27A;--paper:#141A2A;--red:#F0746A;--line:rgba(236,238,244,.15);--menu:#171C2B}}
-:root[data-theme="dark"]{--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--gold-d:#E2C27A;--paper:#141A2A;--red:#F0746A;--line:rgba(236,238,244,.15);--menu:#171C2B}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFFFFF;--alt:#F3F5F9;--ink:#16213E;--soft:#5E6781;--navy:#1B3160;--pink:#C9A24B;--pink-d:#9A7418;--sky1:#6AA5DB;--sky2:#D6E6F5;--line:rgba(22,33,62,.13);--on:#fff;--paper:#EDF2F9;--red:#C8362E;--win:#C2D8EE}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--pink-d:#E2C27A;--paper:#141A2A;--red:#F0746A;--win:#E8C873;--line:rgba(236,238,244,.15)}}
+:root[data-theme="dark"]{--paper:#141A2A;--red:#F0746A;--win:#E8C873;--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--pink-d:#E2C27A;--line:rgba(236,238,244,.15)}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
-body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,sans-serif;line-height:1.7;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-h1,h2,h3{font-family:'Shippori Mincho','Noto Sans JP',sans-serif;font-weight:700;line-height:1.35}
-a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:'Shippori Mincho','Noto Sans JP',sans-serif;font-weight:700;margin:0;line-height:1.35}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-
-/* HEADER */
-#navbar{position:sticky;top:0;z-index:9999;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+header{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-mark{width:42px;height:42px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.brand-name{font-family:'Shippori Mincho',sans-serif;font-weight:700;font-size:1.1rem;display:block;line-height:1.2}
+.brand-sub{display:block;font-size:.66rem;color:var(--soft)}
 .nav-right{display:flex;align-items:center;gap:10px}
-.home-btn,.dropdown-btn,.burger-btn{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
-.home-btn{background:var(--navy);border-color:var(--navy);color:var(--on)}
-.home-btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
-.home-icon{width:16px;height:16px;flex:none}
-.dropdown{position:relative}
-.dropdown-btn:hover,.dropdown.open .dropdown-btn{border-color:var(--gold)}
-.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--menu);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15)}
-.dropdown-menu.show{display:block}
-.dropdown-menu.align-right{left:auto;right:0}
-.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;text-decoration:none;font-size:.93rem;white-space:nowrap}
-.dropdown-menu a:hover{background:var(--alt)}
-.burger-btn{display:none;padding:0 12px}
-.burger-btn svg{width:20px;height:20px}
-.mobile-menu{display:none;flex-direction:column;background:var(--menu);border-top:1px solid var(--line);padding:0 16px 12px}
-.mobile-menu.show{display:flex}
-.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:inherit;font-size:.93rem;font-weight:600;padding:14px 8px;cursor:pointer}
-.mobile-acc-btn::after{content:'+';font-size:1.1rem}
-.mobile-acc-btn.open::after{content:'\2212'}
-.mobile-acc-panel{display:none;flex-direction:column;background:var(--alt)}
-.mobile-acc-panel.show{display:flex}
-.mobile-acc-panel a{padding:12px 20px;text-decoration:none;font-size:.9rem;border-bottom:1px solid var(--line)}
-@media(min-width:761px){.mobile-menu{display:none!important}}
-
-/* HERO */
-.hero{position:relative;overflow:hidden;background:var(--paper);padding:100px 0 120px}
-.wave{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.15) 70%,transparent 90%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.15) 70%,transparent 90%)}
+.menu-dd{position:relative}
+.pill,.lang-btn,.menu-btn{font-weight:600;font-size:.88rem;font-family:inherit;border-radius:4px;padding:10px 18px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.lang-btn,.menu-btn{background:none;border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;gap:8px}
+.lang-btn:hover,.menu-btn:hover{border-color:var(--pink)}
+.pill{background:var(--navy);color:var(--on);border:0;display:inline-block}
+.pill:hover{background:var(--pink-d)}
+.pill.ghost{background:rgba(255,255,255,.7);color:var(--navy);border:1px solid rgba(27,49,96,.25)}
+.burger{width:18px;height:12px;position:relative}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:.25s}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:5px}.burger i:nth-child(3){top:10px}
+.open .burger i:nth-child(1){top:5px;transform:rotate(45deg)}.open .burger i:nth-child(2){opacity:0}.open .burger i:nth-child(3){top:5px;transform:rotate(-45deg)}
+nav.links{position:absolute;top:calc(100% + 10px);right:0;display:flex;flex-direction:column;min-width:220px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s}
+.open nav.links{opacity:1;visibility:visible;transform:none}
+nav.links a{text-decoration:none;font-size:.93rem;padding:10px 14px;border-radius:10px}
+nav.links a:hover{background:var(--alt)}
+.menu-cta{display:none}
+.hero{position:relative;overflow:hidden;padding:110px 0 200px;background:var(--paper);color:var(--ink)}
+.wave{position:absolute;inset:0;width:100%;height:100%;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.15) 70%,transparent 90%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.15) 70%,transparent 90%)}
 .hero-in{position:relative;z-index:2}
-.seal{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border:3px solid var(--red);border-radius:6px;color:var(--red);font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.5rem;writing-mode:vertical-rl;letter-spacing:2px;transform:rotate(-8deg);margin-bottom:22px}
-.eyebrow{display:inline-block;background:var(--navy);color:#FFD23F;padding:6px 14px;border-radius:4px;font-weight:700;font-size:.95rem;margin-bottom:14px}
-.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);max-width:18ch;letter-spacing:-.01em}
-.hero p{max-width:50ch;margin:20px 0 28px;font-size:1.05rem;color:var(--soft)}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:600;font-size:.92rem}
-.btn-gold{background:var(--navy);color:var(--on)}
-.btn-gold:hover{background:var(--gold-d)}
-.btn-ghost{background:rgba(255,255,255,.7);color:#1B3160;border:1px solid rgba(27,49,96,.25)}
-.btn-ghost:hover{border-color:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-ghost{background:rgba(255,255,255,.08);color:var(--ink);border-color:var(--line)}}
-
-/* SECTIONS */
-section{padding:72px 0}
-section.alt{background:var(--alt)}
-.sh{max-width:640px;margin-bottom:36px}
-.tag{color:var(--gold-d);font-weight:700;font-size:.9rem;margin-bottom:6px}
-.sh h2{font-size:clamp(1.6rem,3vw,2.1rem)}
-.desc{color:var(--soft);margin-top:10px}
-
-/* MATERI */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.materi-card{display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:6px;padding:22px;text-decoration:none}
-.materi-card:hover{background:var(--paper)}
-.materi-card .ic{min-height:44px;display:flex;align-items:center;font-size:1.7rem;line-height:1.2;margin-bottom:2px}
-.materi-card h3{font-size:1.05rem}
-.materi-card p{font-size:.88rem;color:var(--soft)}
-.materi-card .go{margin-top:auto;padding-top:6px;font-size:.8rem;font-weight:700;color:var(--gold-d)}
-
-/* TIKET */
-.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.ticket{display:flex;background:var(--navy);color:#fff;border-radius:6px;overflow:hidden;text-decoration:none}
-.ticket:hover{filter:brightness(1.12)}
-.ticket-num{flex:none;width:76px;background:var(--gold);color:#1B3160;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif}
-.ticket-num .no{font-size:1.7rem;font-weight:700;line-height:1.1}
-.ticket-num .lbl{font-size:.7rem}
-.ticket-body{flex:1;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;border-left:2px dashed rgba(255,255,255,.3)}
-.ticket-body .title{font-weight:700}
-.ticket-body .meta{font-size:.8rem;opacity:.75}
-
-/* KANJI */
-.kanji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.kanji-tile{position:relative;overflow:hidden;aspect-ratio:3/4;display:flex;flex-direction:column;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
-.kanji-tile::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:2px;opacity:.7;pointer-events:none}
-.kanji-tile:hover{border-color:var(--gold);transform:translateY(-3px)}
-.kanji-tile .pat{position:absolute;left:0;bottom:0;width:100%;height:55%;-webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
-.kanji-tile .hanko{position:relative;z-index:1;align-self:flex-start;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--red);border-radius:4px;color:var(--red);font:700 .95rem 'Shippori Mincho',serif;transform:rotate(-7deg);margin:6px 0 0 4px}
-.kanji-tile .vert{position:absolute;z-index:1;top:16px;right:16px;writing-mode:vertical-rl;font:500 .78rem 'Shippori Mincho',serif;letter-spacing:.35em;color:var(--soft)}
-.kanji-tile .big{position:relative;z-index:1;flex:1;display:grid;place-items:center;font:700 clamp(3.4rem,6vw,5rem) 'Shippori Mincho',serif;line-height:1;color:var(--navy)}
-.kanji-tile .cap{position:relative;z-index:1;text-align:center;padding-bottom:4px}
-.kanji-tile .kj{font:700 .98rem 'Shippori Mincho',serif;line-height:1.2}
-.kanji-tile .lbl2{font-size:.78rem;color:var(--gold-d);font-weight:700}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .kanji-tile .big{color:var(--gold-d)}}
-:root[data-theme="dark"] .kanji-tile .big{color:var(--gold-d)}
-@media(max-width:760px){.kanji-tile{aspect-ratio:4/5}}
-
-footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:.85rem}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
-@media(max-width:760px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}.grid3{grid-template-columns:1fr}.kanji-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:70px 0 90px}section{padding:56px 0}}
+.hero .eyebrow{display:inline-block;background:var(--navy);padding:6px 14px;border-radius:4px;font-weight:700;font-size:.95rem;color:#FFD23F;margin-bottom:14px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);max-width:16ch;letter-spacing:-.01em}
+.hero .lead{max-width:48ch;margin:20px 0 28px;font-size:1.05rem;color:var(--soft)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.city{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(130px,22vw,280px);z-index:1}
+/* FONT JAM DSEG7 (opsional): tempel baris @font-face 'DSEG7' asli dari file lamamu di sini.
+   Kalau tidak ditempel, jam otomatis memakai font monospace cadangan. */
+.clocks{position:absolute;top:-72px;right:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;z-index:3}
+.clock{position:relative;overflow:hidden;min-width:178px;border-radius:12px;padding:10px 14px 10px;box-shadow:0 8px 22px rgba(27,49,96,.16);transition:color .6s,background .6s}
+.clock.day{background:#fff;color:#1B3160;border:1px solid rgba(27,49,96,.16);border-top:3px solid #C9A24B}
+.clock.night{background:#1B3160;color:#E8C873;border:1px solid rgba(232,200,115,.3);border-top:3px solid #C9A24B}
+.clock.day .ct,.clock.night .ct{text-shadow:none}
+.clock .cl{font-size:.68rem;display:flex;align-items:center;gap:6px;font-weight:700;margin:0 0 4px;padding-right:70px}
+.clock .ct{position:relative;isolation:isolate;display:inline-block;font-family:'DSEG7','Share Tech Mono',ui-monospace,monospace;font-weight:700;font-size:1.8rem;line-height:1.3;letter-spacing:.04em;color:inherit}
+.clock .cd{font-size:.68rem;font-weight:700;margin-top:2px;opacity:1}
+.clock.day::after{content:"";position:absolute;top:8px;right:12px;width:16px;height:16px;border-radius:50%;background:#C9A24B;box-shadow:0 0 0 4px rgba(201,162,75,.22)}
+.clock.day::before{content:"";position:absolute;top:13px;right:44px;width:18px;height:6px;border-radius:3px;background:#D6E6F5;box-shadow:7px -4px 0 -1px #D6E6F5}
+.clock.night::after{content:"";position:absolute;top:7px;right:20px;width:16px;height:16px;border-radius:50%;background:transparent;box-shadow:5px 3px 0 0 #F3E3B0}
+.clock.night::before{content:"";position:absolute;top:8px;right:50px;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:-10px 7px 0 #fff,8px 4px 0 #F3E3B0,-22px 2px 0 #fff,16px 12px 0 #fff}
+.clock-note{width:100%;text-align:right;font-size:.72rem;color:var(--soft);margin:0}
+@media(max-width:860px){.hero-in{display:flex;flex-direction:column;align-items:flex-start}.clocks{position:static;order:9;width:100%;justify-content:flex-start;flex-wrap:nowrap;gap:10px;margin:26px 0 0}.clock{flex:1 1 0;min-width:0;padding:8px 12px 8px}.clock .sec,.clock .dt{display:none}.clock .ct{font-size:1.8rem}.clock .cl{font-size:.64rem;white-space:nowrap;padding-right:0;margin-bottom:2px}.clock .fl{display:none}.clock.day::before{display:none}.clock-note{display:none}}
+@media(max-width:360px){.clock .ct{font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section{padding:88px 0}
+.sh{max-width:640px;margin-bottom:44px}
+.sh h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.sh .tag{color:var(--pink-d);font-weight:700;font-size:.9rem;margin-bottom:8px}
+.desc{color:var(--soft);margin-top:12px}
+.alt{background:var(--alt)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{color:var(--soft);margin:0 0 16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fact{background:var(--alt);border-radius:6px;padding:20px}
+.fact span{display:block;font-size:.78rem;color:var(--soft)}
+.fact strong{font-size:.95rem}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.val{border-top:2px solid var(--pink);padding-top:14px}
+.val h3{font-size:1.1rem;margin-bottom:6px}.val p{margin:0;color:var(--soft);font-size:.92rem}
+.quote{font-family:'Shippori Mincho',sans-serif;font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.6;color:var(--navy);border-left:4px solid var(--pink);padding-left:24px}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.vis p{color:var(--soft);margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--alt);border-radius:6px;padding:26px 22px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:4px;background:var(--navy);color:#fff;font:700 1rem 'Shippori Mincho',sans-serif;margin-bottom:14px}
+.step h3{font-size:1.05rem;margin-bottom:8px}.step p{margin:0;color:var(--soft);font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:linear-gradient(150deg,var(--navy),#3F6AB0)}
+.glyph{position:absolute;right:14px;top:4px;font:700 4.6rem 'Shippori Mincho',sans-serif;color:rgba(255,255,255,.18);line-height:1}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.up{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3}
+.scrim{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent);pointer-events:none;color:#fff}
+.scrim h3{font-size:1.05rem}.scrim span{font-size:.8rem;opacity:.85}
+.stats{background:linear-gradient(120deg,var(--navy),#3F6AB0);color:#fff}
+.stats .tag{color:#E2C27A}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.sn{font:700 clamp(2.4rem,5vw,3.6rem) 'Shippori Mincho',sans-serif}.sl{opacity:.85;font-size:.92rem}
+.rows{margin:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row dt{color:var(--soft);font-size:.9rem}.row dd{margin:0}
+.panel{background:var(--navy);color:#fff;border-radius:8px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.panel h2{font-size:clamp(1.6rem,3vw,2.1rem);max-width:16ch}.panel p{opacity:.8;margin:14px 0 0;max-width:44ch}
+.det{display:flex;flex-direction:column;gap:16px}
+.det div{border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+.det span{display:block;opacity:.65;font-size:.78rem}.det strong{font-weight:500;font-size:.95rem}
+footer{padding:56px 0 36px;border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.fg h4{font-size:.85rem;color:var(--soft);margin:0 0 14px}
+.fg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fg a{text-decoration:none;font-size:.93rem}.fg a:hover{color:var(--pink-d)}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--soft);font-size:.82rem;border-top:1px solid var(--line);padding-top:22px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink-d);outline-offset:2px}
+@media(max-width:860px){.about,.vis,.panel,.fg{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:1fr 1fr}.vals,.sg{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr;gap:4px}.panel{padding:36px 24px}.hide-m{display:none}.brand-sub,.menu-label{display:none}.brand-name{font-size:.92rem}.nav{padding:10px 16px}.menu-dd{position:static}nav.links{left:0;right:0;top:100%;border-radius:0 0 8px 8px;min-width:0;padding:8px 16px 16px}nav.links a{padding:14px 8px;border-bottom:1px solid var(--line);border-radius:0}nav.links a.menu-cta{display:block;margin-top:12px;background:var(--navy);color:#fff;text-align:center;border-radius:4px;border:0}.hero{padding:80px 0 140px}}
+@media(max-width:520px){.gal,.steps,.facts{grid-template-columns:1fr}}
 </style>
 </head>
-<body translate="no">
+<body>
+<header><div class="nav">
+<a href="#home" class="brand"><img class="brand-mark" src="images/logo.png" alt="Logo PRIME TEKIPAKI RAYA"><span><span class="brand-name">PRIME TEKIPAKI RAYA</span><span class="brand-sub">プレム　テキパキ　ラヤ</span></span></a>
+<div class="nav-right">
+<button id="langToggle" class="lang-btn" type="button" aria-label="Ganti bahasa / 言語を切り替える">🌐 <span id="langLabel">日本語</span></button>
+<a href="#kontak" class="pill hide-m" data-jp="今すぐ登録">Daftar Sekarang</a>
+<div class="menu-dd" id="menuDd">
+<button type="button" class="menu-btn" id="menuToggle" aria-haspopup="true" aria-expanded="false" aria-label="Menu"><span class="menu-label" data-jp="メニュー">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<nav class="links" id="navLinks">
+<a href="#home" data-jp="ホーム">Beranda</a>
+<a href="#tentang" data-jp="会社概要">Tentang Kami</a>
+<a href="#visi" data-jp="ビジョン">Visi Kami</a>
+<a href="program.html" data-jp="プログラム">Program</a>
+<a href="#bidang" data-jp="職種分野">Bidang Kerja</a>
+<a href="#perusahaan" data-jp="会社情報">Perusahaan</a>
+<a href="#kontak" data-jp="お問い合わせ">Kontak</a>
+<a href="jfta2.html" data-jp="JFTプログラム">Program JFT</a>
+<a href="kelas_driver.html" data-jp="ドライバークラス">Kelas Driver</a>
+<a href="#kontak" class="menu-cta" data-jp="今すぐ登録">Daftar Sekarang</a>
+</nav></div></div></div></header>
 
-<!-- NAVBAR: menu desktop di .nav-right, menu HP di .mobile-menu. Kalau menambah menu, tambahkan di KEDUANYA. -->
-<nav id="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="home-btn">
-      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
-    </a>
-    <div class="nav-right">
-      <div class="dropdown">
-        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
-        <div class="dropdown-menu" id="learningDropdown">
-          <a href="guru.html">GURU</a>
-          <a href="elearning.html">SISWA</a>
-        </div>
-      </div>
-      <div class="dropdown">
-        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
-        <div class="dropdown-menu" id="materiDropdown">
-          <a href="daftarkosakata.html">Kosakata JFT</a>
-          <a href="materikosakata.html">Materi Kosakata JLPT</a>
-          <a href="materidokkai.html">Dokkai JLPT</a>
-          <a href="kaiwa.html">Kaiwa JLPT</a>
-          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
-          <a href="materikanji.html">Materi Kanji JLPT</a>
-          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
-          <a href="kanjidasar.html">Kanji Flash Card</a>
-        </div>
-      </div>
-      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
-      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
-    </div>
-    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a class="mobile-link" href="index.html">HOME</a>
-    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
-    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
-    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
-    <div class="mobile-acc-panel">
-      <a href="daftarkosakata.html">Kosakata JFT</a>
-      <a href="materitatabahasa.html">Tata Bahasa</a>
-      <a href="materikanji.html">Materi Kanji JLPT</a>
-      <a href="kanjidasar.html">Kanji Flash Card</a>
-      <a href="materikosakata.html">Materi Kosakata JLPT</a>
-    </div>
-    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
-    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
-    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
-    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <svg class="wave" aria-hidden="true"><defs><pattern id="sg" width="40" height="20" patternUnits="userSpaceOnUse"><g style="fill:var(--paper);stroke:var(--navy);stroke-opacity:.2" stroke-width="1"><g id="r"><circle cx="0" cy="-10" r="20"/><circle cx="0" cy="-10" r="15"/><circle cx="0" cy="-10" r="10"/><circle cx="0" cy="-10" r="5"/></g><use href="#r" x="40"/><use href="#r" x="20" y="10"/><use href="#r" y="20"/><use href="#r" x="40" y="20"/><use href="#r" x="20" y="30"/><use href="#r" y="40"/><use href="#r" x="40" y="40"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sg)"/></svg>
-  <div class="wrap hero-in">
-    <div class="seal">合格</div><br>
-    <div class="eyebrow">Tekipaki Japanese Learning</div>
-    <h1>Siap menghadapi JFT A2 selangkah demi selangkah</h1>
-    <p>Materi kosakata, tata bahasa, dan kanji dasar yang dilengkapi dengan bank soal serta simulasi ujian.</p>
-    <div class="hero-cta">
-      <a href="soaljft.html" class="btn btn-gold">Mulai Simulasi Ujian</a>
-      <a href="#materi" class="btn btn-ghost">Lihat Materi Belajar</a>
-    </div>
-  </div>
-</section>
-
-<section id="materi"><div class="wrap">
-  <div class="sh"><div class="tag">きそ・きほん</div><h2>Materi Belajar</h2><div class="desc">Bangun fondasi sebelum masuk ke simulasi ujian — kosakata, pola kalimat, dan kanji dasar yang sering keluar di JFT A2.</div></div>
-  <div class="grid3" id="materiGrid"></div>
+<main id="home">
+<section class="hero" id="hero">
+<svg class="wave" aria-hidden="true"><defs><pattern id="sg" width="40" height="20" patternUnits="userSpaceOnUse"><g style="fill:var(--paper);stroke:var(--navy);stroke-opacity:.2" stroke-width="1"><circle cx="0" cy="-10" r="20"/><circle cx="0" cy="-10" r="15"/><circle cx="0" cy="-10" r="10"/><circle cx="0" cy="-10" r="5"/><circle cx="40" cy="-10" r="20"/><circle cx="40" cy="-10" r="15"/><circle cx="40" cy="-10" r="10"/><circle cx="40" cy="-10" r="5"/><circle cx="20" cy="0" r="20"/><circle cx="20" cy="0" r="15"/><circle cx="20" cy="0" r="10"/><circle cx="20" cy="0" r="5"/><circle cx="0" cy="10" r="20"/><circle cx="0" cy="10" r="15"/><circle cx="0" cy="10" r="10"/><circle cx="0" cy="10" r="5"/><circle cx="40" cy="10" r="20"/><circle cx="40" cy="10" r="15"/><circle cx="40" cy="10" r="10"/><circle cx="40" cy="10" r="5"/><circle cx="20" cy="20" r="20"/><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="5"/><circle cx="0" cy="30" r="20"/><circle cx="0" cy="30" r="15"/><circle cx="0" cy="30" r="10"/><circle cx="0" cy="30" r="5"/><circle cx="40" cy="30" r="20"/><circle cx="40" cy="30" r="15"/><circle cx="40" cy="30" r="10"/><circle cx="40" cy="30" r="5"/><circle cx="20" cy="40" r="20"/><circle cx="20" cy="40" r="15"/><circle cx="20" cy="40" r="10"/><circle cx="20" cy="40" r="5"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sg)"/></svg>
+<svg class="city" viewBox="0 0 1200 212" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><pattern id="w1" width="7" height="9" patternUnits="userSpaceOnUse"><rect x="1.5" y="2.5" width="3" height="4" style="fill:#A9C6E6"/></pattern><pattern id="w2" width="7" height="9" patternUnits="userSpaceOnUse"><rect x="1.5" y="2.5" width="3" height="4" style="fill:var(--win)"/></pattern></defs><path d="M330 205L545 92Q600 66 655 92L870 205Z" fill="#8FB5DC"/><path d="M533 99L545 92Q600 66 655 92L667 99L645 94L628 110L610 95L590 111L572 96L553 108Z" fill="#fff" opacity=".92"/><g style="fill:var(--paper)" opacity=".85"><rect x="400" y="116" width="330" height="6" rx="3"/><rect x="520" y="134" width="400" height="6" rx="3"/><rect x="330" y="152" width="300" height="6" rx="3"/><rect x="640" y="168" width="260" height="5" rx="2.5"/></g><g fill="#A7C5E6" opacity=".9"><rect x="-12" y="115" width="36" height="93"/><rect x="27" y="138" width="36" height="70"/><rect x="64" y="119" width="27" height="89"/><rect x="94" y="131" width="42" height="77"/><rect x="137" y="142" width="25" height="66"/><rect x="164" y="165" width="26" height="43"/><rect x="190" y="145" width="41" height="63"/><rect x="234" y="123" width="42" height="85"/><rect x="277" y="170" width="41" height="38"/><rect x="318" y="168" width="23" height="40"/><rect x="342" y="132" width="29" height="76"/><rect x="371" y="150" width="36" height="58"/><rect x="410" y="117" width="40" height="91"/><rect x="451" y="156" width="38" height="52"/><rect x="491" y="170" width="37" height="38"/><rect x="528" y="129" width="36" height="79"/><rect x="566" y="135" width="35" height="73"/><rect x="601" y="154" width="44" height="54"/><rect x="647" y="138" width="29" height="70"/><rect x="678" y="166" width="22" height="42"/><rect x="700" y="164" width="34" height="44"/><rect x="736" y="166" width="34" height="42"/><rect x="770" y="170" width="43" height="38"/><rect x="814" y="167" width="28" height="41"/><rect x="845" y="125" width="34" height="83"/><rect x="882" y="166" width="35" height="42"/><rect x="918" y="153" width="43" height="55"/><rect x="963" y="151" width="24" height="57"/><rect x="989" y="144" width="22" height="64"/><rect x="1011" y="155" width="26" height="53"/><rect x="1037" y="167" width="22" height="41"/><rect x="1062" y="159" width="37" height="49"/><rect x="1100" y="138" width="36" height="70"/><rect x="1137" y="144" width="26" height="64"/><rect x="1166" y="145" width="25" height="63"/><rect x="1194" y="170" width="28" height="38"/></g><g fill="#7FA6D2"><rect x="-12" y="112" width="46" height="101"/><rect x="34" y="127" width="34" height="86"/><rect x="46" y="118" width="10" height="9"/><rect x="50" y="105" width="2" height="14"/><rect x="68" y="132" width="29" height="81"/><rect x="71" y="120" width="23" height="16"/><rect x="97" y="108" width="52" height="105"/><rect x="152" y="141" width="30" height="72"/><rect x="155" y="130" width="24" height="16"/><rect x="182" y="103" width="47" height="110"/><rect x="200" y="94" width="10" height="9"/><rect x="204" y="81" width="2" height="14"/><rect x="232" y="89" width="32" height="124"/><rect x="265" y="127" width="40" height="86"/><rect x="307" y="119" width="35" height="94"/><rect x="343" y="80" width="51" height="133"/><rect x="346" y="66" width="45" height="16"/><rect x="397" y="140" width="47" height="73"/><rect x="415" y="131" width="10" height="9"/><rect x="419" y="118" width="2" height="14"/><rect x="444" y="146" width="31" height="67"/><rect x="448" y="141" width="10" height="5"/><rect x="476" y="100" width="51" height="113"/><rect x="496" y="91" width="10" height="9"/><rect x="500" y="78" width="2" height="14"/><rect x="530" y="84" width="37" height="129"/><rect x="533" y="75" width="31" height="16"/><rect x="568" y="89" width="35" height="124"/><rect x="572" y="84" width="14" height="5"/><rect x="603" y="123" width="36" height="90"/><rect x="640" y="148" width="51" height="65"/><rect x="643" y="134" width="45" height="16"/><rect x="694" y="143" width="35" height="70"/><rect x="697" y="131" width="29" height="16"/><rect x="731" y="134" width="44" height="79"/><rect x="734" y="124" width="38" height="16"/><rect x="778" y="84" width="38" height="129"/><rect x="782" y="79" width="9" height="5"/><rect x="816" y="90" width="28" height="123"/><rect x="846" y="148" width="29" height="65"/><rect x="850" y="143" width="8" height="5"/><rect x="878" y="111" width="30" height="102"/><rect x="888" y="102" width="10" height="9"/><rect x="892" y="89" width="2" height="14"/><rect x="908" y="93" width="30" height="120"/><rect x="912" y="88" width="13" height="5"/><rect x="938" y="134" width="51" height="79"/><rect x="991" y="140" width="39" height="73"/><rect x="1030" y="147" width="41" height="66"/><rect x="1071" y="102" width="47" height="111"/><rect x="1089" y="93" width="10" height="9"/><rect x="1093" y="80" width="2" height="14"/><rect x="1118" y="141" width="47" height="72"/><rect x="1121" y="132" width="41" height="16"/><rect x="1167" y="108" width="41" height="105"/><rect x="1182" y="99" width="10" height="9"/><rect x="1186" y="86" width="2" height="14"/><rect x="1211" y="91" width="42" height="122"/></g><g fill="url(#w1)"><rect x="-12" y="112" width="46" height="101"/><rect x="34" y="127" width="34" height="86"/><rect x="68" y="132" width="29" height="81"/><rect x="97" y="108" width="52" height="105"/><rect x="152" y="141" width="30" height="72"/><rect x="182" y="103" width="47" height="110"/><rect x="232" y="89" width="32" height="124"/><rect x="265" y="127" width="40" height="86"/><rect x="307" y="119" width="35" height="94"/><rect x="343" y="80" width="51" height="133"/><rect x="397" y="140" width="47" height="73"/><rect x="444" y="146" width="31" height="67"/><rect x="476" y="100" width="51" height="113"/><rect x="530" y="84" width="37" height="129"/><rect x="568" y="89" width="35" height="124"/><rect x="603" y="123" width="36" height="90"/><rect x="640" y="148" width="51" height="65"/><rect x="694" y="143" width="35" height="70"/><rect x="731" y="134" width="44" height="79"/><rect x="778" y="84" width="38" height="129"/><rect x="816" y="90" width="28" height="123"/><rect x="846" y="148" width="29" height="65"/><rect x="878" y="111" width="30" height="102"/><rect x="908" y="93" width="30" height="120"/><rect x="938" y="134" width="51" height="79"/><rect x="991" y="140" width="39" height="73"/><rect x="1030" y="147" width="41" height="66"/><rect x="1071" y="102" width="47" height="111"/><rect x="1118" y="141" width="47" height="72"/><rect x="1167" y="108" width="41" height="105"/><rect x="1211" y="91" width="42" height="122"/></g><g fill="var(--bg)"><rect x="-12" y="142" width="46" height="78"/><rect x="-8" y="137" width="10" height="5"/><rect x="34" y="189" width="45" height="31"/><rect x="37" y="180" width="39" height="16"/><rect x="82" y="151" width="54" height="69"/><rect x="139" y="190" width="38" height="30"/><rect x="153" y="181" width="10" height="9"/><rect x="157" y="168" width="2" height="14"/><rect x="178" y="151" width="51" height="69"/><rect x="181" y="141" width="45" height="16"/><rect x="231" y="162" width="51" height="58"/><rect x="235" y="157" width="9" height="5"/><rect x="284" y="148" width="42" height="72"/><rect x="300" y="139" width="10" height="9"/><rect x="304" y="126" width="2" height="14"/><rect x="329" y="142" width="55" height="78"/><rect x="385" y="176" width="42" height="44"/><rect x="389" y="171" width="10" height="5"/><rect x="428" y="182" width="34" height="38"/><rect x="432" y="177" width="14" height="5"/><rect x="462" y="186" width="52" height="34"/><rect x="516" y="180" width="56" height="40"/><rect x="519" y="165" width="50" height="16"/><rect x="574" y="177" width="59" height="43"/><rect x="636" y="157" width="50" height="63"/><rect x="640" y="152" width="10" height="5"/><rect x="689" y="186" width="40" height="34"/><rect x="731" y="152" width="57" height="68"/><rect x="734" y="140" width="51" height="16"/><rect x="790" y="149" width="39" height="71"/><rect x="829" y="182" width="50" height="38"/><rect x="849" y="173" width="10" height="9"/><rect x="853" y="160" width="2" height="14"/><rect x="880" y="173" width="30" height="47"/><rect x="883" y="163" width="24" height="16"/><rect x="910" y="183" width="50" height="37"/><rect x="930" y="174" width="10" height="9"/><rect x="934" y="161" width="2" height="14"/><rect x="962" y="186" width="60" height="34"/><rect x="1023" y="160" width="56" height="60"/><rect x="1046" y="151" width="10" height="9"/><rect x="1050" y="138" width="2" height="14"/><rect x="1079" y="160" width="54" height="60"/><rect x="1083" y="155" width="8" height="5"/><rect x="1134" y="173" width="37" height="47"/><rect x="1172" y="146" width="42" height="74"/><rect x="1010" y="98" width="46" height="120"/><rect x="1070" y="120" width="40" height="100"/><rect x="150" y="128" width="38" height="90"/><rect x="1120" y="84" width="44" height="130"/><path d="M826 212L834 150L838 60H842L846 150L854 212Z"/><ellipse cx="840" cy="70" rx="12" ry="4"/><ellipse cx="840" cy="90" rx="8" ry="3"/><rect x="839" y="6" width="2" height="56"/><rect x="276" y="185" width="48" height="17"/><path d="M263 185L276 177H324L337 185Z"/><rect x="280" y="163" width="40" height="17"/><path d="M267 163L280 155H320L333 163Z"/><rect x="284" y="141" width="32" height="17"/><path d="M271 141L284 133H316L329 141Z"/><rect x="288" y="119" width="24" height="17"/><path d="M275 119L288 111H312L325 119Z"/><rect x="292" y="97" width="16" height="17"/><path d="M279 97L292 89H308L321 97Z"/><rect x="299" y="64" width="2" height="22"/><rect x="17" y="190" width="24" height="22"/><path d="M10 192L22 178H36L48 192Z"/><rect x="51" y="190" width="24" height="22"/><path d="M44 192L56 178H70L82 192Z"/><rect x="85" y="190" width="24" height="22"/><path d="M78 192L90 178H104L116 192Z"/><rect x="119" y="190" width="24" height="22"/><path d="M112 192L124 178H138L150 192Z"/><rect x="403" y="190" width="24" height="22"/><path d="M396 192L408 178H422L434 192Z"/><rect x="435" y="190" width="24" height="22"/><path d="M428 192L440 178H454L466 192Z"/><rect x="467" y="190" width="24" height="22"/><path d="M460 192L472 178H486L498 192Z"/></g><g fill="url(#w2)" opacity=".9"><rect x="-12" y="142" width="46" height="78"/><rect x="82" y="151" width="54" height="69"/><rect x="178" y="151" width="51" height="69"/><rect x="231" y="162" width="51" height="58"/><rect x="284" y="148" width="42" height="72"/><rect x="329" y="142" width="55" height="78"/><rect x="385" y="176" width="42" height="44"/><rect x="574" y="177" width="59" height="43"/><rect x="636" y="157" width="50" height="63"/><rect x="731" y="152" width="57" height="68"/><rect x="790" y="149" width="39" height="71"/><rect x="880" y="173" width="30" height="47"/><rect x="1023" y="160" width="56" height="60"/><rect x="1079" y="160" width="54" height="60"/><rect x="1134" y="173" width="37" height="47"/><rect x="1172" y="146" width="42" height="74"/><rect x="1010" y="98" width="46" height="120"/><rect x="1070" y="120" width="40" height="100"/><rect x="150" y="128" width="38" height="90"/><rect x="1120" y="84" width="44" height="130"/></g></svg>
+<div class="wrap hero-in">
+<div class="clocks" role="group" aria-label="Jam Indonesia dan Jepang">
+<div class="clock day" id="boxID"><div class="cl"><span class="fl" aria-hidden="true">🇮🇩</span><span data-jp="インドネシア（西部）">Indonesia (WIB)</span></div><div class="ct" id="clkID">--:--:--</div><div class="cd" id="dateID"></div></div>
+<div class="clock day" id="boxJP"><div class="cl"><span class="fl" aria-hidden="true">🇯🇵</span><span data-jp="日本（JST）">Jepang (JST)</span></div><div class="ct" id="clkJP">--:--:--</div><div class="cd" id="dateJP"></div></div>
+<p class="clock-note" data-jp="日本はインドネシア西部より2時間進んでいます。">Waktu Jepang lebih cepat 2 jam dari WIB.</p>
+</div>
+<div class="eyebrow" data-jp="日本就労支援機関">Lembaga Pendukung Kerja ke Jepang</div>
+<h1 data-jp="私たちはインドネシア人材の夢を日本へ届けます">Kami mengantar mimpi tenaga kerja Indonesia sampai ke Jepang</h1>
+<p class="lead" data-jp="PRIME TEKIPAKI RAYAは、特定技能・技能実習制度を通じて、インドネシア人材の登録から日本での就労・成長まで誠実にサポートします。">PRIME TEKIPAKI RAYA menyiapkan, melatih, dan mendampingi calon pekerja Indonesia dari pendaftaran hingga bekerja dan berkembang di Jepang, melalui program Tokutei Ginou dan Jisshusei yang resmi dan terpercaya.</p>
+<div class="cta-row"><a href="https://wa.me/6282130807776" class="pill" data-jp="無料相談">Konsultasi Gratis</a><a href="program.html" class="pill ghost" data-jp="プログラムを見る">Lihat Program</a></div>
 </div></section>
 
-<section class="alt" id="quiz-jft"><div class="wrap">
-  <div class="sh"><div class="tag">しけん・タイマー付き</div><h2>Simulasi Ujian JFT A2</h2><div class="desc">Lima paket soal setara ujian asli — pilihan ganda dan esai, timer 20 menit. Google Translate nonaktif, dan jawaban terkunci saat waktu habis.</div></div>
-  <div class="tickets" id="ticketGrid"></div>
+<section id="tentang"><div class="wrap">
+<div class="sh"><div class="tag" data-jp="私たちについて">Tentang Kami</div><h2 data-jp="日本でのキャリアへの信頼できるパートナー">Mitra tepercaya menuju karier di Jepang</h2><div class="desc" data-jp="PRIME TEKIPAKI RAYAは、インドネシア人材が日本で正式かつ安全に働けるよう準備を行う研修・人材送出機関です。">PRIME TEKIPAKI RAYA adalah lembaga pelatihan dan penyalur kerja yang fokus mempersiapkan tenaga kerja Indonesia untuk bekerja secara resmi dan aman di Jepang.</div></div>
+<div class="about"><div>
+<p data-jp="インドネシアの若者により多くのキャリアの道を開きたいという思いから、PRIME TEKIPAKI RAYAはインドネシアの働く意欲と日本の技能人材ニーズをつなぐ架け橋として設立されました。「Tekipaki」という名前は、日本語で「てきぱき（機敏で手際が良い）」を意味し、私たちが全ての参加者に育む価値観です。">Berawal dari keinginan untuk membuka lebih banyak jalan karier bagi anak muda Indonesia, PRIME TEKIPAKI RAYA didirikan sebagai jembatan antara semangat kerja Indonesia dan kebutuhan tenaga kerja terampil di Jepang. Nama "Tekipaki" sendiri diambil dari bahasa Jepang yang berarti cekatan dan sigap — nilai yang kami tanamkan pada setiap peserta program.</p>
+<p data-jp="私たちは人材を送り出すだけでなく、登録初日から語学・技能研修、そして日本での就労期間まで、一人ひとりに寄り添います。このアプローチにより、プロセスがより個人的で、明確で、信頼できるものになります。">Kami tidak hanya menyalurkan tenaga kerja, tetapi mendampingi setiap peserta sejak hari pertama pendaftaran, melalui pelatihan bahasa dan keterampilan, hingga masa kerja di Jepang berlangsung. Pendekatan ini membuat proses terasa lebih personal, jelas, dan dapat dipercaya.</p></div>
+<div class="facts">
+<div class="fact"><span data-jp="設立">Didirikan</span><strong data-jp="2025年、ブカシ拠点">2025, berbasis di Bekasi</strong></div>
+<div class="fact"><span data-jp="サービス内容">Fokus Layanan</span><strong data-jp="語学・技能研修 &amp; 人材送出">Pelatihan bahasa, keterampilan &amp; penyaluran kerja</strong></div>
+<div class="fact"><span data-jp="プログラム">Jalur Program</span><strong data-jp="特定技能 &amp; 技能実習">Tokutei Ginou &amp; Jisshusei</strong></div>
+<div class="fact"><span data-jp="対応範囲">Jangkauan</span><strong data-jp="日本各地の提携企業">Mitra perusahaan di berbagai wilayah Jepang</strong></div></div></div>
+<div class="vals">
+<div class="val"><h3 data-jp="信頼">Kepercayaan</h3><p data-jp="全てのプロセスは、インドネシア・日本の労働規則に沿って透明かつ正式に行われます。">Setiap proses dijalankan secara transparan, resmi, dan sesuai regulasi ketenagakerjaan Indonesia–Jepang.</p></div>
+<div class="val"><h3 data-jp="規律">Kedisiplinan</h3><p data-jp="語学・技能研修カリキュラムは段階的に組まれ、渡日前に確実に準備を整えます。">Kurikulum pelatihan bahasa dan keterampilan disusun bertahap agar peserta benar-benar siap sebelum berangkat.</p></div>
+<div class="val"><h3 data-jp="寄り添い">Pendampingan</h3><p data-jp="出発後だけでなく、日本での就労期間中も私たちのチームは参加者と繋がり続けます。">Tim kami tetap terhubung dengan peserta selama masa kerja berlangsung di Jepang, bukan hanya sampai keberangkatan.</p></div></div>
 </div></section>
 
-<section id="quiz-kanji"><div class="wrap">
-  <div class="sh"><div class="tag">かんじ・れんしゅう</div><h2>Quiz Kanji</h2><div class="desc">Latihan cepat membaca kanji dasar, dibagi jadi lima set supaya nggak bikin pusing.</div></div>
-  <div class="kanji-grid" id="kanjiGrid"></div>
+<section class="alt" id="visi"><div class="wrap vis">
+<div class="quote" data-jp="「私たちは、一人ひとりの可能性を信じ、インドネシアと日本の誠実な協力によってそれを実現することに尽力します。」">"Kami percaya pada potensi setiap orang, dan berkomitmen mewujudkannya melalui kerja sama yang jujur antara Indonesia dan Jepang."</div>
+<div><div class="sh" style="margin-bottom:18px"><div class="tag" data-jp="私たちのビジョン">Visi Kami</div><h2 data-jp="インドネシアから日本へのキャリアの道を拓く">Membuka jalan karier Indonesia menuju Jepang</h2></div>
+<p data-jp="PRIME TEKIPAKI RAYAは、日本の技能人材ニーズとインドネシアの若い世代の情熱と誠意をつなぐために存在します。私たちは信頼、規律、そして共通の責任のもとに全てのプログラムを構築します。">PRIME TEKIPAKI RAYA hadir untuk menjembatani kebutuhan tenaga kerja terampil di Jepang dengan semangat dan kesungguhan generasi muda Indonesia. Kami membangun setiap program berdasarkan kepercayaan, kedisiplinan, dan tanggung jawab bersama.</p>
+<p data-jp="語学・技能研修から正式な書類手続き、来日後の寄り添いまで、参加者が自信を持って各段階に臨めるようにサポートします。">Dari pelatihan bahasa dan keterampilan, pengurusan dokumen resmi, hingga pendampingan setelah tiba di Jepang — kami memastikan setiap peserta siap menghadapi setiap tahap perjalanannya dengan percaya diri.</p></div>
 </div></section>
 
-<footer><div class="wrap">©  Prime Tekipaki Raya Japanese Learning</div></footer>
+<section id="program"><div class="wrap">
+<div class="sh"><div class="tag" data-jp="プログラム">Program</div><h2 data-jp="日本へ向かう4つのステップ">Empat tahap menuju Jepang</h2><div class="desc" data-jp="私たちのサポートプロセスは段階的に構成されており、出発前から日本での就労中まで、一人ひとりが確実に準備できるようにしています。">Proses pendampingan kami disusun bertahap, agar setiap peserta benar-benar siap sebelum berangkat dan selama bekerja di Jepang.</div></div>
+<div class="steps">
+<div class="step"><h3 data-jp="登録・選考">Pendaftaran &amp; Seleksi</h3><p data-jp="ニーズの相談、書類確認、そして最適なプログラム（特定技能または技能実習）を決定するための初期選考。">Konsultasi kebutuhan, pengecekan berkas, dan seleksi awal untuk menentukan jalur program yang paling sesuai — Tokutei Ginou (特定技能) atau Jisshusei (技能実習生).</p></div>
+<div class="step"><h3 data-jp="語学・技能研修">Pelatihan Bahasa &amp; Keterampilan</h3><p data-jp="JFT-Basic A2レベルを目指す集中日本語クラスに加え、就労技能と日本の職場文化の研修を実施します。">Kelas bahasa Jepang intensif menuju standar JFT-Basic A2, dilengkapi pelatihan keterampilan kerja dan budaya kerja Jepang.</p></div>
+<div class="step"><h3 data-jp="書類手続き・配属">Pengurusan Dokumen &amp; Penempatan</h3><p data-jp="ビザ・正式書類の手続きを行い、参加者の専門分野に応じて日本の提携企業とマッチングします。">Pengurusan visa dan dokumen resmi, pencocokan dengan perusahaan mitra di Jepang sesuai bidang keahlian peserta.</p></div>
+<div class="step"><h3 data-jp="渡日・継続サポート">Keberangkatan &amp; Pendampingan</h3><p data-jp="渡日前のサポートから日本での就労期間、契約期間中の相談対応まで継続してサポートします。">Pendampingan sebelum keberangkatan hingga masa kerja di Jepang, termasuk konsultasi selama masa kontrak berlangsung.</p></div>
+</div></div></section>
+
+<section class="alt" id="bidang"><div class="wrap">
+<div class="sh"><div class="tag" data-jp="職種分野ギャラリー">Galeri Bidang Kerja</div><h2 data-jp="日本へ送り出す職種分野">Sektor kerja yang kami kirim ke Jepang</h2><div class="desc" data-jp="私たちは、熟練した意欲ある人材を必要とする日本の様々な産業分野へ人材を送り出しています。">Kami menyalurkan tenaga kerja ke berbagai sektor industri di Jepang yang membutuhkan tenaga kerja terampil dan berdedikasi.</div></div>
+<div class="gal">
+<div class="card" data-field="konstruksi"><img class="photo" src="images/konstruksi.jpg" alt="Konstruksi" onerror="this.remove()"><span class="glyph" aria-hidden="true">建</span><input type="file" accept="image/*" class="up" aria-label="Unggah foto Konstruksi"><div class="scrim"><h3 data-jp="建設業">Konstruksi</h3><span data-jp="土木・内装工事">Bangunan sipil &amp; interior</span></div></div>
+<div class="card" data-field="manufaktur"><img class="photo" src="images/manufacturing.jpg" alt="Manufaktur" onerror="this.remove()"><span class="glyph" aria-hidden="true">製</span><input type="file" accept="image/*" class="up" aria-label="Unggah foto Manufaktur"><div class="scrim"><h3 data-jp="製造業">Manufaktur</h3><span data-jp="組立、溶接・金属鋳造">Perakitan, pengelasan &amp; pengecoran logam</span></div></div>
+<div class="card" data-field="pertanian"><img class="photo" src="images/pertanian.jpg" alt="Pertanian" onerror="this.remove()"><span class="glyph" aria-hidden="true">農</span><input type="file" accept="image/*" class="up" aria-label="Unggah foto Pertanian"><div class="scrim"><h3 data-jp="農業">Pertanian</h3><span data-jp="農園・食料栽培">Perkebunan &amp; budidaya pangan</span></div></div>
+<div class="card" data-field="driver"><img class="photo" src="images/driver.jpg" alt="Driver" onerror="this.remove()"><span class="glyph" aria-hidden="true">運</span><input type="file" accept="image/*" class="up" aria-label="Unggah foto Driver"><div class="scrim"><h3 data-jp="ドライバー">Driver</h3><span data-jp="運転・運送">Pengemudi &amp; transportasi</span></div></div>
+<div class="card" data-field="pengolahan-makanan"><img class="photo" src="images/pengolahan-makanan.jpg" alt="Pengolahan Makanan" onerror="this.remove()"><span class="glyph" aria-hidden="true">食</span><input type="file" accept="image/*" class="up" aria-label="Unggah foto Pengolahan Makanan"><div class="scrim"><h3 data-jp="食品加工">Pengolahan Makanan</h3><span data-jp="食品加工・包装">Pengolahan &amp; pengemasan makanan</span></div></div>
+<div class="card" data-field="perikanan"><img class="photo" src="images/perikanan.jpg" alt="Perikanan" onerror="this.remove()"><span class="glyph" aria-hidden="true">漁</span><input type="file" accept="image/*" class="up" aria-label="Unggah foto Perikanan"><div class="scrim"><h3 data-jp="水産業">Perikanan</h3><span data-jp="漁業・水産加工">Penangkapan &amp; pengolahan ikan</span></div></div>
+</div></div></section>
+
+<section class="stats"><div class="wrap">
+<div class="sh"><div class="tag" data-jp="実績">Pencapaian</div><h2 data-jp="参加者と日本の提携企業から信頼される存在">Dipercaya peserta dan mitra perusahaan Jepang</h2></div>
+<div class="sg">
+<div><div class="sn">80</div><div class="sl" data-jp="日本各地で働く卒業生">Alumni bekerja di berbagai wilayah Jepang</div></div>
+<div><div class="sn">33</div><div class="sl" data-jp="日本の正式提携企業">Perusahaan mitra resmi di Jepang</div></div>
+<div><div class="sn">90%</div><div class="sl" data-jp="語学・技能研修の修了率">Tingkat kelulusan pelatihan bahasa &amp; keterampilan</div></div>
+</div></div></section>
+
+<section id="perusahaan"><div class="wrap">
+<div class="sh"><div class="tag" data-jp="会社情報">Perusahaan</div><h2 data-jp="機関プロフィール">Profil Lembaga</h2></div>
+<dl class="rows">
+<div class="row"><dt data-jp="機関名">Nama Lembaga</dt><dd data-jp="PRIME TEKIPAKI RAYA — インドネシア・日本 人材送出機関">PRIME TEKIPAKI RAYA — Lembaga Penyalur Kerja Indonesia–Jepang</dd></div>
+<div class="row"><dt data-jp="プログラム">Program</dt><dd data-jp="特定技能、技能実習生、JFT-Basic A2対策">Tokutei Ginou (特定技能), Jisshusei (技能実習生), Persiapan JFT-Basic A2</dd></div>
+<div class="row"><dt data-jp="配属地域">Wilayah Penempatan</dt><dd data-jp="提携企業・職種分野に応じ日本全国">Seluruh wilayah Jepang, sesuai mitra perusahaan dan bidang kerja</dd></div>
+<div class="row"><dt data-jp="営業時間">Jam Operasional</dt><dd data-jp="月曜〜金曜、08:00〜17:00（西インドネシア時間）">Senin – Jumat, 08.00 – 17.00 WIB</dd></div>
+</dl></div></section>
+
+<section class="alt" id="kontak"><div class="wrap"><div class="panel">
+<div><h2 data-jp="日本への旅を始める準備はできましたか？">Siap memulai perjalananmu ke Jepang?</h2>
+<p data-jp="完全無料の相談です。プログラム、条件、登録手続きに関するご質問に、私たちのチームがお答えします。">Konsultasi gratis tanpa biaya apa pun. Tim kami siap membantu menjawab pertanyaan seputar program, persyaratan, dan proses pendaftaran.</p>
+<div class="cta-row" style="margin-top:26px"><a href="formulir.html" class="pill" style="background:var(--pink);color:#2A1220" data-jp="登録フォームに記入">Isi Formulir Pendaftaran</a><a href="https://wa.me/6282130807776" class="pill" style="background:none;border:1px solid rgba(255,255,255,.4)" data-jp="WhatsAppで連絡する">Hubungi via WhatsApp</a></div></div>
+<div class="det">
+<div><span data-jp="電話・WhatsApp">Telepon / WhatsApp</span><strong>+62 821 3080 7776</strong></div>
+<div><span data-jp="メール">Email</span><strong>prime.tekipaki03@gmail.com</strong></div>
+<div><span data-jp="事務所住所">Alamat Kantor</span><strong>Bima Buana 8 No. 55, RT/RW : 003/009, Lambangsari, Kec. Tambun Selatan, Kabupaten Bekasi, Jawa Barat 17510</strong></div></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fg">
+<div class="brand"><img class="brand-mark" src="images/logo.png" alt="Logo PRIME TEKIPAKI RAYA"><span><span class="brand-name">PRIME TEKIPAKI RAYA</span><span class="brand-sub">プレム　テキパキ　ラヤ</span></span></div>
+<div><h4 data-jp="ナビゲーション">Navigasi</h4><ul>
+<li><a href="index.html" data-jp="ホーム">Beranda</a></li><li><a href="#tentang" data-jp="会社概要">Tentang Kami</a></li><li><a href="#visi" data-jp="ビジョン">Visi Kami</a></li><li><a href="program.html" data-jp="プログラム">Program</a></li><li><a href="#bidang" data-jp="職種分野">Bidang Kerja</a></li></ul></div>
+<div><h4 data-jp="お問い合わせ">Kontak</h4><ul>
+<li><a href="tel:+6282130807776">+62 821 3080 7776</a></li><li><a href="mailto:prime.tekipaki03@gmail.com">prime.tekipaki03@gmail.com</a></li><li><a href="https://wa.me/6282130807776">WhatsApp</a></li></ul></div>
+</div>
+<div class="fb"><span data-jp="© 2026 PRIME TEKIPAKI RAYA. 無断複写・転載を禁じます。">© 2026 PRIME TEKIPAKI RAYA. Seluruh hak cipta dilindungi.</span><span>プレム　テキパキ　ラヤ・Indonesia–Japan Workforce</span></div>
+</div></footer>
 
 <script>
-/* DATA KARTU MATERI — Format: [href, ikon, [judul...], deskripsi, teks tombol]
-   PENTING: setiap item HARUS diakhiri koma, kecuali item terakhir. */
-const D_KOSA = "Daftar kosakata inti yang paling sering muncul di ujian, dikelompokkan per tema.";
-const D_KANJI = "Kartu Ujian kanji dasar lengkap dengan cara baca dan artinya. Dan hasil ujian.";
-const MATERI = [
-  ["materikosakatan4.html","📝",["Daftar Kosakata N5-N4"],D_KOSA,"BUKA DAFTAR →"],
-  ["keigo_dasar.html","🙇",["Keigo Dasar"],"Keigo Dasar JFT A2","BUKA DAFTAR →"],
-  ["miniquiz_penerjemahan.html","🌐",["Mini Quiz Penerjemahan"],"Penerjemahan kalimat bahasa Indonesia ke Bahasa Jepang","BUKA DAFTAR →"],
-  ["miniquizjft.html","📝",["Mini Quiz JFT"],D_KOSA,"BUKA DAFTAR →"],
-  ["materikomunikasi.html","🤝",["Cara Berkomunikasi di Dunia Kerja"],"Daftar kosakata yang sering digunakan dalam dunia pekerjaan","BUKA DAFTAR →"],
-  ["miniquiz_tatabahasa.html","✏️",["Mini Quiz Tata Bahasa"],"Mini Quiz Tata Bahasa JFT A2","MULAI TEST →"],
-  ["kelompok_saseru.html","🧩",["Kelompok Saseru"],"Kelompok Kata Saseru JFT A2","LIHAT DAFTAR →"],
-  ["miniquiz_dokkai.html","📄",["Mini Quiz Dokkai"],"Mini Quiz Dokkai JFT A2","MULAI TEST →"],
-  ["kelompok_katakerja.html","🏃",["Kelompok Kata Kerja"],"Kelompok Kata Kerja JFT A2","MULAI TEST →"],
-  ["materitatabahasa.html","✍️",["Tata Bahasa"],"Pola kalimat dan partikel dasar level A2, dengan contoh percakapan sehari-hari.","PELAJARI →"],
-  ["kelompok_meireikei_shieki.html","📢",["使役形・命令形","Shieki & Meireikei"],"Mempelajari penggunaan bentuk Shieki dan meireikei dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["kanjitest_mingguan.html","🧑‍🏭",["Kanji Test Kelas Magang"],D_KANJI,"MULAI TEST →"],
-  ["tatabahasaharian.html","📅",["Test Tata Bahasa Harian"],"Mengerjakan soal tata bahasa JLPT N4","MULAI TEST →"],
-  ["kata_sifat_i_dan_na.html","🎨",["Kata Sifat I dan Na"],"Mempelajari penggunaan kata sifat I dan Na dalam bahasa Jepang","PELAJARI →"],
-  ["quizkanji_pertanian.html","🌱",["Kanji Test Kelas Pertanian"],D_KANJI,"MULAI TEST →"],
-  ["kanjidasar.html","🈶",["Kanji Flash Card"],"Kartu hafalan kanji dasar lengkap dengan cara baca dan artinya.","MULAI HAFALAN →"],
-  ["kaiwa.html","💬",["日常会話練習","Latihan Percakapan Sehari-hari"],"Latihan percakapan bahasa Jepang untuk situasi sehari-hari dan dunia kerja.","MULAI PERCAKAPAN →"],
-  ["pertanian_kosakata.html","🌾",["農業の言葉","Daftar Kosakata Pertanian"],"Pelajari kosakata pertanian yang sering digunakan di Jepang.","LIHAT DAFTAR →"],
-  ["shiyakusho.html","🏛️",["市役所","Shiyakusho"],"Informasi tentang 市役所 (City Hall) yang disusun untuk membantu memahami fungsi, layanan yang tersedia, dokumen yang bisa diajukan ke 市役所.","LIHAT →"],
-  ["zairyukado.html","🪪",["在留カード","Zairyu Ka-do"],"Informasi tentang 在留カード (Zairyū Card) yang disusun untuk membantu memahami fungsi, status tinggal, masa berlaku, dan penggunaannya selama tinggal di Jepang.","LIHAT →"],
-  ["doabersama.html","🤲",["Doa Bersama"],"Kumpulan doa-doa harian. Sholawat Jibril, doa belajar, Doa Masuk Rumah, Doa Kebaikan Dunia & Akhirat, Doa Nabi Yusuf, Doa Nabi Yunus, Al Fatihah, Penutup Surat Al-Baqarah.","LIHAT DAFTAR →"],
-  ["hitunganbilangan.html","🔢",["Hitungan Bilangan"],"Hitungan bilangan dalam bahasa Jepang, benda kecil, Benda panjang, Hewan, Hewan Besar, Orang, Buku dan Majalah, Minuman dalam gelas, Frekuensi, Lantai gedung, Jumlah menginap, Kemasan, Usia, Waktu, dll","LIHAT DAFTAR →"],
-  ["katapenghubung.html","🔗",["接続詞　Kata Penghubung"],"Kata penghubung dalam bahasa Jepang,","LIHAT DAFTAR →"],
-  ["onomatope.html","🗣️",["オノマトペ　Onomatope"],"Kata yang menggambarkan suara atau bunyi dalam bahasa Jepang","LIHAT DAFTAR →"],
-  ["kanyouku.html","🎭",["慣用句　Idiom"],"Ungkapan atau frasa yang memiliki makna khusus dalam bahasa Jepang","LIHAT DAFTAR →"],
-  ["padanankata.html","🔁",["類義語　Padanan Kata"],"Padanan kata dalam bahasa Jepang, kata yang memiliki arti sama atau mirip","LIHAT DAFTAR →"],
-  ["budayajepang_oterajinja.html","⛩️",["お寺、神社、お祭り","Budaya Jepang: Otera & Jinja"],"Pelajari tentang budaya Jepang, mulai dari お寺 (Otera), 神社 (Jinja), お祭り (Omatsuri).","LIHAT →"],
-  ["gominokanri.html","♻️",["日本のごみ分別","Pemilahan Sampah di Jepang"],"Pelajari cara memilah sampah di Jepang, mulai dari sampah yang dapat dibakar, tidak dapat dibakar, botol, kaleng, PET bottle, hingga aturan membuang sampah sesuai jadwal. Cocok untuk persiapan tinggal, bekerja, maupun belajar di Jepang.","LIHAT DAFTAR →"],
-  ["keterangan_waktu.html","🕒",["時間","Mengenal Kata Waktu"],"Pelajari tentang kata waktu dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["maner_jepang.html","🎌",["マナー","Manner"],"Pelajari tentang tata krama di Jepang.","LIHAT DAFTAR →"],
-  ["nihonnotabemono.html","🍱",["たべもの","Makanan di Jepang"],"Pelajari tentang makanan di Jepang.","LIHAT DAFTAR →"],
-  ["kensetsudogu.html","🏗️",["建設","Kensetsudogu"],"Pelajari tentang konstruksi dan peralatan di Jepang.","LIHAT DAFTAR →"],
-  ["nogyodogu.html","🚜",["農業道具","Nogyodogu"],"Pelajari tentang peralatan pertanian di Jepang.","LIHAT DAFTAR →"],
-  ["okago_akhiran.html","🌈",["形容詞","Akhiran Sapaan"],"Pelajari tentang kata sifat dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["strukturorganisasi.html","🏢",["構造","Struktur Organisasi"],"Pelajari tentang struktur organisasi dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["slipgajijepang.html","💴",["給料","Slip Gaji di Jepang"],"Pelajari tentang slip gaji di Jepang.","LIHAT DAFTAR →"],
-  ["bentukperintah.html","❗",["命令形","Bentuk Perintah"],"Pelajari tentang bentuk kosakata perintah dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["perlengkapansehari-hari.html","🧴",["日用品","Perlengkapan Sehari-hari"],"Pelajari tentang perlengkapan sehari-hari dalam bahasa Jepang.","LIHAT DAFTAR →"],
-  ["pertanyaan_wawancara.html","🎤",["面談質問","Pertanyaan Wawancara"],"Pelajari tentang pertanyaan wawancara.","LIHAT DAFTAR →"],
-  ["sakubun.html","✍️",["作文","Karangan Cerita"],"Pelajari tentang karangan cerita bahasa Jepang","LIHAT DAFTAR →"],
-  ["kosakatamemakai.html","👕",["身につける動詞","Kata Kerja Memakai"],"Pelajari tentang kata kerja Memakai","LIHAT DAFTAR →"]
-];
+const langLabel=document.getElementById('langLabel'),i18n=document.querySelectorAll('[data-jp]');
+i18n.forEach(el=>{el.dataset.id=el.innerHTML});
+function applyLang(l){document.documentElement.lang=l==='jp'?'ja':'id';i18n.forEach(el=>{el.innerHTML=l==='jp'?el.dataset.jp:el.dataset.id});langLabel.textContent=l==='jp'?'Indonesia':'日本語';try{localStorage.setItem('tekipaki-lang',l)}catch(e){}}
+let lang='id';try{lang=localStorage.getItem('tekipaki-lang')||'id'}catch(e){}
+applyLang(lang);
+document.getElementById('langToggle').addEventListener('click',()=>{lang=lang==='jp'?'id':'jp';applyLang(lang);tickClocks()});
 
-const JFT_TESTS = 5, JFT_SOAL = 20, JFT_WAKTU = "20:00";
-const KANJI_SETS = 5;
-const $ = id => document.getElementById(id);
+const dd=document.getElementById('menuDd'),mt=document.getElementById('menuToggle');
+const closeMenu=()=>{dd.classList.remove('open');mt.setAttribute('aria-expanded','false')};
+mt.addEventListener('click',e=>{e.stopPropagation();mt.setAttribute('aria-expanded',dd.classList.toggle('open'))});
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('click',e=>{if(!dd.contains(e.target))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+window.addEventListener('resize',()=>{if(innerWidth>860)closeMenu()});
 
-$("materiGrid").innerHTML = MATERI.map(([href, ic, titles, p, go]) => `
-  <a href="${href}" class="materi-card">
-    <div class="ic">${ic}</div>
-    ${titles.map(t => `<h3>${t}</h3>`).join("")}
-    <p>${p}</p>
-    <div class="go">${go}</div>
-  </a>`).join("");
-
-$("ticketGrid").innerHTML = Array.from({length:JFT_TESTS}, (_, i) => {
-  const n = i + 1;
-  return `<a href="ujianjfta2test${n}.html" class="ticket">
-    <div class="ticket-num"><span class="no">${String(n).padStart(2,"0")}</span><span class="lbl">Test</span></div>
-    <div class="ticket-body"><span class="title">JFT A2 — Test ${n}</span><span class="meta">${JFT_SOAL} soal · ${JFT_WAKTU} menit</span></div>
-  </a>`;
-}).join("");
-
-/* Tile quiz kanji: kartu washi dengan angka kanji besar, stempel merah, dan pola seigaiha (pattern #sg dari hero) */
-$("kanjiGrid").innerHTML = Array.from({length:KANJI_SETS}, (_, i) => `
-  <a href="quizkanji${i+1}.html" class="kanji-tile">
-    <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sg)"/></svg>
-    <span class="hanko" aria-hidden="true">漢</span><span class="vert" aria-hidden="true">漢字クイズ</span>
-    <div class="big" aria-hidden="true">${"一二三四五"[i]}</div>
-    <div class="cap"><div class="kj">Quiz Kanji</div><div class="lbl2">Set ${i+1}</div></div>
-  </a>`).join("");
-
-/* PERILAKU NAVBAR */
-function closeAllDropdowns(){
-  document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("show","align-right"));
-  document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("open"));
-}
-function toggleDropdown(id){
-  document.querySelectorAll(".dropdown-menu").forEach(m => {
-    if(m.id !== id){ m.classList.remove("show","align-right"); const p = m.closest(".dropdown"); if(p) p.classList.remove("open"); }
-  });
-  const menu = $(id); if(!menu) return;
-  const parent = menu.closest(".dropdown");
-  if(menu.classList.contains("show")){ menu.classList.remove("show","align-right"); if(parent) parent.classList.remove("open"); return; }
-  menu.classList.add("show"); if(parent) parent.classList.add("open");
-  menu.classList.remove("align-right");
-  const rect = menu.getBoundingClientRect();
-  if(rect.right > window.innerWidth - 10) menu.classList.add("align-right");
-}
-document.addEventListener("click", e => { if(!e.target.closest(".dropdown")) closeAllDropdowns(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeAllDropdowns(); });
-function toggleMobileMenu(){ $("mobileMenu").classList.toggle("show"); }
-function toggleMobileAccordion(btn){
-  const panel = btn.nextElementSibling, isOpen = btn.classList.contains("open");
-  document.querySelectorAll(".mobile-acc-btn").forEach(b => {
-    if(b !== btn){ b.classList.remove("open"); if(b.nextElementSibling) b.nextElementSibling.classList.remove("show"); }
-  });
-  btn.classList.toggle("open", !isOpen);
-  if(panel) panel.classList.toggle("show", !isOpen);
-}
-window.addEventListener("resize", () => {
-  closeAllDropdowns();
-  if(window.innerWidth > 760){
-    $("mobileMenu").classList.remove("show");
-    document.querySelectorAll(".mobile-acc-btn").forEach(b => b.classList.remove("open"));
-    document.querySelectorAll(".mobile-acc-panel").forEach(p => p.classList.remove("show"));
-  }
+document.querySelectorAll('.card').forEach(card=>{
+const key=card.dataset.field,input=card.querySelector('.up'),glyph=card.querySelector('.glyph');
+function show(url){let img=card.querySelector('img.photo');if(!img){img=document.createElement('img');img.className='photo';img.alt='';card.insertBefore(img,card.firstChild)}img.src=url;if(glyph)glyph.style.display='none'}
+try{const s=localStorage.getItem('tekipaki-gallery-'+key);if(s)show(s)}catch(e){}
+input.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{show(r.result);try{localStorage.setItem('tekipaki-gallery-'+key,r.result)}catch(err){}};r.readAsDataURL(f)});
 });
+
+/* Jam digital Indonesia (WIB) & Jepang (JST) */
+function tickClocks(){
+const now=new Date(),loc=lang==='jp'?'ja-JP':'id-ID';
+[['ID','Asia/Jakarta'],['JP','Asia/Tokyo']].forEach(([k,tz])=>{
+const t=now.toLocaleTimeString('en-GB',{timeZone:tz,hour12:false}),h=(parseInt(t.slice(0,2),10))%24,day=h>=6&&h<18;
+document.getElementById('clk'+k).innerHTML=t.slice(0,5)+'<span class="sec">'+t.slice(5)+'</span>';
+const box=document.getElementById('box'+k);box.classList.toggle('day',day);box.classList.toggle('night',!day);
+const ph=lang==='jp'?(day?'昼':'夜'):(day?'Siang':'Malam');
+document.getElementById('date'+k).innerHTML=ph+'<span class="dt"> · '+now.toLocaleDateString(loc,{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</span>';
+});
+}
+tickClocks();setInterval(tickClocks,1000);
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Tekipaki PWA aktif"))
+      .catch(error => console.error("PWA error:", error));
+  });
+}
 </script>
 </body>
 </html>
