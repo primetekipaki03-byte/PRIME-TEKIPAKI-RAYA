@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>危険予知トレーニング — Dokkai Tekipaki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#F3F5F9;--ink:#16213E;--soft:#5E6781;--navy:#1B3160;--gold:#C9A24B;--gold-d:#9A7418;--paper:#EDF2F9;--line:rgba(22,33,62,.13);--on:#fff;--menu:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--gold-d:#E2C27A;--paper:#141A2A;--line:rgba(236,238,244,.15);--menu:#171C2B}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;line-height:1.8;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1050px;margin:auto;padding:0 22px}
+#navbar{position:sticky;top:0;z-index:9999;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.home-btn{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.home-btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.home-icon{width:16px;height:16px;flex:none}
+.dropdown{position:relative}
+.dropdown-btn:hover,.dropdown.open .dropdown-btn{border-color:var(--gold)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--menu);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.dropdown-menu a:hover{background:var(--alt)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--menu);border-top:1px solid var(--line);padding:0 16px 12px}
+.mobile-menu.show{display:flex}
+.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:inherit;font-size:.93rem;font-weight:600;padding:14px 8px;cursor:pointer}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:var(--alt)}
+.mobile-acc-panel.show{display:flex}
+.mobile-acc-panel a{padding:12px 20px;color:var(--ink);text-decoration:none;font-size:.9rem;border-bottom:1px solid var(--line)}
+#navbar a:focus-visible,#navbar button:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
+@media(min-width:761px){.mobile-menu{display:none !important}}
+.hero{background:var(--paper);padding:55px 0}
+.hero-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
+.hero-visual{height:370px;border-radius:8px;box-shadow:0 10px 25px rgba(22,33,62,.13);background:linear-gradient(135deg,var(--navy),var(--gold-d));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;position:relative;overflow:hidden}
+.hero-visual .big{font-size:5.5rem;line-height:1.2}
+.hero-visual .jp{font-family:'Shippori Mincho',serif;font-size:2.2rem;font-weight:700;margin-top:10px}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seal{display:inline-block;border:2px solid #C8362E;color:#C8362E;padding:7px 13px;font-family:'Shippori Mincho',serif;font-size:1.4rem;writing-mode:vertical-rl;transform:rotate(-7deg);margin-bottom:18px}
+.eyebrow{display:table;background:var(--navy);color:#FFD23F;padding:5px 13px;border-radius:4px;font-size:.85rem;font-weight:700;margin-bottom:14px}
+.hero h1{font-family:'Shippori Mincho',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.4}
+.reading{color:var(--gold-d);font-weight:700;margin-top:5px}
+.hero-desc{color:var(--soft);margin-top:15px}
+.info-box{background:var(--bg);border:1px solid var(--gold);border-radius:7px;padding:16px;margin-top:20px;font-size:.9rem}
+.start-btn{display:inline-block;margin-top:20px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 25px;border-radius:5px;font-weight:700}
+section{padding:55px 0}
+.section-head{margin-bottom:25px}
+.tag{color:var(--gold-d);font-size:.9rem;font-weight:700}
+h2{font-family:'Shippori Mincho',serif;font-size:1.8rem}
+.desc{color:var(--soft);margin-top:5px;font-size:.92rem}
+.alt{background:var(--alt)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.control-btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 17px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700}
+.control-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sakubun-box{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:7px;padding:30px;box-shadow:0 5px 20px rgba(22,33,62,.05);margin-bottom:24px}
+.sakubun-title{text-align:center;font-family:'Shippori Mincho',serif;font-size:1.5rem;margin:4px 0 4px}
+.sub{text-align:center;color:var(--soft);font-size:.9rem;margin-bottom:24px}
+.dk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.dk-num{color:var(--gold-d);font-weight:700;font-size:1rem}
+.dk-materi{background:var(--navy);color:#FFD23F;padding:5px 14px;border-radius:4px;font-size:.85rem;font-weight:700;letter-spacing:.03em}
+.japanese-text{font-size:1.18rem;line-height:2.5;letter-spacing:.03em;margin-bottom:10px}
+ruby{ruby-position:over}
+rt{font-size:.58em;color:var(--gold-d)}
+.id-text{background:var(--paper);border-left:4px solid var(--gold);color:var(--soft);font-size:.92rem;font-style:italic;line-height:1.9;padding:12px 16px;border-radius:4px;margin-bottom:26px}
+.inti{background:var(--alt);border:1px dashed var(--gold);border-radius:6px;padding:14px 18px;font-size:.92rem}
+.inti b{color:var(--gold-d)}
+.inti ul{margin:6px 0 0 20px}
+.inti rt{font-size:.6em}
+.vocab-block{margin-top:22px}
+.vocab-block>b{color:var(--gold-d);font-size:.95rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.vocab-card{background:var(--bg);padding:12px 14px;border:1px solid var(--line);border-radius:5px}
+.vocab-jp{font-family:'Shippori Mincho',serif;font-size:1.15rem;font-weight:700;color:var(--navy);line-height:1.4}
+@media(prefers-color-scheme:dark){.vocab-jp{color:var(--gold-d)}}
+.vocab-reading{font-size:.8rem;color:var(--gold-d)}
+.vocab-id{font-size:.88rem;color:var(--soft)}
+@media(max-width:760px){.vocab-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.vocab-grid{grid-template-columns:1fr}}
+#lessonBox.hide-furi rt{display:none}
+#lessonBox.hide-id .id-text,#lessonBox.hide-id .inti,#lessonBox.hide-id .vocab-id{display:none}
+.question-box{background:var(--bg);padding:22px;border:1px solid var(--line);border-radius:6px;margin-bottom:15px}
+.question-box h3{font-size:1rem;margin-bottom:12px}
+.answer{display:block;padding:10px;margin:7px 0;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.answer:has(input:checked){background:var(--paper);border-color:var(--gold)}
+.answer input{margin-right:8px}
+.answer.correct{background:#E3F4E6;border-color:#2E8B47;color:#14532D}
+.answer.correct::after{content:" ✔ Jawaban benar";font-size:.8rem;font-weight:700}
+.answer.wrong{background:#FBE4E2;border-color:#C8362E;color:#7A1C16}
+.answer.wrong::after{content:" ✘ Jawabanmu";font-size:.8rem;font-weight:700}
+.check-btn{background:var(--navy);color:#fff;border:0;padding:12px 22px;border-radius:5px;cursor:pointer;font-family:inherit;font-weight:700}
+.result{margin-top:15px;font-weight:700}
+.quiz-wrap{margin:0 0 48px;padding:0 4px}
+.quiz-wrap .tag{margin-bottom:8px}
+footer{padding:30px;text-align:center;color:var(--soft);border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:760px){
+.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}
+.hero-card{grid-template-columns:1fr}.hero-visual{height:230px}.hero-visual .big{font-size:3.5rem}.hero-visual .jp{font-size:1.6rem}.hero{padding:30px 0}
+.wrap{padding:0 16px}section{padding:40px 0}.sakubun-box{padding:18px}.japanese-text{font-size:1.05rem}h2{font-size:1.5rem}}
+.inti ul.plain{list-style:none;margin-left:0}
+.inti ul.plain li{margin:4px 0}
+.tbl-wrap{overflow-x:auto}
+.bun-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.bun-table th,.bun-table td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+.bun-table th{background:var(--paper);color:var(--gold-d)}
+.bun-table .jpc,.jpc{font-weight:500}
+</style>
+</head>
+<body translate="no">
+
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-card">
+    <div class="hero-visual">
+      <img class="hero-image" src="images/dokkai-bab4-hero.webp" alt="Latihan memprediksi bahaya saat berkendara" width="800" height="370" onerror="this.remove()">
+      <div class="big">⚠️ 🚛 👀</div>
+      <div class="jp">危険予知</div>
+    </div>
+    <div>
+      <div class="seal">読解</div>
+      <div class="eyebrow">読解 — DOKKAI</div>
+      <h1>Latihan Memprediksi Bahaya (KYT)</h1>
+      <div class="reading">危険予知トレーニング（きけんよちトレーニング）</div>
+      <p class="hero-desc">KYT (危険予知トレーニング) adalah latihan memprediksi bahaya. Baca 7 situasi berkendara, kenali bahayanya sebelum kecelakaan terjadi, lalu pilih cara berkendara yang aman. Materi ini dari modul SSW Driver BAB 4.</p>
+      <a href="#bacaan" class="start-btn">▶ Mulai Belajar</a>
+    </div>
+  </div>
+</section>
+
+<section id="bacaan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">ぶんしょう・BACAAN</div>
+      <h2>Dokkai BAB 4</h2>
+      <p class="desc">Baca teks Jepang lebih dulu. Kamu bisa menampilkan atau menyembunyikan Furigana dan arti Indonesia.</p>
+    </div>
+    <div class="controls">
+      <button class="control-btn active" id="furiBtn" onclick="toggleFuri()">あ Furigana: Tampil</button>
+      <button class="control-btn active" id="idBtn" onclick="toggleId()">🌐 Arti Indonesia: Tampil</button>
+      <button class="control-btn" onclick="resetView()">Tampilkan Semua</button>
+    </div>
+    <div id="lessonBox">
+<div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 1</span><span class="dk-materi">KYT 1</span></div><div class="sakubun-title"><ruby>信号機<rt>しんごうき</rt></ruby>のある<ruby>交差点<rt>こうさてん</rt></ruby>の<ruby>左折<rt>させつ</rt></ruby></div><p class="sub">Berbelok ke Kiri di Persimpangan yang Memiliki Lampu Lalu Lintas</p><p class="japanese-text">トラックで<ruby>信号機<rt>しんごうき</rt></ruby>のある<ruby>交差点<rt>こうさてん</rt></ruby>を<ruby>左折<rt>させつ</rt></ruby>するときは、<ruby>左側<rt>ひだりがわ</rt></ruby>と<ruby>後<rt>うし</rt></ruby>ろをよく<ruby>確認<rt>かくにん</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>があります。<ruby>左側<rt>ひだりがわ</rt></ruby>から<ruby>二輪車<rt>にりんしゃ</rt></ruby>や<ruby>自転車<rt>じてんしゃ</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づいてくることがあります。</p><p class="id-text">Ketika truk berbelok ke kiri di persimpangan yang memiliki lampu lalu lintas, pengemudi harus memeriksa sisi kiri dan belakang dengan baik. Sepeda motor atau sepeda mungkin mendekat dari sisi kiri.</p><p class="japanese-text">また、<ruby>横断歩道<rt>おうだんほどう</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>る<ruby>歩行者<rt>ほこうしゃ</rt></ruby>にも<ruby>注意<rt>ちゅうい</rt></ruby>しなければなりません。<ruby>左折<rt>させつ</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>速度<rt>そくど</rt></ruby>を<ruby>落<rt>お</rt></ruby>とし、<ruby>周囲<rt>しゅうい</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>してから<ruby>曲<rt>ま</rt></ruby>がります。</p><p class="id-text">Pengemudi juga harus memperhatikan pejalan kaki yang menyeberangi zebra cross. Sebelum berbelok ke kiri, kurangi kecepatan dan pastikan keadaan sekitar aman.</p><div class="inti"><b>Inti bacaan</b><ul class="plain"><li>⚠️ Bahaya: sepeda motor atau sepeda dari kiri, pejalan kaki di zebra cross.</li><li>✅ Cara aman: kurangi kecepatan, periksa kiri dan belakang sebelum berbelok.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">左折</div><div class="vocab-reading">させつ</div><div class="vocab-id">belok kiri</div></div><div class="vocab-card"><div class="vocab-jp">交差点</div><div class="vocab-reading">こうさてん</div><div class="vocab-id">persimpangan</div></div><div class="vocab-card"><div class="vocab-jp">二輪車</div><div class="vocab-reading">にりんしゃ</div><div class="vocab-id">kendaraan roda dua</div></div><div class="vocab-card"><div class="vocab-jp">横断歩道</div><div class="vocab-reading">おうだんほどう</div><div class="vocab-id">zebra cross</div></div><div class="vocab-card"><div class="vocab-jp">周囲</div><div class="vocab-reading">しゅうい</div><div class="vocab-id">sekitar</div></div><div class="vocab-card"><div class="vocab-jp">確認する</div><div class="vocab-reading">かくにんする</div><div class="vocab-id">memeriksa</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 1</div><div id="quiz0"></div><button class="check-btn" onclick="checkOne(0)">Periksa Jawaban</button><div class="result" id="result0"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 2</span><span class="dk-materi">KYT 2</span></div><div class="sakubun-title"><ruby>黄信号<rt>きしんごう</rt></ruby>の<ruby>交差点<rt>こうさてん</rt></ruby>への<ruby>接近<rt>せっきん</rt></ruby></div><p class="sub">Mendekati Persimpangan Ketika Lampu Berubah Kuning</p><p class="japanese-text"><ruby>交差点<rt>こうさてん</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>づいているとき、<ruby>信号<rt>しんごう</rt></ruby>が<ruby>黄色<rt>きいろ</rt></ruby>に<ruby>変<rt>か</rt></ruby>わった<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>原則<rt>げんそく</rt></ruby>として<ruby>交差点<rt>こうさてん</rt></ruby>の<ruby>手前<rt>てまえ</rt></ruby>で<ruby>停止<rt>ていし</rt></ruby>します。<ruby>前<rt>まえ</rt></ruby>の<ruby>車<rt>くるま</rt></ruby>が<ruby>交差点<rt>こうさてん</rt></ruby>を<ruby>通過<rt>つうか</rt></ruby>したからといって、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>車<rt>くるま</rt></ruby>も<ruby>続<rt>つづ</rt></ruby>いて<ruby>進<rt>すす</rt></ruby>んではいけません。</p><p class="id-text">Ketika mendekati persimpangan dan lampu berubah menjadi kuning, pada prinsipnya kendaraan harus berhenti sebelum persimpangan. Jangan ikut melaju hanya karena kendaraan di depan sudah melewati persimpangan.</p><p class="japanese-text"><ruby>前<rt>まえ</rt></ruby>の<ruby>車<rt>くるま</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>停止<rt>ていし</rt></ruby>することや、<ruby>対向車<rt>たいこうしゃ</rt></ruby>が<ruby>右折<rt>うせつ</rt></ruby>してくることがあります。<ruby>早<rt>はや</rt></ruby>めに<ruby>減速<rt>げんそく</rt></ruby>し、<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>停止<rt>ていし</rt></ruby>しましょう。</p><p class="id-text">Kendaraan di depan mungkin berhenti secara tiba-tiba atau kendaraan dari arah berlawanan mungkin berbelok ke kanan. Kurangi kecepatan lebih awal dan berhentilah dengan aman.</p><div class="inti"><b>Inti bacaan</b><ul class="plain"><li>⚠️ Bahaya: kendaraan di depan berhenti mendadak, kendaraan berlawanan berbelok ke kanan.</li><li>✅ Cara aman: kurangi kecepatan lebih awal dan berhenti sebelum persimpangan.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">黄信号</div><div class="vocab-reading">きしんごう</div><div class="vocab-id">lampu kuning</div></div><div class="vocab-card"><div class="vocab-jp">原則</div><div class="vocab-reading">げんそく</div><div class="vocab-id">pada prinsipnya</div></div><div class="vocab-card"><div class="vocab-jp">停止する</div><div class="vocab-reading">ていしする</div><div class="vocab-id">berhenti</div></div><div class="vocab-card"><div class="vocab-jp">対向車</div><div class="vocab-reading">たいこうしゃ</div><div class="vocab-id">kendaraan dari arah berlawanan</div></div><div class="vocab-card"><div class="vocab-jp">右折</div><div class="vocab-reading">うせつ</div><div class="vocab-id">belok kanan</div></div><div class="vocab-card"><div class="vocab-jp">減速する</div><div class="vocab-reading">げんそくする</div><div class="vocab-id">mengurangi kecepatan</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 2</div><div id="quiz1"></div><button class="check-btn" onclick="checkOne(1)">Periksa Jawaban</button><div class="result" id="result1"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 3</span><span class="dk-materi">KYT 3</span></div><div class="sakubun-title"><ruby>見通<rt>みとお</rt></ruby>しの<ruby>悪<rt>わる</rt></ruby>い<ruby>交差点<rt>こうさてん</rt></ruby>への<ruby>接近<rt>せっきん</rt></ruby></div><p class="sub">Mendekati Persimpangan dengan Pandangan Terbatas</p><p class="japanese-text"><ruby>住宅街<rt>じゅうたくがい</rt></ruby>には、<ruby>建物<rt>たてもの</rt></ruby>や<ruby>塀<rt>へい</rt></ruby>などで<ruby>見通<rt>みとお</rt></ruby>しの<ruby>悪<rt>わる</rt></ruby>い<ruby>交差点<rt>こうさてん</rt></ruby>があります。そのような<ruby>場所<rt>ばしょ</rt></ruby>では、<ruby>左右<rt>さゆう</rt></ruby>から<ruby>歩行者<rt>ほこうしゃ</rt></ruby>や<ruby>自転車<rt>じてんしゃ</rt></ruby>、<ruby>車<rt>くるま</rt></ruby>が<ruby>突然<rt>とつぜん</rt></ruby><ruby>出<rt>で</rt></ruby>てくることがあります。</p><p class="id-text">Di kawasan perumahan terdapat persimpangan yang pandangannya terhalang oleh bangunan atau pagar. Di tempat seperti itu, pejalan kaki, sepeda, atau kendaraan bisa tiba-tiba muncul dari kiri atau kanan.</p><p class="japanese-text"><ruby>建物<rt>たてもの</rt></ruby>の<ruby>陰<rt>かげ</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>や<ruby>車<rt>くるま</rt></ruby>が<ruby>隠<rt>かく</rt></ruby>れている<ruby>可能性<rt>かのうせい</rt></ruby>もあります。そのため、<ruby>交差点<rt>こうさてん</rt></ruby>の<ruby>手前<rt>てまえ</rt></ruby>で<ruby>速度<rt>そくど</rt></ruby>を<ruby>落<rt>お</rt></ruby>とし、<ruby>必要<rt>ひつよう</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じて<ruby>一時停止<rt>いちじていし</rt></ruby>して、<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>してから<ruby>進<rt>すす</rt></ruby>みます。</p><p class="id-text">Ada kemungkinan orang atau kendaraan tersembunyi di balik bangunan. Oleh karena itu, kurangi kecepatan sebelum persimpangan dan berhenti sejenak jika diperlukan. Lanjutkan setelah memastikan keadaan aman.</p><div class="inti"><b>Inti bacaan</b><ul class="plain"><li>⚠️ Bahaya: orang atau kendaraan muncul tiba-tiba dari balik bangunan.</li><li>✅ Cara aman: kurangi kecepatan, berhenti sejenak bila perlu, lanjut setelah aman.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">見通し</div><div class="vocab-reading">みとおし</div><div class="vocab-id">jarak pandang</div></div><div class="vocab-card"><div class="vocab-jp">住宅街</div><div class="vocab-reading">じゅうたくがい</div><div class="vocab-id">kawasan perumahan</div></div><div class="vocab-card"><div class="vocab-jp">塀</div><div class="vocab-reading">へい</div><div class="vocab-id">pagar tembok</div></div><div class="vocab-card"><div class="vocab-jp">突然</div><div class="vocab-reading">とつぜん</div><div class="vocab-id">tiba-tiba</div></div><div class="vocab-card"><div class="vocab-jp">陰</div><div class="vocab-reading">かげ</div><div class="vocab-id">balik sesuatu, tempat tertutup</div></div><div class="vocab-card"><div class="vocab-jp">一時停止</div><div class="vocab-reading">いちじていし</div><div class="vocab-id">berhenti sejenak</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 3</div><div id="quiz2"></div><button class="check-btn" onclick="checkOne(2)">Periksa Jawaban</button><div class="result" id="result2"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 4</span><span class="dk-materi">KYT 4</span></div><div class="sakubun-title">センターラインのない<ruby>道路<rt>どうろ</rt></ruby>の<ruby>走行<rt>そうこう</rt></ruby></div><p class="sub">Berkendara di Jalan Tanpa Garis Tengah</p><p class="japanese-text">センターラインのない<ruby>道路<rt>どうろ</rt></ruby>では、<ruby>対向車<rt>たいこうしゃ</rt></ruby>との<ruby>距離<rt>きょり</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>して<ruby>走行<rt>そうこう</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>があります。<ruby>前方<rt>ぜんぽう</rt></ruby>に<ruby>停止<rt>ていし</rt></ruby>している<ruby>車<rt>くるま</rt></ruby>がある<ruby>場合<rt>ばあい</rt></ruby>、その<ruby>車<rt>くるま</rt></ruby>の<ruby>陰<rt>かげ</rt></ruby>から<ruby>自転車<rt>じてんしゃ</rt></ruby>などが<ruby>出<rt>で</rt></ruby>てくることがあります。</p><p class="id-text">Di jalan tanpa garis tengah, pengemudi harus memperhatikan jarak dengan kendaraan dari arah berlawanan. Jika ada kendaraan yang berhenti di depan, sepeda atau kendaraan lain mungkin muncul dari balik kendaraan tersebut.</p><p class="japanese-text">また、<ruby>道路<rt>どうろ</rt></ruby>の<ruby>左側<rt>ひだりがわ</rt></ruby>に<ruby>寄<rt>よ</rt></ruby>り<ruby>過<rt>す</rt></ruby>ぎると、<ruby>道路<rt>どうろ</rt></ruby>の<ruby>外<rt>そと</rt></ruby>にある<ruby>物<rt>もの</rt></ruby>に<ruby>接触<rt>せっしょく</rt></ruby>する<ruby>危険<rt>きけん</rt></ruby>があります。<ruby>速度<rt>そくど</rt></ruby>を<ruby>落<rt>お</rt></ruby>とし、<ruby>周囲<rt>しゅうい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しながら<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>走行<rt>そうこう</rt></ruby>しましょう。</p><p class="id-text">Selain itu, jika terlalu menepi ke sisi kiri jalan, ada risiko menabrak benda yang berada di luar jalan. Kurangi kecepatan dan berkendaralah dengan aman sambil memeriksa keadaan sekitar.</p><div class="inti"><b>Inti bacaan</b><ul class="plain"><li>⚠️ Bahaya: sepeda muncul dari balik kendaraan berhenti, menabrak benda di tepi jalan.</li><li>✅ Cara aman: kurangi kecepatan, jaga jarak dengan kendaraan berlawanan, periksa sekitar.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">センターライン</div><div class="vocab-id">garis tengah jalan</div></div><div class="vocab-card"><div class="vocab-jp">対向車</div><div class="vocab-reading">たいこうしゃ</div><div class="vocab-id">kendaraan dari arah berlawanan</div></div><div class="vocab-card"><div class="vocab-jp">距離</div><div class="vocab-reading">きょり</div><div class="vocab-id">jarak</div></div><div class="vocab-card"><div class="vocab-jp">停止している車</div><div class="vocab-reading">ていししているくるま</div><div class="vocab-id">kendaraan yang sedang berhenti</div></div><div class="vocab-card"><div class="vocab-jp">接触する</div><div class="vocab-reading">せっしょくする</div><div class="vocab-id">bersentuhan, menabrak</div></div><div class="vocab-card"><div class="vocab-jp">寄り過ぎる</div><div class="vocab-reading">よりすぎる</div><div class="vocab-id">terlalu menepi</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 4</div><div id="quiz3"></div><button class="check-btn" onclick="checkOne(3)">Periksa Jawaban</button><div class="result" id="result3"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 5</span><span class="dk-materi">KYT 5</span></div><div class="sakubun-title"><ruby>下<rt>くだ</rt></ruby>り<ruby>坂<rt>ざか</rt></ruby>のカーブの<ruby>走行<rt>そうこう</rt></ruby></div><p class="sub">Berkendara di Tikungan Jalan Menurun</p><p class="japanese-text"><ruby>下<rt>くだ</rt></ruby>り<ruby>坂<rt>ざか</rt></ruby>のカーブでは、<ruby>速度<rt>そくど</rt></ruby>が<ruby>出<rt>で</rt></ruby>やすくなるため、<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。<ruby>速度<rt>そくど</rt></ruby>を<ruby>出<rt>だ</rt></ruby>し<ruby>過<rt>す</rt></ruby>ぎると、トラックが<ruby>横転<rt>おうてん</rt></ruby>したり、<ruby>道路<rt>どうろ</rt></ruby>の<ruby>外<rt>そと</rt></ruby>に<ruby>飛<rt>と</rt></ruby>び<ruby>出<rt>だ</rt></ruby>したりする<ruby>危険<rt>きけん</rt></ruby>があります。</p><p class="id-text">Di tikungan jalan menurun, kendaraan mudah bertambah cepat sehingga perlu berhati-hati. Jika kecepatan terlalu tinggi, truk dapat terguling atau keluar dari jalan.</p><p class="japanese-text">カーブに<ruby>入<rt>はい</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>速度<rt>そくど</rt></ruby>を<ruby>落<rt>お</rt></ruby>とし、エンジンブレーキなどを<ruby>使<rt>つか</rt></ruby>って<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>走行<rt>そうこう</rt></ruby>します。</p><p class="id-text">Sebelum memasuki tikungan, kurangi kecepatan secukupnya dan gunakan engine brake untuk berkendara dengan aman.</p><div class="inti"><b>Inti bacaan</b><ul class="plain"><li>⚠️ Bahaya: kecepatan mudah bertambah, truk terguling atau keluar dari jalan.</li><li>✅ Cara aman: kurangi kecepatan sebelum tikungan dan gunakan engine brake.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">下り坂</div><div class="vocab-reading">くだりざか</div><div class="vocab-id">jalan menurun</div></div><div class="vocab-card"><div class="vocab-jp">カーブ</div><div class="vocab-id">tikungan</div></div><div class="vocab-card"><div class="vocab-jp">横転する</div><div class="vocab-reading">おうてんする</div><div class="vocab-id">terguling</div></div><div class="vocab-card"><div class="vocab-jp">飛び出す</div><div class="vocab-reading">とびだす</div><div class="vocab-id">keluar, meluncur ke luar</div></div><div class="vocab-card"><div class="vocab-jp">エンジンブレーキ</div><div class="vocab-id">engine brake</div></div><div class="vocab-card"><div class="vocab-jp">十分に</div><div class="vocab-reading">じゅうぶんに</div><div class="vocab-id">secukupnya, dengan cukup</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 5</div><div id="quiz4"></div><button class="check-btn" onclick="checkOne(4)">Periksa Jawaban</button><div class="result" id="result4"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 6</span><span class="dk-materi">KYT 6</span></div><div class="sakubun-title"><ruby>前方<rt>ぜんぽう</rt></ruby>に<ruby>横断歩道<rt>おうだんほどう</rt></ruby>のある<ruby>道路<rt>どうろ</rt></ruby>の<ruby>走行<rt>そうこう</rt></ruby></div><p class="sub">Berkendara di Jalan yang di Depannya Terdapat Zebra Cross</p><p class="japanese-text"><ruby>前方<rt>ぜんぽう</rt></ruby>に<ruby>横断歩道<rt>おうだんほどう</rt></ruby>がある<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>歩行者<rt>ほこうしゃ</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きに<ruby>注意<rt>ちゅうい</rt></ruby>しなければなりません。<ruby>歩道<rt>ほどう</rt></ruby>にいる<ruby>自転車<rt>じてんしゃ</rt></ruby>が、<ruby>歩行者<rt>ほこうしゃ</rt></ruby>を<ruby>避<rt>さ</rt></ruby>けるために<ruby>車道<rt>しゃどう</rt></ruby>へ<ruby>出<rt>で</rt></ruby>てくることもあります。</p><p class="id-text">Jika terdapat zebra cross di depan, pengemudi harus memperhatikan pergerakan pejalan kaki. Sepeda yang berada di trotoar mungkin keluar ke badan jalan untuk menghindari pejalan kaki.</p><p class="japanese-text">また、<ruby>高齢者<rt>こうれいしゃ</rt></ruby>が<ruby>車<rt>くるま</rt></ruby>に<ruby>気<rt>き</rt></ruby>づかずに<ruby>横断<rt>おうだん</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めることもあります。<ruby>横断歩道<rt>おうだんほどう</rt></ruby>の<ruby>手前<rt>てまえ</rt></ruby>では<ruby>速度<rt>そくど</rt></ruby>を<ruby>落<rt>お</rt></ruby>とし、<ruby>歩行者<rt>ほこうしゃ</rt></ruby>や<ruby>自転車<rt>じてんしゃ</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きをよく<ruby>確認<rt>かくにん</rt></ruby>しましょう。</p><p class="id-text">Selain itu, orang lanjut usia mungkin mulai menyeberang tanpa menyadari adanya kendaraan. Kurangi kecepatan sebelum zebra cross dan perhatikan pergerakan pejalan kaki serta sepeda.</p><div class="inti"><b>Inti bacaan</b><ul class="plain"><li>⚠️ Bahaya: sepeda keluar ke badan jalan, lansia menyeberang tanpa menyadari kendaraan.</li><li>✅ Cara aman: kurangi kecepatan sebelum zebra cross, perhatikan gerak pejalan kaki dan sepeda.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">高齢者</div><div class="vocab-reading">こうれいしゃ</div><div class="vocab-id">lansia</div></div><div class="vocab-card"><div class="vocab-jp">歩行者</div><div class="vocab-reading">ほこうしゃ</div><div class="vocab-id">pejalan kaki</div></div><div class="vocab-card"><div class="vocab-jp">車道</div><div class="vocab-reading">しゃどう</div><div class="vocab-id">badan jalan</div></div><div class="vocab-card"><div class="vocab-jp">避ける</div><div class="vocab-reading">さける</div><div class="vocab-id">menghindari</div></div><div class="vocab-card"><div class="vocab-jp">横断を始める</div><div class="vocab-reading">おうだんをはじめる</div><div class="vocab-id">mulai menyeberang</div></div><div class="vocab-card"><div class="vocab-jp">動き</div><div class="vocab-reading">うごき</div><div class="vocab-id">pergerakan</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 6</div><div id="quiz5"></div><button class="check-btn" onclick="checkOne(5)">Periksa Jawaban</button><div class="result" id="result5"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 7</span><span class="dk-materi">KYT 7</span></div><div class="sakubun-title"><ruby>雨<rt>あめ</rt></ruby>の<ruby>高速道路<rt>こうそくどうろ</rt></ruby>の<ruby>走行<rt>そうこう</rt></ruby></div><p class="sub">Berkendara di Jalan Tol Saat Hujan</p><p class="japanese-text"><ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>の<ruby>高速道路<rt>こうそくどうろ</rt></ruby>では、<ruby>路面<rt>ろめん</rt></ruby>が<ruby>濡<rt>ぬ</rt></ruby>れているため、タイヤが<ruby>滑<rt>すべ</rt></ruby>りやすくなります。また、<ruby>雨<rt>あめ</rt></ruby>でサイドミラーが<ruby>見<rt>み</rt></ruby>えにくくなり、<ruby>後続車<rt>こうぞくしゃ</rt></ruby>に<ruby>気<rt>き</rt></ruby>づかないことがあります。</p><p class="id-text">Di jalan tol saat hujan, permukaan jalan basah sehingga ban lebih mudah tergelincir. Selain itu, karena hujan, kaca spion samping menjadi sulit terlihat dan pengemudi mungkin tidak menyadari kendaraan di belakang.</p><p class="japanese-text"><ruby>安全<rt>あんぜん</rt></ruby>のため、<ruby>速度<rt>そくど</rt></ruby>を<ruby>落<rt>お</rt></ruby>として<ruby>車間距離<rt>しゃかんきょり</rt></ruby>を<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>取<rt>と</rt></ruby>りましょう。<ruby>周囲<rt>しゅうい</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>せずに、<ruby>急<rt>きゅう</rt></ruby>に<ruby>進路<rt>しんろ</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>してはいけません。</p><p class="id-text">Demi keselamatan, kurangi kecepatan dan jaga jarak kendaraan yang cukup. Jangan tiba-tiba berpindah jalur tanpa memastikan keadaan sekitar aman.</p><div class="inti"><b>Inti bacaan</b><ul class="plain"><li>⚠️ Bahaya: ban mudah tergelincir, spion sulit terlihat.</li><li>✅ Cara aman: kurangi kecepatan, jaga jarak, jangan berpindah jalur mendadak.</li></ul></div><div class="vocab-block"><b>Kosakata Penting</b><div class="vocab-grid"><div class="vocab-card"><div class="vocab-jp">高速道路</div><div class="vocab-reading">こうそくどうろ</div><div class="vocab-id">jalan tol</div></div><div class="vocab-card"><div class="vocab-jp">路面</div><div class="vocab-reading">ろめん</div><div class="vocab-id">permukaan jalan</div></div><div class="vocab-card"><div class="vocab-jp">濡れる</div><div class="vocab-reading">ぬれる</div><div class="vocab-id">basah</div></div><div class="vocab-card"><div class="vocab-jp">滑る</div><div class="vocab-reading">すべる</div><div class="vocab-id">tergelincir</div></div><div class="vocab-card"><div class="vocab-jp">後続車</div><div class="vocab-reading">こうぞくしゃ</div><div class="vocab-id">kendaraan di belakang</div></div><div class="vocab-card"><div class="vocab-jp">車間距離</div><div class="vocab-reading">しゃかんきょり</div><div class="vocab-id">jarak antarkendaraan</div></div><div class="vocab-card"><div class="vocab-jp">進路変更</div><div class="vocab-reading">しんろへんこう</div><div class="vocab-id">berpindah jalur</div></div></div></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 7</div><div id="quiz6"></div><button class="check-btn" onclick="checkOne(6)">Periksa Jawaban</button><div class="result" id="result6"></div></div><div class="sakubun-box"><div class="tag">ぶんぽう・BUNPOU BAB 4</div><div class="sakubun-title">Pola Kalimat untuk Menjelaskan Bahaya</div><p class="sub">Pola yang sering berguna untuk menjelaskan bahaya dan cara menghindarinya.</p><div class="tbl-wrap"><table class="bun-table"><tr><th>Pola</th><th>Arti</th><th>Contoh</th></tr><tr><td class="jpc">～とき</td><td>Ketika</td><td class="jpc">左折するとき</td></tr><tr><td class="jpc">～場合</td><td>Jika / dalam kondisi</td><td class="jpc">雨が降った場合</td></tr><tr><td class="jpc">～可能性がある</td><td>Ada kemungkinan</td><td class="jpc">車が出てくる可能性がある</td></tr><tr><td class="jpc">～おそれがある</td><td>Berisiko / dikhawatirkan</td><td class="jpc">横転するおそれがある</td></tr><tr><td class="jpc">～ないように</td><td>Agar tidak</td><td class="jpc">事故を起こさないように</td></tr><tr><td class="jpc">～てから</td><td>Setelah melakukan</td><td class="jpc">確認してから進む</td></tr><tr><td class="jpc">～なければならない</td><td>Harus</td><td class="jpc">速度を落とさなければならない</td></tr></table></div></div><div class="sakubun-box"><div class="tag">ことば・KOSAKATA INTI</div><div class="sakubun-title">Kosakata yang Harus Dihafalkan</div><div class="vocab-grid" style="margin-top:14px"><div class="vocab-card"><div class="vocab-jp">危険</div><div class="vocab-reading">きけん</div><div class="vocab-id">bahaya</div></div><div class="vocab-card"><div class="vocab-jp">予測</div><div class="vocab-reading">よそく</div><div class="vocab-id">prediksi</div></div><div class="vocab-card"><div class="vocab-jp">衝突</div><div class="vocab-reading">しょうとつ</div><div class="vocab-id">tabrakan</div></div><div class="vocab-card"><div class="vocab-jp">追突</div><div class="vocab-reading">ついとつ</div><div class="vocab-id">tabrak dari belakang</div></div><div class="vocab-card"><div class="vocab-jp">死角</div><div class="vocab-reading">しかく</div><div class="vocab-id">titik buta</div></div><div class="vocab-card"><div class="vocab-jp">減速</div><div class="vocab-reading">げんそく</div><div class="vocab-id">mengurangi kecepatan</div></div><div class="vocab-card"><div class="vocab-jp">一時停止</div><div class="vocab-reading">いちじていし</div><div class="vocab-id">berhenti sejenak</div></div><div class="vocab-card"><div class="vocab-jp">対向車</div><div class="vocab-reading">たいこうしゃ</div><div class="vocab-id">kendaraan dari arah berlawanan</div></div><div class="vocab-card"><div class="vocab-jp">後続車</div><div class="vocab-reading">こうぞくしゃ</div><div class="vocab-id">kendaraan di belakang</div></div><div class="vocab-card"><div class="vocab-jp">横転</div><div class="vocab-reading">おうてん</div><div class="vocab-id">terguling</div></div><div class="vocab-card"><div class="vocab-jp">滑る</div><div class="vocab-reading">すべる</div><div class="vocab-id">tergelincir</div></div><div class="vocab-card"><div class="vocab-jp">車間距離</div><div class="vocab-reading">しゃかんきょり</div><div class="vocab-id">jarak antarkendaraan</div></div></div></div><div class="sakubun-box"><div class="tag">もくひょう・TARGET BELAJAR BAB 4</div><p class="desc" style="margin:8px 0 12px">Jangan hanya menghafalkan kosakata. Pada setiap situasi KYT, siswa harus bisa menjawab dua pertanyaan utama:</p><div class="inti"><p class="jpc">1. どのような危険がありますか。<br><span class="desc">Bahaya apa yang mungkin terjadi?</span></p><p class="jpc" style="margin-top:10px">2. どのような運転をすれば安全ですか。<br><span class="desc">Bagaimana cara berkendara agar aman?</span></p></div><p class="desc" style="margin-top:12px">Kemampuan menjelaskan bahaya dan tindakan pencegahannya adalah inti dari BAB 4.</p></div>
+    </div>
+    <p class="desc"><b>Saran belajar:</b> baca teks Jepang, pahami artinya, cari informasi penting, lalu jawab soal tanpa melihat terjemahan.</p>
+  </div>
+</section>
+
+<footer>
+  © Prime Tekipaki Raya Japanese Learning
+  <br>読解を楽しく勉強しましょう
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function toggleFuri(){
+  const h = $("lessonBox").classList.toggle("hide-furi");
+  $("furiBtn").classList.toggle("active", !h);
+  $("furiBtn").textContent = "あ Furigana: " + (h ? "Sembunyi" : "Tampil");
+}
+function toggleId(){
+  const h = $("lessonBox").classList.toggle("hide-id");
+  $("idBtn").classList.toggle("active", !h);
+  $("idBtn").textContent = "🌐 Arti Indonesia: " + (h ? "Sembunyi" : "Tampil");
+}
+function resetView(){
+  $("lessonBox").classList.remove("hide-furi","hide-id");
+  $("furiBtn").classList.add("active"); $("idBtn").classList.add("active");
+  $("furiBtn").textContent = "あ Furigana: Tampil";
+  $("idBtn").textContent = "🌐 Arti Indonesia: Tampil";
+}
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("open"));
+}
+function toggleDropdown(id){
+  document.querySelectorAll(".dropdown-menu").forEach(m => {
+    if(m.id !== id){ m.classList.remove("show","align-right"); const p = m.closest(".dropdown"); if(p) p.classList.remove("open"); }
+  });
+  const menu = $(id); if(!menu) return;
+  const parent = menu.closest(".dropdown");
+  if(menu.classList.contains("show")){ menu.classList.remove("show","align-right"); if(parent) parent.classList.remove("open"); return; }
+  menu.classList.add("show"); if(parent) parent.classList.add("open");
+  menu.classList.remove("align-right");
+  if(menu.getBoundingClientRect().right > window.innerWidth - 10) menu.classList.add("align-right");
+}
+document.addEventListener("click", e => { if(!e.target.closest(".dropdown")) closeAllDropdowns(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAllDropdowns(); });
+function toggleMobileMenu(){ $("mobileMenu").classList.toggle("show"); }
+function toggleMobileAccordion(btn){
+  const panel = btn.nextElementSibling, isOpen = btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b => {
+    if(b !== btn){ b.classList.remove("open"); if(b.nextElementSibling) b.nextElementSibling.classList.remove("show"); }
+  });
+  btn.classList.toggle("open", !isOpen);
+  if(panel) panel.classList.toggle("show", !isOpen);
+}
+window.addEventListener("resize", () => {
+  closeAllDropdowns();
+  if(window.innerWidth > 760){
+    $("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p => p.classList.remove("show"));
+  }
+});
+
+/* QUIZ */
+const Q = [
+ [["左折するとき、どのような危険がありますか。",["左側から二輪車や自転車が近づいてくる","信号がなくなる","道が広くなる"],0],
+  ["左折する前に、どうしますか。",["速度を上げる","速度を落として、周囲の安全を確認する","後ろだけ見る"],1],
+  ["左折するとき、ほかにだれに注意しなければなりませんか。",["前の車だけ","警察","横断歩道を渡る歩行者"],2]],
+ [["黄信号に変わったとき、原則としてどうしますか。",["スピードを上げて進む","交差点の手前で停止する","前の車についていく"],1],
+  ["前の車が交差点を通過したとき、どうしてはいけませんか。",["続いて進んではいけない","早めに減速してはいけない","安全に停止してはいけない"],0],
+  ["黄信号のとき、どのような危険がありますか。",["雨が降る","道が狭くなる","前の車が急に停止したり、対向車が右折してきたりする"],2]],
+ [["見通しの悪い交差点は、どこにありますか。",["高速道路","住宅街","山の上"],1],
+  ["見通しの悪い交差点で、どのような危険がありますか。",["左右から歩行者や自転車、車が突然出てくる","信号が赤になる","道が濡れる"],0],
+  ["交差点の手前で、どうしますか。",["速度を上げて通過する","クラクションを鳴らして進む","速度を落として、必要に応じて一時停止する"],2]],
+ [["センターラインのない道路では、何に注意しますか。",["対向車との距離","信号の色","雨の量"],0],
+  ["停止している車の陰から、何が出てくることがありますか。",["飛行機","自転車など","船"],1],
+  ["道路の左側に寄り過ぎると、どのような危険がありますか。",["対向車が止まる","速度が遅くなる","道路の外にある物に接触する"],2]],
+ [["下り坂のカーブで、速度を出し過ぎると、どのような危険がありますか。",["トラックが横転したり、道路の外に飛び出したりする","道が広くなる","雨が止む"],0],
+  ["カーブに入る前に、どうしますか。",["速度を上げる","十分に速度を落とす","ライトを消す"],1],
+  ["安全に走行するために、何を使いますか。",["サイドミラーだけ","ハザードランプ","エンジンブレーキなど"],2]],
+ [["歩道にいる自転車は、なぜ車道へ出てくることがありますか。",["歩行者を避けるため","雨だから","信号が青だから"],0],
+  ["高齢者について、どのような危険がありますか。",["車を運転する","車に気づかずに横断を始めることがある","速く走る"],1],
+  ["横断歩道の手前で、どうしますか。",["速度を上げる","ライトを消す","速度を落として、歩行者や自転車の動きを確認する"],2]],
+ [["雨の日の高速道路で、タイヤはどうなりますか。",["滑りやすくなる","大きくなる","軽くなる"],0],
+  ["雨の日に、サイドミラーはどうなりますか。",["よく見える","見えにくくなる","なくなる"],1],
+  ["雨の高速道路で、してはいけないことは何ですか。",["車間距離を取る","速度を落とす","周囲を確認せずに急に進路を変更する"],2]]
+];
+Q.forEach((set,i) => {
+  $("quiz"+i).innerHTML = set.map((q,k) => `<div class="question-box"><h3>${k+1}. ${q[0]}</h3>` +
+    q[1].map((o,j) => `<label class="answer"><input type="radio" name="q${i}_${k}" value="${j}">${o}</label>`).join("") + `</div>`).join("");
+});
+function checkOne(i){
+  const set = Q[i], r = $("result"+i); let score = 0, wrong = [];
+  const box = $("quiz"+i);
+  box.querySelectorAll(".answer").forEach(l => l.classList.remove("correct","wrong"));
+  for(let k = 0; k < set.length; k++){
+    if(!document.querySelector(`input[name="q${i}_${k}"]:checked`)){ r.textContent = "Silakan jawab semua pertanyaan terlebih dahulu."; return; }
+  }
+  for(let k = 0; k < set.length; k++){
+    const radios = document.getElementsByName(`q${i}_${k}`);
+    const sel = document.querySelector(`input[name="q${i}_${k}"]:checked`);
+    radios[set[k][2]].closest(".answer").classList.add("correct");
+    if(+sel.value === set[k][2]) score++;
+    else { wrong.push(k+1); sel.closest(".answer").classList.add("wrong"); }
+  }
+  r.textContent = `Hasil: ${score} dari ${set.length} jawaban benar. Nilai: ${Math.round(score/set.length*100)}%` +
+    (wrong.length ? ` — Cek lagi soal nomor ${wrong.join(", ")}.` : " 🎉");
+}
+Q.forEach((set,i) => $("quiz"+i).addEventListener("change", () => {
+  $("quiz"+i).querySelectorAll(".answer").forEach(l => l.classList.remove("correct","wrong"));
+  $("result"+i).textContent = "";
+}));
+</script>
+</body>
+</html>
