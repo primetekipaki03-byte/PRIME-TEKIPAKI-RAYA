@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tata Bahasa N3 · Kelas Driver</title>
+
+<style>
+
+:root{
+    --navy:#001f3f;
+    --navy2:#002a54;
+    --navy3:#022655;
+    --gold:#facc15;
+    --gold2:#ffd700;
+    --text:#001f3f;
+    --muted:#5b6b7d;
+    --green:#16a34a;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+    background:#ffffff;
+    color:var(--text);
+}
+
+/* =======================
+        NAVBAR
+======================= */
+
+#navbar{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:#001530;
+    border-bottom:2px solid rgba(250,204,21,.25);
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+
+.navbar-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 20px;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.home-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--gold);
+    color:#001530;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.home-btn:hover{ opacity:.85; }
+
+.home-icon{ width:22px; height:22px; }
+
+.back-link{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    border:2px solid var(--gold);
+    color:var(--gold);
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:8px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.back-link:hover{ background:var(--gold); color:#001530; }
+
+/* =======================
+       HEADER / HERO
+======================= */
+
+header{
+    text-align:center;
+    padding:60px 20px 40px;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg, var(--navy) 0%, #062a52 100%);
+}
+
+header::before{
+    content:"文法";
+    position:absolute;
+    font-size:320px;
+    font-weight:900;
+    color:rgba(250,204,21,.05);
+    top:-90px;
+    left:50%;
+    transform:translateX(-50%);
+    pointer-events:none;
+    user-select:none;
+}
+
+.badge{
+    display:inline-block;
+    background:var(--gold);
+    color:#001530;
+    font-weight:bold;
+    font-size:13px;
+    letter-spacing:1px;
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:18px;
+    position:relative;
+}
+
+header h1{
+    font-size:44px;
+    color:#ffffff;
+    margin-bottom:12px;
+    position:relative;
+    letter-spacing:1px;
+}
+
+header h1 span{ color:var(--gold); }
+
+header p{
+    font-size:16px;
+    color:#c9d6e8;
+    max-width:620px;
+    margin:0 auto;
+    position:relative;
+    line-height:1.6;
+}
+
+.stats-row{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:30px;
+    position:relative;
+}
+
+.stat-pill{
+    background:rgba(250,204,21,.08);
+    border:1px solid rgba(250,204,21,.35);
+    color:var(--gold);
+    padding:8px 18px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* =======================
+     SEARCH BAR
+======================= */
+
+.search-wrap{
+    max-width:600px;
+    margin:-26px auto 10px;
+    padding:0 20px;
+    position:relative;
+    z-index:5;
+}
+
+#searchInput{
+    width:100%;
+    padding:16px 22px;
+    border-radius:16px;
+    border:2px solid var(--navy);
+    font-size:16px;
+    box-shadow:0 10px 24px rgba(0,31,63,.15);
+    outline:none;
+    color:var(--navy);
+}
+
+#searchInput:focus{ border-color:var(--gold); }
+
+.no-result{
+    text-align:center;
+    color:#888;
+    padding:40px;
+    display:none;
+    font-size:16px;
+}
+
+/* =======================
+    SECTION LABEL
+======================= */
+
+.section-title{
+    max-width:1200px;
+    margin:50px auto 5px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.section-title .lvl{
+    background:var(--navy);
+    color:var(--gold);
+    font-weight:bold;
+    font-size:14px;
+    padding:6px 14px;
+    border-radius:8px;
+    white-space:nowrap;
+}
+
+.section-title .line{
+    flex:1;
+    height:2px;
+    background:linear-gradient(90deg, var(--navy), rgba(0,31,63,.05));
+}
+
+/* =======================
+        GRID / UNIT CARD
+======================= */
+
+.grid{
+    max-width:1200px;
+    margin:20px auto 60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    padding:20px;
+}
+
+.unit-card{
+    display:flex;
+    border:2px solid var(--navy);
+    border-radius:16px;
+    overflow:hidden;
+    text-decoration:none;
+    color:var(--text);
+    background:#fff;
+    transition:.25s;
+    position:relative;
+}
+
+.unit-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 14px 28px rgba(0,31,63,.2);
+    border-color:var(--gold2);
+}
+
+.unit-num{
+    flex:none;
+    width:76px;
+    background:var(--navy);
+    color:var(--gold);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    position:relative;
+}
+
+.unit-num .no{ font-size:26px; line-height:1; }
+.unit-num .lbl{ font-size:10px; letter-spacing:1px; margin-top:4px; opacity:.8; }
+
+.unit-card:hover .unit-num{ background:var(--gold); color:var(--navy); }
+
+.unit-body{
+    padding:16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1;
+}
+
+.unit-title{
+    font-size:13px;
+    font-weight:700;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.pola-list{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.pola-item{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    font-size:15px;
+}
+
+.pola-item .jp{ font-weight:800; color:var(--navy); }
+.pola-item .mean{ font-size:12.5px; color:#8892a3; font-style:italic; }
+
+.unit-card:hover .pola-item .jp{ color:var(--navy2); }
+
+.go{
+    margin-top:6px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--green);
+}
+
+@media(max-width:1000px){
+    .grid{ grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:600px){
+    .grid{ grid-template-columns:1fr; }
+    header h1{ font-size:30px; }
+    header::before{ font-size:180px; }
+    .unit-num{ width:60px; }
+    .unit-num .no{ font-size:20px; }
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+    font-size:14px;
+}
+.pola-item{flex-wrap:wrap;text-decoration:none;color:inherit;padding:4px 0}
+a.pola-item:hover .jp{text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<div class="navbar-inner">
+<a href="index.html" class="home-btn">
+<svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/>
+</svg>
+HOME
+</a>
+<a href="kelas_driver.html" class="back-link">← Kelas Driver</a>
+</div>
+</nav>
+
+
+    <div class="stats-row"><span class="stat-pill">40 Unit</span><span class="stat-pill">119 Pola Tata Bahasa</span><span class="stat-pill">Level N3</span></div>
+</header>
+
+<div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="🔍 Cari unit atau pola... (contoh: において, unit 3)" oninput="filterUnits()">
+</div>
+
+<div class="section-title">
+    <span class="lvl">SEMUA UNIT</span>
+    <span class="line"></span>
+</div>
+
+<div class="grid" id="unitGrid"></div>
+
+<p class="no-result" id="noResult">Unit tidak ditemukan.</p>
+
+<footer>
+© 2026 Tekipaki Japanese Learning | Tata Bahasa N3 Kelas Driver
+</footer>
+
+<script>
+
+const unitList = [{"unit":1,"pola":[{"jp":"〜において","mean":"di dalam / pada (formal)","link":"tatabahasan3_nioite.html"},{"jp":"〜にとって","mean":"bagi / menurut (sudut pandang)","link":"tatabahasan3_nitotte.html"},{"jp":"〜に対して","mean":"terhadap / kepada","link":"tatabahasan3_nitaishite.html"}]},{"unit":2,"pola":[{"jp":"〜に関して","mean":"mengenai / berkaitan dengan","link":"tatabahasan3_nikanshite.html"},{"jp":"〜によって","mean":"tergantung pada / oleh karena (sebab/pelaku)","link":"tatabahasan3_niyotte.html"},{"jp":"〜による","mean":"berdasarkan / disebabkan oleh","link":"tatabahasan3_niyoru.html"}]},{"unit":3,"pola":[{"jp":"〜のもとで／のもとに","mean":"di bawah (bimbingan/kondisi)","link":"tatabahasan3_nomotode.html"},{"jp":"〜わけではない","mean":"bukan berarti / tidak selalu","link":"tatabahasan3_wakedewanai.html"},{"jp":"〜わけがない","mean":"tidak mungkin","link":"tatabahasan3_wakeganai.html"}]},{"unit":4,"pola":[{"jp":"〜わけだ","mean":"pantas saja / berarti","link":"tatabahasan3_wakeda.html"},{"jp":"〜ことに","mean":"yang mengherankan / yang menyenangkan adalah","link":"tatabahasan3_kotoni.html"},{"jp":"〜ことから","mean":"berdasarkan fakta bahwa / dari situ","link":"tatabahasan3_kotokara.html"}]},{"unit":5,"pola":[{"jp":"〜こそ","mean":"justru / memang benar-benar","link":"tatabahasan3_koso.html"},{"jp":"〜さえ〜ば","mean":"asalkan / cukup dengan ~ saja","link":"tatabahasan3_saeba.html"},{"jp":"〜からこそ","mean":"justru karena itulah","link":"tatabahasan3_karakoso.html"}]},{"unit":6,"pola":[{"jp":"〜からといって","mean":"meskipun begitu / bukan berarti karena ~","link":"tatabahasan3_karatoitte.html"},{"jp":"〜あげく","mean":"akhirnya (hasil negatif setelah proses panjang)","link":"tatabahasan3_ageku.html"},{"jp":"〜末に","mean":"setelah melalui / pada akhirnya","link":"tatabahasan3_sueni.html"}]},{"unit":7,"pola":[{"jp":"〜としたら／とすれば","mean":"seandainya / kalau memang begitu","link":"tatabahasan3_toshitara.html"},{"jp":"〜としても","mean":"sekalipun / meskipun dianggap ~","link":""},{"jp":"〜つつ","mean":"sambil melakukan / meskipun (formal)","link":"tatabahasan3_tsutsu.html"}]},{"unit":8,"pola":[{"jp":"〜つつある","mean":"sedang dalam proses (perubahan)","link":"tatabahasan3_tsutsuaru.html"},{"jp":"〜一方（で）","mean":"di satu sisi... di sisi lain","link":"tatabahasan3_ippou.html"},{"jp":"〜反面","mean":"di sisi lain / sebaliknya","link":"tatabahasan3_hanmen.html"}]},{"unit":9,"pola":[{"jp":"〜にもかかわらず","mean":"meskipun / walaupun demikian","link":"tatabahasan3_nimokakawarazu.html"},{"jp":"〜くせに","mean":"padahal (nada sinis)","link":"tatabahasan3_kuseni.html"},{"jp":"〜ものの","mean":"meskipun / walaupun begitu","link":"tatabahasan3_monono.html"}]},{"unit":10,"pola":[{"jp":"〜ものだ","mean":"seharusnya begitu / memang begitu (norma umum)","link":"tatabahasan3_monoda.html"},{"jp":"〜ものだから","mean":"karena itulah / gara-gara","link":"tatabahasan3_monodakara.html"},{"jp":"〜どころか","mean":"jangankan ~, bahkan ~","link":"tatabahasan3_dokoroka.html"}]},{"unit":11,"pola":[{"jp":"〜ばかりか","mean":"bukan hanya ~, bahkan juga","link":"tatabahasan3_bakarika.html"},{"jp":"〜おかげで","mean":"berkat / karena (hasil positif)","link":"tatabahasan3_okagede.html"},{"jp":"〜せいで","mean":"gara-gara / akibat (hasil negatif)","link":"tatabahasan3_seide.html"}]},{"unit":12,"pola":[{"jp":"〜ぬきで／ぬきに","mean":"tanpa / kecuali","link":"tatabahasan3_nuki.html"},{"jp":"〜かわりに","mean":"sebagai ganti / sebaliknya","link":"tatabahasan3_kawarini.html"},{"jp":"〜たびに","mean":"setiap kali melakukan ~","link":"tatabahasan3_tabini.html"}]},{"unit":13,"pola":[{"jp":"〜において（範囲）","mean":"dalam hal / dalam lingkup","link":"tatabahasan3_nioite.html"},{"jp":"〜恐れがある","mean":"dikhawatirkan akan / ada kemungkinan buruk","link":"tatabahasan3_osoregaaru.html"},{"jp":"〜がち","mean":"cenderung / sering (kecenderungan negatif)","link":"tatabahasan3_gachi.html"}]},{"unit":14,"pola":[{"jp":"〜気味","mean":"agak / sedikit cenderung","link":"tatabahasan3_gimi.html"},{"jp":"〜っぽい","mean":"kelihatan seperti / bersifat ~","link":"tatabahasan3_ppoi.html"},{"jp":"〜からすると／からすれば","mean":"dilihat dari sudut pandang ~","link":"tatabahasan3_karasuruto.html"}]},{"unit":15,"pola":[{"jp":"〜次第だ","mean":"tergantung pada","link":"tatabahasan3_shidaida.html"},{"jp":"〜次第で","mean":"segera setelah ~ / tergantung pada","link":"tatabahasan3_shidaide.html"},{"jp":"〜べきだ","mean":"seharusnya / sepatutnya melakukan","link":"tatabahasan3_bekida.html"}]},{"unit":16,"pola":[{"jp":"〜に違いない","mean":"pasti / tidak diragukan lagi","link":"tatabahasan3_nichigainai.html"},{"jp":"〜に決まっている","mean":"sudah pasti / tentu saja","link":"tatabahasan3_nikimatteiru.html"},{"jp":"〜としても／にしても","mean":"walaupun dianggap begitu","link":""}]},{"unit":17,"pola":[{"jp":"〜にしては","mean":"untuk ukuran ~ / mengingat bahwa ~","link":"tatabahasan3_nishitewa.html"},{"jp":"〜だけあって","mean":"pantas saja karena / sesuai dengan","link":""},{"jp":"〜うちに","mean":"selagi / mumpung (sebelum keadaan berubah)","link":"tatabahasan3_uchini.html"}]},{"unit":18,"pola":[{"jp":"〜間（あいだ）","mean":"selama (rentang waktu tertentu)","link":"tatabahasan3_aida.html"},{"jp":"〜間に","mean":"di suatu saat selama ~ (kejadian sesaat)","link":"tatabahasan3_aidani.html"},{"jp":"〜たところ","mean":"baru saja / setelah dicoba ternyata","link":"tatabahasan3_tatokoro.html"}]},{"unit":19,"pola":[{"jp":"〜たばかり","mean":"baru saja melakukan","link":""},{"jp":"〜最中（さいちゅう）","mean":"sedang di tengah-tengah melakukan","link":""},{"jp":"〜ているところ","mean":"sedang dalam proses melakukan","link":""}]},{"unit":20,"pola":[{"jp":"〜たとたん","mean":"begitu / tepat setelah melakukan, langsung terjadi","link":""},{"jp":"〜際（さい）に","mean":"pada saat / dalam kesempatan (formal)","link":""},{"jp":"〜ために","mean":"demi / untuk tujuan","link":""}]},{"unit":21,"pola":[{"jp":"〜ように","mean":"agar / supaya","link":""},{"jp":"〜ようになる","mean":"menjadi bisa / berubah menjadi","link":""},{"jp":"〜ようにする","mean":"berusaha / membiasakan diri melakukan","link":""}]},{"unit":22,"pola":[{"jp":"〜ことにする","mean":"memutuskan untuk melakukan","link":""},{"jp":"〜ことになる","mean":"telah diputuskan / menjadi begitu","link":""},{"jp":"〜ていく","mean":"akan terus berlangsung (menjauh dari sekarang)","link":""}]},{"unit":23,"pola":[{"jp":"〜てくる","mean":"mulai terjadi / berlangsung sampai sekarang","link":""},{"jp":"〜そうだ（様態）","mean":"kelihatannya / sepertinya (berdasarkan penampilan)","link":""},{"jp":"〜そうだ（伝聞）","mean":"katanya / menurut informasi","link":""}]},{"unit":24,"pola":[{"jp":"〜らしい","mean":"katanya / sepertinya (berdasarkan info)","link":""},{"jp":"〜ようだ","mean":"sepertinya / seolah-olah (indra/perkiraan)","link":""},{"jp":"〜みたいだ","mean":"seperti / mirip dengan (informal)","link":""}]},{"unit":25,"pola":[{"jp":"〜わりに","mean":"padahal / dibanding dengan seharusnya","link":""},{"jp":"〜のに","mean":"padahal","link":""},{"jp":"〜ても","mean":"meskipun / walaupun","link":""}]},{"unit":26,"pola":[{"jp":"〜ながら","mean":"sambil melakukan / meskipun begitu","link":""},{"jp":"〜だけでなく","mean":"bukan hanya ~, tetapi juga","link":""},{"jp":"〜ばかりでなく","mean":"bukan hanya ~, tetapi juga","link":""}]},{"unit":27,"pola":[{"jp":"〜うえに","mean":"selain itu / ditambah lagi","link":""},{"jp":"〜そのうえ","mean":"selain itu / lagipula","link":""},{"jp":"〜それに","mean":"selain itu / lagipula","link":""}]},{"unit":28,"pola":[{"jp":"〜しかも","mean":"lagipula / bahkan","link":""},{"jp":"〜ほど","mean":"sekitar / sampai taraf","link":""},{"jp":"〜くらい","mean":"kira-kira / sekitar","link":""}]},{"unit":29,"pola":[{"jp":"〜ぐらい","mean":"kira-kira / sekitar (variasi bunyi)","link":""},{"jp":"〜ばかり","mean":"hanya / melulu","link":"tatabahasan3_bakari.html"},{"jp":"〜だけ","mean":"hanya","link":""}]},{"unit":30,"pola":[{"jp":"〜さえ","mean":"bahkan / sampai-sampai","link":""},{"jp":"〜まで","mean":"sampai","link":""},{"jp":"〜ほど〜ない","mean":"tidak sampai / tidak se~","link":""}]},{"unit":31,"pola":[{"jp":"〜ば","mean":"kalau / jika","link":""},{"jp":"〜たら","mean":"kalau / seandainya","link":""},{"jp":"〜なら","mean":"kalau begitu / kalau memang","link":""}]},{"unit":32,"pola":[{"jp":"〜場合（ばあい）は","mean":"dalam hal / seandainya terjadi","link":""},{"jp":"〜べきではない","mean":"seharusnya tidak melakukan","link":""},{"jp":"〜こと","mean":"harus melakukan (perintah tidak langsung)","link":""}]},{"unit":33,"pola":[{"jp":"〜ないこと","mean":"harus tidak melakukan (larangan tertulis)","link":""},{"jp":"〜ことになっている","mean":"sudah menjadi ketentuan / aturan bahwa","link":""},{"jp":"〜まま","mean":"tetap dalam keadaan / begitu saja","link":""}]},{"unit":34,"pola":[{"jp":"〜っぱなし","mean":"dibiarkan begitu saja (tanpa diurus)","link":""},{"jp":"〜きり","mean":"hanya sekali itu / sejak itu terus begitu","link":""},{"jp":"〜ずに","mean":"tanpa melakukan","link":"tatabahasan3_zuni.html"}]},{"unit":35,"pola":[{"jp":"〜など","mean":"dan lain-lain / seperti","link":""},{"jp":"〜なんか","mean":"seperti / semacam (informal, meremehkan)","link":""},{"jp":"〜なんて","mean":"hal seperti / sampai-sampai (kaget/meremehkan)","link":""}]},{"unit":36,"pola":[{"jp":"〜という","mean":"yang disebut / bahwa","link":""},{"jp":"〜といった","mean":"seperti / semacam","link":""},{"jp":"〜たあとで","mean":"setelah melakukan","link":""}]},{"unit":37,"pola":[{"jp":"〜前に","mean":"sebelum melakukan","link":""},{"jp":"〜てから","mean":"setelah melakukan","link":""},{"jp":"〜あとで","mean":"setelah / nanti","link":""}]},{"unit":38,"pola":[{"jp":"〜につれて","mean":"seiring dengan / semakin","link":""},{"jp":"〜にしたがって","mean":"seiring dengan / sesuai dengan","link":""},{"jp":"〜とともに","mean":"bersamaan dengan / seiring dengan","link":""}]},{"unit":39,"pola":[{"jp":"〜について","mean":"mengenai / tentang","link":""},{"jp":"〜によると","mean":"menurut (sumber informasi)","link":""},{"jp":"〜を通して","mean":"melalui / lewat perantara","link":""}]},{"unit":40,"pola":[{"jp":"〜ささえる","mean":"menopang/menyokong","link":"tatabahasan3_sasaeru.html"},{"jp":"〜って","mean":"kutipan/kabar/topik/konfirmasi","link":"tatabahasan3_tte.html"}]}];
+
+const grid = document.getElementById("unitGrid");
+const noResult = document.getElementById("noResult");
+
+function renderUnits(list){
+    grid.innerHTML = list.map(u =>
+        '<div class="unit-card"><div class="unit-num"><span class="no">' + String(u.unit).padStart(2,"0") + '</span><span class="lbl">UNIT</span></div>' +
+        '<div class="unit-body"><div class="unit-title">Tata Bahasa · Unit ' + u.unit + '</div><div class="pola-list">' +
+        u.pola.map(p => (p.link ? '<a class="pola-item" href="' + p.link + '">' : '<div class="pola-item">') + '<span class="jp">' + p.jp + '</span><span class="mean">' + p.mean + (p.link ? ' →' : ' (segera hadir)') + '</span>' + (p.link ? '</a>' : '</div>')).join("") +
+        '</div></div></div>').join("");
+    noResult.style.display = list.length === 0 ? "block" : "none";
+}
+
+function filterUnits(){
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const filtered = unitList.filter(u =>
+        ("unit " + u.unit).includes(q) ||
+        u.pola.some(p => p.jp.toLowerCase().includes(q) || p.mean.toLowerCase().includes(q))
+    );
+    renderUnits(filtered);
+}
+
+renderUnits(unitList);
+
+</script>
+
+</body>
+</html>
