@@ -7,7 +7,7 @@
 <title>Kosakata SSW Driver — Tekipaki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#001f3f;--navy-deep:#001530;--navy2:#022655;--gold:#e0b52a;--gold-bright:#facc15;--paper:#fffdf7;--ink:#001f3f;--muted:#5b6b7d;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins","Segoe UI",Arial,sans-serif;}
@@ -92,6 +92,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 .back-to-top:hover{background:var(--navy-deep);color:var(--gold-bright);}
 .back-to-top svg{width:22px;height:22px;}
 @media(max-width:600px){.back-to-top{right:14px;bottom:14px;width:44px;height:44px;}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.tile{display:flex;flex-direction:column;overflow:hidden;background:#fffdf7;border:2px solid rgba(0,31,63,.1);border-radius:12px;text-decoration:none;color:#16213e;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:#c9a24b;transform:translateY(-3px)}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:65% center}
+.tile .cap{text-align:center;padding:12px 8px}
+.tile .kj{font-weight:700;font-size:.95rem;line-height:1.4}
+.tile .lbl{font-size:.8rem;color:#9a7418;font-weight:700}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.tile .kj{font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -153,7 +161,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 <div class="kanji-watermark jp">運転</div>
 <div class="header-inner"><div class="eyebrow">🚚 KELAS DRIVER · SSW</div><h1>Kosakata SSW Driver</h1><p>Pilih bab yang ingin dipelajari.</p></div>
 </header>
-<div class="container"><div class="vocab-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px"><a class="vocab-card" style="display:block;text-decoration:none;padding:28px 16px" href="kosakata_driver_bab1.html"><div class="v-reading">BAB 1</div><div class="v-word jp">トラック運転者の基本</div><div class="v-meaning">360 kata · 18 hari</div></a><a class="vocab-card" style="display:block;text-decoration:none;padding:28px 16px" href="kosakata_driver_bab2.html"><div class="v-reading">BAB 2</div><div class="v-word jp">運行業務</div><div class="v-meaning">Segera hadir</div></a><a class="vocab-card" style="display:block;text-decoration:none;padding:28px 16px" href="kosakata_driver_bab3.html"><div class="v-reading">BAB 3</div><div class="v-word jp">荷役業務</div><div class="v-meaning">Segera hadir</div></a><a class="vocab-card" style="display:block;text-decoration:none;padding:28px 16px" href="kosakata_driver_bab4.html"><div class="v-reading">BAB 4</div><div class="v-word jp">危険予知トレーニング</div><div class="v-meaning">Segera hadir</div></a></div></div>
+<div class="container"><div class="tiles"><a class="tile" href="kosakata_driver_bab1.html"><img src="images/driver_bab1.jpg" alt="" onerror="this.onerror=null;this.src='images/driver.jpg'"><div class="cap"><div class="kj jp">トラック運転者の基本</div><div class="lbl">Bab 1</div></div></a><a class="tile" href="kosakata_driver_bab2.html"><img src="images/driver_bab2.jpg" alt="" onerror="this.onerror=null;this.src='images/driver.jpg'"><div class="cap"><div class="kj jp">運行業務</div><div class="lbl">Bab 2</div></div></a><a class="tile" href="kosakata_driver_bab3.html"><img src="images/driver_bab3.jpg" alt="" onerror="this.onerror=null;this.src='images/driver.jpg'"><div class="cap"><div class="kj jp">荷役業務</div><div class="lbl">Bab 3</div></div></a><a class="tile" href="kosakata_driver_bab4.html"><img src="images/driver_bab4.jpg" alt="" onerror="this.onerror=null;this.src='images/driver.jpg'"><div class="cap"><div class="kj jp">危険予知トレーニング</div><div class="lbl">Bab 4</div></div></a></div></div>
 <footer>© 2026 Tekipaki Japanese Learning | Kosakata SSW Driver</footer>
 <script>
 function closeAllDropdowns(){
