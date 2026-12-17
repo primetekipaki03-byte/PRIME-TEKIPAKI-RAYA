@@ -65,12 +65,14 @@ header{position:relative;overflow:hidden}header .wave{position:absolute;inset:0;
   <h2>Materi Belajar</h2><p class="desc">Pilih materi yang mau dipelajari.</p>
   <div class="grid">
     <a class="card" href="kosakata-driver_homepage.html"><h3>🚚 Kosakata Kendaraan</h3><small>Bagian mobil dan truk</small></a>
+    <a class="card" href="tatabahasa-n3.driverhtml"><h3>📚 Tata Bahasa JLPT N3</h3><small>Mempelajari tata bahasa untuk tingkat JLPT N3</small></a>
     <a class="card" href="rambu-lalu-lintas.html"><h3>🚸 Rambu Lalu Lintas</h3><small>Tulisan yang sering terlihat di jalan</small></a>
     <a class="card" href="kaiwa-kerja.html"><h3>💬 Percakapan Kerja</h3><small>Kalimat saat mengantar barang</small></a>
   </div>
 </div></section>
 
 <section class="alt" id="kosakata"><div class="wrap"><h2>Kosakata Kendaraan</h2><p class="desc">Kanji, cara baca, dan arti.</p><div class="grid" data-list="kosakata"></div></div></section>
+<section class="alt" id="tatabahasa"><div class="wrap"><h2>Tata Bahasa JLPT N3 </h2><p class="desc">Tata bahasa untuk tingkat JLPT N3.</p><div class="grid" data-list="tatabahasa"></div></div></section>
 <section id="rambu"><div class="wrap"><h2>Rambu Lalu Lintas</h2><p class="desc">Kenali tulisannya sebelum turun ke jalan.</p><div class="grid" data-list="rambu"></div></div></section>
 <section class="alt" id="kaiwa"><div class="wrap"><h2>Percakapan Kerja</h2><p class="desc">Ucapkan dengan jelas dan sopan.</p><div class="grid" data-list="kaiwa"></div></div></section>
 
@@ -80,6 +82,7 @@ header{position:relative;overflow:hidden}header .wave{position:absolute;inset:0;
 const DATA = {
   kosakata: [["運転手","うんてんしゅ","Pengemudi"],["車両","しゃりょう","Kendaraan"],["荷物","にもつ","Barang muatan"],["燃料","ねんりょう","Bahan bakar"],["点検","てんけん","Pemeriksaan"],["車庫","しゃこ","Garasi"],["荷台","にだい","Bak muatan"],["免許証","めんきょしょう","SIM"]],
   rambu: [["止まれ","とまれ","Berhenti"],["徐行","じょこう","Jalan pelan"],["一方通行","いっぽうつうこう","Satu arah"],["進入禁止","しんにゅうきんし","Dilarang masuk"],["駐車禁止","ちゅうしゃきんし","Dilarang parkir"],["通行止め","つうこうどめ","Jalan ditutup"]],
+  tatabahasa: [["〜ます","〜ます","Verba (masu)"],["〜です","〜です","Verba (desu)"],["〜ますか","〜ますか","Pertanyaan dengan verba (masu)"],["〜ですか","〜ですか","Pertanyaan dengan verba (desu)"]],
   kaiwa: [["お荷物をお届けに参りました。","おにもつを おとどけに まいりました","Saya datang mengantar barang Anda."],["こちらにサインをお願いします。","こちらに サインを おねがいします","Mohon tanda tangan di sini."],["道が混んでいて、少し遅れます。","みちが こんでいて、すこし おくれます","Jalan macet, saya agak terlambat."],["出発前の点検をします。","しゅっぱつまえの てんけんを します","Saya akan cek sebelum berangkat."]]
 };
 document.querySelectorAll("[data-list]").forEach(el => {
