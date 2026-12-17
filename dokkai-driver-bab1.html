@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>トラック運転者の基本 — Dokkai Tekipaki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#F3F5F9;--ink:#16213E;--soft:#5E6781;--navy:#1B3160;--gold:#C9A24B;--gold-d:#9A7418;--paper:#EDF2F9;--line:rgba(22,33,62,.13);--on:#fff;--menu:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1420;--alt:#171C2B;--ink:#ECEEF4;--soft:#A6ADBE;--navy:#2A4A86;--gold-d:#E2C27A;--paper:#141A2A;--line:rgba(236,238,244,.15);--menu:#171C2B}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;line-height:1.8;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1050px;margin:auto;padding:0 22px}
+#navbar{position:sticky;top:0;z-index:9999;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.home-btn{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.home-btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.home-icon{width:16px;height:16px;flex:none}
+.dropdown{position:relative}
+.dropdown-btn:hover,.dropdown.open .dropdown-btn{border-color:var(--gold)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--menu);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.dropdown-menu a:hover{background:var(--alt)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--menu);border-top:1px solid var(--line);padding:0 16px 12px}
+.mobile-menu.show{display:flex}
+.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:inherit;font-size:.93rem;font-weight:600;padding:14px 8px;cursor:pointer}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:var(--alt)}
+.mobile-acc-panel.show{display:flex}
+.mobile-acc-panel a{padding:12px 20px;color:var(--ink);text-decoration:none;font-size:.9rem;border-bottom:1px solid var(--line)}
+#navbar a:focus-visible,#navbar button:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
+@media(min-width:761px){.mobile-menu{display:none !important}}
+.hero{background:var(--paper);padding:55px 0}
+.hero-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
+.hero-visual{height:370px;border-radius:8px;box-shadow:0 10px 25px rgba(22,33,62,.13);background:linear-gradient(135deg,var(--navy),var(--gold-d));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;position:relative;overflow:hidden}
+.hero-visual .big{font-size:5.5rem;line-height:1.2}
+.hero-visual .jp{font-family:'Shippori Mincho',serif;font-size:2.2rem;font-weight:700;margin-top:10px}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seal{display:inline-block;border:2px solid #C8362E;color:#C8362E;padding:7px 13px;font-family:'Shippori Mincho',serif;font-size:1.4rem;writing-mode:vertical-rl;transform:rotate(-7deg);margin-bottom:18px}
+.eyebrow{display:table;background:var(--navy);color:#FFD23F;padding:5px 13px;border-radius:4px;font-size:.85rem;font-weight:700;margin-bottom:14px}
+.hero h1{font-family:'Shippori Mincho',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.4}
+.reading{color:var(--gold-d);font-weight:700;margin-top:5px}
+.hero-desc{color:var(--soft);margin-top:15px}
+.info-box{background:var(--bg);border:1px solid var(--gold);border-radius:7px;padding:16px;margin-top:20px;font-size:.9rem}
+.start-btn{display:inline-block;margin-top:20px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 25px;border-radius:5px;font-weight:700}
+section{padding:55px 0}
+.section-head{margin-bottom:25px}
+.tag{color:var(--gold-d);font-size:.9rem;font-weight:700}
+h2{font-family:'Shippori Mincho',serif;font-size:1.8rem}
+.desc{color:var(--soft);margin-top:5px;font-size:.92rem}
+.alt{background:var(--alt)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.control-btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 17px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700}
+.control-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sakubun-box{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:7px;padding:30px;box-shadow:0 5px 20px rgba(22,33,62,.05);margin-bottom:24px}
+.sakubun-title{text-align:center;font-family:'Shippori Mincho',serif;font-size:1.5rem;margin:4px 0 4px}
+.sub{text-align:center;color:var(--soft);font-size:.9rem;margin-bottom:24px}
+.dk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.dk-num{color:var(--gold-d);font-weight:700;font-size:1rem}
+.dk-materi{background:var(--navy);color:#FFD23F;padding:5px 14px;border-radius:4px;font-size:.85rem;font-weight:700;letter-spacing:.03em}
+.japanese-text{font-size:1.18rem;line-height:2.5;letter-spacing:.03em;margin-bottom:10px}
+ruby{ruby-position:over}
+rt{font-size:.58em;color:var(--gold-d)}
+.id-text{background:var(--paper);border-left:4px solid var(--gold);color:var(--soft);font-size:.92rem;font-style:italic;line-height:1.9;padding:12px 16px;border-radius:4px;margin-bottom:26px}
+.inti{background:var(--alt);border:1px dashed var(--gold);border-radius:6px;padding:14px 18px;font-size:.92rem}
+.inti b{color:var(--gold-d)}
+.inti ul{margin:6px 0 0 20px}
+.inti rt{font-size:.6em}
+#lessonBox.hide-furi rt{display:none}
+#lessonBox.hide-id .id-text,#lessonBox.hide-id .inti{display:none}
+.question-box{background:var(--bg);padding:22px;border:1px solid var(--line);border-radius:6px;margin-bottom:15px}
+.question-box h3{font-size:1rem;margin-bottom:12px}
+.answer{display:block;padding:10px;margin:7px 0;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.answer:has(input:checked){background:var(--paper);border-color:var(--gold)}
+.answer input{margin-right:8px}
+.answer.correct{background:#E3F4E6;border-color:#2E8B47;color:#14532D}
+.answer.correct::after{content:" ✔ Jawaban benar";font-size:.8rem;font-weight:700}
+.answer.wrong{background:#FBE4E2;border-color:#C8362E;color:#7A1C16}
+.answer.wrong::after{content:" ✘ Jawabanmu";font-size:.8rem;font-weight:700}
+.check-btn{background:var(--navy);color:#fff;border:0;padding:12px 22px;border-radius:5px;cursor:pointer;font-family:inherit;font-weight:700}
+.result{margin-top:15px;font-weight:700}
+.quiz-wrap{margin:0 0 48px;padding:0 4px}
+.quiz-wrap .tag{margin-bottom:8px}
+footer{padding:30px;text-align:center;color:var(--soft);border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:760px){
+.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}
+.hero-card{grid-template-columns:1fr}.hero-visual{height:230px}.hero-visual .big{font-size:3.5rem}.hero-visual .jp{font-size:1.6rem}.hero{padding:30px 0}
+.wrap{padding:0 16px}section{padding:40px 0}.sakubun-box{padding:18px}.japanese-text{font-size:1.05rem}h2{font-size:1.5rem}}
+</style>
+</head>
+<body translate="no">
+
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-card">
+    <div class="hero-visual">
+      <img class="hero-image" src="images/dokkai-truck-hero.webp" alt="Truk pengangkut barang" width="800" height="370" onerror="this.remove()">
+      <div class="big">🚚 📦 🛣️</div>
+      <div class="jp">トラック運転者</div>
+    </div>
+    <div>
+      <div class="seal">読解</div>
+      <div class="eyebrow">読解 — DOKKAI</div>
+      <h1>Dasar-Dasar Pengemudi Truk</h1>
+      <div class="reading">トラック運転者の基本（トラックうんてんしゃのきほん）</div>
+      <p class="hero-desc">Baca 6 teks pendek tentang peran truk, jenis truk, keselamatan, dan kesehatan pengemudi. Materi ini dari modul SSW Driver BAB 1.</p>
+      <a href="#bacaan" class="start-btn">▶ Mulai Belajar</a>
+    </div>
+  </div>
+</section>
+
+<section id="bacaan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">ぶんしょう・BACAAN</div>
+      <h2>Dokkai BAB 1</h2>
+      <p class="desc">Baca teks Jepang lebih dulu. Kamu bisa menampilkan atau menyembunyikan Furigana dan arti Indonesia.</p>
+    </div>
+    <div class="controls">
+      <button class="control-btn active" id="furiBtn" onclick="toggleFuri()">あ Furigana: Tampil</button>
+      <button class="control-btn active" id="idBtn" onclick="toggleId()">🌐 Arti Indonesia: Tampil</button>
+      <button class="control-btn" onclick="resetView()">Tampilkan Semua</button>
+    </div>
+    <div id="lessonBox">
+<div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 1</span><span class="dk-materi">MATERI 1.1</span></div><div class="sakubun-title">トラックの役割</div><p class="sub">Peran Truk dalam Kehidupan Masyarakat</p><p class="japanese-text">トラックは、<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>える<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>乗<rt>の</rt></ruby>り<ruby>物<rt>もの</rt></ruby>です。<ruby>食料品<rt>しょくりょうひん</rt></ruby>、<ruby>衣料品<rt>いりょうひん</rt></ruby>、<ruby>薬<rt>くすり</rt></ruby>、<ruby>工業製品<rt>こうぎょうせいひん</rt></ruby>、<ruby>建設資材<rt>けんせつしざい</rt></ruby>など、さまざまな<ruby>物<rt>もの</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>びます。また、<ruby>宅配便<rt>たくはいびん</rt></ruby>やコンビニの<ruby>商品<rt>しょうひん</rt></ruby>もトラックで<ruby>運<rt>はこ</rt></ruby>ばれています。</p><p class="id-text">Truk adalah kendaraan penting yang mendukung kehidupan dan pekerjaan masyarakat. Truk mengangkut berbagai barang seperti bahan makanan, pakaian, obat-obatan, produk industri, dan bahan bangunan. Selain itu, paket pengiriman dan barang-barang untuk minimarket juga diangkut menggunakan truk.</p><p class="japanese-text"><ruby>日本<rt>にほん</rt></ruby>では、<ruby>国内<rt>こくない</rt></ruby>の<ruby>貨物<rt>かもつ</rt></ruby>の<ruby>9割以上<rt>きゅうわりいじょう</rt></ruby>をトラックが<ruby>運<rt>はこ</rt></ruby>んでいます。そのため、トラック<ruby>運転者<rt>うんてんしゃ</rt></ruby>は<ruby>社会<rt>しゃかい</rt></ruby>にとって<ruby>欠<rt>か</rt></ruby>かせない<ruby>仕事<rt>しごと</rt></ruby>をしています。</p><p class="id-text">Di Jepang, lebih dari 90% barang domestik diangkut menggunakan truk. Oleh karena itu, pengemudi truk melakukan pekerjaan yang sangat dibutuhkan oleh masyarakat.</p><div class="inti"><b>Inti bacaan</b><ul><li>Truk mendukung kehidupan dan pekerjaan masyarakat.</li><li>Truk mengangkut berbagai jenis barang.</li><li>Lebih dari 90% barang domestik Jepang diangkut dengan truk.</li></ul></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 1</div><div id="quiz0"></div><button class="check-btn" onclick="checkOne(0)">Periksa Jawaban</button><div class="result" id="result0"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 2</span><span class="dk-materi">MATERI 1.2</span></div><div class="sakubun-title">もしもトラック輸送が止まったら</div><p class="sub">Apa yang Terjadi Jika Pengangkutan Truk Berhenti?</p><p class="japanese-text">トラック<ruby>輸送<rt>ゆそう</rt></ruby>は、<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>にとても<ruby>大切<rt>たいせつ</rt></ruby>です。もし、トラック<ruby>輸送<rt>ゆそう</rt></ruby>が<ruby>止<rt>と</rt></ruby>まったら、<ruby>商品<rt>しょうひん</rt></ruby>や<ruby>部品<rt>ぶひん</rt></ruby>、<ruby>薬<rt>くすり</rt></ruby>などを<ruby>運<rt>はこ</rt></ruby>ぶことができなくなります。</p><p class="id-text">Pengangkutan menggunakan truk sangat penting bagi kehidupan dan pekerjaan masyarakat. Jika pengangkutan truk berhenti, barang-barang seperti produk, suku cadang, dan obat-obatan tidak dapat dikirim.</p><p class="japanese-text">その<ruby>結果<rt>けっか</rt></ruby>、お<ruby>店<rt>みせ</rt></ruby>や<ruby>工場<rt>こうじょう</rt></ruby>、<ruby>病院<rt>びょういん</rt></ruby>などで<ruby>仕事<rt>しごと</rt></ruby>ができなくなる<ruby>可能性<rt>かのうせい</rt></ruby>があります。トラック<ruby>輸送<rt>ゆそう</rt></ruby>は、<ruby>経済活動<rt>けいざいかつどう</rt></ruby>や<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>える<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>役割<rt>やくわり</rt></ruby>を<ruby>持<rt>も</rt></ruby>っています。</p><p class="id-text">Akibatnya, toko, pabrik, dan rumah sakit mungkin tidak dapat menjalankan pekerjaannya. Pengangkutan truk memiliki peran penting dalam mendukung kegiatan ekonomi dan kehidupan masyarakat.</p><div class="inti"><b>Inti bacaan</b><ul><li>Pengangkutan truk sangat penting.</li><li>Jika truk berhenti, distribusi barang akan terganggu.</li><li>Kegiatan toko, pabrik, dan rumah sakit bisa terhambat.</li></ul></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 2</div><div id="quiz1"></div><button class="check-btn" onclick="checkOne(1)">Periksa Jawaban</button><div class="result" id="result1"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 3</span><span class="dk-materi">MATERI 1.3</span></div><div class="sakubun-title">事業用トラックと自家用トラック</div><p class="sub">Perbedaan Truk Komersial dan Truk Pribadi</p><p class="japanese-text"><ruby>日本<rt>にほん</rt></ruby>には、<ruby>事業用<rt>じぎょうよう</rt></ruby>トラックと<ruby>自家用<rt>じかよう</rt></ruby>トラックがあります。</p><p class="id-text">Di Jepang terdapat truk komersial dan truk pribadi.</p><p class="japanese-text"><ruby>事業用<rt>じぎょうよう</rt></ruby>トラックは、<ruby>運送<rt>うんそう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>が<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>ぶために<ruby>使<rt>つか</rt></ruby>うトラックです。お<ruby>客様<rt>きゃくさま</rt></ruby>からお<ruby>金<rt>かね</rt></ruby>をもらって、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>ぶことができます。ナンバープレートは<ruby>緑色<rt>みどりいろ</rt></ruby>で、<ruby>文字<rt>もじ</rt></ruby>は<ruby>白色<rt>しろいろ</rt></ruby>です。</p><p class="id-text">Truk komersial digunakan oleh perusahaan transportasi untuk mengangkut barang. Truk ini boleh mengangkut barang milik pelanggan dengan menerima pembayaran. Plat nomornya berwarna hijau dengan tulisan putih.</p><p class="japanese-text"><ruby>一方<rt>いっぽう</rt></ruby>、<ruby>自家用<rt>じかよう</rt></ruby>トラックは、<ruby>会社<rt>かいしゃ</rt></ruby>や<ruby>個人<rt>こじん</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>ぶために<ruby>使<rt>つか</rt></ruby>います。お<ruby>客様<rt>きゃくさま</rt></ruby>からお<ruby>金<rt>かね</rt></ruby>をもらって<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>ぶことはできません。ナンバープレートは<ruby>白色<rt>しろいろ</rt></ruby>で、<ruby>文字<rt>もじ</rt></ruby>は<ruby>緑色<rt>みどりいろ</rt></ruby>です。</p><p class="id-text">Sementara itu, truk pribadi digunakan oleh perusahaan atau perorangan untuk mengangkut barang milik sendiri. Truk ini tidak boleh mengangkut barang pelanggan dengan menerima pembayaran. Plat nomornya berwarna putih dengan tulisan hijau.</p><div class="inti"><b>Inti bacaan</b><ul><li><ruby>事業用<rt>じぎょうよう</rt></ruby>トラック：Truk komersial, plat hijau.</li><li><ruby>自家用<rt>じかよう</rt></ruby>トラック：Truk pribadi, plat putih.</li><li>Truk komersial dapat mengangkut barang pelanggan dengan bayaran.</li></ul></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 3</div><div id="quiz2"></div><button class="check-btn" onclick="checkOne(2)">Periksa Jawaban</button><div class="result" id="result2"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 4</span><span class="dk-materi">MATERI 2.1</span></div><div class="sakubun-title">トラック事故の社会的影響</div><p class="sub">Dampak Sosial Kecelakaan Truk</p><p class="japanese-text">トラックは、ほかの<ruby>車<rt>くるま</rt></ruby>と<ruby>比<rt>くら</rt></ruby>べて<ruby>車体<rt>しゃたい</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく、<ruby>重<rt>おも</rt></ruby>いです。そのため、<ruby>事故<rt>じこ</rt></ruby>が<ruby>起<rt>お</rt></ruby>きると<ruby>重大<rt>じゅうだい</rt></ruby>な<ruby>事故<rt>じこ</rt></ruby>につながる<ruby>可能性<rt>かのうせい</rt></ruby>があります。</p><p class="id-text">Dibandingkan kendaraan lain, truk memiliki bodi yang besar dan berat. Oleh karena itu, jika terjadi kecelakaan, hal tersebut dapat menyebabkan kecelakaan serius.</p><p class="japanese-text"><ruby>交通事故<rt>こうつうじこ</rt></ruby>は、<ruby>人<rt>ひと</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>を<ruby>奪<rt>うば</rt></ruby>ったり、けがをさせたりするだけではありません。<ruby>被害者<rt>ひがいしゃ</rt></ruby>やその<ruby>家族<rt>かぞく</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>経営<rt>けいえい</rt></ruby>、<ruby>社会全体<rt>しゃかいぜんたい</rt></ruby>にも<ruby>大<rt>おお</rt></ruby>きな<ruby>影響<rt>えいきょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えます。</p><p class="id-text">Kecelakaan lalu lintas tidak hanya dapat merenggut nyawa atau menyebabkan orang terluka. Kecelakaan juga memberikan dampak besar terhadap kehidupan korban dan keluarganya, operasional perusahaan, serta masyarakat secara keseluruhan.</p><p class="japanese-text">トラック<ruby>運転者<rt>うんてんしゃ</rt></ruby>はプロの<ruby>運転者<rt>うんてんしゃ</rt></ruby>です。<ruby>仕事<rt>しごと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>責任<rt>せきにん</rt></ruby>と、<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>事故<rt>じこ</rt></ruby>を<ruby>起<rt>お</rt></ruby>こさないという<ruby>強<rt>つよ</rt></ruby>い<ruby>意識<rt>いしき</rt></ruby>を<ruby>持<rt>も</rt></ruby>つことが<ruby>大切<rt>たいせつ</rt></ruby>です。</p><p class="id-text">Pengemudi truk adalah pengemudi profesional. Penting untuk memiliki tanggung jawab terhadap pekerjaan dan kesadaran kuat untuk tidak menyebabkan kecelakaan.</p><div class="inti"><b>Inti bacaan</b><ul><li>Truk memiliki ukuran dan berat yang besar.</li><li>Kecelakaan truk dapat berdampak luas.</li><li>Pengemudi harus memiliki tanggung jawab profesional.</li></ul></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 4</div><div id="quiz3"></div><button class="check-btn" onclick="checkOne(3)">Periksa Jawaban</button><div class="result" id="result3"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 5</span><span class="dk-materi">MATERI 2.4</span></div><div class="sakubun-title">健康起因事故の防止</div><p class="sub">Mencegah Kecelakaan Akibat Kondisi Kesehatan</p><p class="japanese-text"><ruby>健康起因事故<rt>けんこうきいんじこ</rt></ruby>とは、<ruby>運転者<rt>うんてんしゃ</rt></ruby>の<ruby>病気<rt>びょうき</rt></ruby>などが<ruby>原因<rt>げんいん</rt></ruby>で、<ruby>運転<rt>うんてん</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けることができなくなる<ruby>事故<rt>じこ</rt></ruby>です。</p><p class="id-text">Kecelakaan akibat kondisi kesehatan adalah kecelakaan yang terjadi karena pengemudi tidak dapat melanjutkan perjalanan akibat penyakit atau masalah kesehatan.</p><p class="japanese-text"><ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いと、<ruby>注意力<rt>ちゅういりょく</rt></ruby>や<ruby>集中力<rt>しゅうちゅうりょく</rt></ruby>が<ruby>低下<rt>ていか</rt></ruby>し、<ruby>事故<rt>じこ</rt></ruby>につながる<ruby>可能性<rt>かのうせい</rt></ruby>があります。また、<ruby>高血圧<rt>こうけつあつ</rt></ruby>や<ruby>糖尿病<rt>とうにょうびょう</rt></ruby>などの<ruby>病気<rt>びょうき</rt></ruby>は、<ruby>運転中<rt>うんてんちゅう</rt></ruby>に<ruby>重大<rt>じゅうだい</rt></ruby>な<ruby>事故<rt>じこ</rt></ruby>を<ruby>起<rt>お</rt></ruby>こす<ruby>原因<rt>げんいん</rt></ruby>になることがあります。</p><p class="id-text">Jika kondisi tubuh sedang tidak baik, perhatian dan konsentrasi dapat menurun sehingga berpotensi menyebabkan kecelakaan. Selain itu, penyakit seperti tekanan darah tinggi dan diabetes dapat menjadi penyebab kecelakaan serius saat mengemudi.</p><p class="japanese-text"><ruby>事故<rt>じこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐためには、<ruby>定期健康診断<rt>ていきけんこうしんだん</rt></ruby>を<ruby>受<rt>う</rt></ruby>けること、<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>睡眠<rt>すいみん</rt></ruby>をとること、<ruby>適度<rt>てきど</rt></ruby>な<ruby>運動<rt>うんどう</rt></ruby>をすることが<ruby>大切<rt>たいせつ</rt></ruby>です。</p><p class="id-text">Untuk mencegah kecelakaan, penting untuk mengikuti pemeriksaan kesehatan secara rutin, tidur yang cukup, dan melakukan olahraga secukupnya.</p><div class="inti"><b>Inti bacaan</b><ul><li>Kondisi kesehatan memengaruhi keselamatan berkendara.</li><li>Kurang sehat dapat menurunkan konsentrasi.</li><li>Pemeriksaan kesehatan dan tidur cukup sangat penting.</li></ul></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 5</div><div id="quiz4"></div><button class="check-btn" onclick="checkOne(4)">Periksa Jawaban</button><div class="result" id="result4"></div></div><div class="sakubun-box dokkai"><div class="dk-head"><span class="dk-num">読解 6</span><span class="dk-materi">MATERI 2.5</span></div><div class="sakubun-title">安全管理機器</div><p class="sub">Peralatan Pengelolaan Keselamatan</p><p class="japanese-text"><ruby>交通事故<rt>こうつうじこ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、<ruby>安全管理機器<rt>あんぜんかんりきき</rt></ruby>が<ruby>使<rt>つか</rt></ruby>われています。</p><p class="id-text">Untuk mencegah kecelakaan lalu lintas, digunakan peralatan pengelolaan keselamatan.</p><p class="japanese-text">デジタコは、<ruby>車<rt>くるま</rt></ruby>の<ruby>速度<rt>そくど</rt></ruby>や<ruby>運転時間<rt>うんてんじかん</rt></ruby>などを<ruby>記録<rt>きろく</rt></ruby>する<ruby>装置<rt>そうち</rt></ruby>です。<ruby>急<rt>きゅう</rt></ruby>ブレーキや<ruby>急発進<rt>きゅうはっしん</rt></ruby>などのデータも<ruby>記録<rt>きろく</rt></ruby>できます。</p><p class="id-text">Digital tachograph (デジタコ) adalah alat yang mencatat kecepatan kendaraan dan waktu mengemudi. Alat ini juga dapat mencatat data seperti pengereman mendadak dan akselerasi mendadak.</p><p class="japanese-text">ドライブレコーダーは、<ruby>運転中<rt>うんてんちゅう</rt></ruby>の<ruby>映像<rt>えいぞう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>する<ruby>装置<rt>そうち</rt></ruby>です。<ruby>事故<rt>じこ</rt></ruby>が<ruby>起<rt>お</rt></ruby>きたとき、<ruby>事故<rt>じこ</rt></ruby>の<ruby>前後<rt>ぜんご</rt></ruby>の<ruby>映像<rt>えいぞう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>することができます。</p><p class="id-text">Drive recorder (ドライブレコーダー) adalah alat yang merekam video selama kendaraan berjalan. Ketika terjadi kecelakaan, rekaman sebelum dan sesudah kecelakaan dapat diperiksa.</p><p class="japanese-text">これらの<ruby>機器<rt>きき</rt></ruby>は、<ruby>安全運転<rt>あんぜんうんてん</rt></ruby>の<ruby>指導<rt>しどう</rt></ruby>や<ruby>事故<rt>じこ</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>するために<ruby>役立<rt>やくだ</rt></ruby>ちます。</p><p class="id-text">Peralatan tersebut berguna untuk memberikan arahan berkendara yang aman dan mengetahui penyebab kecelakaan.</p><div class="inti"><b>Inti bacaan</b><ul><li>デジタコ mencatat data perjalanan dan cara mengemudi.</li><li>ドライブレコーダー merekam video perjalanan.</li><li>Keduanya membantu meningkatkan keselamatan berkendara.</li></ul></div></div><div class="quiz-wrap"><div class="tag">もんだい・LATIHAN 6</div><div id="quiz5"></div><button class="check-btn" onclick="checkOne(5)">Periksa Jawaban</button><div class="result" id="result5"></div></div>
+    </div>
+    <p class="desc"><b>Saran belajar:</b> baca teks Jepang, pahami artinya, cari informasi penting, lalu jawab soal tanpa melihat terjemahan.</p>
+  </div>
+</section>
+
+<footer>
+  © Prime Tekipaki Raya Japanese Learning
+  <br>読解を楽しく勉強しましょう
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function toggleFuri(){
+  const h = $("lessonBox").classList.toggle("hide-furi");
+  $("furiBtn").classList.toggle("active", !h);
+  $("furiBtn").textContent = "あ Furigana: " + (h ? "Sembunyi" : "Tampil");
+}
+function toggleId(){
+  const h = $("lessonBox").classList.toggle("hide-id");
+  $("idBtn").classList.toggle("active", !h);
+  $("idBtn").textContent = "🌐 Arti Indonesia: " + (h ? "Sembunyi" : "Tampil");
+}
+function resetView(){
+  $("lessonBox").classList.remove("hide-furi","hide-id");
+  $("furiBtn").classList.add("active"); $("idBtn").classList.add("active");
+  $("furiBtn").textContent = "あ Furigana: Tampil";
+  $("idBtn").textContent = "🌐 Arti Indonesia: Tampil";
+}
+function closeAllDropdowns(){
+  document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("show","align-right"));
+  document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("open"));
+}
+function toggleDropdown(id){
+  document.querySelectorAll(".dropdown-menu").forEach(m => {
+    if(m.id !== id){ m.classList.remove("show","align-right"); const p = m.closest(".dropdown"); if(p) p.classList.remove("open"); }
+  });
+  const menu = $(id); if(!menu) return;
+  const parent = menu.closest(".dropdown");
+  if(menu.classList.contains("show")){ menu.classList.remove("show","align-right"); if(parent) parent.classList.remove("open"); return; }
+  menu.classList.add("show"); if(parent) parent.classList.add("open");
+  menu.classList.remove("align-right");
+  if(menu.getBoundingClientRect().right > window.innerWidth - 10) menu.classList.add("align-right");
+}
+document.addEventListener("click", e => { if(!e.target.closest(".dropdown")) closeAllDropdowns(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAllDropdowns(); });
+function toggleMobileMenu(){ $("mobileMenu").classList.toggle("show"); }
+function toggleMobileAccordion(btn){
+  const panel = btn.nextElementSibling, isOpen = btn.classList.contains("open");
+  document.querySelectorAll(".mobile-acc-btn").forEach(b => {
+    if(b !== btn){ b.classList.remove("open"); if(b.nextElementSibling) b.nextElementSibling.classList.remove("show"); }
+  });
+  btn.classList.toggle("open", !isOpen);
+  if(panel) panel.classList.toggle("show", !isOpen);
+}
+window.addEventListener("resize", () => {
+  closeAllDropdowns();
+  if(window.innerWidth > 760){
+    $("mobileMenu").classList.remove("show");
+    document.querySelectorAll(".mobile-acc-btn").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".mobile-acc-panel").forEach(p => p.classList.remove("show"));
+  }
+});
+
+/* QUIZ */
+const Q = [
+ [["日本では、国内の貨物の何割以上をトラックが運んでいますか。",["五割","九割","二割"],1],
+  ["トラックは何を運びますか。",["人だけ","食料品や薬、工業製品など","水だけ"],1],
+  ["トラックは、人々のために何をしていますか。",["生活や仕事を支えている","道を作っている","家を売っている"],0]],
+ [["トラック輸送が止まったら、どうなる可能性がありますか。",["お店や工場、病院などで仕事ができなくなる","トラックが安くなる","荷物が早く届く"],0],
+  ["トラック輸送が止まったら、何ができなくなりますか。",["歩くこと","電話をすること","商品や部品、薬を運ぶこと"],2],
+  ["トラック輸送は何を支えていますか。",["天気","経済活動や人々の生活","旅行だけ"],1]],
+ [["事業用トラックのナンバープレートは何色ですか。",["白色で、文字は緑色","緑色で、文字は白色","青色で、文字は黄色"],1],
+  ["自家用トラックのナンバープレートは何色ですか。",["緑色で、文字は白色","赤色で、文字は白色","白色で、文字は緑色"],2],
+  ["お客様からお金をもらって荷物を運ぶことができるのはどれですか。",["自家用トラック","事業用トラック","どちらもできない"],1]],
+ [["トラック事故が重大になりやすいのはなぜですか。",["車体が大きく、重いから","スピードが遅いから","トラックの数が少ないから"],0],
+  ["交通事故は何に大きな影響を与えますか。",["天気だけ","車の色だけ","被害者やその家族の生活、会社の経営、社会全体"],2],
+  ["トラック運転者にとって大切なことは何ですか。",["速く運転すること","仕事への責任と、事故を起こさない強い意識を持つこと","荷物を少なくすること"],1]],
+ [["健康起因事故を防ぐために大切なことは何ですか。",["定期健康診断を受けること","夜おそくまで起きること","運動をしないこと"],0],
+  ["体調が悪いと、どうなりますか。",["運転が上手になる","事故が起きなくなる","注意力や集中力が低下する"],2],
+  ["運転中に重大な事故を起こす原因になることがある病気はどれですか。",["けが","虫歯","高血圧や糖尿病"],2]],
+ [["事故のまえとあとの映像を確認できるのはどれですか。",["デジタコ","ドライブレコーダー","ナンバープレート"],1],
+  ["デジタコは何を記録しますか。",["車の速度や運転時間など","運転中の映像","お客様の名前"],0],
+  ["安全管理機器は何のために使われていますか。",["荷物を重くするため","道を作るため","交通事故を防ぐため"],2]]
+];
+Q.forEach((set,i) => {
+  $("quiz"+i).innerHTML = set.map((q,k) => `<div class="question-box"><h3>${k+1}. ${q[0]}</h3>` +
+    q[1].map((o,j) => `<label class="answer"><input type="radio" name="q${i}_${k}" value="${j}">${o}</label>`).join("") + `</div>`).join("");
+});
+function checkOne(i){
+  const set = Q[i], r = $("result"+i); let score = 0, wrong = [];
+  const box = $("quiz"+i);
+  box.querySelectorAll(".answer").forEach(l => l.classList.remove("correct","wrong"));
+  for(let k = 0; k < set.length; k++){
+    if(!document.querySelector(`input[name="q${i}_${k}"]:checked`)){ r.textContent = "Silakan jawab semua pertanyaan terlebih dahulu."; return; }
+  }
+  for(let k = 0; k < set.length; k++){
+    const radios = document.getElementsByName(`q${i}_${k}`);
+    const sel = document.querySelector(`input[name="q${i}_${k}"]:checked`);
+    radios[set[k][2]].closest(".answer").classList.add("correct");
+    if(+sel.value === set[k][2]) score++;
+    else { wrong.push(k+1); sel.closest(".answer").classList.add("wrong"); }
+  }
+  r.textContent = `Hasil: ${score} dari ${set.length} jawaban benar. Nilai: ${Math.round(score/set.length*100)}%` +
+    (wrong.length ? ` — Cek lagi soal nomor ${wrong.join(", ")}.` : " 🎉");
+}
+Q.forEach((set,i) => $("quiz"+i).addEventListener("change", () => {
+  $("quiz"+i).querySelectorAll(".answer").forEach(l => l.classList.remove("correct","wrong"));
+  $("result"+i).textContent = "";
+}));
+</script>
+</body>
+</html>
