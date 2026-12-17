@@ -31,10 +31,6 @@ h2{font-size:1.8rem;margin-bottom:6px}
 a.card{text-decoration:none;color:var(--ink)}
 .card b{display:block;font:700 1.5rem 'Shippori Mincho',serif}
 .card small{display:block;color:var(--soft)}
-.q button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);font:inherit;cursor:pointer}
-.q button.ok{background:#1F7A4D;color:#fff}
-.q button.no{background:#B4302A;color:#fff}
-#score{margin-top:20px;font-weight:700}
 footer{padding:32px;text-align:center;color:var(--soft);border-top:1px solid var(--line);font-size:.85rem}
 nav .desk{align-items:center}
 nav button,nav summary{font:700 .85rem 'Noto Sans JP',sans-serif;color:var(--ink);background:none;cursor:pointer}
@@ -58,10 +54,10 @@ header{position:relative;overflow:hidden}header .wave{position:absolute;inset:0;
   <div class="seal">運転</div>
   <h1>Kelas Driver: siap bekerja sebagai pengemudi di Jepang</h1>
   <p>Belajar kosakata kendaraan, rambu lalu lintas, dan percakapan kerja untuk calon driver.</p>
-  <a href="#kosakata" class="btn">Mulai Belajar</a>
+  <a href="#materi" class="btn">Mulai Belajar</a>
 </div></header>
 
-<section><div class="wrap">
+<section id="materi"><div class="wrap">
   <h2>Materi Belajar</h2><p class="desc">Pilih materi yang mau dipelajari.</p>
   <div class="grid">
     <a class="card" href="kosakata-driver_homepage.html"><h3>🚚 Kosakata Kendaraan</h3><small>Bagian mobil dan truk</small></a>
@@ -72,25 +68,9 @@ header{position:relative;overflow:hidden}header .wave{position:absolute;inset:0;
   </div>
 </div></section>
 
-<section class="alt" id="kosakata"><div class="wrap"><h2>Kosakata Kendaraan</h2><p class="desc">Kanji, cara baca, dan arti.</p><div class="grid" data-list="kosakata"></div></div></section>
-<section class="alt" id="tatabahasa"><div class="wrap"><h2>Tata Bahasa JLPT N3 </h2><p class="desc">Tata bahasa untuk tingkat JLPT N3.</p><div class="grid" data-list="tatabahasa"></div></div></section>
-<section id="rambu"><div class="wrap"><h2>Rambu Lalu Lintas</h2><p class="desc">Kenali tulisannya sebelum turun ke jalan.</p><div class="grid" data-list="rambu"></div></div></section>
-<section class="alt" id="kaiwa"><div class="wrap"><h2>Percakapan Kerja</h2><p class="desc">Ucapkan dengan jelas dan sopan.</p><div class="grid" data-list="kaiwa"></div></div></section>
-
 <footer>© Prime Tekipaki Raya Japanese Learning</footer>
 
 <script>
-const DATA = {
-  kosakata: [["運転手","うんてんしゅ","Pengemudi"],["車両","しゃりょう","Kendaraan"],["荷物","にもつ","Barang muatan"],["燃料","ねんりょう","Bahan bakar"],["点検","てんけん","Pemeriksaan"],["車庫","しゃこ","Garasi"],["荷台","にだい","Bak muatan"],["免許証","めんきょしょう","SIM"]],
-  rambu: [["止まれ","とまれ","Berhenti"],["徐行","じょこう","Jalan pelan"],["一方通行","いっぽうつうこう","Satu arah"],["進入禁止","しんにゅうきんし","Dilarang masuk"],["駐車禁止","ちゅうしゃきんし","Dilarang parkir"],["通行止め","つうこうどめ","Jalan ditutup"]],
-  tatabahasa: [["〜ます","〜ます","Verba (masu)"],["〜です","〜です","Verba (desu)"],["〜ますか","〜ますか","Pertanyaan dengan verba (masu)"],["〜ですか","〜ですか","Pertanyaan dengan verba (desu)"]],
-  kaiwa: [["お荷物をお届けに参りました。","おにもつを おとどけに まいりました","Saya datang mengantar barang Anda."],["こちらにサインをお願いします。","こちらに サインを おねがいします","Mohon tanda tangan di sini."],["道が混んでいて、少し遅れます。","みちが こんでいて、すこし おくれます","Jalan macet, saya agak terlambat."],["出発前の点検をします。","しゅっぱつまえの てんけんを します","Saya akan cek sebelum berangkat."]]
-};
-document.querySelectorAll("[data-list]").forEach(el => {
-  el.innerHTML = DATA[el.dataset.list].map(([jp, baca, arti]) =>
-    `<div class="card"><b lang="ja">${jp}</b><small>${baca}</small>${arti}</div>`).join("");
-});
-
 const burger=document.getElementById("burger");
 burger.addEventListener("click",()=>burger.setAttribute("aria-expanded",document.getElementById("hp").classList.toggle("show")));
 document.addEventListener("click",e=>{const d=e.target.closest(".dd");document.querySelectorAll(".dd").forEach(x=>{const o=x===d&&!x.classList.contains("open");x.classList.toggle("open",o);x.firstElementChild.setAttribute("aria-expanded",o)})});
