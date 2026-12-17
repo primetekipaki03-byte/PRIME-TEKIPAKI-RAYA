@@ -98,68 +98,91 @@ footer{text-align:center;padding:30px;color:#666;font-size:14px}
 <script>
 /* Format furigana: 漢字[かんじ]. a = ikon peran A/B. Ganti isi K dengan kosakata dari kosakata-driver.html bila perlu. */
 const W=[
-{t:"Bab 1 · Kendaraan & SPBU"},
-{t:"Bab 2 · Pengiriman Barang"},
-{t:"Bab 3 · Jalan & Keselamatan"}
+{t:"Bab 1 · Dasar Truk & Keselamatan"},
+{t:"Bab 2 · Operasional (運行業務)"},
+{t:"Bab 3 · Bongkar Muat (荷役業務)"},
+{t:"Bab 4 · Prediksi Bahaya (KYT)"}
 ];
 const K={
 1:[
-{e:"⛽",t:"Di Pom Bensin",d:"Mengisi bensin dan cek oli",a:["🧑‍🔧","🚚"],
- g:["〜を お願[ねが]いします（tolong 〜）","満タン[まんタン]（penuh）","〜を 確認[かくにん]して ください"],
- v:[["ガソリン","ガソリン","bensin"],["満タン","まんタン","tangki penuh"],["軽油","けいゆ","solar"],["オイル","オイル","oli"],["確認","かくにん","memeriksa"]],
- l:[[0,"いらっしゃいませ。何[なに]に しますか。","Selamat datang. Mau isi apa?"],
-    [1,"軽油[けいゆ]を 満[まん]タンで お願[ねが]いします。","Solar penuh, tolong."],
-    [0,"はい。オイルも 確認[かくにん]しましょうか。","Baik. Oli juga mau diperiksa?"],
-    [1,"はい、お願[ねが]いします。","Ya, tolong."],
-    [0,"オイルが 少[すこ]し 少[すく]ないですね。入[い]れますか。","Olinya agak sedikit. Mau ditambah?"],
-    [1,"はい、入[い]れて ください。","Ya, tolong tambahkan."]]},
-{e:"🔍",t:"Cek Kendaraan Pagi Hari",d:"Memeriksa ban, lampu, dan rem sebelum berangkat",a:["👨‍💼","🧑‍✈️"],
- g:["〜は 大丈夫[だいじょうぶ]ですか","〜て います（kondisi sekarang）","〜から 出発[しゅっぱつ]します"],
- v:[["点検","てんけん","pemeriksaan"],["タイヤ","タイヤ","ban"],["ライト","ライト","lampu"],["ブレーキ","ブレーキ","rem"],["出発","しゅっぱつ","berangkat"]],
- l:[[0,"おはようございます。車[くるま]の 点検[てんけん]は しましたか。","Selamat pagi. Sudah memeriksa kendaraan?"],
-    [1,"はい。タイヤは 大丈夫[だいじょうぶ]です。","Ya. Ban aman."],
-    [0,"ライトと ブレーキは どうですか。","Lampu dan rem bagaimana?"],
-    [1,"ライトは つきます。ブレーキも 問題[もんだい]ありません。","Lampu menyala. Rem juga tidak ada masalah."],
-    [0,"わかりました。気[き]を つけて 出発[しゅっぱつ]して ください。","Baik. Hati-hati dalam berangkat."],
-    [1,"はい、行[い]って きます。","Ya, saya berangkat."]]}
+{e:"🚚",t:"Peran Pengemudi Truk",d:"Pekerjaan yang menopang kehidupan",a:["🧑‍🏫","🧑‍✈️"],
+ g:["〜を 支[ささ]えて います（menopang 〜）","〜で 働[はたら]きます（bekerja di 〜）","〜も 持[も]って います（juga memiliki 〜）"],
+ v:[["人々","ひとびと","Orang-orang"],["生活","せいかつ","Kehidupan"],["仕事","しごと","Pekerjaan"],["支える","ささえる","Mendukung"],["役割","やくわり","Peran"],["運転者","うんてんしゃ","Pengemudi"],["輸送","ゆそう","Pengangkutan"],["経済活動","けいざいかつどう","Kegiatan ekonomi"],["荷物","にもつ","Barang / muatan"],["運送会社","うんそうがいしゃ","Perusahaan transportasi"],["大型免許","おおがためんきょ","SIM kendaraan besar"]],
+ l:[[0,"運転者[うんてんしゃ]の 仕事[しごと]は 人々[ひとびと]の 生活[せいかつ]を 支[ささ]えて います。","Pekerjaan pengemudi menopang kehidupan orang-orang."],
+    [1,"はい。大切[たいせつ]な 役割[やくわり]ですね。","Ya. Peran yang penting, ya."],
+    [0,"荷物[にもつ]の 輸送[ゆそう]で、経済活動[けいざいかつどう]も 支[ささ]えて います。","Dengan mengangkut barang, kita juga menopang kegiatan ekonomi."],
+    [1,"私[わたし]は 運送会社[うんそうがいしゃ]で 働[はたら]きます。","Saya bekerja di perusahaan transportasi."],
+    [0,"大型免許[おおがためんきょ]は 持[も]って いますか。","Apakah Anda punya SIM kendaraan besar?"],
+    [1,"はい、持[も]って います。","Ya, punya."]]},
+{e:"⚠️",t:"Keselamatan Nomor Satu",d:"Kecelakaan, kantuk, dan kesehatan",a:["🧑‍🏫","🧑‍✈️"],
+ g:["〜は 最優先[さいゆうせん]です","〜を とって ください（ambil / dapatkan 〜）","〜を 受[う]けて ください"],
+ v:[["安全","あんぜん","Aman"],["最優先","さいゆうせん","Prioritas utama"],["交通事故","こうつうじこ","Kecelakaan lalu lintas"],["命","いのち","Nyawa"],["奪う","うばう","Merenggut"],["居眠り運転","いねむりうんてん","Mengemudi sambil mengantuk"],["脇見運転","わきみうんてん","Mengemudi sambil melihat ke samping"],["睡眠","すいみん","Tidur"],["体調管理","たいちょうかんり","Menjaga kondisi tubuh"],["定期健康診断","ていきけんこうしんだん","Pemeriksaan kesehatan berkala"]],
+ l:[[0,"安全[あんぜん]は 最優先[さいゆうせん]です。","Keselamatan adalah prioritas utama."],
+    [1,"交通事故[こうつうじこ]は 命[いのち]を 奪[うば]いますね。","Kecelakaan lalu lintas bisa merenggut nyawa, ya."],
+    [0,"ええ。居眠[いねむ]り運転[うんてん]や 脇見[わきみ]運転[うんてん]は 危[あぶ]ないです。","Ya. Mengemudi sambil mengantuk atau melihat ke samping itu berbahaya."],
+    [1,"睡眠[すいみん]を とって、体調管理[たいちょうかんり]を します。","Saya akan cukup tidur dan menjaga kondisi tubuh."],
+    [0,"定期健康診断[ていきけんこうしんだん]も 受[う]けて ください。","Tolong ikuti juga pemeriksaan kesehatan berkala."],
+    [1,"はい、わかりました。","Baik, saya mengerti."]]}
 ],
 2:[
-{e:"📦",t:"Bongkar Muat Barang",d:"Menurunkan dan menata kardus",a:["👨‍🏭","🚚"],
- g:["〜を 降[お]ろして ください","〜の 上[うえ]に 置[お]かないで ください","〜個[こ]（penghitung barang）"],
- v:[["荷物","にもつ","barang bawaan"],["降ろす","おろす","menurunkan"],["段ボール","だんボール","kardus"],["積む","つむ","menumpuk / memuat"],["倉庫","そうこ","gudang"]],
- l:[[0,"荷物[にもつ]を 降[お]ろして ください。段[だん]ボールは 全部[ぜんぶ]で 二十個[にじゅっこ]です。","Tolong turunkan barang. Kardus totalnya 20 buah."],
-    [1,"わかりました。どこに 置[お]きますか。","Baik. Ditaruh di mana?"],
-    [0,"倉庫[そうこ]の 中[なか]に 置[お]いて ください。","Tolong taruh di dalam gudang."],
-    [1,"重[おも]い 物[もの]は 下[した]に 置[お]きますね。","Barang berat ditaruh di bawah, ya."],
-    [0,"はい。上[うえ]に 重[おも]い 物[もの]を 積[つ]まないで ください。","Ya. Jangan menumpuk barang berat di atas."]]},
-{e:"📱",t:"Telepon ke Kantor",d:"Melapor karena terlambat",a:["🧑‍🚚","👩‍💼"],
- g:["〜て しまいました（terlanjur 〜）","〜ので（karena）","〜くらい かかります"],
- v:[["遅れる","おくれる","terlambat"],["渋滞","じゅうたい","macet"],["連絡","れんらく","menghubungi"],["到着","とうちゃく","tiba"],["お客様","おきゃくさま","pelanggan"]],
- l:[[0,"お疲[つか]れ様[さま]です。山田[やまだ]です。道[みち]が 渋滞[じゅうたい]して いますので、遅[おく]れて しまいます。","Selamat bekerja. Saya Yamada. Karena jalan macet, saya akan terlambat."],
-    [1,"わかりました。何分[なんぷん]くらい 遅[おく]れますか。","Baik. Terlambat sekitar berapa menit?"],
-    [0,"三十分[さんじゅっぷん]くらいです。","Sekitar 30 menit."],
-    [1,"お客様[きゃくさま]には 私[わたし]が 連絡[れんらく]します。","Saya yang akan menghubungi pelanggan."],
-    [0,"ありがとうございます。到着[とうちゃく]したら また 連絡[れんらく]します。","Terima kasih. Setelah tiba saya hubungi lagi."]]}
+{e:"🔧",t:"Pemeriksaan Harian Kendaraan",d:"Cek ban, rem, bahan bakar sebelum berangkat",a:["🧑‍🏫","🧑‍✈️"],
+ g:["〜の 前[まえ]に 〜して ください","〜が あったら、〜して ください","〜に 書[か]きます"],
+ v:[["日常点検","にちじょうてんけん","Pemeriksaan harian"],["点検表","てんけんひょう","Formulir pemeriksaan"],["出発","しゅっぱつ","Keberangkatan"],["タイヤ","タイヤ","Ban"],["空気圧","くうきあつ","Tekanan udara"],["ブレーキ","ブレーキ","Rem"],["燃料","ねんりょう","Bahan bakar"],["オイル","オイル","Oli"],["確認","かくにん","Memeriksa / memastikan"],["異常","いじょう","Ketidaknormalan"],["報告","ほうこく","Melaporkan"]],
+ l:[[0,"出発[しゅっぱつ]の 前[まえ]に 日常点検[にちじょうてんけん]を して ください。","Sebelum berangkat, lakukan pemeriksaan harian."],
+    [1,"はい。タイヤの 空気圧[くうきあつ]と ブレーキを 確認[かくにん]します。","Ya. Saya periksa tekanan udara ban dan rem."],
+    [0,"燃料[ねんりょう]と オイルも 見[み]て ください。","Lihat juga bahan bakar dan oli."],
+    [1,"点検表[てんけんひょう]に 書[か]きます。","Saya tulis di formulir pemeriksaan."],
+    [0,"異常[いじょう]が あったら、すぐに 報告[ほうこく]して ください。","Kalau ada kelainan, segera laporkan."],
+    [1,"はい、報告[ほうこく]します。","Baik, akan saya laporkan."]]},
+{e:"📋",t:"Tenko Sebelum Bekerja",d:"Pemeriksaan pengemudi oleh pengelola operasional",a:["🧑‍💼","🧑‍✈️"],
+ g:["〜では ありません（bukan 〜）","〜を 携行[けいこう]して ください","〜を 復唱[ふくしょう]します"],
+ v:[["点呼","てんこ","Apel / pemeriksaan pengemudi"],["運行管理者","うんこうかんりしゃ","Pengelola operasional"],["健康状態","けんこうじょうたい","Kondisi kesehatan"],["睡眠不足","すいみんぶそく","Kurang tidur"],["アルコール検知器","アルコールけんちき","Alat pendeteksi alkohol"],["異常","いじょう","Ketidaknormalan"],["運行指示書","うんこうしじしょ","Surat instruksi perjalanan"],["携行","けいこう","Membawa"],["復唱","ふくしょう","Mengulangi ucapan"]],
+ l:[[0,"点呼[てんこ]を 始[はじ]めます。健康状態[けんこうじょうたい]は どうですか。","Kita mulai tenko. Bagaimana kondisi kesehatan Anda?"],
+    [1,"大丈夫[だいじょうぶ]です。睡眠不足[すいみんぶそく]では ありません。","Baik. Saya tidak kurang tidur."],
+    [0,"アルコール検知器[けんちき]で 確認[かくにん]します。","Kita periksa dengan alat pendeteksi alkohol."],
+    [1,"異常[いじょう]は ありません。","Tidak ada kelainan."],
+    [0,"運行指示書[うんこうしじしょ]を 携行[けいこう]して ください。","Tolong bawa surat instruksi perjalanan."],
+    [1,"はい。運行指示書[うんこうしじしょ]を 携行[けいこう]します。","Ya. Saya akan membawa surat instruksi perjalanan."]]}
 ],
 3:[
-{e:"🗺️",t:"Menanyakan Jalan",d:"Bertanya arah ke gudang",a:["🧑‍🚚","👮"],
- g:["〜は どこですか","まっすぐ／右[みぎ]／左[ひだり]","〜を 曲[ま]がります"],
- v:[["道","みち","jalan"],["まっすぐ","まっすぐ","lurus"],["信号","しんごう","lampu lalu lintas"],["曲がる","まがる","berbelok"],["右","みぎ","kanan"],["左","ひだり","kiri"]],
- l:[[0,"すみません。ABC倉庫[そうこ]は どこですか。","Permisi. Gudang ABC di mana?"],
-    [1,"この 道[みち]を まっすぐ 行[い]って ください。","Silakan lurus terus di jalan ini."],
-    [0,"はい。","Baik."],
-    [1,"二[ふた]つ目[め]の 信号[しんごう]を 右[みぎ]に 曲[ま]がって ください。","Belok kanan di lampu lalu lintas kedua."],
-    [0,"二[ふた]つ目[め]の 信号[しんごう]を 右[みぎ]ですね。","Lampu kedua belok kanan, ya."],
-    [1,"はい。左[ひだり]に 白[しろ]い 建物[たてもの]が あります。","Ya. Di sebelah kiri ada gedung putih."]]},
-{e:"🚨",t:"Keadaan Darurat",d:"Kecelakaan kecil di jalan",a:["🧑‍🚚","📞"],
- g:["〜が あります／ありました","〜て ください","けが（terluka）"],
- v:[["事故","じこ","kecelakaan"],["けが","けが","luka"],["救急車","きゅうきゅうしゃ","ambulans"],["警察","けいさつ","polisi"],["場所","ばしょ","lokasi"]],
- l:[[0,"もしもし、事故[じこ]が ありました。","Halo, telah terjadi kecelakaan."],
-    [1,"けが人[にん]は いますか。","Apakah ada yang terluka?"],
-    [0,"いいえ、けが人[にん]は いません。","Tidak, tidak ada yang terluka."],
-    [1,"場所[ばしょ]は どこですか。","Lokasinya di mana?"],
-    [0,"駅[えき]の 前[まえ]の 交差点[こうさてん]です。","Di perempatan depan stasiun."],
-    [1,"警察[けいさつ]が すぐに 行[い]きます。そこで 待[ま]って ください。","Polisi segera datang. Mohon tunggu di sana."]]}
+{e:"📦",t:"Memuat Barang ke Bak",d:"Palet, kardus, dan mengikat muatan",a:["🧑‍🏫","🧑‍✈️"],
+ g:["〜を 〜に 積[つ]み込[こ]んで ください","〜に 注意[ちゅうい]して ください","〜を 防[ふせ]いで ください"],
+ v:[["荷主","にぬし","Pemilik barang"],["ダンボール","ダンボール","Kardus"],["荷台","にだい","Bak kendaraan"],["積み込む","つみこむ","Memuat barang"],["パレット","パレット","Palet"],["重さ","おもさ","Berat"],["バランス","バランス","Keseimbangan"],["ロープ","ロープ","Tali"],["固定","こてい","Mengikat / mengunci"],["荷崩れ","にくずれ","Muatan bergeser / berantakan"],["防ぐ","ふせぐ","Mencegah"]],
+ l:[[0,"荷主[にぬし]の ダンボールを 荷台[にだい]に 積[つ]み込[こ]んで ください。","Tolong muat kardus milik pemilik barang ke bak."],
+    [1,"パレットを 使[つか]いますか。","Apakah memakai palet?"],
+    [0,"はい。重[おも]さの バランスに 注意[ちゅうい]して ください。","Ya. Perhatikan keseimbangan beratnya."],
+    [1,"荷物[にもつ]を ロープで 固定[こてい]します。","Saya ikat muatan dengan tali."],
+    [0,"荷崩[にくず]れを 防[ふせ]いで ください。","Tolong cegah muatan bergeser."],
+    [1,"わかりました。","Baik."]]},
+{e:"🏷️",t:"Tanda Penanganan Barang",d:"Tanda khusus dan kelebihan muatan",a:["🧑‍🏫","🧑‍✈️"],
+ g:["〜に 従[したが]って ください（ikuti 〜）","〜は しても いいですか","〜する 義務[ぎむ]が あります"],
+ v:[["荷扱い指示マーク","にあつかいしじマーク","Tanda petunjuk penanganan barang"],["天地無用","てんちむよう","Jangan dibalik"],["従う","したがう","Mengikuti / mematuhi"],["過積載","かせきさい","Kelebihan muatan"],["最大積載量","さいだいせきさいりょう","Muatan maksimum"],["守る","まもる","Menjaga / mematuhi"],["義務","ぎむ","Kewajiban"]],
+ l:[[0,"この マークは 天地無用[てんちむよう]です。","Tanda ini artinya jangan dibalik."],
+    [1,"逆[さか]さまに しては いけませんね。","Tidak boleh dibalik, ya."],
+    [0,"そうです。荷扱[にあつか]い指示[しじ]マークに 従[したが]って ください。","Benar. Ikuti tanda petunjuk penanganan barang."],
+    [1,"過積載[かせきさい]は しても いいですか。","Apakah boleh kelebihan muatan?"],
+    [0,"いいえ。最大積載量[さいだいせきさいりょう]を 守[まも]る 義務[ぎむ]が あります。","Tidak. Ada kewajiban mematuhi muatan maksimum."],
+    [1,"わかりました。","Baik, saya mengerti."]]}
+],
+4:[
+{e:"🚦",t:"KYT di Persimpangan",d:"Belok kiri di persimpangan berlampu",a:["🧑‍🏫","🧑‍✈️"],
+ g:["〜かも しれません（mungkin 〜）","〜を 確認[かくにん]します","どう 運転[うんてん]しますか"],
+ v:[["危険予知トレーニング","きけんよちトレーニング","Pelatihan prediksi bahaya"],["交差点","こうさてん","Persimpangan"],["左折","させつ","Belok kiri"],["自転車","じてんしゃ","Sepeda"],["歩行者","ほこうしゃ","Pejalan kaki"],["巻き込む","まきこむ","Menyeret / melibatkan"],["速度を落とす","そくどをおとす","Mengurangi kecepatan"],["徐行","じょこう","Melaju perlahan"],["周囲","しゅうい","Sekitar"],["確認する","かくにんする","Memastikan"]],
+ l:[[0,"今日[きょう]は 危険予知[きけんよち]トレーニングを します。交差点[こうさてん]の 左折[させつ]です。","Hari ini kita latihan prediksi bahaya. Belok kiri di persimpangan."],
+    [1,"左側[ひだりがわ]から 自転車[じてんしゃ]が 来[く]るかも しれません。","Mungkin ada sepeda datang dari sisi kiri."],
+    [0,"ほかに どんな 危険[きけん]が ありますか。","Bahaya apa lagi yang ada?"],
+    [1,"歩行者[ほこうしゃ]を 巻[ま]き込[こ]む かも しれません。","Mungkin pejalan kaki ikut terseret."],
+    [0,"どう 運転[うんてん]しますか。","Bagaimana cara mengemudinya?"],
+    [1,"速度[そくど]を 落[お]として 徐行[じょこう]し、周囲[しゅうい]を 確認[かくにん]します。","Saya kurangi kecepatan, melaju perlahan, dan memastikan keadaan sekitar."]]},
+{e:"🌧️",t:"Jalan Tol Saat Hujan",d:"Jarak antarkendaraan dan kehati-hatian",a:["🧑‍🏫","🧑‍✈️"],
+ g:["〜に 注意[ちゅうい]しますか","いつでも 〜できる 速度[そくど]で","〜の 時[とき]も 〜して ください"],
+ v:[["高速道路","こうそくどうろ","Jalan tol"],["雨","あめ","Hujan"],["車間距離","しゃかんきょり","Jarak antarkendaraan"],["十分","じゅうぶん","Cukup"],["停止","ていし","Berhenti"],["速度","そくど","Kecepatan"],["渋滞","じゅうたい","Kemacetan"],["慎重","しんちょう","Berhati-hati"]],
+ l:[[0,"雨[あめ]の 高速道路[こうそくどうろ]を 走[はし]ります。何[なに]に 注意[ちゅうい]しますか。","Kita akan melaju di jalan tol saat hujan. Apa yang diperhatikan?"],
+    [1,"車間距離[しゃかんきょり]を 十分[じゅうぶん]に 取[と]ります。","Saya jaga jarak antarkendaraan secukupnya."],
+    [0,"前[まえ]の 車[くるま]が 止[と]まったら？","Kalau mobil di depan berhenti?"],
+    [1,"いつでも 停止[ていし]できる 速度[そくど]で 進[すす]みます。","Saya melaju dengan kecepatan yang bisa berhenti kapan saja."],
+    [0,"渋滞[じゅうたい]の 時[とき]も 慎重[しんちょう]に 運転[うんてん]して ください。","Saat macet pun, mengemudilah dengan hati-hati."],
+    [1,"はい、わかりました。","Baik, saya mengerti."]]}
 ]
 };
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -197,7 +220,7 @@ function render(id,user){
   '<button class="sw on" data-a="yomi">Furigana</button><button class="sw on" data-a="id">Arti</button></div>'+
   '<div class="chat" id="chat">'+d.l.map(l=>'<div class="k-line '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="k-who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="k-bubble"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'" aria-label="Putar suara">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
   '<div class="hint">Mode <b>Jadi A／B</b>: kalimat perananmu diburamkan. Tekan Putar semua, ucapkan kalimatmu saat giliranmu (jeda 4 detik), lalu dengar contohnya. Pintasan: ← → ganti dialog, Spasi putar.</div>'+
-  '<div class="ptabs"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button></div>'+
+  '<div class="ptabs"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Arti</button></div>'+
   '<div class="pp on" id="pp-v"><table class="vt"><thead><tr><th>Kata</th><th>Baca</th><th>Arti</th></tr></thead><tbody>'+d.v.map(v=>'<tr><td class="w">'+esc(v[0])+'</td><td class="r">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</tbody></table></div>'+
   '<div class="pp" id="pp-g"><ol class="gl">'+d.g.map(g=>'<li>'+F(g)+'</li>').join("")+'</ol></div>'+
   '<div class="pp" id="pp-q"><div class="quiz" id="quiz"></div></div>'+
@@ -236,8 +259,8 @@ function buildQuiz(){
   const L=BY[cur].d.l,all=L.map((_,i)=>i),box=$("#quiz");
   const long=all.filter(i=>plain(L[i][1]).length>=6),pick=shuf(long.length>=3?long:all).slice(0,4);
   box.dataset.n=pick.length;box.dataset.done=0;box.dataset.s=0;
-  box.innerHTML='<div class="qt">聴解 Latihan Dengar</div><div class="qh">Tekan 🔊, dengarkan kalimatnya, lalu pilih arti yang tepat.</div>'+
-  pick.map((i,q)=>'<div class="qz"><div class="qh">Soal '+(q+1)+'<button class="sp" data-say="'+esc(plain(L[i][1]))+'" aria-label="Putar suara">🔊</button></div>'+
+  box.innerHTML='<div class="qt">Latihan Arti</div><div class="qh">Baca kalimatnya, lalu pilih arti yang tepat.</div>'+
+  pick.map((i,q)=>'<div class="qz"><div class="qh">Soal '+(q+1)+'</div><div class="jp">'+F(L[i][1])+'</div>'+
   shuf([i].concat(shuf(all.filter(k=>k!==i&&L[k][2]!==L[i][2])).slice(0,2))).map(k=>'<button class="qo" data-ok="'+(k===i?1:0)+'">'+esc(L[k][2])+'</button>').join("")+'</div>').join("")+
   '<div class="qs"></div><button class="qa" data-a="newquiz">Acak soal baru</button>';
 }
