@@ -4,476 +4,262 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>会話 Kaiwa JLPT N5 · Chōkai | Studio Percakapan</title>
+<title>会話 Kaiwa SSW Driver | Tekipaki</title>
 <style>
-:root{--navy:#001f3f;--navy3:#022655;--gold:#facc15;--gold2:#ffd700;--furi:#d97706}
+:root{--navy:#001f3f;--gold:#facc15;--furi:#d97706}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
 body{background:#f4f6fa;color:var(--navy)}
-ruby rt{font-size:10px;color:var(--furi);font-weight:700}
 button{font-family:inherit}
-/* NAVBAR */
-#navbar{position:sticky;top:0;z-index:999;background:#001530;border-bottom:2px solid rgba(224,181,42,.3);box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
-.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.home-btn{display:flex;align-items:center;gap:8px;background:#e0b52a;color:#001530;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold}
-.home-icon{width:24px;height:24px}
-.dropdown{position:relative}
-.dropdown-btn{background:none;border:2px solid #e0b52a;color:#e0b52a;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:.9rem}
-.dropdown-btn:hover{background:#e0b52a;color:#001530}
-.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:#1f4577;border-radius:10px;overflow:hidden;min-width:220px;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.dropdown-menu.align-right{left:auto;right:0}
-.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none}
-.dropdown-menu a:hover{background:#e0b52a;color:#001530}
-.show{display:block}
-.hamburger-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:38px;height:38px;background:none;border:2px solid #e0b52a;border-radius:8px;cursor:pointer;padding:0}
-.hamburger-btn span{display:block;width:20px;height:2px;margin:0 auto;background:#e0b52a;border-radius:2px;transition:.25s}
-.hamburger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.hamburger-btn.open span:nth-child(2){opacity:0}
-.hamburger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:600px){.navbar-inner{flex-wrap:wrap}.hamburger-btn{display:flex}.nav-right{display:none;width:100%;flex-direction:column;align-items:stretch;margin-top:12px}.nav-right.show-mobile{display:flex}.dropdown{width:100%}.dropdown-btn{width:100%;text-align:left}.dropdown-menu{position:static;width:100%;max-width:none;box-shadow:none;margin-top:6px}}
-
-/* LAYOUT */
+ruby rt{font-size:10px;color:var(--furi);font-weight:700}
+#navbar{position:sticky;top:0;z-index:999;background:#001530;border-bottom:2px solid rgba(224,181,42,.3);padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#navbar a{color:#ffd700;text-decoration:none;font-weight:700;font-size:14px;border:2px solid #e0b52a;border-radius:8px;padding:7px 12px}
+#navbar a:hover,#navbar a.home{background:#e0b52a;color:#001530}
 .wrapx{max-width:1180px;margin:0 auto;padding:0 20px}
-.crumb{margin:18px 0 12px;font-size:14px}
-.crumb a{color:var(--navy);text-decoration:none;font-weight:700;border:2px solid var(--gold);border-radius:8px;padding:6px 12px;display:inline-block}
-.crumb a:hover{background:var(--gold);color:#001f3f}
+.crumb{margin:18px 0 12px}
+.crumb a{color:var(--navy);text-decoration:none;font-weight:700;border:2px solid var(--gold);border-radius:8px;padding:6px 12px;display:inline-block;font-size:14px}
 .app{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start;margin-bottom:60px}
-.side{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;border:2px solid var(--navy);border-radius:18px;background:#fff}
-.side-h{background:var(--navy);color:var(--gold);padding:14px 16px;position:sticky;top:0;z-index:2}
-.sh-t{font-size:20px;font-weight:800}
-.sh-s{font-size:12.5px;color:#c9d6e8;margin:2px 0 8px}
-.bar-bg{height:6px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
-.bar-bg i{display:block;height:100%;width:0;background:var(--gold);transition:.4s}
-.wk-h{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:none;border-bottom:1px solid #e3e9f2;padding:12px 14px;cursor:pointer;text-align:left;color:var(--navy)}
-.wk-h:hover{background:#f5f8fc}
-.wn{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center}
-.wt{flex:1;line-height:1.3}.wt b{display:block;font-size:14px}.wt small{font-size:12px;color:#5b6b7d}
-.wc{font-size:12px;font-weight:700;color:#a4780a}
-.chev{transition:.25s;color:#8892a3}
-.wk.open .chev{transform:rotate(180deg)}
-.wk-l{display:none;background:#fafcff;border-bottom:1px solid #e3e9f2}
-.wk.open .wk-l{display:block}
-.di{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:10px 14px 10px 20px;cursor:pointer;text-align:left;color:var(--navy);border-left:4px solid transparent}
-.di:hover{background:#eef2f8}
-.di.on{background:#fff7d6;border-left-color:var(--gold)}
-.dn{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:2px solid var(--navy);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.dtx{flex:1;line-height:1.3}.dtx b{display:block;font-size:13.5px}.dtx small{font-size:11.5px;color:#5b6b7d}
-.di.done .dn{background:#16a34a;border-color:#16a34a;color:#fff;font-size:0}
-.di.done .dn::after{content:"✓";font-size:13px}
-.soon{padding:12px 20px;font-size:13px;color:#8892a3}
-.side-f{padding:12px 16px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
-.side-f a{color:var(--navy);font-weight:700}
-
-/* MAIN */
-.pick{display:none;width:100%;text-align:left;border:2px solid var(--navy);background:#fff;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:12px;cursor:pointer}
+.side{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;border:2px solid var(--navy);border-radius:16px;background:#fff}
+.sh{background:var(--navy);color:var(--gold);padding:14px 16px;position:sticky;top:0}
+.sh b{font-size:20px}.sh div{font-size:12.5px;color:#c9d6e8}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:.4s}
+.wk>button{display:flex;justify-content:space-between;width:100%;text-align:left;background:#fff;color:var(--navy);border:0;border-bottom:1px solid #e3e9f2;padding:12px 14px;font-weight:800;cursor:pointer}
+.wk .l{display:none}.wk.open .l{display:block}
+.di{display:block;width:100%;text-align:left;border:0;border-left:4px solid transparent;background:none;color:var(--navy);padding:10px 14px 10px 18px;cursor:pointer;font-size:13.5px}
+.di:hover{background:#eef2f8}.di small{display:block;color:#5b6b7d;font-size:11.5px}
+.di.on{background:rgba(250,204,21,.25);border-left-color:var(--gold)}
+.di.done b::after{content:" ✓";color:#16a34a}
+.pick{display:none;width:100%;text-align:left;border:2px solid var(--navy);background:#fff;border-radius:12px;padding:12px 14px;font-weight:700;color:var(--navy);margin-bottom:12px;cursor:pointer}
 .head{background:linear-gradient(135deg,var(--navy),#062a52);color:#fff;border-radius:18px;padding:20px 24px;position:relative;overflow:hidden}
-.head::before{content:"聴";position:absolute;right:-6px;top:-40px;font-size:170px;font-weight:900;color:rgba(250,204,21,.07);pointer-events:none}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;position:relative}
-.tag{background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;padding:4px 10px;border-radius:7px}
-.tag2{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:12px;font-weight:700;padding:3px 10px;border-radius:7px}
-.head h1{font-size:28px;position:relative}
-.head p{color:#c9d6e8;font-size:14.5px;margin-top:4px;position:relative}
-.ctl{position:sticky;top:62px;z-index:50;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 12px;margin:12px 0;box-shadow:0 6px 14px rgba(0,31,63,.08)}
-.c-play{background:var(--navy);color:var(--gold);border:2px solid var(--navy);border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:14px}
+.head::before{content:"運";position:absolute;right:-6px;top:-40px;font-size:170px;font-weight:900;color:rgba(250,204,21,.07)}
+.tag{background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;padding:4px 10px;border-radius:7px;margin-right:6px}
+.tag2{border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:12px;font-weight:700;padding:3px 10px;border-radius:7px}
+.head h1{font-size:28px;margin-top:8px;position:relative}.head p{color:#c9d6e8;font-size:14.5px;margin-top:4px;position:relative}
+.ctl{position:sticky;top:58px;z-index:50;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 12px;margin:12px 0}
+.c-play{background:var(--navy);color:var(--gold);border:2px solid var(--navy);border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer}
 .c-play.on{background:#b91c1c;border-color:#b91c1c;color:#fff}
 .seg{display:flex;align-items:center;gap:4px;font-size:12px;color:#5b6b7d;font-weight:600}
 .seg button,.sw{border:2px solid var(--gold);background:#fff;color:var(--navy);border-radius:8px;padding:5px 10px;font-weight:700;font-size:12.5px;cursor:pointer}
-.seg span{margin-right:2px}
 .seg button.on,.sw.on{background:var(--gold)}
 .chat{display:flex;flex-direction:column;gap:12px;background:#fff;border:2px solid #dbe4f0;border-radius:18px;padding:18px 16px}
-.k-line{display:flex;gap:10px;align-items:flex-start;transition:.2s}
-.k-line.b{flex-direction:row-reverse}
+.k-line{display:flex;gap:10px;align-items:flex-start}.k-line.b{flex-direction:row-reverse}
 .k-who{flex-shrink:0;width:54px;text-align:center;font-size:12px;font-weight:bold}
-.k-who .av{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 3px;font-size:22px}
-.k-line.b .k-who .av{background:var(--gold)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 3px;font-size:22px}
+.k-line.b .av{background:var(--gold)}
 .k-line.mine .k-who::after{content:"kamu";display:block;font-size:10px;color:#a4780a}
-.k-bubble{background:#f5f8fc;border:2px solid #dbe4f0;border-radius:14px;padding:10px 14px;max-width:calc(100% - 70px);transition:.2s}
-.k-line.a .k-bubble{border-top-left-radius:4px}
-.k-line.b .k-bubble{border-top-right-radius:4px;background:#fffbe6;border-color:#f3e29a}
+.k-bubble{background:#f5f8fc;border:2px solid #dbe4f0;border-radius:14px;padding:10px 14px;max-width:calc(100% - 70px)}
+.k-line.b .k-bubble{background:#fffbe6;border-color:#f3e29a}
 .k-line.say .k-bubble{outline:3px solid var(--gold)}
 .k-line.turn .k-bubble{outline:3px dashed #16a34a;background:#e6f7ec}
-.jp{font-size:18px;font-weight:bold;line-height:2.1}
-.id{font-size:14px;color:#333;font-style:italic;margin-top:2px}
-.sp{margin-left:8px;border:none;background:none;cursor:pointer;font-size:16px;vertical-align:middle}
-.sp:hover{transform:scale(1.2)}
-.jp.mask{filter:blur(8px);cursor:pointer;user-select:none}
-.jp.mask .sp{visibility:hidden}
+.jp{font-size:18px;font-weight:bold;line-height:2.1}.id{font-size:14px;color:#333;font-style:italic;margin-top:2px}
+.sp{margin-left:8px;border:none;background:none;cursor:pointer;font-size:16px}
+.jp.mask{filter:blur(8px);cursor:pointer;user-select:none}.jp.mask .sp{visibility:hidden}
 .chat.hide-yomi rt{display:none}
-.chat.hide-id .id{filter:blur(7px);user-select:none;cursor:pointer}
-.chat.hide-id .id:hover{filter:none}
-.ptabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
-.ptabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px 10px 0 0;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.chat.hide-id .id{filter:blur(7px);cursor:pointer}.chat.hide-id .id:hover{filter:none}
+.hint{font-size:12.5px;color:#5b6b7d;margin-top:10px}
+.ptabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.ptabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px 10px 0 0;padding:9px 16px;font-weight:700;cursor:pointer}
 .ptabs button.on{background:var(--navy);color:var(--gold)}
-.pp{display:none;border:2px solid var(--navy);border-radius:0 14px 14px 14px;background:#fff;padding:6px 0}
-.pp.on{display:block}
+.pp{display:none;border:2px solid var(--navy);border-radius:0 14px 14px 14px;background:#fff;padding:6px 0}.pp.on{display:block}
 .vt{width:100%;border-collapse:collapse;font-size:14.5px}
-.vt th{text-align:left;font-size:11.5px;color:#8892a3;font-weight:600;padding:8px 16px 4px}
-.vt td{padding:9px 16px;border-top:1px solid #e3e9f2;color:#333}
+.vt th{text-align:left;font-size:11.5px;color:#8892a3;padding:8px 16px 4px}
+.vt td{padding:9px 16px;border-top:1px solid #e3e9f2}
 .vt tbody tr:nth-child(even){background:#f5f8fc}
-.vt .w{font-weight:bold;color:var(--navy);font-size:16px;white-space:nowrap}
-.vt .r{color:#a4780a;font-weight:600;white-space:nowrap}
+.vt .w{font-weight:bold;font-size:16px;white-space:nowrap}.vt .r{color:#a4780a;font-weight:600;white-space:nowrap}
 .gl{list-style:none;counter-reset:g;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
-.gl li{counter-increment:g;display:flex;gap:10px;align-items:center;background:#f5f8fc;border-radius:10px;padding:10px 12px;font-size:14.5px;font-weight:600;color:var(--navy)}
-.gl li::before{content:counter(g);flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center}
-.quiz{padding:14px 18px}
-.qt{font-weight:bold;margin-bottom:2px}
-.qh{font-size:14px;font-weight:600}
-.qz{margin-top:14px}
+.gl li{counter-increment:g;display:flex;gap:10px;align-items:center;background:#f5f8fc;border-radius:10px;padding:10px 12px;font-weight:600}
+.gl li::before{content:counter(g);width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.quiz{padding:14px 18px}.qt{font-weight:bold}.qh{font-size:14px;font-weight:600}.qz{margin-top:14px}
 .qo{display:block;width:100%;text-align:left;border:2px solid #dbe4f0;background:#fff;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px;cursor:pointer}
 .qo:hover{border-color:var(--navy)}
 .qo.ok{background:#e6f7ec;border-color:#86efac;color:#166534;font-weight:600}
-.qo.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
-.qo.dis{opacity:.5}
+.qo.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}.qo.dis{opacity:.5}
 .qs{margin-top:14px;font-weight:bold}
 .qa{margin-top:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;font-weight:bold;font-size:12.5px;cursor:pointer}
-.sol{margin-top:18px;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:14px 16px}
-.sol-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid #e3e9f2;padding-bottom:10px;margin-bottom:6px}
-.sol-h b{font-size:17px}
-.sol-h small{display:block;font-size:12.5px;color:#5b6b7d;margin-top:2px}
-.sq{padding:14px 0;border-bottom:1px solid #e3e9f2}
-.sq-t{display:flex;gap:10px;align-items:flex-start}
-.sq-n{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:6px}
-.sq-q{font-size:17px;font-weight:bold;line-height:2.1}
-.sq-id{margin:2px 0 8px 38px;font-size:13.5px;color:#5b6b7d;font-style:italic}
-.sos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:38px}
-.so{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #dbe4f0;background:#fff;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer;line-height:1.9}
-.so:hover{border-color:var(--navy)}
-.sn{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.so.ok{background:#e6f7ec;border-color:#86efac;color:#166534}
-.so.no{background:#fdeaea;border-color:#fca5a5;color:#991b1b}
-.so.dis{opacity:.5}
-.sq-e{display:none;margin:10px 0 0 38px;background:#fffbe6;border:2px solid #f3e29a;border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.6;color:#333}
-.sq-e.show{display:block}
-.sol-s{margin-top:10px;font-weight:bold}
-.chat.exam .jp,.chat.exam .id{filter:blur(9px);user-select:none}
-@media(max-width:600px){.sos{grid-template-columns:1fr;margin-left:0}.sq-id,.sq-e{margin-left:0}}
-.aud{padding:14px 18px}
-.aud p{font-size:14px;line-height:1.6;color:#333;margin-bottom:12px}
-.aud-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.aud-btns a{color:var(--navy);font-weight:700;font-size:13.5px}
-.ytw{position:relative;width:100%;padding-top:56.25%;margin-top:14px;border-radius:12px;overflow:hidden;background:#000}
-.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:20px}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:20px}
 .donebtn{border:2px solid #16a34a;background:#fff;color:#166534;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer}
 .donebtn.on{background:#16a34a;color:#fff}
-.pn{display:flex;gap:10px;flex-wrap:wrap}
+.pn{display:flex;gap:10px}
 .pn button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
-.pn button:hover{background:var(--navy);color:var(--gold)}
-.pn button:disabled{opacity:.35;pointer-events:none}
-.hint{font-size:12.5px;color:#5b6b7d;margin-top:10px}
+.pn button:hover{background:var(--navy);color:var(--gold)}.pn button:disabled{opacity:.35;pointer-events:none}
 footer{text-align:center;padding:30px;color:#666;font-size:14px}
-@media(max-width:900px){
- .app{grid-template-columns:1fr}
- .side{display:none;position:static;max-height:60vh;margin-bottom:12px}
- .side.open{display:block}
- .pick{display:block}
- .ctl{top:58px}
-}
-@media(max-width:600px){.wrapx{padding:0 12px}.head h1{font-size:22px}.k-who{width:44px}.k-who .av{width:34px;height:34px;font-size:18px}.jp{font-size:16px}.seg span{display:none}}
-
-/* SIDEBAR gaya N4 */
-#side{border:2px solid #001f3f;border-radius:16px;background:#fff}
-#side .sh{background:#001f3f;color:var(--gold);padding:14px 16px}
-#side .sh b{font-size:20px}
-#side .sh div{font-size:12.5px;color:#c9d6e8}
-#side .bar{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:6px;overflow:hidden}
-#side .bar i{display:block;height:100%;width:0;background:var(--gold)}
-#side .wk>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;color:var(--navy);border:0;border-bottom:1px solid #e3e9f2;padding:12px 14px;font-weight:800;cursor:pointer}
-#side .wk .l{display:none}#side .wk.open .l{display:block}
-#side .di{display:block;width:100%;text-align:left;border:0;border-left:4px solid transparent;background:none;color:var(--navy);padding:10px 14px 10px 18px;cursor:pointer;font-size:13.5px}
-#side .di:hover{background:#eef2f8}
-#side .di small{display:block;color:#5b6b7d;font-size:11.5px}
-#side .di.on{background:rgba(250,204,21,.25);border-left-color:var(--gold)}
-#side .di.done b::after{content:" ✓";color:#16a34a}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none;position:static;max-height:60vh}.side.open{display:block}.pick{display:block}}
+@media(max-width:600px){.wrapx{padding:0 12px}.head h1{font-size:22px}.k-who{width:44px}.av{width:34px;height:34px;font-size:18px}.jp{font-size:16px}.seg span{display:none}}
 </style>
 </head>
 <body>
-<nav id="navbar"><div class="navbar-inner">
-<div><a href="index.html" class="home-btn"><svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME</a></div>
-<button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
-<div class="nav-right" id="navRight">
-<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
-<div class="dropdown-menu" id="materi"><a href="daftarkosakata.html">Kosakata JFT</a><a href="kosakatan5.html">Kosakata JLPT N5</a><a href="materitatabahasa.html">Tata Bahasa</a><a href="dokkai.html">Dokkai 読解</a><a href="kaiwa.html">Kaiwa 会話</a><a href="kanjidasar.html">Kanji Flash Card</a></div></div>
-<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button>
-<div class="dropdown-menu" id="quiz"><a href="ujianjfta2test1.html">SOAL JFT A — TEST 1</a><a href="ujianjfta2test2.html">SOAL JFT A — TEST 2</a><a href="ujianjfta2test3.html">SOAL JFT A — TEST 3</a><a href="ujianjfta2test4.html">SOAL JFT A — TEST 4</a><a href="ujianjfta2test5.html">SOAL JFT A — TEST 5</a></div></div>
-<div class="dropdown"><button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button>
-<div class="dropdown-menu" id="kanjiquiz"><a href="quizkanji1.html">QUIZ KANJI 1</a><a href="quizkanji2.html">QUIZ KANJI 2</a><a href="quizkanji3.html">QUIZ KANJI 3</a><a href="quizkanji4.html">QUIZ KANJI 4</a><a href="quizkanji5.html">QUIZ KANJI 5</a></div></div>
-</div></div></nav>
-
+<nav id="navbar"><a href="index.html" class="home">🏠 HOME</a><a href="kosakata-driver.html">Kosakata Driver</a><a href="kaiwa.html">Kaiwa 会話</a><a href="materitatabahasa.html">Tata Bahasa</a></nav>
 <div class="wrapx">
 <div class="crumb"><a href="kaiwa.html">← Pilih level</a></div>
-<div class="app">
-  <aside class="side" id="side"></aside>
-  <main id="main"></main>
+<div class="app"><aside class="side" id="side"></aside><main id="main"></main></div>
 </div>
-</div>
-<footer>© Tekipaki Japanese Learning</footer>
+<footer>© Tekipaki Japanese Learning · Kaiwa SSW Driver</footer>
 
 <script>
-/* Sumber dialog: skrip chōkai JLPT N5 (YouTube). Tiap dialog punya "s" = detik mulai di video. */
-const YT_ID="YBAJDQ_zDJg";
+/* Format furigana: 漢字[かんじ]. a = ikon peran A/B. Ganti isi K dengan kosakata dari kosakata-driver.html bila perlu. */
 const W=[
-{e:"🎧",t:"問題1 · Situasi Sehari-hari",j:"課題理解"},
-{e:"📝",t:"問題2 · Poin yang Perlu Didengar",j:"ポイント理解"},
-{e:"💬",t:"問題4 · Tanya-Jawab Singkat",j:"即時応答"}
+{t:"Bab 1 · Kendaraan & SPBU"},
+{t:"Bab 2 · Pengiriman Barang"},
+{t:"Bab 3 · Jalan & Keselamatan"}
 ];
 const K={
 1:[
-{s:65,e:"☕",t:"Di Kafe",d:"Memilih minuman",a:["👩","👨"],g:["〜に します（memutuskan / memesan）","〜ましたから（karena sudah 〜）","〜は どうですか（menawarkan）","〜方（pilihan yang lebih 〜）"],
- v:[["喫茶店","きっさてん","kafe"],["涼しい","すずしい","sejuk"],["今朝","けさ","tadi pagi"],["他の","ほかの","yang lain"],["飲み物","のみもの","minuman"],["冷たい","つめたい","dingin"],["温かい","あたたかい","hangat"]],
- l:[[0,"お店[みせ]の 中[なか]は 涼[すず]しいですね。","Di dalam kafe sejuk ya."],
-    [1,"ええ。じゃあ、僕[ぼく]は オレンジジュースに します。","Iya. Kalau begitu, saya pesan jus jeruk."],
-    [0,"あ、いいですね。でも、私[わたし]は 今朝[けさ] 飲[の]みましたから、他[ほか]の 飲[の]み物[もの]に します。","Ah, bagus. Tapi saya sudah minum itu tadi pagi, jadi saya pesan minuman lain."],
-    [1,"じゃあ、アイスコーヒーは どうですか。ここのは 美味[おい]しいですよ。","Bagaimana kalau kopi dingin? Kopi di sini enak lho."],
-    [0,"ええ、知[し]っています。でも、昼[ひる]にも 冷[つめ]たい 飲[の]み物[もの]を 飲[の]みましたから、温[あたた]かい 方[ほう]に します。","Ya, saya tahu. Tapi siang tadi saya juga sudah minum minuman dingin, jadi saya pilih yang hangat."],
-    [1,"そうですか。","Begitu ya."]]},
-{s:140,e:"📮",t:"Di Kantor Pos",d:"Membeli perangko dan kartu pos",a:["👩","🧑‍💼"],g:["〜を ください","何枚ですか（menanyakan jumlah）","〜枚（penghitung benda tipis）","〜は いくらですか"],
- v:[["切手","きって","perangko"],["枚","まい","penghitung benda tipis"],["はがき","はがき","kartu pos"],["お願いします","おねがいします","tolong / mohon"],["いくら","いくら","berapa harga"],["円","えん","yen"]],
- l:[[0,"すみません。82円[えん]の 切手[きって]を ください。","Permisi. Tolong perangko 82 yen."],
-    [1,"何枚[なんまい]ですか。","Berapa lembar?"],
-    [0,"10枚[まい]、お願[ねが]いします。それから、はがきも 一枚[いちまい] ください。","10 lembar, tolong. Lalu tolong satu kartu pos juga."],
-    [1,"はい。","Baik."],
-    [0,"はがきは いくらですか。","Kartu posnya berapa?"],
-    [1,"はがきは 一枚[いちまい] 52円[えん]です。","Kartu pos 52 yen per lembar."],
-    [0,"ありがとうございます。","Terima kasih banyak."]]},
-{s:207,e:"👜",t:"Memilih Tas",d:"Meminta pramuniaga menunjukkan barang",a:["👩","🧑‍💼"],g:["〜を 見せて ください","この／その／あの ＋ 名詞","形容詞 ＋ の（yang 〜）","〜方（yang lebih 〜）"],
- v:[["見せる","みせる","memperlihatkan"],["白い","しろい","putih"],["黒い","くろい","hitam"],["小さい","ちいさい","kecil"],["方","ほう","sisi / yang"],["こちら","こちら","yang ini (sopan)"]],
- l:[[0,"すみません。あの かばんを 見[み]せて ください。","Permisi. Tolong perlihatkan tas itu."],
-    [1,"この 白[しろ]いのですか。","Yang putih ini?"],
-    [0,"いえ、その 黒[くろ]いのです。","Bukan, yang hitam itu."],
-    [1,"こちらでしょうか。","Yang ini?"],
-    [0,"いえ、小[ちい]さい 方[ほう]です。","Bukan, yang lebih kecil."],
-    [1,"こちらですね。","Yang ini ya."],
-    [0,"はい。ありがとうございます。","Ya. Terima kasih banyak."]]},
-{s:268,e:"📷",t:"Melihat Foto",d:"Mencari adik di foto keluarga",a:["👩","👨"],g:["〜は 〜ですか／いえ、〜です","名詞 の 名詞（髪の長い人）","〜を かけて います（memakai kacamata）","これ／それ／こっち"],
- v:[["家族","かぞく","keluarga"],["写真","しゃしん","foto"],["髪","かみ","rambut"],["長い","ながい","panjang"],["姉","あね","kakak perempuan (sendiri)"],["妹","いもうと","adik perempuan"],["眼鏡","めがね","kacamata"]],
- l:[[0,"これは 家族[かぞく]の 写真[しゃしん]ですか。","Ini foto keluarga?"],
-    [1,"はい。","Ya."],
-    [0,"この 髪[かみ]の 長[なが]い 人[ひと]は 妹[いもうと]さんですか。","Apakah orang berambut panjang ini adik perempuanmu?"],
-    [1,"いえ、それは 姉[あね]です。妹[いもうと]は こっちです。眼鏡[めがね]を かけて います。","Bukan, itu kakak perempuan saya. Adik saya yang ini. Dia memakai kacamata."],
-    [0,"ああ、これが 妹[いもうと]さんですか。","Oh, ini adik perempuanmu?"]]},
-{s:332,e:"🎉",t:"Persiapan Pesta",d:"Menata meja, kursi, makanan, dan minuman",a:["👨","👩"],g:["〜ましょう（ajakan）","〜ないで（jangan 〜）","〜に 置いて／入れて ください","〜は どうしますか"],
- v:[["辺","へん","sekitar"],["並べる","ならべる","menata berjajar"],["椅子","いす","kursi"],["壁","かべ","dinding"],["料理","りょうり","masakan"],["置く","おく","menaruh"],["冷蔵庫","れいぞうこ","kulkas"],["入れる","いれる","memasukkan"]],
- l:[[0,"この 辺[へん]に テーブルを 二[ふた]つ 並[なら]べましょう。","Mari kita tata dua meja di sekitar sini."],
-    [1,"わかりました。椅子[いす]は どうしますか。","Baik. Bagaimana dengan kursinya?"],
-    [0,"テーブルの そばには 置[お]かないで、壁[かべ]の 方[ほう]に 並[なら]べましょう。","Jangan taruh di dekat meja, tata saja ke arah dinding."],
-    [1,"料理[りょうり]と 飲[の]み物[もの]は どうしますか。","Bagaimana dengan makanan dan minuman?"],
-    [0,"サンドイッチは テーブルの 上[うえ]に 置[お]いて ください。飲[の]み物[もの]は 冷蔵庫[れいぞうこ]の 中[なか]に 入[い]れて ください。","Tolong taruh sandwich di atas meja. Minuman masukkan ke dalam kulkas."],
-    [1,"わかりました。","Baik."]]},
-{s:400,e:"🎬",t:"Janji Bertemu di Stasiun",d:"Menentukan jam bertemu sebelum film",a:["👩","👨"],g:["〜から（karena）","〜に します","〜と 思います","まだ 〜て いません"],
- v:[["駅","えき","stasiun"],["映画","えいが","film"],["始まる","はじまる","mulai"],["映画館","えいがかん","bioskop"],["遅い","おそい","terlambat / lambat"],["〜時間前","〜じかんまえ","〜 jam sebelumnya"],["多い","おおい","banyak"]],
- l:[[0,"明日[あした]は 何時[なんじ]に 駅[えき]で 会[あ]いましょう。","Besok kita bertemu di stasiun jam berapa?"],
-    [1,"映画[えいが]は 四時[よじ]に 始[はじ]まりますから、三時半[さんじはん]に しますか。映画館[えいがかん]までは 五分[ごふん]くらいでしょう？","Karena film mulai jam 4, bagaimana kalau jam 3.30? Ke bioskop sekitar 5 menit, kan?"],
-    [0,"ええ、でも、ちょっと 遅[おそ]いと 思[おも]いますよ。","Iya, tapi menurut saya agak terlambat."],
-    [1,"じゃあ、三時十五分[さんじじゅうごふん]に しますか。","Kalau begitu, jam 3.15?"],
-    [0,"一時間前[いちじかんまえ]に しましょうよ。チケットも まだ 買[か]って いませんから、人[ひと]も 多[おお]いですよ。","Ayo satu jam sebelumnya saja. Tiketnya juga belum dibeli, dan orangnya banyak."],
-    [1,"ああ、そうですね。じゃあ、そうしましょう。","Ah, benar juga. Kalau begitu, ayo begitu."]]},
-{s:476,e:"🏥",t:"Aturan Minum Obat",d:"Dokter menjelaskan obat putih dan biru",a:["🧑‍⚕️","👨"],g:["〜て ください","〜の 後に（setelah 〜）","〜だけ（hanya）","一日 ＋ 〜回（frekuensi）"],
- v:[["薬","くすり","obat"],["食事","しょくじ","makan"],["後","あと","setelah"],["青い","あおい","biru"],["〜回","〜かい","kali"],["朝ご飯","あさごはん","sarapan"]],
- l:[[0,"この 白[しろ]い 薬[くすり]は、朝[あさ]と 夜[よる]の 一日[いちにち] 二回[にかい]、食事[しょくじ]の 後[あと]に 飲[の]んで ください。","Obat putih ini, minum sehari 2 kali, pagi dan malam, setelah makan."],
-    [1,"はい。","Baik."],
-    [0,"それから、この 青[あお]い 薬[くすり]は、朝[あさ]ご飯[はん]の 後[あと]だけ 飲[の]んで ください。","Lalu obat biru ini, minum hanya setelah sarapan."],
-    [1,"一[ひと]つですか。","Satu butir?"],
-    [0,"いえ、二[ふた]つ 飲[の]んで ください。","Bukan, minum dua butir."]]}
+{e:"⛽",t:"Di Pom Bensin",d:"Mengisi bensin dan cek oli",a:["🧑‍🔧","🚚"],
+ g:["〜を お願[ねが]いします（tolong 〜）","満タン[まんタン]（penuh）","〜を 確認[かくにん]して ください"],
+ v:[["ガソリン","ガソリン","bensin"],["満タン","まんタン","tangki penuh"],["軽油","けいゆ","solar"],["オイル","オイル","oli"],["確認","かくにん","memeriksa"]],
+ l:[[0,"いらっしゃいませ。何[なに]に しますか。","Selamat datang. Mau isi apa?"],
+    [1,"軽油[けいゆ]を 満[まん]タンで お願[ねが]いします。","Solar penuh, tolong."],
+    [0,"はい。オイルも 確認[かくにん]しましょうか。","Baik. Oli juga mau diperiksa?"],
+    [1,"はい、お願[ねが]いします。","Ya, tolong."],
+    [0,"オイルが 少[すこ]し 少[すく]ないですね。入[い]れますか。","Olinya agak sedikit. Mau ditambah?"],
+    [1,"はい、入[い]れて ください。","Ya, tolong tambahkan."]]},
+{e:"🔍",t:"Cek Kendaraan Pagi Hari",d:"Memeriksa ban, lampu, dan rem sebelum berangkat",a:["👨‍💼","🧑‍✈️"],
+ g:["〜は 大丈夫[だいじょうぶ]ですか","〜て います（kondisi sekarang）","〜から 出発[しゅっぱつ]します"],
+ v:[["点検","てんけん","pemeriksaan"],["タイヤ","タイヤ","ban"],["ライト","ライト","lampu"],["ブレーキ","ブレーキ","rem"],["出発","しゅっぱつ","berangkat"]],
+ l:[[0,"おはようございます。車[くるま]の 点検[てんけん]は しましたか。","Selamat pagi. Sudah memeriksa kendaraan?"],
+    [1,"はい。タイヤは 大丈夫[だいじょうぶ]です。","Ya. Ban aman."],
+    [0,"ライトと ブレーキは どうですか。","Lampu dan rem bagaimana?"],
+    [1,"ライトは つきます。ブレーキも 問題[もんだい]ありません。","Lampu menyala. Rem juga tidak ada masalah."],
+    [0,"わかりました。気[き]を つけて 出発[しゅっぱつ]して ください。","Baik. Hati-hati dalam berangkat."],
+    [1,"はい、行[い]って きます。","Ya, saya berangkat."]]}
 ],
 2:[
-{s:577,e:"💊",t:"Tiga Jenis Obat",d:"Obat putih, kuning, dan merah",a:["🧑‍⚕️","👨"],g:["〜ずつ（masing-masing）","〜てから（setelah 〜）","〜時（ketika 〜）","お大事に"],
- v:[["黄色い","きいろい","kuning"],["赤い","あかい","merah"],["熱","ねつ","demam"],["高い","たかい","tinggi / mahal"],["〜時","〜とき","ketika"],["お大事に","おだいじに","semoga lekas sembuh"]],
- l:[[0,"この 白[しろ]い 薬[くすり]は、一日[いちにち] 三回[さんかい]、一[ひと]つずつ、ご飯[はん]を 食[た]べてから 飲[の]んで ください。","Obat putih ini, sehari 3 kali, satu butir setiap kali, minum setelah makan."],
-    [1,"はい。","Baik."],
-    [0,"この 黄色[きいろ]い 薬[くすり]は、一日[いちにち] 二回[にかい]、朝[あさ]と 夜[よる]に 二[ふた]つずつ 飲[の]んで ください。","Obat kuning ini, sehari 2 kali, pagi dan malam, dua butir setiap kali."],
-    [1,"わかりました。","Baik."],
-    [0,"それから、この 赤[あか]い 薬[くすり]は、熱[ねつ]が 高[たか]い 時[とき]、飲[の]んで ください。","Lalu obat merah ini, minum saat demam tinggi."],
-    [1,"わかりました。ありがとうございました。","Baik. Terima kasih banyak."],
-    [0,"お大事[だいじ]に。","Semoga lekas sembuh."]]},
-{s:675,e:"📄",t:"Memfotokopi Kertas",d:"Menghitung jumlah lembar fotokopi",a:["👨‍🏫","🧑‍🎓"],g:["〜て ください","〜で 使います","何枚／何人","〜ずつ"],
- v:[["紙","かみ","kertas"],["使う","つかう","memakai"],["枚","まい","lembar"],["〜人","〜にん","orang"],["みんな","みんな","semuanya"],["分かる","わかる","tahu / mengerti"]],
- l:[[0,"田中[たなか]さん、この 紙[かみ]を コピーして ください。今日[きょう]の パーティーで 使[つか]います。","Tanaka, tolong fotokopi kertas ini. Akan dipakai di pesta hari ini."],
-    [1,"わかりました。何枚[なんまい] コピーしますか。","Baik. Berapa lembar yang difotokopi?"],
-    [0,"学生[がくせい]みんなと 先生[せんせい] 五人[ごにん]に、二枚[にまい]ずつです。","Untuk semua siswa dan 5 guru, masing-masing 2 lembar."],
-    [1,"学生[がくせい]は 三[みっ]つの クラスの みんなですね。何人[なんにん]か 分[わ]かりますか。","Siswa itu semua dari tiga kelas ya. Apakah tahu ada berapa orang?"],
-    [0,"えっと、四十五人[よんじゅうごにん]です。","Hmm, 45 orang."],
-    [1,"わかりました。","Baik."]]},
-{s:765,e:"🏫",t:"Hari Ujian",d:"Datang ke sekolah lebih awal",a:["👩","👨"],g:["〜から（alasan）","いつもより 早く（perbandingan）","〜ぐらい／くらい（kira-kira）","〜でしょ（konfirmasi）"],
- v:[["試験","しけん","ujian"],["早い","はやい","awal / cepat"],["いつも","いつも","biasanya"],["もっと","もっと","lebih"],["〜前","〜まえ","sebelum"],["〜半","〜はん","setengah"]],
- l:[[0,"あれ？田中[たなか]さん、今日[きょう]は 早[はや]いですね。","Lho? Tanaka, hari ini awal ya."],
-    [1,"はい。今日[きょう]は 試験[しけん]ですから、いつもより 早[はや]く 来[き]ました。","Ya. Karena hari ini ujian, saya datang lebih awal dari biasanya."],
-    [0,"いつもは 八時四十五分[はちじよんじゅうごふん]ぐらいでしょ？","Biasanya sekitar jam 8.45, kan?"],
-    [1,"そうですね。","Benar."],
-    [0,"じゃ、今日[きょう]は 八時半[はちじはん]ぐらいに 来[き]ましたか。","Kalau begitu, hari ini datang sekitar jam 8.30?"],
-    [1,"もっと 早[はや]かったですよ。一時間前[いちじかんまえ]くらいです。","Lebih awal lagi. Sekitar satu jam sebelumnya."],
-    [0,"へえ、早[はや]いですね。","Wah, awal sekali ya."]]},
-{s:860,e:"🍿",t:"Janji Nonton Film",d:"Mengajak nonton dan mengatur hari",a:["👨","👩"],g:["〜に 行きませんか（ajakan）","〜が（tetapi）","〜は どうですか","〜から（mulai dari）"],
- v:[["今週","こんしゅう","minggu ini"],["夜","よる","malam"],["アルバイト","アルバイト","kerja paruh waktu"],["同じ","おなじ","sama"],["終わる","おわる","selesai"],["大丈夫","だいじょうぶ","tidak apa-apa"]],
- l:[[0,"山田[やまだ]さん、今週[こんしゅう]の 土曜日[どようび]、映画[えいが]を 見[み]に 行[い]きませんか。","Yamada, hari Sabtu minggu ini mau nonton film?"],
-    [1,"いいですね。何時[なんじ]ですか。","Boleh. Jam berapa?"],
-    [0,"午後[ごご]六時[ろくじ]からです。","Mulai jam 6 sore."],
-    [1,"夜[よる]ですか。夜[よる]は アルバイトが あります。","Malam ya? Malam hari saya ada kerja paruh waktu."],
-    [0,"そうですか。じゃあ、日曜日[にちようび]は どうですか。同[おな]じ 時間[じかん]ですが。","Begitu ya. Kalau hari Minggu bagaimana? Jamnya sama."],
-    [1,"日曜日[にちようび]も アルバイトが ありますが、四時[よじ]に 終[お]わります。","Hari Minggu juga ada kerja paruh waktu, tetapi selesai jam 4."],
-    [0,"じゃあ、大丈夫[だいじょうぶ]ですね。良[よ]かったです。","Kalau begitu tidak masalah. Syukurlah."]]},
-{s:953,e:"🎂",t:"Ulang Tahun",d:"Membandingkan tanggal ulang tahun",a:["👨","👩"],g:["〜は いつですか","〜と 近いです","〜だけ（hanya）","tanggal: 二日 ふつか／三日 みっか／五日 いつか"],
- v:[["誕生日","たんじょうび","ulang tahun"],["いつ","いつ","kapan"],["近い","ちかい","dekat"],["何日","なんにち","tanggal berapa"],["違う","ちがう","berbeda"],["二日","ふつか","tanggal 2"],["五日","いつか","tanggal 5"]],
- l:[[0,"田中[たなか]さんの 誕生日[たんじょうび]は いつですか。","Kapan ulang tahun Tanaka?"],
-    [1,"二月[にがつ]二日[ふつか]です。","Tanggal 2 Februari."],
-    [0,"あ、私[わたし]の 誕生日[たんじょうび]と 近[ちか]いです。","Ah, dekat dengan ulang tahun saya."],
-    [1,"何日[なんにち]ですか。","Tanggal berapa?"],
-    [0,"五日[いつか]です。","Tanggal 5."],
-    [1,"へえ。三日[みっか]違[ちが]うだけですね。","Wah. Hanya beda 3 hari ya."]]},
-{s:1032,e:"🗓️",t:"Menentukan Jadwal Kontrol",d:"Memilih hari kembali ke rumah sakit",a:["🧑‍⚕️","👩"],g:["〜まで ずっと（terus sampai 〜）","〜て ください","〜で いいですか","〜方が いいです"],
- v:[["来週","らいしゅう","minggu depan"],["月曜日","げつようび","hari Senin"],["水曜日","すいようび","hari Rabu"],["仕事","しごと","pekerjaan"],["午後","ごご","sore / siang"],["次","つぎ","berikutnya"]],
- l:[[0,"じゃあ、次[つぎ]は 来週[らいしゅう] 来[き]て ください。今日[きょう]と 同[おな]じ 月曜日[げつようび]は どうですか。","Kalau begitu, datang lagi minggu depan. Bagaimana kalau hari Senin, sama seperti hari ini?"],
-    [1,"ああ、その 日[ひ]は 仕事[しごと]が ありまして、水曜日[すいようび]までずっと 仕事[しごと]です。","Ah, hari itu saya ada pekerjaan, dan sampai hari Rabu saya terus bekerja."],
-    [0,"そうですか。次[つぎ]の 日[ひ]は 大丈夫[だいじょうぶ]ですか。","Begitu ya. Apakah hari berikutnya tidak masalah?"],
-    [1,"はい、大丈夫[だいじょうぶ]です。午後[ごご]の 方[ほう]が いいですが。","Ya, tidak masalah. Tapi sore hari lebih baik."],
-    [0,"いいですよ。じゃあ、二時[にじ]で いいですか。","Boleh. Kalau begitu, jam 2 tidak apa-apa?"],
-    [1,"はい。","Ya."]]}
+{e:"📦",t:"Bongkar Muat Barang",d:"Menurunkan dan menata kardus",a:["👨‍🏭","🚚"],
+ g:["〜を 降[お]ろして ください","〜の 上[うえ]に 置[お]かないで ください","〜個[こ]（penghitung barang）"],
+ v:[["荷物","にもつ","barang bawaan"],["降ろす","おろす","menurunkan"],["段ボール","だんボール","kardus"],["積む","つむ","menumpuk / memuat"],["倉庫","そうこ","gudang"]],
+ l:[[0,"荷物[にもつ]を 降[お]ろして ください。段[だん]ボールは 全部[ぜんぶ]で 二十個[にじゅっこ]です。","Tolong turunkan barang. Kardus totalnya 20 buah."],
+    [1,"わかりました。どこに 置[お]きますか。","Baik. Ditaruh di mana?"],
+    [0,"倉庫[そうこ]の 中[なか]に 置[お]いて ください。","Tolong taruh di dalam gudang."],
+    [1,"重[おも]い 物[もの]は 下[した]に 置[お]きますね。","Barang berat ditaruh di bawah, ya."],
+    [0,"はい。上[うえ]に 重[おも]い 物[もの]を 積[つ]まないで ください。","Ya. Jangan menumpuk barang berat di atas."]]},
+{e:"📱",t:"Telepon ke Kantor",d:"Melapor karena terlambat",a:["🧑‍🚚","👩‍💼"],
+ g:["〜て しまいました（terlanjur 〜）","〜ので（karena）","〜くらい かかります"],
+ v:[["遅れる","おくれる","terlambat"],["渋滞","じゅうたい","macet"],["連絡","れんらく","menghubungi"],["到着","とうちゃく","tiba"],["お客様","おきゃくさま","pelanggan"]],
+ l:[[0,"お疲[つか]れ様[さま]です。山田[やまだ]です。道[みち]が 渋滞[じゅうたい]して いますので、遅[おく]れて しまいます。","Selamat bekerja. Saya Yamada. Karena jalan macet, saya akan terlambat."],
+    [1,"わかりました。何分[なんぷん]くらい 遅[おく]れますか。","Baik. Terlambat sekitar berapa menit?"],
+    [0,"三十分[さんじゅっぷん]くらいです。","Sekitar 30 menit."],
+    [1,"お客様[きゃくさま]には 私[わたし]が 連絡[れんらく]します。","Saya yang akan menghubungi pelanggan."],
+    [0,"ありがとうございます。到着[とうちゃく]したら また 連絡[れんらく]します。","Terima kasih. Setelah tiba saya hubungi lagi."]]}
 ],
 3:[
-{s:1367,e:"💬",t:"Tanya-Jawab Singkat",d:"Menjawab pertanyaan sehari-hari dengan tepat",a:["🧑","👩"],g:["〜でしたか／〜かったです（lampau）","どのくらい かかりますか","どんな 〜が 好きですか","〜ませんか → 〜すみません。ちょっと…（menolak halus）"],
- v:[["旅行","りょこう","perjalanan"],["楽しい","たのしい","menyenangkan"],["誕生日","たんじょうび","ulang tahun"],["かかる","かかる","memakan waktu"],["スポーツ","スポーツ","olahraga"],["今晩","こんばん","malam ini"],["傘","かさ","payung"]],
- l:[[0,"先週[せんしゅう]の 旅行[りょこう]は どうでしたか。","Bagaimana perjalanan minggu lalu?"],
-    [1,"楽[たの]しかったです。","Menyenangkan."],
-    [0,"誕生日[たんじょうび]、おめでとうございます。","Selamat ulang tahun."],
-    [1,"ありがとうございます。","Terima kasih banyak."],
-    [0,"会社[かいしゃ]まで どのくらい かかりますか。","Ke kantor memakan waktu berapa lama?"],
-    [1,"三十分[さんじゅっぷん]ぐらいです。","Sekitar 30 menit."],
-    [0,"どんな スポーツが 好[す]きですか。","Olahraga apa yang kamu suka?"],
-    [1,"サッカーです。","Sepak bola."],
-    [0,"今晩[こんばん]、一緒[いっしょ]に 映画[えいが]を 見[み]に 行[い]きませんか。","Malam ini mau nonton film bersama?"],
-    [1,"すみません。ちょっと…。","Maaf. Agak sulit... (menolak halus)"],
-    [0,"この 傘[かさ]は いくらですか。","Payung ini berapa harganya?"],
-    [1,"千五百円[せんごひゃくえん]です。","1.500 yen."]]}
+{e:"🗺️",t:"Menanyakan Jalan",d:"Bertanya arah ke gudang",a:["🧑‍🚚","👮"],
+ g:["〜は どこですか","まっすぐ／右[みぎ]／左[ひだり]","〜を 曲[ま]がります"],
+ v:[["道","みち","jalan"],["まっすぐ","まっすぐ","lurus"],["信号","しんごう","lampu lalu lintas"],["曲がる","まがる","berbelok"],["右","みぎ","kanan"],["左","ひだり","kiri"]],
+ l:[[0,"すみません。ABC倉庫[そうこ]は どこですか。","Permisi. Gudang ABC di mana?"],
+    [1,"この 道[みち]を まっすぐ 行[い]って ください。","Silakan lurus terus di jalan ini."],
+    [0,"はい。","Baik."],
+    [1,"二[ふた]つ目[め]の 信号[しんごう]を 右[みぎ]に 曲[ま]がって ください。","Belok kanan di lampu lalu lintas kedua."],
+    [0,"二[ふた]つ目[め]の 信号[しんごう]を 右[みぎ]ですね。","Lampu kedua belok kanan, ya."],
+    [1,"はい。左[ひだり]に 白[しろ]い 建物[たてもの]が あります。","Ya. Di sebelah kiri ada gedung putih."]]},
+{e:"🚨",t:"Keadaan Darurat",d:"Kecelakaan kecil di jalan",a:["🧑‍🚚","📞"],
+ g:["〜が あります／ありました","〜て ください","けが（terluka）"],
+ v:[["事故","じこ","kecelakaan"],["けが","けが","luka"],["救急車","きゅうきゅうしゃ","ambulans"],["警察","けいさつ","polisi"],["場所","ばしょ","lokasi"]],
+ l:[[0,"もしもし、事故[じこ]が ありました。","Halo, telah terjadi kecelakaan."],
+    [1,"けが人[にん]は いますか。","Apakah ada yang terluka?"],
+    [0,"いいえ、けが人[にん]は いません。","Tidak, tidak ada yang terluka."],
+    [1,"場所[ばしょ]は どこですか。","Lokasinya di mana?"],
+    [0,"駅[えき]の 前[まえ]の 交差点[こうさてん]です。","Di perempatan depan stasiun."],
+    [1,"警察[けいさつ]が すぐに 行[い]きます。そこで 待[ま]って ください。","Polisi segera datang. Mohon tunggu di sana."]]}
 ]
 };
-
-const VOCAB_PAGE="kosakatan5.html",GRAM_PAGE="materitatabahasa.html",DOKKAI_PAGE="dokkain5.html";
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const F=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
 const plain=s=>s.replace(/\[[^\]]*\]/g,"");
 const $=s=>document.querySelector(s);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-
 const FLAT=[];Object.keys(K).forEach(n=>K[n].forEach((d,k)=>FLAT.push({id:"d"+n+"_"+(k+1),n:+n,k:k+1,d})));
 const BY={};FLAT.forEach(x=>BY[x.id]=x);
-let cur=FLAT[0].id,rate=.85,role=null,playing=false,done=[];
-try{done=JSON.parse(localStorage.getItem("kaiwaChokaiN5_done")||"[]")}catch(e){}
-const saveDone=()=>{try{localStorage.setItem("kaiwaChokaiN5_done",JSON.stringify(done))}catch(e){}};
+let cur=FLAT[0].id,rate=.85,role=null,playing=false,done=[],qid=0;
+try{done=JSON.parse(localStorage.getItem("kaiwaDriver_done")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("kaiwaDriver_done",JSON.stringify(done))}catch(e){}};
 
-/* ---------- SIDEBAR ---------- */
 function buildSide(){
-  let h='<div class="sh"><b>聴解 N5</b><div id="prog"></div><div class="bar"><i id="progbar"></i></div></div>';
-  W.forEach((w,i)=>{
-    const n=i+1,list=FLAT.filter(x=>x.n===n);
-    h+='<div class="wk" data-wk="'+n+'"><button data-wk-toggle="'+n+'"><span>Bagian '+n+' · '+esc(w.t)+'</span><span>▾</span></button><div class="l">'+
-    list.map(x=>'<button class="di" data-open="'+x.id+'"><b>'+x.k+'. '+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></button>').join("")+'</div></div>';
-  });
-  h+='<div class="side-f"><a href="'+VOCAB_PAGE+'">Kosakata</a><a href="'+GRAM_PAGE+'">Tata Bahasa</a><a href="'+DOKKAI_PAGE+'">Dokkai</a></div>';
+  let h='<div class="sh"><b>運転 SSW Driver</b><div id="prog"></div><div class="bar"><i id="pb"></i></div></div>';
+  W.forEach((w,i)=>{h+='<div class="wk"><button data-tg="1"><span>'+esc(w.t)+'</span><span>▾</span></button><div class="l">'+
+    FLAT.filter(x=>x.n===i+1).map(x=>'<button class="di" data-open="'+x.id+'"><b>'+x.k+'. '+esc(x.d.t)+'</b><small>'+esc(x.d.d)+'</small></button>').join("")+'</div></div>'});
   $("#side").innerHTML=h;
 }
 function updateSide(){
   document.querySelectorAll(".di").forEach(b=>{b.classList.toggle("on",b.dataset.open===cur);b.classList.toggle("done",done.includes(b.dataset.open))});
   const dn=done.filter(x=>BY[x]).length;
-  $("#prog").textContent=dn+" / "+FLAT.length+" dialog selesai";$("#progbar").style.width=(dn/FLAT.length*100)+"%";
-  document.querySelectorAll(".wk").forEach(w=>w.classList.toggle("open",+w.dataset.wk===BY[cur].n));
+  $("#prog").textContent=dn+" / "+FLAT.length+" dialog selesai";$("#pb").style.width=dn/FLAT.length*100+"%";
+  document.querySelectorAll(".wk").forEach((w,i)=>w.classList.toggle("open",i+1===BY[cur].n));
 }
-
-/* ---------- DIALOG ---------- */
-function render(id,fromUser){
-  stopSpeech();cur=id;
-  const x=BY[id],d=x.d,w=W[x.n-1],inWeek=FLAT.filter(y=>y.n===x.n).length,idx=FLAT.indexOf(x);
+function render(id,user){
+  stop();cur=id;
+  const x=BY[id],d=x.d,idx=FLAT.indexOf(x),tot=FLAT.filter(y=>y.n===x.n).length;
   $("#main").innerHTML=
-  '<button class="pick" data-a="side">☰ Daftar dialog · Bagian '+x.n+' · '+esc(d.t)+'</button>'+
-  '<section class="head"><div class="tags"><span class="tag">BAGIAN '+x.n+'</span><span class="tag2">Dialog '+x.k+' / '+inWeek+'</span></div><h1>'+d.e+' '+esc(d.t)+'</h1><p>'+esc(d.d)+' · '+esc(w.t)+'</p></section>'+
-  '<div class="ctl"><button class="c-play" data-a="play" id="playbtn">▶ Putar semua</button>'+
+  '<button class="pick" data-a="side">☰ Daftar dialog</button>'+
+  '<section class="head"><span class="tag">BAB '+x.n+'</span><span class="tag2">Dialog '+x.k+' / '+tot+'</span><h1>'+d.e+' '+esc(d.t)+'</h1><p>'+esc(d.d)+' · '+esc(W[x.n-1].t)+'</p></section>'+
+  '<div class="ctl"><button class="c-play" data-a="play" id="pl">▶ Putar semua</button>'+
   '<div class="seg"><span>Kecepatan</span><button data-rate=".7">0.7×</button><button data-rate=".85">0.85×</button><button data-rate="1">1×</button></div>'+
   '<div class="seg"><span>Mode</span><button data-role="">Baca</button><button data-role="0">Jadi A</button><button data-role="1">Jadi B</button></div>'+
   '<button class="sw on" data-a="yomi">Furigana</button><button class="sw on" data-a="id">Arti</button></div>'+
   '<div class="chat" id="chat">'+d.l.map(l=>'<div class="k-line '+(l[0]?'b':'a')+'" data-sp="'+l[0]+'"><div class="k-who"><div class="av">'+d.a[l[0]]+'</div>'+(l[0]?'B':'A')+'</div><div class="k-bubble"><div class="jp">'+F(l[1])+'<button class="sp" data-say="'+esc(plain(l[1]))+'" aria-label="Putar suara">🔊</button></div><div class="id">'+esc(l[2])+'</div></div></div>').join("")+'</div>'+
   '<div class="hint">Mode <b>Jadi A／B</b>: kalimat perananmu diburamkan. Tekan Putar semua, ucapkan kalimatmu saat giliranmu (jeda 4 detik), lalu dengar contohnya. Pintasan: ← → ganti dialog, Spasi putar.</div>'+
-  '<div class="ptabs"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button><button data-pt="a">Audio Asli</button></div>'+
+  '<div class="ptabs"><button class="on" data-pt="v">Kata Penting</button><button data-pt="g">Pola</button><button data-pt="q">Latihan Dengar</button></div>'+
   '<div class="pp on" id="pp-v"><table class="vt"><thead><tr><th>Kata</th><th>Baca</th><th>Arti</th></tr></thead><tbody>'+d.v.map(v=>'<tr><td class="w">'+esc(v[0])+'</td><td class="r">'+esc(v[1])+'</td><td>'+esc(v[2])+'</td></tr>').join("")+'</tbody></table></div>'+
-  '<div class="pp" id="pp-g"><ol class="gl">'+d.g.map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol></div>'+
+  '<div class="pp" id="pp-g"><ol class="gl">'+d.g.map(g=>'<li>'+F(g)+'</li>').join("")+'</ol></div>'+
   '<div class="pp" id="pp-q"><div class="quiz" id="quiz"></div></div>'+
-  '<div class="pp" id="pp-a"><div class="aud"><p>Audio asli ujian chōkai N5 dari YouTube. Pemutar akan mulai dari menit <b>'+mmss(d.s)+'</b>. Di audio asli, pertanyaan dibacakan lebih dulu, baru dialognya, dan waktu mulainya bisa bergeser sedikit.</p><div class="aud-btns"><button class="qa" data-a="yt" style="margin-top:0">▶ Muat audio asli</button><a href="https://youtu.be/'+YT_ID+'?t='+d.s+'" target="_blank" rel="noopener">Buka di YouTube ↗</a></div><div id="ytbox"></div></div></div>'+
-  '<div class="foot"><button class="donebtn" data-a="done" id="donebtn"></button><div class="pn"><button data-open="'+(idx>0?FLAT[idx-1].id:'')+'"'+(idx>0?'':' disabled')+'>← Sebelumnya</button><button data-open="'+(idx<FLAT.length-1?FLAT[idx+1].id:'')+'"'+(idx<FLAT.length-1?'':' disabled')+'>Berikutnya →</button></div></div>';
-  applyRole();setDoneBtn();updateSide();
+  '<div class="foot"><button class="donebtn" data-a="done" id="db"></button><div class="pn"><button data-open="'+(idx>0?FLAT[idx-1].id:"")+'"'+(idx>0?"":" disabled")+'>← Sebelumnya</button><button data-open="'+(idx<FLAT.length-1?FLAT[idx+1].id:"")+'"'+(idx<FLAT.length-1?"":" disabled")+'>Berikutnya →</button></div></div>';
+  applyRole();setDone();updateSide();
   try{history.replaceState(null,"","#"+id)}catch(e){}
-  if(fromUser)window.scrollTo({top:0,behavior:"smooth"});
+  if(user)window.scrollTo({top:0,behavior:"smooth"});
 }
 function applyRole(){
-  document.querySelectorAll("#chat .k-line").forEach(L=>{const mine=role!==null&&+L.dataset.sp===role;L.classList.toggle("mine",mine);L.querySelector(".jp").classList.toggle("mask",mine)});
+  document.querySelectorAll("#chat .k-line").forEach(L=>{const m=role!==null&&+L.dataset.sp===role;L.classList.toggle("mine",m);L.querySelector(".jp").classList.toggle("mask",m)});
   document.querySelectorAll("[data-rate]").forEach(b=>b.classList.toggle("on",+b.dataset.rate===rate));
   document.querySelectorAll("[data-role]").forEach(b=>b.classList.toggle("on",b.dataset.role===""?role===null:+b.dataset.role===role));
 }
-function setDoneBtn(){const b=$("#donebtn"),on=done.includes(cur);b.classList.toggle("on",on);b.textContent=on?"Selesai ✓":"Tandai selesai"}
-
-/* ---------- SUARA ---------- */
-let queueId=0;
-function setPlayBtn(){const b=$("#playbtn");if(b){b.classList.toggle("on",playing);b.textContent=playing?"■ Berhenti":"▶ Putar semua"}}
-function stopSpeech(){queueId++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".k-line.say,.k-line.turn").forEach(l=>l.classList.remove("say","turn"));setPlayBtn()}
-function say(t,done){
+function setDone(){const b=$("#db"),on=done.includes(cur);b.classList.toggle("on",on);b.textContent=on?"Selesai ✓":"Tandai selesai"}
+function setPl(){const b=$("#pl");if(b){b.classList.toggle("on",playing);b.textContent=playing?"■ Berhenti":"▶ Putar semua"}}
+function stop(){qid++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".k-line.say,.k-line.turn").forEach(l=>l.classList.remove("say","turn"));setPl()}
+function say(t,cb){
   if(!("speechSynthesis" in window)){alert("Browser ini belum mendukung suara.");return}
-  const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=rate;if(done)u.onend=done;speechSynthesis.speak(u);
+  const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=rate;if(cb)u.onend=cb;speechSynthesis.speak(u);
 }
 function playAll(){
-  if(playing){stopSpeech();return}
-  stopSpeech();const my=queueId,lines=[...document.querySelectorAll("#chat .k-line")];let i=0;
-  playing=true;setPlayBtn();
+  if(playing){stop();return}
+  stop();const my=qid,lines=[...document.querySelectorAll("#chat .k-line")];let i=0;playing=true;setPl();
   const next=()=>{
-    if(my!==queueId)return;
+    if(my!==qid)return;
     lines.forEach(l=>l.classList.remove("say","turn"));
-    if(i>=lines.length){playing=false;setPlayBtn();return}
+    if(i>=lines.length){playing=false;setPl();return}
     const L=lines[i++],txt=L.querySelector("[data-say]").dataset.say;
-    const speak=()=>{if(my!==queueId)return;L.classList.remove("turn");L.querySelector(".jp").classList.remove("mask");L.classList.add("say");say(txt,()=>{if(my===queueId)next()})};
+    const speak=()=>{if(my!==qid)return;L.classList.remove("turn");L.querySelector(".jp").classList.remove("mask");L.classList.add("say");say(txt,()=>{if(my===qid)next()})};
     L.scrollIntoView({behavior:"smooth",block:"center"});
     if(L.classList.contains("mine")){L.classList.add("turn");setTimeout(speak,4000)}else speak();
   };
   next();
 }
-
-/* ---------- LATIHAN DENGAR ---------- */
 function buildQuiz(){
-  const d=BY[cur].d,L=d.l,box=$("#quiz"),all=L.map((_,i)=>i);
-  const long=all.filter(i=>plain(L[i][1]).length>=6),pool=long.length>=3?long:all;
-  const pick=shuf(pool).slice(0,4);
+  const L=BY[cur].d.l,all=L.map((_,i)=>i),box=$("#quiz");
+  const long=all.filter(i=>plain(L[i][1]).length>=6),pick=shuf(long.length>=3?long:all).slice(0,4);
   box.dataset.n=pick.length;box.dataset.done=0;box.dataset.s=0;
-  box.innerHTML='<div class="qt">聴解 Latihan Dengar</div><div class="qh" style="font-weight:400">Tekan 🔊, dengarkan kalimatnya, lalu pilih arti yang tepat.</div>'+
+  box.innerHTML='<div class="qt">聴解 Latihan Dengar</div><div class="qh">Tekan 🔊, dengarkan kalimatnya, lalu pilih arti yang tepat.</div>'+
   pick.map((i,q)=>'<div class="qz"><div class="qh">Soal '+(q+1)+'<button class="sp" data-say="'+esc(plain(L[i][1]))+'" aria-label="Putar suara">🔊</button></div>'+
   shuf([i].concat(shuf(all.filter(k=>k!==i&&L[k][2]!==L[i][2])).slice(0,2))).map(k=>'<button class="qo" data-ok="'+(k===i?1:0)+'">'+esc(L[k][2])+'</button>').join("")+'</div>').join("")+
   '<div class="qs"></div><button class="qa" data-a="newquiz">Acak soal baru</button>';
 }
-
-/* ---------- EVENTS ---------- */
 const go=id=>{if(id){render(id,true);$("#side").classList.remove("open")}};
 document.addEventListener("click",e=>{
   const t=e.target;let b=t.closest("[data-open]");
   if(b){go(b.dataset.open);return}
-  b=t.closest("[data-wk-toggle]");
-  if(b){const p=b.parentElement,o=p.classList.contains("open");document.querySelectorAll(".wk").forEach(w=>w.classList.remove("open"));if(!o)p.classList.add("open");return}
-  b=t.closest("[data-say]");
-  if(b){stopSpeech();say(b.dataset.say);return}
-  b=t.closest(".jp.mask");
-  if(b){b.classList.remove("mask");return}
-  b=t.closest("[data-rate]");
-  if(b){rate=+b.dataset.rate;applyRole();return}
-  b=t.closest("[data-role]");
-  if(b){role=b.dataset.role===""?null:+b.dataset.role;stopSpeech();applyRole();return}
-  b=t.closest("[data-pt]");
-  if(b){document.querySelectorAll(".ptabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pp").forEach(p=>p.classList.toggle("on",p.id==="pp-"+b.dataset.pt));if(b.dataset.pt==="q"&&!$("#quiz").innerHTML)buildQuiz();return}
-  b=t.closest(".qo");
-  if(b){const q=b.closest(".qz");if(q.dataset.done)return;q.dataset.done=1;
+  if(b=t.closest("[data-tg]")){const p=b.parentElement,o=p.classList.contains("open");document.querySelectorAll(".wk").forEach(w=>w.classList.remove("open"));if(!o)p.classList.add("open");return}
+  if(b=t.closest("[data-say]")){stop();say(b.dataset.say);return}
+  if(b=t.closest(".jp.mask")){b.classList.remove("mask");return}
+  if(b=t.closest("[data-rate]")){rate=+b.dataset.rate;applyRole();return}
+  if(b=t.closest("[data-role]")){role=b.dataset.role===""?null:+b.dataset.role;stop();applyRole();return}
+  if(b=t.closest("[data-pt]")){document.querySelectorAll(".ptabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pp").forEach(p=>p.classList.toggle("on",p.id==="pp-"+b.dataset.pt));if(b.dataset.pt==="q"&&!$("#quiz").innerHTML)buildQuiz();return}
+  if(b=t.closest(".qo")){const q=b.closest(".qz");if(q.dataset.done)return;q.dataset.done=1;
     q.querySelectorAll(".qo").forEach(o=>o.classList.add(o.dataset.ok==="1"?"ok":(o===b?"no":"dis")));
     const box=b.closest(".quiz");if(b.dataset.ok==="1")box.dataset.s++;box.dataset.done++;
     if(+box.dataset.done===+box.dataset.n)box.querySelector(".qs").textContent="Skor: "+box.dataset.s+" / "+box.dataset.n;return}
-  b=t.closest("[data-a]");
-  if(b){const a=b.dataset.a;
+  if(b=t.closest("[data-a]")){const a=b.dataset.a;
     if(a==="play")playAll();
     else if(a==="yomi"||a==="id"){const h=$("#chat").classList.toggle(a==="yomi"?"hide-yomi":"hide-id");b.classList.toggle("on",!h)}
-    else if(a==="done"){const i=done.indexOf(cur);i>-1?done.splice(i,1):done.push(cur);saveDone();setDoneBtn();updateSide()}
+    else if(a==="done"){const i=done.indexOf(cur);i>-1?done.splice(i,1):done.push(cur);save();setDone();updateSide()}
     else if(a==="newquiz")buildQuiz();
-    else if(a==="yt"){stopSpeech();$("#ytbox").innerHTML='<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/'+YT_ID+'?start='+BY[cur].d.s+'&rel=0" title="Audio chōkai N5" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'}
     else if(a==="side")$("#side").classList.toggle("open");
   }
 });
@@ -484,23 +270,9 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft"&&i>0)go(FLAT[i-1].id);
   else if(e.key===" "){e.preventDefault();playAll()}
 });
-
 buildSide();
 const h0=location.hash.slice(1);
 render(BY[h0]?h0:cur,false);
-
-/* NAVBAR */
-function toggleMobileMenu(){document.getElementById('navRight').classList.toggle('show-mobile');document.getElementById('hamburgerBtn').classList.toggle('open')}
-function toggleDropdown(id){
-  document.querySelectorAll('.dropdown-menu').forEach(m=>{if(m.id!==id)m.classList.remove('show','align-right')});
-  const m=document.getElementById(id),will=!m.classList.contains('show');m.classList.toggle('show');
-  if(will&&window.innerWidth>600){m.classList.remove('align-right');if(m.getBoundingClientRect().right>window.innerWidth-8)m.classList.add('align-right')}
-}
-window.addEventListener('resize',()=>{document.querySelectorAll('.dropdown-menu.show').forEach(m=>m.classList.remove('show','align-right'));if(window.innerWidth>600){document.getElementById('navRight').classList.remove('show-mobile');document.getElementById('hamburgerBtn').classList.remove('open')}});
-document.addEventListener("click",e=>{
-  if(!e.target.closest(".dropdown"))document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
-  if(!e.target.closest("#navRight")&&!e.target.closest("#hamburgerBtn")&&window.innerWidth<=600){document.getElementById('navRight').classList.remove('show-mobile');document.getElementById('hamburgerBtn').classList.remove('open')}
-});
 </script>
 </body>
 </html>
