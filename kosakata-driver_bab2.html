@@ -151,11 +151,78 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 40p
 <header>
 <a href="kosakata_driver.html" class="back-link">← Kembali ke Daftar Bab</a>
 <div class="kanji-watermark jp">運転</div>
-<div class="header-inner"><div class="eyebrow">🚚 KELAS DRIVER · SSW</div><h1>Bab 2: 運行業務</h1><p>Kosakata bab ini sedang disiapkan.</p></div>
+<div class="header-inner">
+<div class="eyebrow">🚚 KELAS DRIVER · SSW</div>
+<h1>Bab 2: 運行業務</h1>
+<p id="subtitle"></p>
+<div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kanji, cara baca, atau arti..." oninput="filterVocab()"></div>
+<div class="search-count" id="searchCount"></div>
+</div>
 </header>
-<div class="container"></div>
-<footer>© 2026 Tekipaki Japanese Learning | Bab 2 Kosakata Driver</footer>
+
+<div class="tabs" id="dayNav"></div>
+<div class="container">
+<div id="daySections"></div>
+<div class="empty" id="emptyMsg">Tidak ada kosakata yang cocok dengan pencarianmu.</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<footer>© 2026 Tekipaki Japanese Learning | Kosakata SSW Driver</footer>
+
 <script>
+const JUDUL=[];
+const BAB=[["運行業務",[["運行","うんこう","Operasional kendaraan / perjalanan"],["業務","ぎょうむ","Pekerjaan / tugas"],["運転者","うんてんしゃ","Pengemudi"],["責任","せきにん","Tanggung jawab"],["営業所","えいぎょうしょ","Kantor operasional"],["出勤","しゅっきん","Masuk kerja"],["退勤","たいきん","Pulang kerja"],["帰宅","きたく","Pulang ke rumah"],["出発","しゅっぱつ","Keberangkatan"],["到着","とうちゃく","Kedatangan"],["帰社","きしゃ","Kembali ke kantor"],["片づけ","かたづけ","Merapikan"],["手続き","てつづき","Prosedur"],["運転","うんてん","Mengemudi"],["指示","しじ","Instruksi / arahan"],["守る","まもる","Mematuhi / menjaga"],["項目","こうもく","Butir / poin"],["規則","きそく","Peraturan"],["法律","ほうりつ","Hukum"],["義務","ぎむ","Kewajiban"],["安全","あんぜん","Keselamatan"],["確認","かくにん","Memeriksa / memastikan"],["報告","ほうこく","Melaporkan"],["連絡","れんらく","Menghubungi"],["相談","そうだん","Berkonsultasi"],["従う","したがう","Mengikuti / menaati"],["注意","ちゅうい","Perhatian / kewaspadaan"],["必要","ひつよう","Diperlukan"],["異常","いじょう","Ketidaknormalan"],["健康状態","けんこうじょうたい","Kondisi kesehatan"],["日常点検","にちじょうてんけん","Pemeriksaan harian"],["点検","てんけん","Pemeriksaan"],["点検表","てんけんひょう","Formulir pemeriksaan"],["整備","せいび","Perawatan / servis"],["整備管理者","せいびかんりしゃ","Penanggung jawab perawatan"],["車両","しゃりょう","Kendaraan"],["車","くるま","Mobil / kendaraan"],["故障","こしょう","Kerusakan"],["修理","しゅうり","Perbaikan"],["部品","ぶひん","Suku cadang"],["エンジン","エンジン","Mesin"],["タイヤ","タイヤ","Ban"],["ブレーキ","ブレーキ","Rem"],["空気圧","くうきあつ","Tekanan udara"],["燃料","ねんりょう","Bahan bakar"],["オイル","オイル","Oli"],["異常がある","いじょうがある","Ada kelainan / masalah"],["動かす","うごかす","Menggerakkan"],["交換","こうかん","Mengganti"],["清掃","せいそう","Membersihkan"],["点呼","てんこ","Pemeriksaan / apel pengemudi"],["業務前点呼","ぎょうむまえてんこ","Pemeriksaan sebelum bekerja"],["業務後点呼","ぎょうむごてんこ","Pemeriksaan setelah bekerja"],["中間点呼","ちゅうかんてんこ","Pemeriksaan di tengah perjalanan"],["運行管理者","うんこうかんりしゃ","Pengelola operasional"],["対面","たいめん","Bertatap muka"],["受ける","うける","Menerima / menjalani"],["心構え","こころがまえ","Persiapan mental / sikap"],["円滑","えんかつ","Lancar"],["要点","ようてん","Poin penting"],["酒気帯び","しゅきおび","Dalam pengaruh alkohol"],["アルコール検知器","アルコールけんちき","Alat pendeteksi alkohol"],["疾病","しっぺい","Penyakit"],["疲労","ひろう","Kelelahan"],["睡眠不足","すいみんぶそく","Kurang tidur"],["復唱","ふくしょう","Mengulangi ucapan"],["理解","りかい","Memahami"],["伝える","つたえる","Menyampaikan"],["事項","じこう","Hal / perkara"],["次回","じかい","Berikutnya"],["運行中","うんこうちゅう","Selama perjalanan"],["運行途中","うんこうとちゅう","Di tengah perjalanan"],["長距離運行","ちょうきょりうんこう","Perjalanan jarak jauh"],["運行指示書","うんこうしじしょ","Surat instruksi perjalanan"],["携行","けいこう","Membawa"],["途中","とちゅう","Di tengah perjalanan"],["道路","どうろ","Jalan raya"],["状況","じょうきょう","Kondisi / situasi"],["交通事故","こうつうじこ","Kecelakaan lalu lintas"],["対応","たいおう","Penanganan / tindakan"],["遅れ","おくれ","Keterlambatan"],["原因","げんいん","Penyebab"],["応じる","おうじる","Menyesuaikan / merespons"],["会社","かいしゃ","Perusahaan"],["交替運転者","こうたいうんてんしゃ","Pengemudi pengganti"],["業務記録","ぎょうむきろく","Catatan pekerjaan"],["運行記録","うんこうきろく","Catatan perjalanan"],["記録紙","きろくし","Kertas rekaman"],["結果","けっか","Hasil"],["交換する","こうかんする","Bertukar"],["指導","しどう","Bimbingan"],["清掃する","せいそうする","Membersihkan"],["洗う","あらう","Mencuci"],["手入れ","ていれ","Perawatan"],["汚れる","よごれる","Menjadi kotor"],["返す","かえす","Mengembalikan"],["鍵","かぎ","Kunci"],["営業所に戻る","えいぎょうしょにもどる","Kembali ke kantor operasional"],["終了する","しゅうりょうする","Menyelesaikan"],["次の日","つぎのひ","Hari berikutnya"]]]];
+let WORDS=[],totalDays=0,currentDay=0;
+const navEl=document.getElementById("dayNav");
+function build(){
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let htmlSec="",htmlNav="",no=0,d=0;
+const judul=BAB[0][0];
+[BAB.flatMap(x=>x[1])].forEach(list=>{
+  list.forEach(([w,r,m])=>WORDS.push({w,r,m}));
+  for(let i=0;i<list.length;i+=20,d++){
+    const chunk=list.slice(i,i+20);
+    JUDUL.push("Bab 2: "+judul);
+    htmlNav+=`<button class="tab" data-day="${d+1}" onclick="showDay(${d})">HARI ${d+1}</button>`;
+    htmlSec+=`<section class="day-section" id="hari${d+1}" data-day="${d+1}"><div class="day-head"><span class="day-num">HARI ${d+1}</span><span class="day-title">${esc(JUDUL[d])}</span><span class="day-count" data-total="${chunk.length}">${chunk.length} kata</span></div><div class="vocab-grid">${chunk.map(([w,r,m])=>`<div class="vocab-card"><span class="v-no">${++no}</span><div class="v-word jp">${esc(w)}</div><div class="v-reading jp">${esc(r)}</div><div class="v-meaning">${esc(m)}</div></div>`).join("")}</div></section>`;
+  }
+});
+totalDays=d;
+document.getElementById("subtitle").textContent="Kosakata SSW Driver lengkap dengan cara baca dan arti. Total "+WORDS.length+" kata dalam "+totalDays+" hari.";
+document.getElementById("daySections").innerHTML=htmlSec;
+navEl.innerHTML=htmlNav;
+}
+
+function filterVocab(){
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".day-section").forEach(sec=>{
+    let sv=0;
+    sec.querySelectorAll(".vocab-card").forEach(c=>{
+      const ok=!q||c.textContent.toLowerCase().includes(q);
+      c.classList.toggle("hide",!ok);
+      if(ok)sv++;
+    });
+    sec.classList.toggle("hide",sv===0||(!q&&+sec.dataset.day!==currentDay+1));
+    const cnt=sec.querySelector(".day-count");
+    cnt.textContent=q?(sv+" / "+cnt.dataset.total+" kata"):(cnt.dataset.total+" kata");
+    const chip=navEl.querySelector('[data-day="'+sec.dataset.day+'"]');
+    if(chip){chip.classList.toggle("hide",sv===0);chip.classList.toggle("on",!q&&+sec.dataset.day===currentDay+1);}
+    visible+=sv;
+  });
+  document.getElementById("emptyMsg").style.display=visible===0?"block":"none";
+  document.getElementById("searchCount").textContent=q?(visible+" dari "+WORDS.length+" kata ditemukan"):(WORDS.length+" kata · "+totalDays+" hari");
+}
+function showDay(i){
+  currentDay=i;
+  document.querySelector("header h1").textContent=JUDUL[0];
+  document.getElementById("searchInput").value="";
+  filterVocab();
+  document.getElementById("hari"+(i+1)).scrollIntoView({behavior:"smooth",block:"start"});
+}
+build();filterVocab();
+
 function closeAllDropdowns(){
   document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show","align-right"));
   document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));
@@ -191,6 +258,22 @@ window.addEventListener("resize",()=>{
   }
 });
 
+const backToTopBtn=document.getElementById('backToTop');
+function updateBackToTop(){backToTopBtn.classList.toggle('visible',window.scrollY>400);}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+updateBackToTop();
+
+const inInput=e=>e.target.closest&&e.target.closest('input');
+document.addEventListener('contextmenu',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('copy',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('cut',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(!inInput(e))e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(inInput(e))return;
+  if((e.ctrlKey&&['c','u','s','p','a'].includes(e.key.toLowerCase()))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();}
+});
 </script>
 </body>
 </html>
