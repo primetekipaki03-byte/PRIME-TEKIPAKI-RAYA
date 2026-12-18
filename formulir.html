@@ -263,6 +263,10 @@
   .add-family{margin-top:16px; background:none; border:1.5px dashed var(--line-strong); color:var(--ink); width:100%; padding:13px; border-radius:3px; font-size:.9rem; font-weight:600; cursor:pointer; font-family:'Noto Sans JP',sans-serif;}
   .add-family:hover{border-color:var(--red); color:var(--red);}
 
+  .skip-check{display:flex; align-items:center; gap:7px; font-size:.82rem; color:var(--ink-soft); cursor:pointer; font-weight:500;}
+  .skip-check input{accent-color:var(--red);}
+  input:disabled, textarea[readonly]{opacity:.55;}
+
   /* ===== Footer (sama dengan index) ===== */
   footer{padding:64px 0 40px; border-top:1px solid var(--line); margin-top:0;}
   .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:48px; margin-bottom:48px;}
@@ -481,7 +485,7 @@
               </div>
             </div>
             <div class="family-row edu-row" data-level="Kuliah">
-              <div class="family-row-head"><strong data-jp="大学・専門学校（任意）">Kuliah <span class="opt">(opsional, isi jika pernah kuliah)</span></strong></div>
+              <div class="family-row-head"><strong data-jp="大学・専門学校（任意）">Kuliah <span class="opt">(opsional, boleh dikosongkan)</span></strong></div>
               <div class="field-grid">
                 <div class="field full">
                   <label data-jp="学校名">Nama Sekolah / Institusi</label>
@@ -503,21 +507,24 @@
             </div>
               </div>
               <div class="field full">
-                <label data-jp="職歴（任意）">Pengalaman Kerja <span class="opt">(opsional)</span></label>
-                <textarea name="pengalaman" placeholder="Contoh: Operator produksi di PT ABC" data-jp-placeholder="例：PT ABC 製造オペレーター"></textarea>
+                <label data-jp="職歴">Pengalaman Kerja</label>
+                <textarea name="pengalaman" required placeholder="Contoh: Operator produksi di PT ABC" data-jp-placeholder="例：PT ABC 製造オペレーター"></textarea>
               </div>
               <div class="field">
-                <label data-jp="勤務開始年月（任意）">Mulai Bekerja (bulan-tahun) <span class="opt">(opsional)</span></label>
-                <input type="month" name="kerja_mulai" pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+                <label data-jp="勤務開始年月">Mulai Bekerja (bulan-tahun)</label>
+                <input type="month" name="kerja_mulai" required pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
               </div>
               <div class="field">
-                <label data-jp="勤務終了年月（任意）">Selesai Bekerja (bulan-tahun) <span class="opt">(opsional)</span></label>
-                <input type="month" name="kerja_selesai" pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+                <label data-jp="勤務終了年月">Selesai Bekerja (bulan-tahun)</label>
+                <input type="month" name="kerja_selesai" required pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+              </div>
+              <div class="field full">
+                <label class="skip-check"><input type="checkbox" id="belumKerja"> <span data-jp="まだ働いたことがない">Saya belum pernah bekerja</span></label>
               </div>
               <div class="field full">
                 <div class="family-title-row" style="margin-top:8px; padding-top:20px;">
                   <h3 data-jp="保有資格">Sertifikat yang Dimiliki</h3>
-                  <p data-jp="日本語能力試験（JLPT・JFT-Basicなど）や技能資格の種類と取得年をそれぞれご記入ください。資格がない場合は空欄のままで構いません。">Termasuk sertifikat kemampuan bahasa Jepang (JLPT, JFT-Basic, NAT-TEST, dll.) dan sertifikat keterampilan. Pilih jenis sertifikat, lalu isi tahunnya di kolom terpisah. Kosongkan jika belum punya.</p>
+                  <p data-jp="日本語能力試験（JLPT・JFT-Basicなど）や技能資格の種類と取得年をそれぞれご記入ください。資格がない場合は「資格なし」を選択してください。">Termasuk sertifikat kemampuan bahasa Jepang (JLPT, JFT-Basic, NAT-TEST, dll.) dan sertifikat keterampilan. Pilih jenis sertifikat, lalu isi tahunnya di kolom terpisah. Pilih "Tidak punya sertifikat" jika belum punya.</p>
                 </div>
                 <div id="certList"></div>
                 <button type="button" class="add-family" id="addCert" data-jp="＋ 資格を追加">+ Tambah Sertifikat</button>
@@ -556,8 +563,8 @@
                 </select>
               </div>
               <div class="field">
-                <label data-jp="配偶者の情報（既婚の場合）">Data Pasangan <span class="opt">(isi jika sudah menikah)</span></label>
-                <input type="text" name="pasangan" placeholder="Nama, usia, pekerjaan" data-jp-placeholder="氏名、年齢、職業">
+                <label data-jp="配偶者の情報（未婚の場合は「-」）">Data Pasangan <span class="opt">(isi "-" jika belum menikah)</span></label>
+                <input type="text" name="pasangan" required placeholder="Nama, usia, pekerjaan (atau -)" data-jp-placeholder="氏名、年齢、職業">
               </div>
               <div class="field">
                 <label data-jp="父の月収">Penghasilan Ayah per Bulan</label>
@@ -655,8 +662,8 @@
                 <input type="number" name="jumlah_mensetsu" required min="0" max="99" step="1" placeholder="Contoh: 3 (isi 0 jika belum pernah)" data-jp-placeholder="例：3（未経験の場合は0）">
               </div>
               <div class="field">
-                <label data-jp="面接経験の詳細（任意）">Keterangan Mensetsu <span class="opt">(opsional)</span></label>
-                <input type="text" name="detail_mensetsu" placeholder="Perusahaan, bidang, hasil (lolos / tidak lolos)" data-jp-placeholder="会社名、職種、結果（合格／不合格）">
+                <label data-jp="面接経験の詳細（未経験の場合は「-」）">Keterangan Mensetsu <span class="opt">(isi "-" jika belum pernah)</span></label>
+                <input type="text" name="detail_mensetsu" required placeholder="Perusahaan, bidang, hasil (lolos / tidak lolos)" data-jp-placeholder="会社名、職種、結果（合格／不合格）">
               </div>
               <div class="field full">
                 <label data-jp="日本へ行く動機（志望動機）">Motivasi ke Jepang</label>
@@ -713,7 +720,7 @@
             </div>
             <div class="field full" style="margin-top:20px;">
               <label data-jp="希望職種分野">Bidang Kerja yang Diminati</label>
-              <select name="bidang">
+              <select name="bidang" required>
                 <option value="" data-jp="選択してください">Pilih salah satu</option>
                 <option value="kaigo" data-jp="介護">Perawatan Lansia (Kaigo)</option>
                 <option value="manufaktur" data-jp="製造業">Manufaktur</option>
@@ -744,18 +751,18 @@
                 </div>
               </div>
               <div class="field">
-                <label data-jp="身分証明書（KTP）">KTP</label>
+                <label data-jp="身分証明書（KTP）（必須）">KTP <span class="opt">(wajib)</span></label>
                 <div class="upload-field">
-                  <input type="file" name="file_ktp" accept="image/*,.pdf">
+                  <input type="file" name="file_ktp" accept="image/*,.pdf" required>
                   <div class="upload-label" data-jp="クリックしてアップロード">Klik untuk unggah</div>
                   <div class="upload-hint" data-jp="JPG、PNG、PDF">JPG, PNG, atau PDF</div>
                   <div class="file-chosen"></div>
                 </div>
               </div>
               <div class="field">
-                <label data-jp="卒業証明書">Ijazah Terakhir</label>
+                <label data-jp="卒業証明書（必須）">Ijazah Terakhir <span class="opt">(wajib)</span></label>
                 <div class="upload-field">
-                  <input type="file" name="file_ijazah" accept="image/*,.pdf">
+                  <input type="file" name="file_ijazah" accept="image/*,.pdf" required>
                   <div class="upload-label" data-jp="クリックしてアップロード">Klik untuk unggah</div>
                   <div class="upload-hint" data-jp="JPG、PNG、PDF">JPG, PNG, atau PDF</div>
                   <div class="file-chosen"></div>
@@ -936,6 +943,7 @@
           <label data-id="Jenis Sertifikat" data-jp="資格の種類">Jenis Sertifikat</label>
           <select class="cert-jenis">
             <option value="" data-id="Pilih jenis sertifikat" data-jp="資格の種類を選択">Pilih jenis sertifikat</option>
+            <option value="Tidak ada" data-id="Tidak punya sertifikat" data-jp="資格なし">Tidak punya sertifikat</option>
             <optgroup label="Bahasa Jepang / 日本語">
               <option value="JLPT N5">JLPT N5</option>
               <option value="JLPT N4">JLPT N4</option>
@@ -973,13 +981,17 @@
     const tahun = row.querySelector('.cert-tahun');
     const sync = () => {
       const isLain = jenis.value === 'Lainnya';
+      const none = jenis.value === 'Tidak ada';
       lain.style.display = isLain ? '' : 'none';
       lain.required = isLain;
-      const filled = jenis.value || tahun.value;
-      jenis.required = tahun.required = !!filled;
+      jenis.required = true;
+      tahun.required = !none;
+      tahun.disabled = none;
+      if(none) tahun.value = '';
     };
     jenis.addEventListener('change', sync);
     tahun.addEventListener('input', sync);
+    sync();
     document.getElementById('certList').appendChild(row);
     row.querySelector('.cert-remove').addEventListener('click', () => { row.remove(); renumberCert(); });
     applyLang(currentLang);
@@ -988,6 +1000,26 @@
   document.getElementById('addCert').addEventListener('click', addCertRow);
   addCertRow();
 
+  // ---- "Tidak pernah kuliah" & "Belum pernah bekerja" ----
+  // Kuliah opsional: jika salah satu kolom diisi, semua kolom Kuliah jadi wajib
+  (function(){
+    const row = document.querySelector('.edu-row[data-level="Kuliah"]');
+    const ins = row.querySelectorAll('.edu-nama,.edu-jurusan,.edu-mulai,.edu-lulus');
+    const sync = () => { const any = [...ins].some(i => i.value.trim()); ins.forEach(i => { i.required = any; }); };
+    ins.forEach(i => { i.addEventListener('input', sync); i.addEventListener('change', sync); });
+  })();
+  const belumKerja = document.getElementById('belumKerja');
+  belumKerja.addEventListener('change', () => {
+    const on = belumKerja.checked;
+    const pEl = document.querySelector('[name=pengalaman]');
+    ['kerja_mulai','kerja_selesai'].forEach(n => {
+      const i = document.querySelector('[name=' + n + ']');
+      i.disabled = on; i.required = !on; if(on) i.value = '';
+    });
+    if(on){ pEl.value = 'Belum pernah bekerja'; pEl.readOnly = true; }
+    else { if(pEl.value === 'Belum pernah bekerja') pEl.value = ''; pEl.readOnly = false; }
+  });
+
   // ---- Kirim data ke Google Apps Script (Sheets + Drive + email) ----
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycby8LLYxlSg7YvLOIV25uKUBYWejETgt-eP2wpmcxvOY9vvMup0jPIy4rHTo-pzGizHB/exec';      // URL "Web app" dari Apps Script
   const SECRET   = 'tkp-mtnomwhZM8oRH1uFlv';    // sama dengan CONFIG.SECRET di Code.gs
@@ -995,6 +1027,7 @@
 
   const MSG = {
     sending:   { id: 'Mengirim...', jp: '送信中...' },
+    incomplete:{ id: 'Formulir belum lengkap. Semua kolom wajib diisi sebelum bisa dikirim.', jp: 'フォームが未完成です。すべての項目を入力してから送信してください。' },
     tooBig:    { id: 'Ukuran file melebihi 5MB: ', jp: 'ファイルサイズが5MBを超えています：' },
     notReady:  { id: 'Formulir belum dihubungkan ke server. Hubungi admin.', jp: 'フォームがまだサーバーに接続されていません。管理者にご連絡ください。' },
     failed:    { id: 'Gagal mengirim formulir. Periksa koneksi lalu coba lagi, atau hubungi kami via WhatsApp.', jp: '送信に失敗しました。接続を確認してもう一度お試しいただくか、WhatsAppでご連絡ください。' }
@@ -1052,6 +1085,8 @@
     e.preventDefault();
     errorBox.classList.remove('show');
     if(!form.checkValidity()){
+      errorBox.textContent = tr('incomplete');
+      errorBox.classList.add('show');
       form.reportValidity();
       return;
     }
@@ -1070,7 +1105,8 @@
       const certRows = [...document.querySelectorAll('.cert-row')].map(r => ({
         j: (r.querySelector('.cert-jenis').value === 'Lainnya' ? r.querySelector('.cert-lain').value : r.querySelector('.cert-jenis').value).trim(),
         t: r.querySelector('.cert-tahun').value.trim()
-      })).filter(c => c.j);
+      })).filter(c => c.j && c.j !== 'Tidak ada');
+      ['kerja_mulai','kerja_selesai'].forEach(n => { if(!fields[n]) fields[n] = '-'; });
       fields.sertifikat_jenis = certRows.length ? certRows.map(c => c.j).join('\n') : 'Tidak ada';
       fields.sertifikat_tahun = certRows.length ? certRows.map(c => c.t || '-').join('\n') : '-';
       // Gabungkan riwayat pendidikan ke satu kolom
@@ -1108,6 +1144,8 @@
       successBox.classList.add('show');
       successBox.scrollIntoView({behavior:'smooth', block:'center'});
       form.reset();
+      belumKerja.dispatchEvent(new Event('change'));
+      document.querySelectorAll('.edu-row[data-level="Kuliah"] input').forEach(i => { i.required = false; });
       document.getElementById('familyList').innerHTML = '';
       addFamilyRow();
       document.getElementById('certList').innerHTML = '';
