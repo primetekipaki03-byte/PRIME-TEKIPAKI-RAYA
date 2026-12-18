@@ -526,7 +526,7 @@
                 <div id="certList"></div>
                 <button type="button" class="add-family" id="addCert" data-jp="＋ 資格を追加">+ Tambah Sertifikat</button>
               </div>
-              <div class="field full">
+              <div class="field">
                 <label data-jp="運転免許の種類">Jenis SIM</label>
                 <select name="jenis_sim" required>
                   <option value="" data-jp="選択してください">Pilih salah satu</option>
@@ -538,6 +538,10 @@
                   <option value="SIM B2" data-jp="SIM B2（大型トレーラー）">SIM B2 (trailer / kendaraan berat)</option>
                   <option value="Lainnya" data-jp="その他">Lainnya</option>
                 </select>
+              </div>
+              <div class="field" id="simTerbitField" style="display:none;">
+                <label data-jp="免許の取得年月">Bulan &amp; Tahun Pembuatan SIM</label>
+                <input type="month" name="sim_terbit" placeholder="YYYY-MM">
               </div>
             </div>
           </div>
@@ -1050,6 +1054,20 @@
     document.querySelectorAll('#workList input').forEach(i => { i.disabled = on; });
   });
 
+  // ---- SIM: kolom bulan-tahun pembuatan muncul jika punya SIM ----
+  const simSel = document.querySelector('[name=jenis_sim]');
+  const simField = document.getElementById('simTerbitField');
+  const simInput = document.querySelector('[name=sim_terbit]');
+  function syncSim(){
+    const has = !!simSel.value && simSel.value !== 'Tidak punya';
+    simField.style.display = has ? '' : 'none';
+    simInput.required = has;
+    simInput.disabled = !has;
+    if(!has) simInput.value = '';
+  }
+  simSel.addEventListener('change', syncSim);
+  syncSim();
+
   // ---- Kirim data ke Google Apps Script (Sheets + Drive + email) ----
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxp8q0sYlQX7yw2UOGo-HI2sWRZytJisU7A3hwbfA8ZwKODWtg6f4EVCGcXJQNYUVtj/exec';      // URL "Web app" dari Apps Script
   const SECRET   = 'tkp-mtnomwhZM8oRH1uFlv';    // sama dengan CONFIG.SECRET di Code.gs
@@ -1144,9 +1162,15 @@
         m: r.querySelector('.work-mulai').value,
         s: r.querySelector('.work-selesai').value
       }));
-      fields.pengalaman     = workRows.length ? workRows.map((w, i) => (i + 1) + '. ' + w.p).join('\n') : 'Belum pernah bekerja';
+      const bln = v => v ? v.slice(5, 7) + '/' + v.slice(0, 4) : '-';
+      fields.pengalaman     = workRows.length ? workRows.map((w, i) => (i + 1) + '. ' + w.p + ' (' + bln(w.m) + ' s/d ' + bln(w.s) + ')').join('\n') : 'Belum pernah bekerja';
       fields.kerja_mulai    = workRows.length ? workRows.map(w => w.m || '-').join('\n') : '-';
       fields.kerja_selesai  = workRows.length ? workRows.map(w => w.s || '-').join('\n') : '-';
+      // SIM: tambahkan bulan-tahun pembuatan ke kolom jenis SIM
+      if(fields.sim_terbit){
+        fields.sim_terbit = bln(fields.sim_terbit);
+        fields.jenis_sim += ' (dibuat ' + fields.sim_terbit + ')';
+      }
       // Gabungkan riwayat pendidikan ke satu kolom
       const eduRows = [...document.querySelectorAll('.edu-row')].map(r => {
         const g = c => { const el = r.querySelector(c); return el ? el.value.trim() : ''; };
@@ -1193,6 +1217,7 @@
       addCertRow();
       document.getElementById('workList').innerHTML = '';
       addWorkRow();
+      syncSim();
       document.querySelectorAll('.file-chosen').forEach(el => { el.style.display='none'; el.textContent=''; });
     }catch(err){
       if(String(err.message).startsWith('TOO_BIG:')){
