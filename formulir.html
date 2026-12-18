@@ -420,13 +420,87 @@
                   <option value="s1" data-jp="学士">S1</option>
                 </select>
               </div>
-              <div class="field">
-                <label data-jp="入学年月">Mulai Sekolah (bulan-tahun)</label>
-                <input type="month" name="sekolah_mulai" required pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+              <div class="field full">
+                <div class="family-title-row" style="margin-top:8px; padding-top:20px;">
+                  <h3 data-jp="学歴（小学校から大学まで）">Riwayat Pendidikan (SD sampai Kuliah)</h3>
+                  <p data-jp="小学校から順にご記入ください。大学・専門学校に通ったことがない場合は空欄で構いません。">Isi dari SD sampai jenjang terakhir. Bagian Kuliah boleh dikosongkan jika tidak pernah kuliah.</p>
+                </div>
+            <div class="family-row edu-row" data-level="SD">
+              <div class="family-row-head"><strong data-jp="小学校">SD</strong></div>
+              <div class="field-grid">
+                <div class="field full">
+                  <label data-jp="学校名">Nama Sekolah / Institusi</label>
+                  <input type="text" class="edu-nama" required placeholder="Contoh: SDN 01 Bekasi" data-jp-placeholder="例：ブカシ第1小学校">
+                </div>
+                <div class="field">
+                  <label data-jp="入学年月">Mulai (bulan-tahun)</label>
+                  <input type="month" class="edu-mulai" required placeholder="YYYY-MM">
+                </div>
+                <div class="field">
+                  <label data-jp="卒業年月">Lulus (bulan-tahun)</label>
+                  <input type="month" class="edu-lulus" required placeholder="YYYY-MM">
+                </div>
               </div>
-              <div class="field">
-                <label data-jp="卒業年月">Lulus (bulan-tahun)</label>
-                <input type="month" name="sekolah_lulus" required pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+            </div>
+            <div class="family-row edu-row" data-level="SMP">
+              <div class="family-row-head"><strong data-jp="中学校">SMP</strong></div>
+              <div class="field-grid">
+                <div class="field full">
+                  <label data-jp="学校名">Nama Sekolah / Institusi</label>
+                  <input type="text" class="edu-nama" required placeholder="Contoh: SMPN 02 Bekasi" data-jp-placeholder="例：ブカシ第2中学校">
+                </div>
+                <div class="field">
+                  <label data-jp="入学年月">Mulai (bulan-tahun)</label>
+                  <input type="month" class="edu-mulai" required placeholder="YYYY-MM">
+                </div>
+                <div class="field">
+                  <label data-jp="卒業年月">Lulus (bulan-tahun)</label>
+                  <input type="month" class="edu-lulus" required placeholder="YYYY-MM">
+                </div>
+              </div>
+            </div>
+            <div class="family-row edu-row" data-level="SMA/SMK">
+              <div class="family-row-head"><strong data-jp="高校・専門高校">SMA/SMK</strong></div>
+              <div class="field-grid">
+                <div class="field full">
+                  <label data-jp="学校名">Nama Sekolah / Institusi</label>
+                  <input type="text" class="edu-nama" required placeholder="Contoh: SMKN 1 Bekasi" data-jp-placeholder="例：ブカシ第1工業高校">
+                </div>
+          <div class="field full">
+            <label data-jp="専攻・学科">Jurusan / Program Studi</label>
+            <input type="text" class="edu-jurusan" required placeholder="Contoh: Teknik Mesin / Manajemen" data-jp-placeholder="例：機械工学／経営学">
+          </div>
+                <div class="field">
+                  <label data-jp="入学年月">Mulai (bulan-tahun)</label>
+                  <input type="month" class="edu-mulai" required placeholder="YYYY-MM">
+                </div>
+                <div class="field">
+                  <label data-jp="卒業年月">Lulus (bulan-tahun)</label>
+                  <input type="month" class="edu-lulus" required placeholder="YYYY-MM">
+                </div>
+              </div>
+            </div>
+            <div class="family-row edu-row" data-level="Kuliah">
+              <div class="family-row-head"><strong data-jp="大学・専門学校（任意）">Kuliah <span class="opt">(opsional, isi jika pernah kuliah)</span></strong></div>
+              <div class="field-grid">
+                <div class="field full">
+                  <label data-jp="学校名">Nama Sekolah / Institusi</label>
+                  <input type="text" class="edu-nama" placeholder="Contoh: Universitas / Politeknik / Akademi" data-jp-placeholder="例：大学・ポリテクニック名">
+                </div>
+          <div class="field full">
+            <label data-jp="専攻・学科（任意）">Jurusan / Program Studi <span class="opt">(opsional)</span></label>
+            <input type="text" class="edu-jurusan" placeholder="Contoh: Teknik Mesin / Manajemen" data-jp-placeholder="例：機械工学／経営学">
+          </div>
+                <div class="field">
+                  <label data-jp="入学年月">Mulai (bulan-tahun)</label>
+                  <input type="month" class="edu-mulai" placeholder="YYYY-MM">
+                </div>
+                <div class="field">
+                  <label data-jp="卒業年月">Lulus (bulan-tahun)</label>
+                  <input type="month" class="edu-lulus" placeholder="YYYY-MM">
+                </div>
+              </div>
+            </div>
               </div>
               <div class="field full">
                 <label data-jp="職歴（任意）">Pengalaman Kerja <span class="opt">(opsional)</span></label>
@@ -441,8 +515,12 @@
                 <input type="month" name="kerja_selesai" pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
               </div>
               <div class="field full">
-                <label data-jp="保有資格（資格名と取得年）">Sertifikat yang Dimiliki <span class="opt">(nama sertifikat &amp; tahun)</span></label>
-                <textarea name="sertifikat" required placeholder="Contoh: JFT-Basic A2 (2025), Sertifikat Las (2023), K3 (2022). Tulis 'Tidak ada' jika belum punya." data-jp-placeholder="例：JFT-Basic A2（2025）、溶接資格（2023）。ない場合は「なし」とご記入ください"></textarea>
+                <div class="family-title-row" style="margin-top:8px; padding-top:20px;">
+                  <h3 data-jp="保有資格">Sertifikat yang Dimiliki</h3>
+                  <p data-jp="日本語能力試験（JLPT・JFT-Basicなど）や技能資格の種類と取得年をそれぞれご記入ください。資格がない場合は空欄のままで構いません。">Termasuk sertifikat kemampuan bahasa Jepang (JLPT, JFT-Basic, NAT-TEST, dll.) dan sertifikat keterampilan. Pilih jenis sertifikat, lalu isi tahunnya di kolom terpisah. Kosongkan jika belum punya.</p>
+                </div>
+                <div id="certList"></div>
+                <button type="button" class="add-family" id="addCert" data-jp="＋ 資格を追加">+ Tambah Sertifikat</button>
               </div>
               <div class="field full">
                 <label data-jp="運転免許の種類">Jenis SIM</label>
@@ -512,6 +590,14 @@
                 <textarea name="riwayat_penyakit" required placeholder="Tulis 'Tidak ada' jika tidak pernah sakit parah" data-jp-placeholder="重い病気の経験がない場合は「なし」とご記入ください"></textarea>
               </div>
               <div class="field">
+                <label data-jp="視力（右目）">Penglihatan Mata Kanan</label>
+                <input type="text" name="mata_kanan" required placeholder="Contoh: 1.0 / Normal / Minus 1,5" data-jp-placeholder="例：1.0／正常／近視 -1.5">
+              </div>
+              <div class="field">
+                <label data-jp="視力（左目）">Penglihatan Mata Kiri</label>
+                <input type="text" name="mata_kiri" required placeholder="Contoh: 1.0 / Normal / Minus 1,5" data-jp-placeholder="例：1.0／正常／近視 -1.5">
+              </div>
+              <div class="field">
                 <label data-jp="タトゥーの有無">Memiliki Tato</label>
                 <select name="tato" required>
                   <option value="" data-jp="選択してください">Pilih salah satu</option>
@@ -565,12 +651,12 @@
                 </select>
               </div>
               <div class="field">
-                <label data-jp="渡航経験の詳細（任意）">Keterangan Pernah ke Jepang <span class="opt">(opsional)</span></label>
-                <input type="text" name="detail_jepang" placeholder="Tahun, tujuan, lama tinggal" data-jp-placeholder="年、目的、滞在期間">
+                <label data-jp="面接を受けた回数">Berapa Kali Ikut Mensetsu</label>
+                <input type="number" name="jumlah_mensetsu" required min="0" max="99" step="1" placeholder="Contoh: 3 (isi 0 jika belum pernah)" data-jp-placeholder="例：3（未経験の場合は0）">
               </div>
               <div class="field">
                 <label data-jp="面接経験の詳細（任意）">Keterangan Mensetsu <span class="opt">(opsional)</span></label>
-                <input type="text" name="detail_mensetsu" placeholder="Berapa kali, perusahaan, hasil" data-jp-placeholder="回数、会社名、結果">
+                <input type="text" name="detail_mensetsu" placeholder="Perusahaan, bidang, hasil (lolos / tidak lolos)" data-jp-placeholder="会社名、職種、結果（合格／不合格）">
               </div>
               <div class="field full">
                 <label data-jp="日本へ行く動機（志望動機）">Motivasi ke Jepang</label>
@@ -749,6 +835,7 @@
     if(langLabel) langLabel.textContent = lang === 'jp' ? 'Indonesia' : '日本語';
     try{ localStorage.setItem('tekipaki-lang', lang); }catch(e){ /* storage unavailable */ }
     if(typeof renumberFamily === 'function') renumberFamily();
+    if(typeof renumberCert === 'function') renumberCert();
   }
   let currentLang = 'id';
   try{ currentLang = localStorage.getItem('tekipaki-lang') || 'id'; }catch(e){ /* storage unavailable */ }
@@ -783,7 +870,7 @@
 
   // ---- Anggota keluarga (baris dinamis) ----
   function renumberFamily(){
-    const rows = document.querySelectorAll('.family-row');
+    const rows = document.querySelectorAll('#familyList .family-row');
     rows.forEach((r, i) => {
       r.querySelector('.fam-title').textContent = (currentLang === 'jp' ? '家族 ' : 'Anggota ') + (i + 1);
       r.querySelector('.fam-remove').style.display = rows.length > 1 ? '' : 'none';
@@ -827,6 +914,79 @@
   document.body.appendChild(famDatalist);
   document.getElementById('addFamily').addEventListener('click', addFamilyRow);
   addFamilyRow();
+
+  // ---- Sertifikat (baris dinamis: jenis & tahun beda kolom) ----
+  function renumberCert(){
+    const rows = document.querySelectorAll('.cert-row');
+    rows.forEach((r, i) => {
+      r.querySelector('.cert-title').textContent = (currentLang === 'jp' ? '資格 ' : 'Sertifikat ') + (i + 1);
+      r.querySelector('.cert-remove').style.display = rows.length > 1 ? '' : 'none';
+    });
+  }
+  function addCertRow(){
+    const row = document.createElement('div');
+    row.className = 'family-row cert-row';
+    row.innerHTML = `
+      <div class="family-row-head">
+        <strong class="cert-title"></strong>
+        <button type="button" class="fam-remove cert-remove" data-id="Hapus" data-jp="削除">Hapus</button>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label data-id="Jenis Sertifikat" data-jp="資格の種類">Jenis Sertifikat</label>
+          <select class="cert-jenis">
+            <option value="" data-id="Pilih jenis sertifikat" data-jp="資格の種類を選択">Pilih jenis sertifikat</option>
+            <optgroup label="Bahasa Jepang / 日本語">
+              <option value="JLPT N5">JLPT N5</option>
+              <option value="JLPT N4">JLPT N4</option>
+              <option value="JLPT N3">JLPT N3</option>
+              <option value="JLPT N2">JLPT N2</option>
+              <option value="JLPT N1">JLPT N1</option>
+              <option value="JFT-Basic A2">JFT-Basic A2</option>
+              <option value="NAT-TEST Level 5">NAT-TEST Level 5</option>
+              <option value="NAT-TEST Level 4">NAT-TEST Level 4</option>
+              <option value="J-TEST">J-TEST</option>
+              <option value="TOPJ">TOPJ</option>
+              <option value="Kemampuan Bahasa Jepang (lainnya)">Kemampuan Bahasa Jepang (lainnya)</option>
+            </optgroup>
+            <optgroup label="Keterampilan / 技能">
+              <option value="Keterampilan SSW / Tokutei Ginou">Keterampilan SSW / Tokutei Ginou</option>
+              <option value="Keterampilan Kaigo">Keterampilan Kaigo (Perawatan Lansia)</option>
+              <option value="Sertifikat Las">Sertifikat Las</option>
+              <option value="Sertifikat K3">Sertifikat K3</option>
+              <option value="Sertifikat Forklift">Sertifikat Forklift</option>
+              <option value="Sertifikat Operator Alat Berat">Sertifikat Operator Alat Berat</option>
+              <option value="Sertifikat Komputer">Sertifikat Komputer</option>
+              <option value="Sertifikat Pelatihan Kerja (BLK)">Sertifikat Pelatihan Kerja (BLK)</option>
+            </optgroup>
+            <option value="Lainnya" data-id="Lainnya (ketik sendiri)" data-jp="その他（自由入力）">Lainnya (ketik sendiri)</option>
+          </select>
+          <input type="text" class="cert-lain" style="display:none" placeholder="Tulis jenis sertifikat" data-id-placeholder="Tulis jenis sertifikat" data-jp-placeholder="資格の種類を入力">
+        </div>
+        <div class="field">
+          <label data-id="Tahun" data-jp="取得年">Tahun</label>
+          <input type="number" class="cert-tahun" min="1970" max="${new Date().getFullYear()}" step="1" placeholder="Contoh: 2025" data-id-placeholder="Contoh: 2025" data-jp-placeholder="例：2025">
+        </div>
+      </div>`;
+    const jenis = row.querySelector('.cert-jenis');
+    const lain = row.querySelector('.cert-lain');
+    const tahun = row.querySelector('.cert-tahun');
+    const sync = () => {
+      const isLain = jenis.value === 'Lainnya';
+      lain.style.display = isLain ? '' : 'none';
+      lain.required = isLain;
+      const filled = jenis.value || tahun.value;
+      jenis.required = tahun.required = !!filled;
+    };
+    jenis.addEventListener('change', sync);
+    tahun.addEventListener('input', sync);
+    document.getElementById('certList').appendChild(row);
+    row.querySelector('.cert-remove').addEventListener('click', () => { row.remove(); renumberCert(); });
+    applyLang(currentLang);
+  }
+
+  document.getElementById('addCert').addEventListener('click', addCertRow);
+  addCertRow();
 
   // ---- Kirim data ke Google Apps Script (Sheets + Drive + email) ----
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycby8LLYxlSg7YvLOIV25uKUBYWejETgt-eP2wpmcxvOY9vvMup0jPIy4rHTo-pzGizHB/exec';      // URL "Web app" dari Apps Script
@@ -906,8 +1066,24 @@
       const fd = new FormData(form);
       const fields = {};
       fd.forEach((v, k) => { if(typeof v === 'string' && k !== 'website'){ fields[k] = v.trim(); } });
+      // Sertifikat: jenis dan tahun di kolom terpisah (urutan sama, satu per baris)
+      const certRows = [...document.querySelectorAll('.cert-row')].map(r => ({
+        j: (r.querySelector('.cert-jenis').value === 'Lainnya' ? r.querySelector('.cert-lain').value : r.querySelector('.cert-jenis').value).trim(),
+        t: r.querySelector('.cert-tahun').value.trim()
+      })).filter(c => c.j);
+      fields.sertifikat_jenis = certRows.length ? certRows.map(c => c.j).join('\n') : 'Tidak ada';
+      fields.sertifikat_tahun = certRows.length ? certRows.map(c => c.t || '-').join('\n') : '-';
+      // Gabungkan riwayat pendidikan ke satu kolom
+      const eduRows = [...document.querySelectorAll('.edu-row')].map(r => {
+        const g = c => { const el = r.querySelector(c); return el ? el.value.trim() : ''; };
+        const nama = g('.edu-nama');
+        if(!nama) return null;
+        const jur = g('.edu-jurusan');
+        return r.dataset.level + ': ' + nama + (jur ? ' | Jurusan: ' + jur : '') + ' | ' + g('.edu-mulai') + ' s/d ' + g('.edu-lulus');
+      }).filter(Boolean);
+      fields.riwayat_pendidikan = eduRows.join('\n');
       // Gabungkan semua anggota keluarga ke satu kolom
-      const famRows = [...document.querySelectorAll('.family-row')].map((r, i) => {
+      const famRows = [...document.querySelectorAll('#familyList .family-row')].map((r, i) => {
         const g = c => r.querySelector(c).value.trim();
         return (i + 1) + '. ' + g('.fam-nama') + ' | Hubungan: ' + g('.fam-hubungan') + ' | Pekerjaan: ' + g('.fam-pekerjaan') + ' | Gaji: ' + g('.fam-gaji');
       });
@@ -934,6 +1110,8 @@
       form.reset();
       document.getElementById('familyList').innerHTML = '';
       addFamilyRow();
+      document.getElementById('certList').innerHTML = '';
+      addCertRow();
       document.querySelectorAll('.file-chosen').forEach(el => { el.style.display='none'; el.textContent=''; });
     }catch(err){
       if(String(err.message).startsWith('TOO_BIG:')){
