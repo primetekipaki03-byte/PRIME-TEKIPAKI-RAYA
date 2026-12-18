@@ -237,6 +237,9 @@
 
   .success-box{display:none; margin:0 0 28px; padding:18px 20px; border:1px solid var(--sakura); background:var(--sakura-soft); border-radius:4px; font-size:.9rem; color:var(--ink);}
   .success-box.show{display:block;}
+  .error-box{display:none; margin:0 0 28px; padding:18px 20px; border:1px solid #c0392b; background:rgba(192,57,43,.1); border-radius:4px; font-size:.9rem; color:var(--ink);}
+  .error-box.show{display:block;}
+  .cta-btn[disabled]{opacity:.6; cursor:wait;}
 
   @media (max-width:900px){
     .form-layout{grid-template-columns:1fr;}
@@ -324,7 +327,10 @@
       <div>
         <div class="success-box" id="successBox" data-jp="送信ありがとうございます。担当チームが1〜2営業日以内にご連絡いたします。">Terima kasih, formulir Anda telah diterima. Tim kami akan menghubungi Anda dalam 1–2 hari kerja.</div>
 
+        <div class="error-box" id="errorBox" role="alert"></div>
+
         <form id="regForm" novalidate>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; opacity:0;">
 
           <div class="form-block">
             <div class="form-block-head">
@@ -557,20 +563,115 @@
     });
   });
 
-  // ---- Submit form (placeholder: sambungkan ke backend/endpoint Anda) ----
+  // ---- Kirim data ke Google Apps Script (Sheets + Drive + email) ----
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx3AWee_or6Gv3_r4Y0hnp89Ecegu8acPOBjMb8W1HM3eBS-LqRtvTwHxWvrogN285S/exec';      // URL "Web app" dari Apps Script
+  const SECRET   = 'tkp-mtnomwhZM8oRH1uFlv';    // sama dengan CONFIG.SECRET di Code.gs
+  const MAX_BYTES = 5 * 1024 * 1024;
+
+  const MSG = {
+    sending:   { id: 'Mengirim...', jp: '送信中...' },
+    tooBig:    { id: 'Ukuran file melebihi 5MB: ', jp: 'ファイルサイズが5MBを超えています：' },
+    notReady:  { id: 'Formulir belum dihubungkan ke server. Hubungi admin.', jp: 'フォームがまだサーバーに接続されていません。管理者にご連絡ください。' },
+    failed:    { id: 'Gagal mengirim formulir. Periksa koneksi lalu coba lagi, atau hubungi kami via WhatsApp.', jp: '送信に失敗しました。接続を確認してもう一度お試しいただくか、WhatsAppでご連絡ください。' }
+  };
+  const tr = k => MSG[k][currentLang === 'jp' ? 'jp' : 'id'];
+
   const form = document.getElementById('regForm');
   const successBox = document.getElementById('successBox');
-  form.addEventListener('submit', (e) => {
+  const errorBox = document.getElementById('errorBox');
+  const submitBtn = form.querySelector('.submit-btn');
+
+  function showError(text){
+    errorBox.textContent = text;
+    errorBox.classList.add('show');
+    errorBox.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function readBase64(blob){
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1]);
+      r.onerror = () => reject(new Error('read failed'));
+      r.readAsDataURL(blob);
+    });
+  }
+
+  // Kecilkan foto (maks 1600px, JPEG) supaya pengiriman cepat; PDF dikirim apa adanya
+  function compressImage(file){
+    return new Promise((resolve) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => resolve(b || file), 'image/jpeg', 0.82);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+
+  async function filePayload(file){
+    if(!file) return null;
+    let blob = file;
+    if(file.type.startsWith('image/')) blob = await compressImage(file);
+    if(blob.size > MAX_BYTES) throw new Error('TOO_BIG:' + file.name);
+    return { name: file.name, type: blob.type || file.type, data: await readBase64(blob) };
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    errorBox.classList.remove('show');
     if(!form.checkValidity()){
       form.reportValidity();
       return;
     }
-    // TODO: kirim data ke endpoint/backend/Google Sheet/WhatsApp API di sini.
-    successBox.classList.add('show');
-    successBox.scrollIntoView({behavior:'smooth', block:'center'});
-    form.reset();
-    document.querySelectorAll('.file-chosen').forEach(el => { el.style.display='none'; el.textContent=''; });
+    // Honeypot: jika terisi, anggap bot dan abaikan diam-diam
+    if(form.elements['website'].value){ return; }
+    if(ENDPOINT.indexOf('GANTI_') === 0){ showError(tr('notReady')); return; }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = tr('sending');
+
+    try{
+      const fd = new FormData(form);
+      const fields = {};
+      ['nama','tanggal_lahir','tempat_lahir','jenis_kelamin','pendidikan','alamat',
+       'whatsapp','email','pengalaman','program','bidang'].forEach(k => { fields[k] = (fd.get(k) || '').toString().trim(); });
+
+      const files = {
+        ktp:    await filePayload(form.elements['file_ktp'].files[0]),
+        ijazah: await filePayload(form.elements['file_ijazah'].files[0]),
+        foto:   await filePayload(form.elements['file_foto'].files[0])
+      };
+
+      // text/plain agar tidak memicu preflight CORS di Apps Script
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ secret: SECRET, fields: fields, files: files })
+      });
+      const out = await res.json();
+      if(!out.ok) throw new Error(out.error || 'server error');
+
+      successBox.classList.add('show');
+      successBox.scrollIntoView({behavior:'smooth', block:'center'});
+      form.reset();
+      document.querySelectorAll('.file-chosen').forEach(el => { el.style.display='none'; el.textContent=''; });
+    }catch(err){
+      if(String(err.message).startsWith('TOO_BIG:')){
+        showError(tr('tooBig') + err.message.slice(8));
+      }else{
+        showError(tr('failed'));
+      }
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = currentLang === 'jp' ? submitBtn.dataset.jp : submitBtn.dataset.id;
+    }
   });
 </script>
 </body>
