@@ -506,21 +506,18 @@
               </div>
             </div>
               </div>
+
+              <!-- Pengalaman kerja (baris dinamis) -->
               <div class="field full">
-                <label data-jp="職歴">Pengalaman Kerja</label>
-                <textarea name="pengalaman" required placeholder="Contoh: Operator produksi di PT ABC" data-jp-placeholder="例：PT ABC 製造オペレーター"></textarea>
+                <div class="family-title-row" style="margin-top:8px; padding-top:20px;">
+                  <h3 data-jp="職歴">Pengalaman Kerja</h3>
+                  <p data-jp="これまでの職歴をすべてご記入ください。複数ある場合は下のボタンで追加できます。">Isi semua pengalaman kerja Anda. Klik tombol di bawah untuk menambah pekerjaan lain.</p>
+                </div>
+                <label class="skip-check" style="margin-bottom:6px;"><input type="checkbox" id="belumKerja"> <span data-jp="まだ働いたことがない">Saya belum pernah bekerja</span></label>
+                <div id="workList"></div>
+                <button type="button" class="add-family" id="addWork" data-jp="＋ 職歴を追加">+ Tambah Pengalaman Kerja</button>
               </div>
-              <div class="field">
-                <label data-jp="勤務開始年月">Mulai Bekerja (bulan-tahun)</label>
-                <input type="month" name="kerja_mulai" required pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
-              </div>
-              <div class="field">
-                <label data-jp="勤務終了年月">Selesai Bekerja (bulan-tahun)</label>
-                <input type="month" name="kerja_selesai" required pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
-              </div>
-              <div class="field full">
-                <label class="skip-check"><input type="checkbox" id="belumKerja"> <span data-jp="まだ働いたことがない">Saya belum pernah bekerja</span></label>
-              </div>
+
               <div class="field full">
                 <div class="family-title-row" style="margin-top:8px; padding-top:20px;">
                   <h3 data-jp="保有資格">Sertifikat yang Dimiliki</h3>
@@ -793,14 +790,13 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="brand" style="margin-bottom:14px;">
+        <div class="brand">
           <span class="brand-mark"></span>
           <span>
             <span class="brand-name">PRIME TEKIPAKI RAYA</span>
             <span class="brand-sub">プレム　テキパキ　ラヤ</span>
           </span>
         </div>
-        <p style="color:var(--ink-soft); line-height:1.8; font-size:.92rem; max-width:38ch; margin:0;" data-jp="信頼できる正式許可を受けたインドネシア→日本人材送出機関。桜の国でのキャリアに向け、一人ひとりに寄り添います。">Lembaga penyalur tenaga kerja Indonesia ke Jepang yang terpercaya dan berizin resmi, mendampingi setiap peserta menuju karier di negeri sakura.</p>
       </div>
       <div>
         <h4 data-jp="ナビゲーション">NAVIGASI</h4>
@@ -843,6 +839,7 @@
     try{ localStorage.setItem('tekipaki-lang', lang); }catch(e){ /* storage unavailable */ }
     if(typeof renumberFamily === 'function') renumberFamily();
     if(typeof renumberCert === 'function') renumberCert();
+    if(typeof renumberWork === 'function') renumberWork();
   }
   let currentLang = 'id';
   try{ currentLang = localStorage.getItem('tekipaki-lang') || 'id'; }catch(e){ /* storage unavailable */ }
@@ -1000,24 +997,57 @@
   document.getElementById('addCert').addEventListener('click', addCertRow);
   addCertRow();
 
-  // ---- "Tidak pernah kuliah" & "Belum pernah bekerja" ----
-  // Kuliah opsional: jika salah satu kolom diisi, semua kolom Kuliah jadi wajib
+  // ---- Kuliah opsional: jika salah satu kolom diisi, semua kolom Kuliah jadi wajib ----
   (function(){
     const row = document.querySelector('.edu-row[data-level="Kuliah"]');
     const ins = row.querySelectorAll('.edu-nama,.edu-jurusan,.edu-mulai,.edu-lulus');
     const sync = () => { const any = [...ins].some(i => i.value.trim()); ins.forEach(i => { i.required = any; }); };
     ins.forEach(i => { i.addEventListener('input', sync); i.addEventListener('change', sync); });
   })();
+
+  // ---- Pengalaman kerja (baris dinamis) ----
+  function renumberWork(){
+    const rows = document.querySelectorAll('.work-row');
+    rows.forEach((r, i) => {
+      r.querySelector('.work-title').textContent = (currentLang === 'jp' ? '職歴 ' : 'Pekerjaan ') + (i + 1);
+      r.querySelector('.work-remove').style.display = rows.length > 1 ? '' : 'none';
+    });
+  }
+  function addWorkRow(){
+    const row = document.createElement('div');
+    row.className = 'family-row work-row';
+    row.innerHTML = `
+      <div class="family-row-head">
+        <strong class="work-title"></strong>
+        <button type="button" class="fam-remove work-remove" data-id="Hapus" data-jp="削除">Hapus</button>
+      </div>
+      <div class="field-grid">
+        <div class="field full">
+          <label data-id="Perusahaan &amp; Posisi" data-jp="会社名・職務内容">Perusahaan &amp; Posisi</label>
+          <input type="text" class="work-nama" required placeholder="Contoh: Operator produksi di PT ABC" data-id-placeholder="Contoh: Operator produksi di PT ABC" data-jp-placeholder="例：PT ABC 製造オペレーター">
+        </div>
+        <div class="field">
+          <label data-id="Mulai Bekerja (bulan-tahun)" data-jp="勤務開始年月">Mulai Bekerja (bulan-tahun)</label>
+          <input type="month" class="work-mulai" required placeholder="YYYY-MM">
+        </div>
+        <div class="field">
+          <label data-id="Selesai Bekerja (bulan-tahun)" data-jp="勤務終了年月">Selesai Bekerja (bulan-tahun)</label>
+          <input type="month" class="work-selesai" required placeholder="YYYY-MM">
+        </div>
+      </div>`;
+    document.getElementById('workList').appendChild(row);
+    row.querySelector('.work-remove').addEventListener('click', () => { row.remove(); renumberWork(); });
+    applyLang(currentLang);
+  }
+  document.getElementById('addWork').addEventListener('click', addWorkRow);
+  addWorkRow();
+
   const belumKerja = document.getElementById('belumKerja');
   belumKerja.addEventListener('change', () => {
     const on = belumKerja.checked;
-    const pEl = document.querySelector('[name=pengalaman]');
-    ['kerja_mulai','kerja_selesai'].forEach(n => {
-      const i = document.querySelector('[name=' + n + ']');
-      i.disabled = on; i.required = !on; if(on) i.value = '';
-    });
-    if(on){ pEl.value = 'Belum pernah bekerja'; pEl.readOnly = true; }
-    else { if(pEl.value === 'Belum pernah bekerja') pEl.value = ''; pEl.readOnly = false; }
+    document.getElementById('workList').style.display = on ? 'none' : '';
+    document.getElementById('addWork').style.display = on ? 'none' : '';
+    document.querySelectorAll('#workList input').forEach(i => { i.disabled = on; });
   });
 
   // ---- Kirim data ke Google Apps Script (Sheets + Drive + email) ----
@@ -1106,9 +1136,17 @@
         j: (r.querySelector('.cert-jenis').value === 'Lainnya' ? r.querySelector('.cert-lain').value : r.querySelector('.cert-jenis').value).trim(),
         t: r.querySelector('.cert-tahun').value.trim()
       })).filter(c => c.j && c.j !== 'Tidak ada');
-      ['kerja_mulai','kerja_selesai'].forEach(n => { if(!fields[n]) fields[n] = '-'; });
       fields.sertifikat_jenis = certRows.length ? certRows.map(c => c.j).join('\n') : 'Tidak ada';
       fields.sertifikat_tahun = certRows.length ? certRows.map(c => c.t || '-').join('\n') : '-';
+      // Pengalaman kerja: satu baris per pekerjaan (kolom Sheets tetap sama)
+      const workRows = belumKerja.checked ? [] : [...document.querySelectorAll('.work-row')].map(r => ({
+        p: r.querySelector('.work-nama').value.trim(),
+        m: r.querySelector('.work-mulai').value,
+        s: r.querySelector('.work-selesai').value
+      }));
+      fields.pengalaman     = workRows.length ? workRows.map((w, i) => (i + 1) + '. ' + w.p).join('\n') : 'Belum pernah bekerja';
+      fields.kerja_mulai    = workRows.length ? workRows.map(w => w.m || '-').join('\n') : '-';
+      fields.kerja_selesai  = workRows.length ? workRows.map(w => w.s || '-').join('\n') : '-';
       // Gabungkan riwayat pendidikan ke satu kolom
       const eduRows = [...document.querySelectorAll('.edu-row')].map(r => {
         const g = c => { const el = r.querySelector(c); return el ? el.value.trim() : ''; };
@@ -1153,6 +1191,8 @@
       addFamilyRow();
       document.getElementById('certList').innerHTML = '';
       addCertRow();
+      document.getElementById('workList').innerHTML = '';
+      addWorkRow();
       document.querySelectorAll('.file-chosen').forEach(el => { el.style.display='none'; el.textContent=''; });
     }catch(err){
       if(String(err.message).startsWith('TOO_BIG:')){
