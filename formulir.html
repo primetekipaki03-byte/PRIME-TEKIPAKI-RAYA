@@ -1021,7 +1021,7 @@
   });
 
   // ---- Kirim data ke Google Apps Script (Sheets + Drive + email) ----
-  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbw9oaGaOuPVX_7LQlc-cuWXZOs7fMDBcGHaPx6407ZgP_ntmpkRQ0v0KDMm_YoXcrFQ/exec';      // URL "Web app" dari Apps Script
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyoGm8HxMvjii0OW7jB6rEXazshz9U_EUKOiYKEPINV6J7wyCHZNe8ibWLNVrSvF3mi/exec';      // URL "Web app" dari Apps Script
   const SECRET   = 'tkp-mtnomwhZM8oRH1uFlv';    // sama dengan CONFIG.SECRET di Code.gs
   const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -1138,8 +1138,11 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ secret: SECRET, fields: fields, files: files })
       });
-      const out = await res.json();
-      if(!out.ok) throw new Error(out.error || 'server error');
+      const raw = await res.text();
+      let out;
+      try{ out = JSON.parse(raw); }
+      catch(_){ throw new Error('BAD_RESPONSE (server tidak membalas JSON; cek deployment "Who has access: Anyone" & izin script)'); }
+      if(!out.ok) throw new Error('SERVER: ' + (out.error || 'unknown'));
 
       successBox.classList.add('show');
       successBox.scrollIntoView({behavior:'smooth', block:'center'});
@@ -1155,7 +1158,8 @@
       if(String(err.message).startsWith('TOO_BIG:')){
         showError(tr('tooBig') + err.message.slice(8));
       }else{
-        showError(tr('failed'));
+        console.error('Gagal kirim formulir:', err);
+        showError(tr('failed') + '  [Detail: ' + (err && err.message ? err.message : err) + ']');
       }
     }finally{
       submitBtn.disabled = false;
