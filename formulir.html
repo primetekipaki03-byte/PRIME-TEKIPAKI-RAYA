@@ -199,6 +199,8 @@
   .field input[type=tel],
   .field input[type=email],
   .field input[type=date],
+  .field input[type=month],
+  .field input[type=number],
   .field select,
   .field textarea{
     width:100%; border:1px solid var(--line-strong); border-radius:3px;
@@ -249,6 +251,17 @@
     .form-submit{padding:26px 22px; flex-direction:column; align-items:stretch; text-align:left;}
     .submit-btn{width:100%; justify-content:center; display:flex;}
   }
+
+  /* ===== Anggota keluarga ===== */
+  .family-title-row{margin:32px 0 6px; padding-top:28px; border-top:1px solid var(--line);}
+  .family-title-row h3{font-size:1.05rem;}
+  .family-title-row p{color:var(--ink-soft); font-size:.84rem; margin:6px 0 0; line-height:1.7;}
+  .family-row{border:1px solid var(--line-strong); border-radius:4px; padding:20px; margin-top:16px; background:var(--bg-alt);}
+  .family-row-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:.9rem;}
+  .fam-remove{background:none; border:1px solid var(--line-strong); color:var(--ink-soft); padding:6px 12px; border-radius:3px; font-size:.78rem; cursor:pointer; font-family:inherit;}
+  .fam-remove:hover{border-color:#c0392b; color:#c0392b;}
+  .add-family{margin-top:16px; background:none; border:1.5px dashed var(--line-strong); color:var(--ink); width:100%; padding:13px; border-radius:3px; font-size:.9rem; font-weight:600; cursor:pointer; font-family:'Noto Sans JP',sans-serif;}
+  .add-family:hover{border-color:var(--red); color:var(--red);}
 
   /* ===== Footer (sama dengan index) ===== */
   footer{padding:64px 0 40px; border-top:1px solid var(--line); margin-top:0;}
@@ -332,6 +345,7 @@
         <form id="regForm" novalidate>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; opacity:0;">
 
+          <!-- 01 DATA DIRI -->
           <div class="form-block">
             <div class="form-block-head">
               <div class="num">01</div>
@@ -360,18 +374,18 @@
                 </select>
               </div>
               <div class="field">
-                <label data-jp="最終学歴">Pendidikan Terakhir</label>
-                <select name="pendidikan" required>
+                <label data-jp="血液型">Golongan Darah</label>
+                <select name="golongan_darah" required>
                   <option value="" data-jp="選択してください">Pilih salah satu</option>
-                  <option value="smp" data-jp="中学校">SMP</option>
-                  <option value="sma-smk" data-jp="高校・専門高校">SMA / SMK</option>
-                  <option value="diploma" data-jp="専門学校">Diploma</option>
-                  <option value="s1" data-jp="学士">S1</option>
+                  <option value="A" data-jp="A型">A</option>
+                  <option value="B" data-jp="B型">B</option>
+                  <option value="AB" data-jp="AB型">AB</option>
+                  <option value="O" data-jp="O型">O</option>
                 </select>
               </div>
-              <div class="field full">
-                <label data-jp="職歴（任意）">Pengalaman Kerja <span class="opt">(opsional)</span></label>
-                <textarea name="pengalaman" placeholder="Contoh: Operator produksi di PT ABC, 2 tahun (2022–2024)" data-jp-placeholder="例：PT ABC 製造オペレーター 2年（2022〜2024）"></textarea>
+              <div class="field">
+                <label data-jp="身長（cm）">Tinggi Badan (cm)</label>
+                <input type="number" name="tinggi_badan" required min="100" max="250" step="any" placeholder="Contoh: 165" data-jp-placeholder="例：165">
               </div>
               <div class="field full">
                 <label data-jp="住所">Alamat Domisili</label>
@@ -388,9 +402,214 @@
             </div>
           </div>
 
+          <!-- 02 PENDIDIKAN, PENGALAMAN, SERTIFIKAT, SIM -->
           <div class="form-block">
             <div class="form-block-head">
               <div class="num">02</div>
+              <h2 data-jp="学歴・職歴・資格">Pendidikan, Pengalaman Kerja &amp; Sertifikat</h2>
+              <p data-jp="学歴と職歴の期間は年月でご記入ください。">Isi periode sekolah dan kerja dengan format bulan-tahun.</p>
+            </div>
+            <div class="field-grid">
+              <div class="field full">
+                <label data-jp="最終学歴">Pendidikan Terakhir</label>
+                <select name="pendidikan" required>
+                  <option value="" data-jp="選択してください">Pilih salah satu</option>
+                  <option value="smp" data-jp="中学校">SMP</option>
+                  <option value="sma-smk" data-jp="高校・専門高校">SMA / SMK</option>
+                  <option value="diploma" data-jp="専門学校">Diploma</option>
+                  <option value="s1" data-jp="学士">S1</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-jp="入学年月">Mulai Sekolah (bulan-tahun)</label>
+                <input type="month" name="sekolah_mulai" required pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+              </div>
+              <div class="field">
+                <label data-jp="卒業年月">Lulus (bulan-tahun)</label>
+                <input type="month" name="sekolah_lulus" required pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+              </div>
+              <div class="field full">
+                <label data-jp="職歴（任意）">Pengalaman Kerja <span class="opt">(opsional)</span></label>
+                <textarea name="pengalaman" placeholder="Contoh: Operator produksi di PT ABC" data-jp-placeholder="例：PT ABC 製造オペレーター"></textarea>
+              </div>
+              <div class="field">
+                <label data-jp="勤務開始年月（任意）">Mulai Bekerja (bulan-tahun) <span class="opt">(opsional)</span></label>
+                <input type="month" name="kerja_mulai" pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+              </div>
+              <div class="field">
+                <label data-jp="勤務終了年月（任意）">Selesai Bekerja (bulan-tahun) <span class="opt">(opsional)</span></label>
+                <input type="month" name="kerja_selesai" pattern="[0-9]{4}-[0-9]{2}" title="YYYY-MM" placeholder="YYYY-MM (contoh: 2019-07)" data-jp-placeholder="YYYY-MM（例：2019-07）">
+              </div>
+              <div class="field full">
+                <label data-jp="保有資格（資格名と取得年）">Sertifikat yang Dimiliki <span class="opt">(nama sertifikat &amp; tahun)</span></label>
+                <textarea name="sertifikat" required placeholder="Contoh: JFT-Basic A2 (2025), Sertifikat Las (2023), K3 (2022). Tulis 'Tidak ada' jika belum punya." data-jp-placeholder="例：JFT-Basic A2（2025）、溶接資格（2023）。ない場合は「なし」とご記入ください"></textarea>
+              </div>
+              <div class="field full">
+                <label data-jp="運転免許の種類">Jenis SIM</label>
+                <select name="jenis_sim" required>
+                  <option value="" data-jp="選択してください">Pilih salah satu</option>
+                  <option value="Tidak punya" data-jp="持っていない">Tidak punya SIM</option>
+                  <option value="SIM C" data-jp="SIM C（バイク）">SIM C (motor)</option>
+                  <option value="SIM A" data-jp="SIM A（普通車）">SIM A (mobil)</option>
+                  <option value="SIM A dan C" data-jp="SIM A と C">SIM A dan C</option>
+                  <option value="SIM B1" data-jp="SIM B1（大型車）">SIM B1 (kendaraan besar)</option>
+                  <option value="SIM B2" data-jp="SIM B2（大型トレーラー）">SIM B2 (trailer / kendaraan berat)</option>
+                  <option value="Lainnya" data-jp="その他">Lainnya</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 KELUARGA -->
+          <div class="form-block">
+            <div class="form-block-head">
+              <div class="num">03</div>
+              <h2 data-jp="家族情報">Data Keluarga</h2>
+              <p data-jp="ご家族の情報をご記入ください。">Isi data keluarga dan penghasilan orang tua.</p>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label data-jp="婚姻状況">Status Pernikahan</label>
+                <select name="status_nikah" required>
+                  <option value="" data-jp="選択してください">Pilih salah satu</option>
+                  <option value="Belum menikah" data-jp="未婚">Belum menikah</option>
+                  <option value="Menikah" data-jp="既婚">Menikah</option>
+                  <option value="Cerai" data-jp="離婚">Cerai</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-jp="配偶者の情報（既婚の場合）">Data Pasangan <span class="opt">(isi jika sudah menikah)</span></label>
+                <input type="text" name="pasangan" placeholder="Nama, usia, pekerjaan" data-jp-placeholder="氏名、年齢、職業">
+              </div>
+              <div class="field">
+                <label data-jp="父の月収">Penghasilan Ayah per Bulan</label>
+                <input type="text" name="gaji_ayah" required placeholder="Contoh: Rp 3.000.000 (isi 0 jika tidak bekerja)" data-jp-placeholder="例：Rp 3.000.000（無職の場合は0）">
+              </div>
+              <div class="field">
+                <label data-jp="母の月収">Penghasilan Ibu per Bulan</label>
+                <input type="text" name="gaji_ibu" required placeholder="Contoh: Rp 2.000.000 (isi 0 jika tidak bekerja)" data-jp-placeholder="例：Rp 2.000.000（無職の場合は0）">
+              </div>
+            </div>
+
+            <div class="family-title-row">
+              <h3 data-jp="家族構成">Anggota Keluarga</h3>
+              <p data-jp="ご家族全員（父・母・兄弟姉妹など）の情報をご記入ください。">Isi seluruh anggota keluarga (ayah, ibu, kakak, adik, dan lainnya). Klik tombol di bawah untuk menambah anggota.</p>
+            </div>
+            <div id="familyList"></div>
+            <button type="button" class="add-family" id="addFamily" data-jp="＋ 家族を追加">+ Tambah Anggota Keluarga</button>
+          </div>
+
+          <!-- 04 KESEHATAN -->
+          <div class="form-block">
+            <div class="form-block-head">
+              <div class="num">04</div>
+              <h2 data-jp="健康状態の履歴">Riwayat Kesehatan</h2>
+              <p data-jp="正直にご記入ください。選考と健康診断に使用されます。">Isi dengan jujur. Data ini dipakai untuk seleksi dan pemeriksaan kesehatan.</p>
+            </div>
+            <div class="field-grid">
+              <div class="field full">
+                <label data-jp="病歴">Riwayat Penyakit</label>
+                <textarea name="riwayat_penyakit" required placeholder="Tulis 'Tidak ada' jika tidak pernah sakit parah" data-jp-placeholder="重い病気の経験がない場合は「なし」とご記入ください"></textarea>
+              </div>
+              <div class="field">
+                <label data-jp="タトゥーの有無">Memiliki Tato</label>
+                <select name="tato" required>
+                  <option value="" data-jp="選択してください">Pilih salah satu</option>
+                  <option value="Ya" data-jp="はい">Ya</option>
+                  <option value="Tidak" data-jp="いいえ">Tidak</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-jp="飲酒">Minum Alkohol</label>
+                <select name="alkohol" required>
+                  <option value="" data-jp="選択してください">Pilih salah satu</option>
+                  <option value="Tidak" data-jp="いいえ">Tidak</option>
+                  <option value="Kadang-kadang" data-jp="時々">Kadang-kadang</option>
+                  <option value="Rutin" data-jp="常に">Rutin</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-jp="喫煙">Merokok</label>
+                <select name="rokok" required>
+                  <option value="" data-jp="選択してください">Pilih salah satu</option>
+                  <option value="Tidak" data-jp="いいえ">Tidak</option>
+                  <option value="Kadang-kadang" data-jp="時々">Kadang-kadang</option>
+                  <option value="Rutin" data-jp="常に">Rutin</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 JEPANG & MOTIVASI -->
+          <div class="form-block">
+            <div class="form-block-head">
+              <div class="num">05</div>
+              <h2 data-jp="日本での経験・動機">Pengalaman Jepang &amp; Motivasi</h2>
+              <p data-jp="日本での経験と志望動機をご記入ください。">Ceritakan pengalaman Anda terkait Jepang, motivasi, dan target tabungan.</p>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label data-jp="日本への渡航経験">Pernah ke Jepang</label>
+                <select name="pernah_jepang" required>
+                  <option value="" data-jp="選択してください">Pilih salah satu</option>
+                  <option value="Ya" data-jp="はい">Ya</option>
+                  <option value="Tidak" data-jp="いいえ">Tidak</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-jp="面接の経験">Pernah Ikut Mensetsu (wawancara kerja)</label>
+                <select name="pernah_mensetsu" required>
+                  <option value="" data-jp="選択してください">Pilih salah satu</option>
+                  <option value="Ya" data-jp="はい">Ya</option>
+                  <option value="Tidak" data-jp="いいえ">Tidak</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-jp="渡航経験の詳細（任意）">Keterangan Pernah ke Jepang <span class="opt">(opsional)</span></label>
+                <input type="text" name="detail_jepang" placeholder="Tahun, tujuan, lama tinggal" data-jp-placeholder="年、目的、滞在期間">
+              </div>
+              <div class="field">
+                <label data-jp="面接経験の詳細（任意）">Keterangan Mensetsu <span class="opt">(opsional)</span></label>
+                <input type="text" name="detail_mensetsu" placeholder="Berapa kali, perusahaan, hasil" data-jp-placeholder="回数、会社名、結果">
+              </div>
+              <div class="field full">
+                <label data-jp="日本へ行く動機（志望動機）">Motivasi ke Jepang</label>
+                <textarea name="motivasi" required placeholder="Ceritakan alasan Anda ingin bekerja di Jepang" data-jp-placeholder="日本で働きたい理由をご記入ください"></textarea>
+              </div>
+              <div class="field">
+                <label data-jp="貯金目標（百万ルピア）">Target Menabung (juta rupiah)</label>
+                <input type="number" name="target_tabungan" required min="0" step="any" placeholder="Contoh: 100" data-jp-placeholder="例：100">
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 PROFIL PRIBADI (BARU) -->
+          <div class="form-block">
+            <div class="form-block-head">
+              <div class="num">06</div>
+              <h2 data-jp="自己紹介">Profil Pribadi</h2>
+              <p data-jp="長所・短所・趣味を正直にご記入ください。面接の参考になります。">Isi dengan jujur. Data ini membantu persiapan wawancara (mensetsu).</p>
+            </div>
+            <div class="field-grid">
+              <div class="field full">
+                <label data-jp="長所">Kelebihan</label>
+                <textarea name="kelebihan" required placeholder="Contoh: disiplin, teliti, cepat belajar" data-jp-placeholder="例：規律正しい、丁寧、学ぶのが早い"></textarea>
+              </div>
+              <div class="field full">
+                <label data-jp="短所">Kekurangan</label>
+                <textarea name="kekurangan" required placeholder="Contoh: kadang terlalu perfeksionis" data-jp-placeholder="例：時々完璧主義になりすぎる"></textarea>
+              </div>
+              <div class="field full">
+                <label data-jp="趣味">Hobi</label>
+                <input type="text" name="hobi" required placeholder="Contoh: olahraga, memasak, membaca" data-jp-placeholder="例：スポーツ、料理、読書">
+              </div>
+            </div>
+          </div>
+
+          <!-- 07 PROGRAM -->
+          <div class="form-block">
+            <div class="form-block-head">
+              <div class="num">07</div>
               <h2 data-jp="希望プログラム">Program yang Diminati</h2>
               <p data-jp="ご希望のプログラムを選択してください。">Pilih jalur program yang ingin Anda ikuti.</p>
             </div>
@@ -421,13 +640,23 @@
             </div>
           </div>
 
+          <!-- 08 DOKUMEN -->
           <div class="form-block">
             <div class="form-block-head">
-              <div class="num">03</div>
+              <div class="num">08</div>
               <h2 data-jp="必要書類のアップロード">Unggah Dokumen</h2>
-              <p data-jp="ファイル形式：JPG、PNG、または PDF（各最大5MB）。">Format file: JPG, PNG, atau PDF (maks. 5MB per file).</p>
+              <p data-jp="ファイル形式：JPG、PNG、または PDF（各最大5MB）。証明写真は必須です。">Format file: JPG, PNG, atau PDF (maks. 5MB per file). Pas foto wajib diunggah.</p>
             </div>
             <div class="field-grid">
+              <div class="field full">
+                <label data-jp="証明写真（必須）">Pas Foto Terbaru <span class="opt">(wajib)</span></label>
+                <div class="upload-field">
+                  <input type="file" name="file_foto" accept="image/*" required>
+                  <div class="upload-label" data-jp="クリックしてアップロード">Klik untuk unggah</div>
+                  <div class="upload-hint" data-jp="背景白、正面向き">Latar belakang putih, tampak depan</div>
+                  <div class="file-chosen"></div>
+                </div>
+              </div>
               <div class="field">
                 <label data-jp="身分証明書（KTP）">KTP</label>
                 <div class="upload-field">
@@ -443,15 +672,6 @@
                   <input type="file" name="file_ijazah" accept="image/*,.pdf">
                   <div class="upload-label" data-jp="クリックしてアップロード">Klik untuk unggah</div>
                   <div class="upload-hint" data-jp="JPG、PNG、PDF">JPG, PNG, atau PDF</div>
-                  <div class="file-chosen"></div>
-                </div>
-              </div>
-              <div class="field full">
-                <label data-jp="証明写真">Pas Foto Terbaru</label>
-                <div class="upload-field">
-                  <input type="file" name="file_foto" accept="image/*">
-                  <div class="upload-label" data-jp="クリックしてアップロード">Klik untuk unggah</div>
-                  <div class="upload-hint" data-jp="背景白、正面向き">Latar belakang putih, tampak depan</div>
                   <div class="file-chosen"></div>
                 </div>
               </div>
@@ -519,18 +739,16 @@
   // ---- Language toggle (sinkron dengan index.html) ----
   const langToggle = document.getElementById('langToggle');
   const langLabel = document.getElementById('langLabel');
-  const i18nEls = document.querySelectorAll('[data-jp]');
-  i18nEls.forEach(el => { el.dataset.id = el.innerHTML; });
-
-  const i18nPlaceholderEls = document.querySelectorAll('[data-jp-placeholder]');
-  i18nPlaceholderEls.forEach(el => { el.dataset.idPlaceholder = el.getAttribute('placeholder') || ''; });
+  document.querySelectorAll('[data-jp]').forEach(el => { el.dataset.id = el.innerHTML; });
+  document.querySelectorAll('[data-jp-placeholder]').forEach(el => { el.dataset.idPlaceholder = el.getAttribute('placeholder') || ''; });
 
   function applyLang(lang){
     document.documentElement.setAttribute('lang', lang === 'jp' ? 'ja' : 'id');
-    i18nEls.forEach(el => { el.innerHTML = lang === 'jp' ? el.dataset.jp : el.dataset.id; });
-    i18nPlaceholderEls.forEach(el => { el.setAttribute('placeholder', lang === 'jp' ? el.dataset.jpPlaceholder : el.dataset.idPlaceholder); });
+    document.querySelectorAll('[data-jp]').forEach(el => { el.innerHTML = lang === 'jp' ? el.dataset.jp : el.dataset.id; });
+    document.querySelectorAll('[data-jp-placeholder]').forEach(el => { el.setAttribute('placeholder', lang === 'jp' ? el.dataset.jpPlaceholder : el.dataset.idPlaceholder); });
     if(langLabel) langLabel.textContent = lang === 'jp' ? 'Indonesia' : '日本語';
     try{ localStorage.setItem('tekipaki-lang', lang); }catch(e){ /* storage unavailable */ }
+    if(typeof renumberFamily === 'function') renumberFamily();
   }
   let currentLang = 'id';
   try{ currentLang = localStorage.getItem('tekipaki-lang') || 'id'; }catch(e){ /* storage unavailable */ }
@@ -562,6 +780,53 @@
       }
     });
   });
+
+  // ---- Anggota keluarga (baris dinamis) ----
+  function renumberFamily(){
+    const rows = document.querySelectorAll('.family-row');
+    rows.forEach((r, i) => {
+      r.querySelector('.fam-title').textContent = (currentLang === 'jp' ? '家族 ' : 'Anggota ') + (i + 1);
+      r.querySelector('.fam-remove').style.display = rows.length > 1 ? '' : 'none';
+    });
+  }
+  function addFamilyRow(){
+    const row = document.createElement('div');
+    row.className = 'family-row';
+    row.innerHTML = `
+      <div class="family-row-head">
+        <strong class="fam-title"></strong>
+        <button type="button" class="fam-remove" data-id="Hapus" data-jp="削除">Hapus</button>
+      </div>
+      <div class="field-grid">
+        <div class="field full">
+          <label data-id="Nama" data-jp="氏名">Nama</label>
+          <input type="text" class="fam-nama" required placeholder="Nama lengkap" data-id-placeholder="Nama lengkap" data-jp-placeholder="氏名（フルネーム）">
+        </div>
+        <div class="field">
+          <label data-id="Keterangan Hubungan" data-jp="続柄">Keterangan Hubungan</label>
+          <input type="text" class="fam-hubungan" list="famRelations" required placeholder="Contoh: Ayah, Ibu, Kakak, Adik" data-id-placeholder="Contoh: Ayah, Ibu, Kakak, Adik" data-jp-placeholder="例：父、母、兄、妹">
+        </div>
+        <div class="field">
+          <label data-id="Jenis Pekerjaan" data-jp="職業">Jenis Pekerjaan</label>
+          <input type="text" class="fam-pekerjaan" required placeholder="Contoh: Petani (isi 'Tidak bekerja' jika tidak ada)" data-id-placeholder="Contoh: Petani (isi 'Tidak bekerja' jika tidak ada)" data-jp-placeholder="例：農業（無職の場合は「無職」）">
+        </div>
+        <div class="field full">
+          <label data-id="Gaji per Bulan" data-jp="月収">Gaji per Bulan</label>
+          <input type="text" class="fam-gaji" required placeholder="Contoh: Rp 3.000.000 (isi 0 jika tidak bekerja)" data-id-placeholder="Contoh: Rp 3.000.000 (isi 0 jika tidak bekerja)" data-jp-placeholder="例：Rp 3.000.000（無職の場合は0）">
+        </div>
+      </div>`;
+    document.getElementById('familyList').appendChild(row);
+    row.querySelector('.fam-remove').addEventListener('click', () => { row.remove(); renumberFamily(); });
+    applyLang(currentLang);
+  }
+  const famDatalist = document.createElement('datalist');
+  famDatalist.id = 'famRelations';
+  ['Ayah','Ibu','Kakak','Adik','Suami','Istri','Anak','Kakek','Nenek','Paman','Bibi'].forEach(v => {
+    const o = document.createElement('option'); o.value = v; famDatalist.appendChild(o);
+  });
+  document.body.appendChild(famDatalist);
+  document.getElementById('addFamily').addEventListener('click', addFamilyRow);
+  addFamilyRow();
 
   // ---- Kirim data ke Google Apps Script (Sheets + Drive + email) ----
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycby8LLYxlSg7YvLOIV25uKUBYWejETgt-eP2wpmcxvOY9vvMup0jPIy4rHTo-pzGizHB/exec';      // URL "Web app" dari Apps Script
@@ -640,8 +905,14 @@
     try{
       const fd = new FormData(form);
       const fields = {};
-      ['nama','tanggal_lahir','tempat_lahir','jenis_kelamin','pendidikan','alamat',
-       'whatsapp','email','pengalaman','program','bidang'].forEach(k => { fields[k] = (fd.get(k) || '').toString().trim(); });
+      fd.forEach((v, k) => { if(typeof v === 'string' && k !== 'website'){ fields[k] = v.trim(); } });
+      // Gabungkan semua anggota keluarga ke satu kolom
+      const famRows = [...document.querySelectorAll('.family-row')].map((r, i) => {
+        const g = c => r.querySelector(c).value.trim();
+        return (i + 1) + '. ' + g('.fam-nama') + ' | Hubungan: ' + g('.fam-hubungan') + ' | Pekerjaan: ' + g('.fam-pekerjaan') + ' | Gaji: ' + g('.fam-gaji');
+      });
+      fields.anggota_keluarga = famRows.join('\n');
+      fields.jumlah_anggota_keluarga = String(famRows.length);
 
       const files = {
         ktp:    await filePayload(form.elements['file_ktp'].files[0]),
@@ -661,6 +932,8 @@
       successBox.classList.add('show');
       successBox.scrollIntoView({behavior:'smooth', block:'center'});
       form.reset();
+      document.getElementById('familyList').innerHTML = '';
+      addFamilyRow();
       document.querySelectorAll('.file-chosen').forEach(el => { el.style.display='none'; el.textContent=''; });
     }catch(err){
       if(String(err.message).startsWith('TOO_BIG:')){
