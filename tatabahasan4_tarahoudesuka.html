@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>〜たらどうですか | Tata Bahasa JLPT N4</title>
+
+<style>
+:root{
+    --navy:#001f3f;
+    --navy2:#002a54;
+    --navy3:#022655;
+    --gold:#facc15;
+    --gold2:#ffd700;
+    --text:#001f3f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif;}
+
+body{background:#ffffff;color:var(--text);}
+
+/* NAVBAR */
+#navbar{position:sticky;top:0;z-index:999;background:#001530;border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;}
+.nav-left{display:flex;align-items:center;}
+.nav-right{display:flex;gap:8px;align-items:center;}
+.home-btn{display:flex;align-items:center;gap:8px;background:var(--gold);color:#001530;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;}
+.home-btn:hover{opacity:.85;}
+.home-icon{width:24px;height:24px;object-fit:cover;border-radius:4px;}
+.dropdown{position:relative;}
+.dropdown-btn{background:none;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;}
+.dropdown-btn:hover{background:var(--gold);color:#001530;}
+.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:#022655;border-radius:10px;overflow:hidden;min-width:220px;box-shadow:0 8px 20px rgba(0,0,0,.4);}
+.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none;}
+.dropdown-menu a:hover{background:var(--gold);color:#001530;}
+.show{display:block;}
+
+/* BURGER */
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:40px;background:none;border:2px solid var(--gold);border-radius:8px;cursor:pointer;}
+.burger span{display:block;width:22px;height:3px;background:var(--gold);border-radius:2px;transition:.3s;}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+@media(max-width:900px){
+    .burger{display:flex;}
+    .nav-right{display:none;position:absolute;top:100%;left:0;right:0;background:#001530;flex-direction:column;align-items:stretch;gap:10px;padding:14px 20px 20px;border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 8px 14px rgba(0,0,0,.35);max-height:calc(100vh - 62px);overflow-y:auto;}
+    .nav-right.open{display:flex;}
+    .dropdown-btn{width:100%;text-align:left;}
+    .dropdown-menu{position:static;margin-top:6px;box-shadow:none;min-width:0;}
+}
+
+/* HEADER */
+header{text-align:center;padding:60px 20px 50px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--navy) 0%,#062a52 100%);}
+header::before{content:"文法";position:absolute;font-size:340px;font-weight:900;color:rgba(250,204,21,.05);top:-90px;left:50%;transform:translateX(-50%);pointer-events:none;user-select:none;}
+.badge{display:inline-block;background:var(--gold);color:#001530;font-weight:bold;font-size:13px;letter-spacing:1px;padding:6px 16px;border-radius:999px;margin-bottom:18px;position:relative;}
+header h1{font-size:46px;color:#fff;margin-bottom:10px;position:relative;letter-spacing:1px;}
+header .romaji{color:var(--gold);font-size:18px;font-weight:600;position:relative;margin-bottom:8px;}
+header p{font-size:17px;color:#c9d6e8;max-width:600px;margin:0 auto;position:relative;}
+.back-btn-wrap{position:absolute;top:18px;left:20px;text-align:left;z-index:2;}
+.back-btn-wrap a{font-size:14px;color:#c9d6e8;text-decoration:none;font-weight:600;}
+.back-btn-wrap a:hover{color:var(--gold);text-decoration:underline;}
+
+/* CONTENT */
+main{max-width:900px;margin:0 auto;padding:30px 20px 20px;}
+
+.section{margin-top:34px;}
+.section-title{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.section-title .lvl{background:var(--navy);color:var(--gold);font-weight:bold;font-size:14px;padding:6px 14px;border-radius:8px;white-space:nowrap;}
+.section-title .line{flex:1;height:2px;background:linear-gradient(90deg,var(--navy),rgba(0,31,63,.05));}
+
+.box{border:2px solid var(--navy);border-radius:15px;padding:22px 22px;background:#fff;}
+.box p{line-height:1.7;margin-bottom:10px;}
+.box p:last-child{margin-bottom:0;}
+
+.formula{background:var(--navy);color:#fff;border-radius:15px;padding:22px;text-align:center;}
+.formula .big{font-size:26px;font-weight:bold;color:var(--gold);line-height:1.6;}
+.formula .small{font-size:14px;color:#c9d6e8;margin-top:6px;}
+
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px;}
+th{background:var(--navy);color:var(--gold);padding:10px 12px;text-align:left;font-size:14px;}
+td{padding:10px 12px;border-bottom:1px solid #dde3ee;}
+tr:nth-child(even) td{background:#f5f8fc;}
+.table-wrap{overflow-x:auto;border-radius:12px;border:2px solid var(--navy);}
+.table-wrap table{margin-top:0;}
+
+.example{border:2px solid var(--navy);border-radius:15px;padding:18px 20px;margin-bottom:14px;position:relative;}
+.example .no{display:block;font-size:12px;font-weight:bold;color:var(--gold2);letter-spacing:1px;margin-bottom:6px;background:var(--navy);width:fit-content;padding:2px 10px;border-radius:6px;}
+.example .jp{font-size:22px;font-weight:bold;line-height:1.9;}
+.example .ro{font-size:14px;color:#556;margin-top:2px;}
+.example .id{font-size:15px;margin-top:6px;color:#2b3a55;font-style:italic;}
+.example b{color:#b8860b;}
+rt{font-size:10px;font-weight:normal;color:#556;}
+
+.note{background:#fffbe6;border-left:6px solid var(--gold);border-radius:10px;padding:16px 18px;margin-top:14px;line-height:1.7;}
+.note b{color:#7a5c00;}
+.warn{background:#fff1f0;border-left:6px solid #e05a4f;}
+.warn b{color:#a3281e;}
+
+.dialog{border:2px solid var(--navy);border-radius:15px;padding:18px 20px;}
+.dialog .line-d{margin-bottom:14px;}
+.dialog .who{display:inline-block;background:var(--navy);color:var(--gold);font-weight:bold;font-size:13px;padding:2px 10px;border-radius:6px;margin-bottom:4px;}
+.dialog .jp{font-size:19px;font-weight:bold;line-height:1.8;}
+.dialog .id{font-size:14px;color:#2b3a55;font-style:italic;}
+
+.quiz-item{border:2px solid var(--navy);border-radius:15px;padding:16px 20px;margin-bottom:12px;}
+.quiz-item .q{font-size:18px;font-weight:bold;line-height:1.8;}
+.quiz-item .q-id{font-size:14px;color:#556;font-style:italic;margin-bottom:8px;}
+.quiz-item details summary{cursor:pointer;color:var(--navy);font-weight:bold;background:var(--gold);display:inline-block;padding:6px 14px;border-radius:8px;font-size:14px;}
+.quiz-item details summary:hover{opacity:.85;}
+.quiz-item details .ans{margin-top:10px;font-size:16px;line-height:1.7;}
+
+.nav-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;}
+.nav-bottom a{background:var(--navy);color:var(--gold);text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:12px;transition:.25s;}
+.nav-bottom a:hover{background:var(--gold);color:var(--navy);}
+
+footer{text-align:center;padding:30px;color:#666;font-size:14px;}
+
+@media(max-width:600px){
+    header h1{font-size:30px;}
+    header::before{font-size:200px;}
+    .example .jp{font-size:19px;}
+    .formula .big{font-size:20px;}
+}
+
+/* BACK TO TOP */
+#backToTop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--navy);color:var(--gold);font-size:22px;font-weight:bold;line-height:1;cursor:pointer;z-index:998;box-shadow:0 6px 16px rgba(0,31,63,.35);opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s;}
+#backToTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+#backToTop:hover{background:var(--gold);color:var(--navy);}
+@media(max-width:600px){#backToTop{width:42px;height:42px;right:14px;bottom:14px;}}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<div class="navbar-inner">
+
+<div class="nav-left">
+<a href="jfta2.html" class="home-btn">
+<svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/>
+</svg>
+HOME
+</a>
+</div>
+
+<button class="burger" id="burger" onclick="toggleBurger()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="nav-right" id="navMenu">
+
+  <div class="dropdown">
+    <button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
+    <div class="dropdown-menu" id="materi">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button>
+    <div class="dropdown-menu" id="quiz">
+      <a href="ujianjfta3test1.html">SOAL JFT A — TEST 1</a>
+      <a href="ujianjfta3test2.html">SOAL JFT A — TEST 2</a>
+      <a href="ujianjfta3test3.html">SOAL JFT A — TEST 3</a>
+      <a href="ujianjfta3test4.html">SOAL JFT A — TEST 4</a>
+      <a href="ujianjfta3test5.html">SOAL JFT A — TEST 5</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button>
+    <div class="dropdown-menu" id="kanjiquiz">
+      <a href="quizkanji1.html">QUIZ KANJI 1</a>
+      <a href="quizkanji2.html">QUIZ KANJI 2</a>
+      <a href="quizkanji3.html">QUIZ KANJI 3</a>
+      <a href="quizkanji4.html">QUIZ KANJI 4</a>
+      <a href="quizkanji5.html">QUIZ KANJI 5</a>
+    </div>
+  </div>
+
+</div>
+
+</div>
+</nav>
+
+<header>
+    <div class="back-btn-wrap">
+        <a href="materitatabahasa.html">← Kembali ke Materi Tata Bahasa</a>
+    </div>
+    <span class="badge">JLPT N4 GRAMMAR · POLA 51</span>
+    <h1>〜たらどうですか</h1>
+    <div class="romaji">~tara dou desu ka</div>
+    <p>Bagaimana kalau melakukan ~ (memberi saran)</p>
+</header>
+
+<main>
+
+<!-- ARTI -->
+<div class="section">
+    <div class="section-title"><span class="lvl">ARTI</span><span class="line"></span></div>
+    <div class="box">
+        <p>Pola <b>〜たらどうですか</b> dipakai untuk <b>memberi saran</b> atau anjuran kepada lawan bicara dengan nada lembut. Artinya kurang lebih <b>"Bagaimana kalau kamu ~?"</b> atau <b>"Sebaiknya ~ saja, bagaimana?"</b></p>
+        <p>Biasanya dipakai ketika lawan bicara sedang punya masalah, kesulitan, atau bingung, lalu kita menawarkan solusi.</p>
+    </div>
+</div>
+
+<!-- RUMUS -->
+<div class="section">
+    <div class="section-title"><span class="lvl">RUMUS</span><span class="line"></span></div>
+    <div class="formula">
+        <div class="big">Kata kerja bentuk た + ら + どうですか</div>
+        <div class="small">V(た) + ら + どうですか／どうでしょうか／どう？</div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px;">
+    <table>
+        <tr><th>Kelompok</th><th>Kamus</th><th>Bentuk た</th><th>Kalimat saran</th></tr>
+        <tr><td>Kelompok 1</td><td>休む (yasumu)</td><td>休んだ</td><td>休んだらどうですか</td></tr>
+        <tr><td>Kelompok 1</td><td>行く (iku)</td><td>行った</td><td>行ったらどうですか</td></tr>
+        <tr><td>Kelompok 1</td><td>書く (kaku)</td><td>書いた</td><td>書いたらどうですか</td></tr>
+        <tr><td>Kelompok 1</td><td>話す (hanasu)</td><td>話した</td><td>話したらどうですか</td></tr>
+        <tr><td>Kelompok 2</td><td>食べる (taberu)</td><td>食べた</td><td>食べたらどうですか</td></tr>
+        <tr><td>Kelompok 2</td><td>見る (miru)</td><td>見た</td><td>見たらどうですか</td></tr>
+        <tr><td>Kelompok 3</td><td>する (suru)</td><td>した</td><td>したらどうですか</td></tr>
+        <tr><td>Kelompok 3</td><td>来る (kuru)</td><td>来た</td><td>来たらどうですか</td></tr>
+    </table>
+    </div>
+</div>
+
+<!-- TINGKAT KESOPANAN -->
+<div class="section">
+    <div class="section-title"><span class="lvl">TINGKAT KESOPANAN</span><span class="line"></span></div>
+    <div class="table-wrap">
+    <table>
+        <tr><th>Bentuk</th><th>Kesan</th></tr>
+        <tr><td>〜たらどう？</td><td>Santai, untuk teman / keluarga</td></tr>
+        <tr><td>〜たらどうですか</td><td>Sopan, bentuk standar</td></tr>
+        <tr><td>〜たらどうでしょうか</td><td>Lebih halus dan tidak memaksa</td></tr>
+    </table>
+    </div>
+</div>
+
+<!-- CONTOH -->
+<div class="section">
+    <div class="section-title"><span class="lvl">CONTOH KALIMAT</span><span class="line"></span></div>
+
+    <div class="example">
+        <span class="no">CONTOH 1</span>
+        <div class="jp"><ruby>疲<rt>つか</rt></ruby>れているなら、<ruby>少<rt>すこ</rt></ruby>し<ruby>休<rt>やす</rt></ruby><b>んだらどうですか</b>。</div>
+        <div class="ro">Tsukarete iru nara, sukoshi yasun<b>dara dou desu ka</b>.</div>
+        <div class="id">Kalau capek, bagaimana kalau istirahat sebentar?</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 2</span>
+        <div class="jp"><ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いなら、<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby><b>んだらどうですか</b>。</div>
+        <div class="ro">Atama ga itai nara, kusuri o non<b>dara dou desu ka</b>.</div>
+        <div class="id">Kalau kepalamu sakit, bagaimana kalau minum obat?</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 3</span>
+        <div class="jp">わからないことがあったら、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>聞<rt>き</rt></ruby>い<b>たらどうですか</b>。</div>
+        <div class="ro">Wakaranai koto ga attara, sensei ni kii<b>tara dou desu ka</b>.</div>
+        <div class="id">Kalau ada yang tidak dimengerti, bagaimana kalau bertanya kepada guru?</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 4</span>
+        <div class="jp"><ruby>日本語<rt>にほんご</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>になりたいなら、<ruby>毎日<rt>まいにち</rt></ruby><ruby>日本<rt>にほん</rt></ruby>のドラマを<ruby>見<rt>み</rt></ruby><b>たらどうですか</b>。</div>
+        <div class="ro">Nihongo ga jouzu ni naritai nara, mainichi Nihon no dorama o mi<b>tara dou desu ka</b>.</div>
+        <div class="id">Kalau ingin pandai bahasa Jepang, bagaimana kalau menonton drama Jepang setiap hari?</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 5</span>
+        <div class="jp"><ruby>忙<rt>いそが</rt></ruby>しいなら、その<ruby>仕事<rt>しごと</rt></ruby>は<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>頼<rt>たの</rt></ruby>ん<b>だらどうですか</b>。</div>
+        <div class="ro">Isogashii nara, sono shigoto wa Tanaka-san ni tanon<b>dara dou desu ka</b>.</div>
+        <div class="id">Kalau sibuk, bagaimana kalau pekerjaan itu diminta tolong ke Tanaka-san?</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 6</span>
+        <div class="jp">そんなに<ruby>心配<rt>しんぱい</rt></ruby>なら、<ruby>一度<rt>いちど</rt></ruby><ruby>医者<rt>いしゃ</rt></ruby>に<ruby>診<rt>み</rt></ruby>てもらっ<b>たらどうですか</b>。</div>
+        <div class="ro">Sonna ni shinpai nara, ichido isha ni mite morat<b>tara dou desu ka</b>.</div>
+        <div class="id">Kalau sekhawatir itu, bagaimana kalau diperiksakan ke dokter sekali saja?</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 7 (SANTAI)</span>
+        <div class="jp">あついね。<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>け<b>たらどう</b>？</div>
+        <div class="ro">Atsui ne. Mado o ake<b>tara dou</b>?</div>
+        <div class="id">Panas ya. Bagaimana kalau jendelanya dibuka?</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 8 (LEBIH HALUS)</span>
+        <div class="jp">もう<ruby>少<rt>すこ</rt></ruby>し<ruby>待<rt>ま</rt></ruby>っ<b>たらどうでしょうか</b>。</div>
+        <div class="ro">Mou sukoshi mat<b>tara dou deshou ka</b>.</div>
+        <div class="id">Bagaimana kalau menunggu sedikit lebih lama lagi?</div>
+    </div>
+</div>
+
+<!-- DIALOG -->
+<div class="section">
+    <div class="section-title"><span class="lvl">PERCAKAPAN</span><span class="line"></span></div>
+    <div class="dialog">
+        <div class="line-d">
+            <span class="who">A</span>
+            <div class="jp"><ruby>最近<rt>さいきん</rt></ruby>、<ruby>夜<rt>よる</rt></ruby>よく<ruby>眠<rt>ねむ</rt></ruby>れないんです。</div>
+            <div class="id">Akhir-akhir ini saya sulit tidur nyenyak di malam hari.</div>
+        </div>
+        <div class="line-d">
+            <span class="who">B</span>
+            <div class="jp">そうですか。<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>にスマホを<ruby>見<rt>み</rt></ruby>ないようにし<b>たらどうですか</b>。</div>
+            <div class="id">Begitu ya. Bagaimana kalau berusaha tidak melihat HP sebelum tidur?</div>
+        </div>
+        <div class="line-d">
+            <span class="who">A</span>
+            <div class="jp">なるほど。やってみます。</div>
+            <div class="id">Oh begitu. Akan saya coba.</div>
+        </div>
+    </div>
+</div>
+
+<!-- PERBANDINGAN -->
+<div class="section">
+    <div class="section-title"><span class="lvl">BEDANYA DENGAN POLA MIRIP</span><span class="line"></span></div>
+    <div class="table-wrap">
+    <table>
+        <tr><th>Pola</th><th>Fungsi</th><th>Contoh</th></tr>
+        <tr>
+            <td>〜たらどうですか</td>
+            <td>Saran untuk lawan bicara (solusi atas masalahnya)</td>
+            <td>薬を飲んだらどうですか。<br><i>Bagaimana kalau minum obat?</i></td>
+        </tr>
+        <tr>
+            <td>〜たほうがいいです</td>
+            <td>Anjuran yang lebih kuat, "sebaiknya"</td>
+            <td>薬を飲んだほうがいいです。<br><i>Sebaiknya minum obat.</i></td>
+        </tr>
+        <tr>
+            <td>〜ませんか</td>
+            <td>Ajakan untuk melakukan bersama</td>
+            <td>一緒に食べませんか。<br><i>Mau makan bersama?</i></td>
+        </tr>
+    </table>
+    </div>
+</div>
+
+<!-- CATATAN -->
+<div class="section">
+    <div class="section-title"><span class="lvl">CATATAN PENTING</span><span class="line"></span></div>
+
+    <div class="note">
+        <b>1. Hanya untuk memberi saran.</b> Pola ini dipakai ketika kita menyarankan sesuatu kepada orang lain, bukan untuk menawarkan diri sendiri atau mengajak bersama.
+    </div>
+
+    <div class="note">
+        <b>2. Kata kerja harus bentuk た.</b> Jangan memakai bentuk kamus atau bentuk ます. Contoh yang salah: ✕ 休むらどうですか / ✕ 休みますらどうですか. Yang benar: ○ 休んだらどうですか.
+    </div>
+
+    <div class="note warn">
+        <b>3. Hati-hati dengan atasan.</b> Kepada orang yang lebih tinggi kedudukannya (guru, atasan, orang yang lebih tua), pola ini bisa terdengar seperti menggurui. Dalam situasi itu lebih aman memakai bentuk yang lebih halus seperti 〜てはいかがですか, atau cukup 〜たらどうでしょうか.
+    </div>
+
+    <div class="note">
+        <b>4. Nada suara berpengaruh.</b> Kalau diucapkan dengan nada menurun dan tegas, kalimat ini bisa terdengar seperti perintah atau kritik halus. Ucapkan dengan nada naik di akhir kalimat agar terdengar seperti saran yang ramah.
+    </div>
+</div>
+
+<!-- LATIHAN -->
+<div class="section">
+    <div class="section-title"><span class="lvl">LATIHAN</span><span class="line"></span></div>
+
+    <div class="quiz-item">
+        <div class="q">1. <ruby>熱<rt>ねつ</rt></ruby>があるなら、<ruby>病院<rt>びょういん</rt></ruby>に（<ruby>行<rt>い</rt></ruby>く）＿＿＿＿＿＿。</div>
+        <div class="q-id">Kalau demam, bagaimana kalau pergi ke rumah sakit?</div>
+        <details><summary>Lihat jawaban</summary><div class="ans"><b>行ったらどうですか</b> (行く → 行った)</div></details>
+    </div>
+
+    <div class="quiz-item">
+        <div class="q">2. <ruby>漢字<rt>かんじ</rt></ruby>が<ruby>覚<rt>おぼ</rt></ruby>えられないなら、<ruby>何度<rt>なんど</rt></ruby>も（<ruby>書<rt>か</rt></ruby>く）＿＿＿＿＿＿。</div>
+        <div class="q-id">Kalau tidak bisa menghafal kanji, bagaimana kalau menulisnya berkali-kali?</div>
+        <details><summary>Lihat jawaban</summary><div class="ans"><b>書いたらどうですか</b> (書く → 書いた)</div></details>
+    </div>
+
+    <div class="quiz-item">
+        <div class="q">3. <ruby>道<rt>みち</rt></ruby>がわからないなら、<ruby>交番<rt>こうばん</rt></ruby>で（<ruby>聞<rt>き</rt></ruby>く）＿＿＿＿＿＿。</div>
+        <div class="q-id">Kalau tidak tahu jalan, bagaimana kalau bertanya di pos polisi?</div>
+        <details><summary>Lihat jawaban</summary><div class="ans"><b>聞いたらどうですか</b> (聞く → 聞いた)</div></details>
+    </div>
+
+    <div class="quiz-item">
+        <div class="q">4. Terjemahkan: "Bagaimana kalau kamu mencoba berbicara dengan ibumu?"</div>
+        <details><summary>Lihat jawaban</summary><div class="ans"><b>お母さんに話してみたらどうですか。</b><br>Okaasan ni hanashite mitara dou desu ka.</div></details>
+    </div>
+</div>
+
+<div class="nav-bottom">
+    <a href="materitatabahasa.html">← Daftar Tata Bahasa</a>
+    <a href="#navbar">Kembali ke Atas ↑</a>
+</div>
+
+</main>
+
+<footer>
+© Tekipaki Japanese Learning
+</footer>
+
+<button id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas">↑</button>
+
+<script>
+//============================
+// DROPDOWN
+//============================
+function toggleDropdown(id){
+    document.querySelectorAll(".dropdown-menu").forEach(function(menu){
+        if(menu.id!=id){ menu.classList.remove("show"); }
+    });
+    document.getElementById(id).classList.toggle("show");
+}
+
+document.addEventListener("click",function(e){
+    if(!e.target.closest(".dropdown")){
+        document.querySelectorAll(".dropdown-menu").forEach(function(menu){
+            menu.classList.remove("show");
+        });
+    }
+});
+
+//============================
+// BURGER MENU
+//============================
+function toggleBurger(){
+    document.getElementById("burger").classList.toggle("open");
+    document.getElementById("navMenu").classList.toggle("open");
+}
+
+function closeBurger(){
+    document.getElementById("burger").classList.remove("open");
+    document.getElementById("navMenu").classList.remove("open");
+}
+
+document.addEventListener("click", function(e){
+    if(!e.target.closest("#navbar")){ closeBurger(); }
+});
+
+window.addEventListener("resize", function(){
+    if(window.innerWidth > 900){ closeBurger(); }
+});
+
+//============================
+// BACK TO TOP
+//============================
+const backToTopBtn = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function(){
+    if(window.scrollY > 300){
+        backToTopBtn.classList.add("show");
+    }else{
+        backToTopBtn.classList.remove("show");
+    }
+});
+
+function scrollToTop(){
+    window.scrollTo({ top:0, behavior:"smooth" });
+}
+</script>
+
+</body>
+</html>
