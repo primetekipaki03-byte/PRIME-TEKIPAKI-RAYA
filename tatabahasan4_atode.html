@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>〜後で | Tata Bahasa JLPT N4</title>
+
+<style>
+:root{
+    --navy:#001f3f;
+    --navy2:#002a54;
+    --navy3:#022655;
+    --gold:#facc15;
+    --gold2:#ffd700;
+    --text:#001f3f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif;}
+
+body{background:#ffffff;color:var(--text);}
+
+/* NAVBAR */
+#navbar{position:sticky;top:0;z-index:999;background:#001530;border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.navbar-inner{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;}
+.nav-left{display:flex;align-items:center;}
+.nav-right{display:flex;gap:8px;align-items:center;}
+.home-btn{display:flex;align-items:center;gap:8px;background:var(--gold);color:#001530;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:bold;}
+.home-btn:hover{opacity:.85;}
+.home-icon{width:24px;height:24px;object-fit:cover;border-radius:4px;}
+.dropdown{position:relative;}
+.dropdown-btn{background:none;border:2px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;}
+.dropdown-btn:hover{background:var(--gold);color:#001530;}
+.dropdown-menu{display:none;position:absolute;top:45px;left:0;background:#022655;border-radius:10px;overflow:hidden;min-width:220px;box-shadow:0 8px 20px rgba(0,0,0,.4);}
+.dropdown-menu a{display:block;padding:12px 15px;color:#ffd700;text-decoration:none;}
+.dropdown-menu a:hover{background:var(--gold);color:#001530;}
+.show{display:block;}
+
+/* BURGER */
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:40px;background:none;border:2px solid var(--gold);border-radius:8px;cursor:pointer;}
+.burger span{display:block;width:22px;height:3px;background:var(--gold);border-radius:2px;transition:.3s;}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+@media(max-width:900px){
+    .burger{display:flex;}
+    .nav-right{display:none;position:absolute;top:100%;left:0;right:0;background:#001530;flex-direction:column;align-items:stretch;gap:10px;padding:14px 20px 20px;border-bottom:2px solid rgba(250,204,21,.25);box-shadow:0 8px 14px rgba(0,0,0,.35);max-height:calc(100vh - 62px);overflow-y:auto;}
+    .nav-right.open{display:flex;}
+    .dropdown-btn{width:100%;text-align:left;}
+    .dropdown-menu{position:static;margin-top:6px;box-shadow:none;min-width:0;}
+}
+
+/* HEADER */
+header{text-align:center;padding:60px 20px 50px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--navy) 0%,#062a52 100%);}
+header::before{content:"文法";position:absolute;font-size:340px;font-weight:900;color:rgba(250,204,21,.05);top:-90px;left:50%;transform:translateX(-50%);pointer-events:none;user-select:none;}
+.badge{display:inline-block;background:var(--gold);color:#001530;font-weight:bold;font-size:13px;letter-spacing:1px;padding:6px 16px;border-radius:999px;margin-bottom:18px;position:relative;}
+header h1{font-size:46px;color:#fff;margin-bottom:10px;position:relative;letter-spacing:1px;}
+header .romaji{color:var(--gold);font-size:18px;font-weight:600;position:relative;margin-bottom:8px;}
+header p{font-size:17px;color:#c9d6e8;max-width:600px;margin:0 auto;position:relative;}
+.back-btn-wrap{position:absolute;top:18px;left:20px;text-align:left;z-index:2;}
+.back-btn-wrap a{font-size:14px;color:#c9d6e8;text-decoration:none;font-weight:600;}
+.back-btn-wrap a:hover{color:var(--gold);text-decoration:underline;}
+
+/* CONTENT */
+main{max-width:900px;margin:0 auto;padding:30px 20px 20px;}
+
+.section{margin-top:34px;}
+.section-title{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.section-title .lvl{background:var(--navy);color:var(--gold);font-weight:bold;font-size:14px;padding:6px 14px;border-radius:8px;white-space:nowrap;}
+.section-title .line{flex:1;height:2px;background:linear-gradient(90deg,var(--navy),rgba(0,31,63,.05));}
+
+.box{border:2px solid var(--navy);border-radius:15px;padding:22px 22px;background:#fff;}
+.box p{line-height:1.7;margin-bottom:10px;}
+.box p:last-child{margin-bottom:0;}
+
+.formula{background:var(--navy);color:#fff;border-radius:15px;padding:22px;text-align:center;margin-bottom:12px;}
+.formula .big{font-size:26px;font-weight:bold;color:var(--gold);line-height:1.6;}
+.formula .small{font-size:14px;color:#c9d6e8;margin-top:6px;}
+
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px;}
+th{background:var(--navy);color:var(--gold);padding:10px 12px;text-align:left;font-size:14px;}
+td{padding:10px 12px;border-bottom:1px solid #dde3ee;vertical-align:top;}
+tr:nth-child(even) td{background:#f5f8fc;}
+.table-wrap{overflow-x:auto;border-radius:12px;border:2px solid var(--navy);}
+.table-wrap table{margin-top:0;}
+
+.example{border:2px solid var(--navy);border-radius:15px;padding:18px 20px;margin-bottom:14px;position:relative;}
+.example .no{display:block;font-size:12px;font-weight:bold;color:var(--gold2);letter-spacing:1px;margin-bottom:6px;background:var(--navy);width:fit-content;padding:2px 10px;border-radius:6px;}
+.example .jp{font-size:22px;font-weight:bold;line-height:1.9;}
+.example .ro{font-size:14px;color:#556;margin-top:2px;}
+.example .id{font-size:15px;margin-top:6px;color:#2b3a55;font-style:italic;}
+.example b{color:#b8860b;}
+rt{font-size:10px;font-weight:normal;color:#556;}
+
+.note{background:#fffbe6;border-left:6px solid var(--gold);border-radius:10px;padding:16px 18px;margin-top:14px;line-height:1.7;}
+.note b{color:#7a5c00;}
+.warn{background:#fff1f0;border-left:6px solid #e05a4f;}
+.warn b{color:#a3281e;}
+
+.dialog{border:2px solid var(--navy);border-radius:15px;padding:18px 20px;}
+.dialog .line-d{margin-bottom:14px;}
+.dialog .who{display:inline-block;background:var(--navy);color:var(--gold);font-weight:bold;font-size:13px;padding:2px 10px;border-radius:6px;margin-bottom:4px;}
+.dialog .jp{font-size:19px;font-weight:bold;line-height:1.8;}
+.dialog .id{font-size:14px;color:#2b3a55;font-style:italic;}
+
+.quiz-item{border:2px solid var(--navy);border-radius:15px;padding:16px 20px;margin-bottom:12px;}
+.quiz-item .q{font-size:18px;font-weight:bold;line-height:1.8;}
+.quiz-item .q-id{font-size:14px;color:#556;font-style:italic;margin-bottom:8px;}
+.quiz-item details summary{cursor:pointer;color:var(--navy);font-weight:bold;background:var(--gold);display:inline-block;padding:6px 14px;border-radius:8px;font-size:14px;}
+.quiz-item details summary:hover{opacity:.85;}
+.quiz-item details .ans{margin-top:10px;font-size:16px;line-height:1.7;}
+
+.nav-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;}
+.nav-bottom a{background:var(--navy);color:var(--gold);text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:12px;transition:.25s;}
+.nav-bottom a:hover{background:var(--gold);color:var(--navy);}
+
+footer{text-align:center;padding:30px;color:#666;font-size:14px;}
+
+@media(max-width:600px){
+    header h1{font-size:30px;}
+    header::before{font-size:200px;}
+    .example .jp{font-size:19px;}
+    .formula .big{font-size:20px;}
+}
+
+/* BACK TO TOP */
+#backToTop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--navy);color:var(--gold);font-size:22px;font-weight:bold;line-height:1;cursor:pointer;z-index:998;box-shadow:0 6px 16px rgba(0,31,63,.35);opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s;}
+#backToTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+#backToTop:hover{background:var(--gold);color:var(--navy);}
+@media(max-width:600px){#backToTop{width:42px;height:42px;right:14px;bottom:14px;}}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<div class="navbar-inner">
+
+<div class="nav-left">
+<a href="jfta2.html" class="home-btn">
+<svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/>
+</svg>
+HOME
+</a>
+</div>
+
+<button class="burger" id="burger" onclick="toggleBurger()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="nav-right" id="navMenu">
+
+  <div class="dropdown">
+    <button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
+    <div class="dropdown-menu" id="materi">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropdown-btn" onclick="toggleDropdown('quiz')">QUIZ JFT ▼</button>
+    <div class="dropdown-menu" id="quiz">
+      <a href="ujianjfta3test1.html">SOAL JFT A — TEST 1</a>
+      <a href="ujianjfta3test2.html">SOAL JFT A — TEST 2</a>
+      <a href="ujianjfta3test3.html">SOAL JFT A — TEST 3</a>
+      <a href="ujianjfta3test4.html">SOAL JFT A — TEST 4</a>
+      <a href="ujianjfta3test5.html">SOAL JFT A — TEST 5</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropdown-btn" onclick="toggleDropdown('kanjiquiz')">QUIZ KANJI ▼</button>
+    <div class="dropdown-menu" id="kanjiquiz">
+      <a href="quizkanji1.html">QUIZ KANJI 1</a>
+      <a href="quizkanji2.html">QUIZ KANJI 2</a>
+      <a href="quizkanji3.html">QUIZ KANJI 3</a>
+      <a href="quizkanji4.html">QUIZ KANJI 4</a>
+      <a href="quizkanji5.html">QUIZ KANJI 5</a>
+    </div>
+  </div>
+
+</div>
+
+</div>
+</nav>
+
+<header>
+    <div class="back-btn-wrap">
+        <a href="materitatabahasa.html">← Kembali ke Materi Tata Bahasa</a>
+    </div>
+    <span class="badge">JLPT N4 GRAMMAR · POLA 54</span>
+    <h1>〜後で</h1>
+    <div class="romaji">~ato de</div>
+    <p>Setelah melakukan ~</p>
+</header>
+
+<main>
+
+<!-- ARTI -->
+<div class="section">
+    <div class="section-title"><span class="lvl">ARTI</span><span class="line"></span></div>
+    <div class="box">
+        <p>Pola <b>〜後で（〜あとで）</b> berarti <b>"setelah ~"</b>. Dipakai untuk menyatakan bahwa suatu kegiatan dilakukan <b>setelah</b> kegiatan lain selesai.</p>
+        <p>Kegiatan yang disebut lebih dulu (sebelum あとで) terjadi lebih awal, dan kegiatan di akhir kalimat terjadi sesudahnya.</p>
+    </div>
+</div>
+
+<!-- RUMUS -->
+<div class="section">
+    <div class="section-title"><span class="lvl">RUMUS</span><span class="line"></span></div>
+
+    <div class="formula">
+        <div class="big">Kata kerja bentuk た + あとで</div>
+        <div class="small">Contoh: 食べたあとで ／ 終わったあとで ／ 見たあとで</div>
+    </div>
+
+    <div class="formula">
+        <div class="big">Kata benda + の + あとで</div>
+        <div class="small">Contoh: 食事のあとで ／ 授業のあとで ／ 仕事のあとで</div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px;">
+    <table>
+        <tr><th>Kelompok</th><th>Kamus</th><th>Bentuk た</th><th>〜あとで</th></tr>
+        <tr><td>Kelompok 1</td><td>飲む (nomu)</td><td>飲んだ</td><td>飲んだあとで</td></tr>
+        <tr><td>Kelompok 1</td><td>帰る (kaeru)</td><td>帰った</td><td>帰ったあとで</td></tr>
+        <tr><td>Kelompok 1</td><td>書く (kaku)</td><td>書いた</td><td>書いたあとで</td></tr>
+        <tr><td>Kelompok 2</td><td>食べる (taberu)</td><td>食べた</td><td>食べたあとで</td></tr>
+        <tr><td>Kelompok 2</td><td>見る (miru)</td><td>見た</td><td>見たあとで</td></tr>
+        <tr><td>Kelompok 3</td><td>する (suru)</td><td>した</td><td>したあとで</td></tr>
+        <tr><td>Kelompok 3</td><td>来る (kuru)</td><td>来た</td><td>来たあとで</td></tr>
+        <tr><td>Kata benda</td><td>食事 (shokuji)</td><td>-</td><td>食事のあとで</td></tr>
+    </table>
+    </div>
+</div>
+
+<!-- CONTOH -->
+<div class="section">
+    <div class="section-title"><span class="lvl">CONTOH KALIMAT</span><span class="line"></span></div>
+
+    <div class="example">
+        <span class="no">CONTOH 1</span>
+        <div class="jp">ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べた<b>あとで</b>、<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。</div>
+        <div class="ro">Gohan o tabeta <b>ato de</b>, kusuri o nomimasu.</div>
+        <div class="id">Setelah makan, saya minum obat.</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 2</span>
+        <div class="jp"><ruby>授業<rt>じゅぎょう</rt></ruby>が<ruby>終<rt>お</rt></ruby>わった<b>あとで</b>、<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。</div>
+        <div class="ro">Jugyou ga owatta <b>ato de</b>, toshokan e ikimasu.</div>
+        <div class="id">Setelah pelajaran selesai, saya pergi ke perpustakaan.</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 3 (KATA BENDA)</span>
+        <div class="jp"><ruby>仕事<rt>しごと</rt></ruby>の<b>あとで</b>、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>飲<rt>の</rt></ruby>みに<ruby>行<rt>い</rt></ruby>きました。</div>
+        <div class="ro">Shigoto no <b>ato de</b>, tomodachi to nomi ni ikimashita.</div>
+        <div class="id">Setelah kerja, saya pergi minum bersama teman.</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 4</span>
+        <div class="jp">シャワーを<ruby>浴<rt>あ</rt></ruby>びた<b>あとで</b>、<ruby>寝<rt>ね</rt></ruby>ます。</div>
+        <div class="ro">Shawaa o abita <b>ato de</b>, nemasu.</div>
+        <div class="id">Setelah mandi, saya tidur.</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 5</span>
+        <div class="jp"><ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>た<b>あとで</b>、レストランで<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。</div>
+        <div class="ro">Eiga o mita <b>ato de</b>, resutoran de bangohan o tabemashita.</div>
+        <div class="id">Setelah menonton film, saya makan malam di restoran.</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 6 (KATA BENDA)</span>
+        <div class="jp"><ruby>会議<rt>かいぎ</rt></ruby>の<b>あとで</b>、<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>連絡<rt>れんらく</rt></ruby>してください。</div>
+        <div class="ro">Kaigi no <b>ato de</b>, Tanaka-san ni renraku shite kudasai.</div>
+        <div class="id">Setelah rapat, tolong hubungi Tanaka-san.</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 7</span>
+        <div class="jp"><ruby>先生<rt>せんせい</rt></ruby>に<ruby>聞<rt>き</rt></ruby>いた<b>あとで</b>、<ruby>答<rt>こた</rt></ruby>えがわかりました。</div>
+        <div class="ro">Sensei ni kiita <b>ato de</b>, kotae ga wakarimashita.</div>
+        <div class="id">Setelah bertanya kepada guru, saya jadi tahu jawabannya.</div>
+    </div>
+
+    <div class="example">
+        <span class="no">CONTOH 8 (KATA BENDA)</span>
+        <div class="jp"><ruby>食事<rt>しょくじ</rt></ruby>の<b>あとで</b>、<ruby>歯<rt>は</rt></ruby>をみがきます。</div>
+        <div class="ro">Shokuji no <b>ato de</b>, ha o migakimasu.</div>
+        <div class="id">Setelah makan, saya menyikat gigi.</div>
+    </div>
+</div>
+
+<!-- DIALOG -->
+<div class="section">
+    <div class="section-title"><span class="lvl">PERCAKAPAN</span><span class="line"></span></div>
+    <div class="dialog">
+        <div class="line-d">
+            <span class="who">A</span>
+            <div class="jp"><ruby>今日<rt>きょう</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>にお<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べませんか。</div>
+            <div class="id">Hari ini, mau makan siang bersama?</div>
+        </div>
+        <div class="line-d">
+            <span class="who">B</span>
+            <div class="jp">いいですね。でも、<ruby>会議<rt>かいぎ</rt></ruby>が<ruby>終<rt>お</rt></ruby>わった<b>あとで</b>もいいですか。</div>
+            <div class="id">Boleh. Tapi, apakah setelah rapat selesai tidak apa-apa?</div>
+        </div>
+        <div class="line-d">
+            <span class="who">A</span>
+            <div class="jp">もちろんです。</div>
+            <div class="id">Tentu saja.</div>
+        </div>
+    </div>
+</div>
+
+<!-- PERBANDINGAN -->
+<div class="section">
+    <div class="section-title"><span class="lvl">BEDANYA DENGAN POLA MIRIP</span><span class="line"></span></div>
+    <div class="table-wrap">
+    <table>
+        <tr><th>Pola</th><th>Makna</th><th>Contoh</th></tr>
+        <tr>
+            <td><b>〜たあとで</b></td>
+            <td>Setelah ~ (urutan waktu biasa, bisa untuk kegiatan yang tidak berhubungan erat)</td>
+            <td>食べたあとで、散歩します。<br><i>Setelah makan, saya jalan-jalan.</i></td>
+        </tr>
+        <tr>
+            <td><b>〜てから</b></td>
+            <td>Setelah ~ (menekankan bahwa kegiatan kedua baru dilakukan sesudah kegiatan pertama selesai)</td>
+            <td>手を洗ってから、食べます。<br><i>Setelah mencuci tangan, baru makan.</i></td>
+        </tr>
+        <tr>
+            <td><b>〜前に</b></td>
+            <td>Sebelum ~ (kebalikan あとで)</td>
+            <td>食べる前に、手を洗います。<br><i>Sebelum makan, saya mencuci tangan.</i></td>
+        </tr>
+    </table>
+    </div>
+</div>
+
+<!-- CATATAN -->
+<div class="section">
+    <div class="section-title"><span class="lvl">CATATAN PENTING</span><span class="line"></span></div>
+
+    <div class="note">
+        <b>1. Bentuk た dipakai walau kalimatnya berlaku di masa depan.</b> Kata kerja sebelum あとで selalu bentuk た, sedangkan waktu kalimat ditentukan oleh kata kerja di akhir kalimat. Contoh: ご飯を食べた<b>あとで</b>、薬を飲み<b>ます</b> (akan minum) dan ご飯を食べた<b>あとで</b>、薬を飲み<b>ました</b> (sudah minum).
+    </div>
+
+    <div class="note warn">
+        <b>2. Kata benda memakai の.</b> ✕ 仕事あとで ✕ 仕事をあとで. Yang benar: ○ 仕事の<b>あとで</b>.
+    </div>
+
+    <div class="note">
+        <b>3. あとで di awal atau tengah kalimat berarti "nanti".</b> Contoh: 今は忙しいので、<b>あとで</b>電話します。(Sekarang sedang sibuk, jadi saya akan menelepon nanti.) Di sini あとで berdiri sendiri tanpa kegiatan pertama.
+    </div>
+
+    <div class="note">
+        <b>4. Perbedaan dengan 〜てから.</b> Dalam banyak kalimat keduanya bisa saling menggantikan. Namun 〜てから lebih menekankan urutan yang harus berurutan ("baru setelah itu"), sedangkan 〜あとで hanya menyatakan bahwa satu kegiatan terjadi sesudah yang lain.
+    </div>
+</div>
+
+<!-- LATIHAN -->
+<div class="section">
+    <div class="section-title"><span class="lvl">LATIHAN</span><span class="line"></span></div>
+
+    <div class="quiz-item">
+        <div class="q">1. <ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を（<ruby>食<rt>た</rt></ruby>べる）＿＿＿＿＿＿、<ruby>宿題<rt>しゅくだい</rt></ruby>をします。</div>
+        <div class="q-id">Setelah makan malam, saya mengerjakan PR.</div>
+        <details><summary>Lihat jawaban</summary><div class="ans"><b>食べたあとで</b> (食べる → 食べた)</div></details>
+    </div>
+
+    <div class="quiz-item">
+        <div class="q">2. <ruby>授業<rt>じゅぎょう</rt></ruby>（　）あとで、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>質問<rt>しつもん</rt></ruby>します。</div>
+        <div class="q-id">Setelah pelajaran, saya bertanya kepada guru. (isi tanda kurung: の / を / が)</div>
+        <details><summary>Lihat jawaban</summary><div class="ans"><b>の</b> (kata benda + の + あとで)</div></details>
+    </div>
+
+    <div class="quiz-item">
+        <div class="q">3. <ruby>手紙<rt>てがみ</rt></ruby>を（<ruby>書<rt>か</rt></ruby>く）＿＿＿＿＿＿、<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。</div>
+        <div class="q-id">Setelah menulis surat, saya pergi ke kantor pos.</div>
+        <details><summary>Lihat jawaban</summary><div class="ans"><b>書いたあとで</b> (書く → 書いた)</div></details>
+    </div>
+
+    <div class="quiz-item">
+        <div class="q">4. Terjemahkan: "Setelah pekerjaan selesai, saya pergi berbelanja."</div>
+        <details><summary>Lihat jawaban</summary><div class="ans"><b>仕事が終わったあとで、買い物に行きます。</b><br>Shigoto ga owatta ato de, kaimono ni ikimasu.</div></details>
+    </div>
+</div>
+
+<div class="nav-bottom">
+    <a href="materitatabahasa.html">← Daftar Tata Bahasa</a>
+    <a href="#navbar">Kembali ke Atas ↑</a>
+</div>
+
+</main>
+
+<footer>
+© Tekipaki Japanese Learning
+</footer>
+
+<button id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas">↑</button>
+
+<script>
+//============================
+// DROPDOWN
+//============================
+function toggleDropdown(id){
+    document.querySelectorAll(".dropdown-menu").forEach(function(menu){
+        if(menu.id!=id){ menu.classList.remove("show"); }
+    });
+    document.getElementById(id).classList.toggle("show");
+}
+
+document.addEventListener("click",function(e){
+    if(!e.target.closest(".dropdown")){
+        document.querySelectorAll(".dropdown-menu").forEach(function(menu){
+            menu.classList.remove("show");
+        });
+    }
+});
+
+//============================
+// BURGER MENU
+//============================
+function toggleBurger(){
+    document.getElementById("burger").classList.toggle("open");
+    document.getElementById("navMenu").classList.toggle("open");
+}
+
+function closeBurger(){
+    document.getElementById("burger").classList.remove("open");
+    document.getElementById("navMenu").classList.remove("open");
+}
+
+document.addEventListener("click", function(e){
+    if(!e.target.closest("#navbar")){ closeBurger(); }
+});
+
+window.addEventListener("resize", function(){
+    if(window.innerWidth > 900){ closeBurger(); }
+});
+
+//============================
+// BACK TO TOP
+//============================
+const backToTopBtn = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function(){
+    if(window.scrollY > 300){
+        backToTopBtn.classList.add("show");
+    }else{
+        backToTopBtn.classList.remove("show");
+    }
+});
+
+function scrollToTop(){
+    window.scrollTo({ top:0, behavior:"smooth" });
+}
+</script>
+
+</body>
+</html>
