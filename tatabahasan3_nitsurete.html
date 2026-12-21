@@ -784,6 +784,17 @@ footer{
     font-size:14px;
 }
 </style>
+<style>
+.burger{display:none;width:44px;height:40px;background:none;border:2px solid #e0b52a;border-radius:8px;color:#e0b52a;font-size:22px;cursor:pointer}
+@media(max-width:900px){
+ .navbar-inner{flex-direction:row;align-items:center}
+ .burger{display:block}
+ .nav-right{display:none;position:absolute;top:100%;left:0;right:0;width:auto;background:#001530;flex-direction:column;align-items:stretch;padding:14px 20px 20px;max-height:calc(100vh - 62px);overflow-y:auto}
+ .nav-right.open{display:flex}
+ .nav-right .dropdown-btn{width:100%;text-align:left;font-size:.9rem;padding:10px 14px}
+ .nav-right .dropdown-menu{position:static;margin-top:6px;min-width:0;max-width:none}
+}
+</style>
 </head>
 
 <body>
@@ -800,7 +811,8 @@ HOME
 </a>
 </div>
 
-<div class="nav-right">
+<button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<div class="nav-right" id="navMenu">
 
   <div class="dropdown">
     <button class="dropdown-btn" onclick="toggleDropdown('materi')">MATERI ▼</button>
@@ -1015,5 +1027,14 @@ document.addEventListener("click",function(e){
 
 </script>
 
+<script>
+(function(){
+ var b=document.getElementById("burger"),m=document.getElementById("navMenu");
+ function set(o){m.classList.toggle("open",o);b.textContent=o?"✕":"☰";b.setAttribute("aria-expanded",o)}
+ b.addEventListener("click",function(){set(!m.classList.contains("open"))});
+ document.addEventListener("click",function(e){if(!e.target.closest("#navbar"))set(false)});
+ window.addEventListener("resize",function(){if(window.innerWidth>900)set(false)});
+})();
+</script>
 </body>
 </html>
