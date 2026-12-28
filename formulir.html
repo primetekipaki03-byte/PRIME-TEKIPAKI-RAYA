@@ -211,7 +211,7 @@
   .field textarea{resize:vertical; min-height:96px;}
   .field select{appearance:none; cursor:pointer;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%235B6478' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:right 13px center; padding-right:32px;
+    background-repeat:no-repeat; background-position:right 13px center; padding-right:32px; background-size:12px 8px;
   }
 
   .radio-row, .check-row{display:flex; flex-wrap:wrap; gap:12px;}
@@ -390,6 +390,10 @@
               <div class="field">
                 <label data-jp="身長（cm）">Tinggi Badan (cm)</label>
                 <input type="number" name="tinggi_badan" required min="100" max="250" step="any" placeholder="Contoh: 165" data-jp-placeholder="例：165">
+              </div>
+              <div class="field">
+                <label data-jp="体重（kg）">Berat Badan (kg)</label>
+                <input type="number" name="berat_badan" required min="30" max="200" step="any" placeholder="Contoh: 60" data-jp-placeholder="例：60">
               </div>
               <div class="field full">
                 <label data-jp="住所">Alamat Domisili</label>
@@ -1069,7 +1073,8 @@
   syncSim();
 
   // ---- Kirim data ke Google Apps Script (Sheets + Drive + email) ----
-  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxu4VC-nZk--h3xK9kLE_xJm6ghVi6GJSv8-oTyXF4SueTvFJ9gRGO3MDw5cECMdh8-/exec';// url web apps script untuk menerima data formulir
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxJadrDLCWsVAK0Ny6prIRBteobtZgJ0gW7X_QKG_vkyxd6Ojg7xqemG2DbYQn4eH7z/exec';// url web apps script untuk menerima data formulir
+  const SECRET   = 'tkp-mtnomwhZM8oRH1uFlv';    // sama dengan CONFIG.SECRET di Code.gs
   const MAX_BYTES = 5 * 1024 * 1024;
 
   const MSG = {
