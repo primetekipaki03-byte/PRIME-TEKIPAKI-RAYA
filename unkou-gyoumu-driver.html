@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operasional 運行業務 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{color:var(--navy);background:#fff;line-height:1.6}
+nav{background:#001530;padding:10px 20px}nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+header{background:var(--navy);color:#fff;text-align:center;padding:40px 20px}header h1 span{display:block;color:var(--gold);font-size:22px}
+main{max-width:1000px;margin:auto;padding:20px}h2{margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card,.q{border:2px solid var(--navy);border-radius:15px;padding:16px}
+.kj{font-size:21px;font-weight:700;line-height:2}rt{font-size:10px;color:#b45309}
+.ex{background:#f5f8fc;border-left:4px solid var(--gold);padding:8px 10px;font-size:14px;margin-top:8px;line-height:2}
+.q{margin-bottom:14px}
+button{display:inline-block;margin:8px 8px 0 0;padding:10px 16px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+button.ok{background:#dcfce7}button.no{background:#fee2e2}
+#score{position:sticky;bottom:0;background:var(--navy);color:var(--gold);text-align:center;padding:10px;font-weight:700}
+.five{border:2px solid var(--navy);border-radius:15px;overflow:hidden;margin-bottom:14px}
+.five h3{background:var(--navy);color:var(--gold);padding:10px 16px}
+.five ol{list-style:none}
+.five li{display:grid;grid-template-columns:36px 90px 1fr;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid #dbe3ee}
+.five li:first-child{border-top:0}
+.no5{width:32px;height:32px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:700}
+.jp{font-size:26px;font-weight:700;text-align:center}
+.five ul{list-style:none}
+.five li .ic{font-size:28px}
+.jp2{font-size:21px;font-weight:700;line-height:2}
+.five ul li{grid-template-columns:36px 140px 1fr}
+@media(max-width:480px){.five ul li{grid-template-columns:36px 1fr}.five ul li>div:last-child{grid-column:2}}
+header rt{color:#fde68a}
+.tr{display:none;background:#fef9c3;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px}
+.show .tr{display:block}
+.five li{grid-template-columns:36px 190px 1fr!important}
+@media(max-width:560px){.five li{grid-template-columns:36px 1fr!important}.five li>div:last-child{grid-column:2}}
+#arti{margin:4px 0 18px}
+.tr{background:#fef9c3!important;border-left:5px solid #facc15;color:#001f3f;font-weight:600}
+#arti{background:#facc15;border-color:#facc15;color:#001f3f}
+</style>
+</head>
+<body>
+<nav><a href="kelas_driver.html">Kelas Driver</a></nav>
+<header><h1><ruby>運行業務<rt>うんこうぎょうむ</rt></ruby> <small style="display:block;font-size:14px">unkou gyoumu</small> <span>Tugas Operasional Driver</span></h1></header>
+<main>
+<h2>Materi</h2>
+<div class="five"><ol><li><span class="no5">1</span><div class="jp2"><ruby>点呼<rt>てんこ</rt></ruby><small style="display:block;font-size:13px;font-weight:400">tenko</small></div><div>Absen dan cek kondisi sebelum dan sesudah bertugas: kesehatan, kantuk, SIM, dan alkohol.</div></li><li><span class="no5">2</span><div class="jp2">アルコール<ruby>検査<rt>けんさ</rt></ruby><small style="display:block;font-size:13px;font-weight:400">arukooru kensa</small></div><div>Tes dengan alat pendeteksi sebelum dan sesudah bertugas. Jika alkohol terdeteksi, dilarang mengemudi.</div></li><li><span class="no5">3</span><div class="jp2"><ruby>日常点検<rt>にちじょうてんけん</rt></ruby><small style="display:block;font-size:13px;font-weight:400">nichijou tenken</small></div><div>Pemeriksaan harian sebelum jalan: rem, ban, lampu, oli mesin, air radiator, wiper, dan spion.</div></li><li><span class="no5">4</span><div class="jp2"><ruby>日報<rt>にっぽう</rt></ruby><small style="display:block;font-size:13px;font-weight:400">nippou</small></div><div>Catatan harian: waktu berangkat dan tiba, jarak tempuh, muatan, istirahat, dan kejadian khusus.</div></li><li><span class="no5">5</span><div class="jp2"><ruby>停止距離<rt>ていしきょり</rt></ruby><small style="display:block;font-size:13px;font-weight:400">teishi kyori</small></div><div><ruby>空走距離<rt>くうそうきょり</rt></ruby> (jarak saat bereaksi) + <ruby>制動距離<rt>せいどうきょり</rt></ruby> (jarak pengereman). Di 60 km/jam pada jalan kering sekitar 44 m. Lebih panjang saat hujan atau muatan berat.</div></li><li><span class="no5">6</span><div class="jp2"><ruby>死角<rt>しかく</rt></ruby><small style="display:block;font-size:13px;font-weight:400">shikaku</small></div><div>Titik buta: tepat di depan, belakang, dan samping truk, terutama sisi kiri. Cek spion, lihat langsung, dan turun untuk memeriksa bila perlu.</div></li><li><span class="no5">7</span><div class="jp2"><ruby>労働時間<rt>ろうどうじかん</rt></ruby><small style="display:block;font-size:13px;font-weight:400">roudou jikan</small></div><div>Waktu terikat kerja per hari pada dasarnya 13 jam, maksimal 15 jam. Mengemudi terus maksimal 4 jam lalu jeda 30 menit. Istirahat antar hari dasarnya 11 jam, minimal 9 jam.</div></li></ol></div>
+<h2>Kosakata penting</h2>
+<div class="grid" id="vocab"></div>
+<h2>Latihan format ujian</h2>
+<p>Soal buatan untuk latihan, bukan soal resmi.</p>
+<button id="arti" aria-pressed="false">Tampilkan arti</button>
+<div id="quiz"></div>
+<button id="reset">Ulangi latihan</button>
+</main>
+<div id="score"></div>
+<script>
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+/* [Jepang, arti, contoh, arti contoh] */
+const V=[["出庫[しゅっこ]", "Berangkat dari pool", "出庫[しゅっこ]の前[まえ]に点呼[てんこ]を受[う]けます。", "Ikut absen sebelum berangkat."], ["帰庫[きこ]", "Kembali ke pool", "帰庫[きこ]したら日報[にっぽう]を書[か]きます。", "Setelah kembali, menulis laporan."], ["車間距離[しゃかんきょり]", "Jarak antar kendaraan", "車間距離[しゃかんきょり]を十分[じゅうぶん]に取[と]ります。", "Menjaga jarak cukup."], ["異常[いじょう]", "Kelainan", "異常[いじょう]があれば報告[ほうこく]します。", "Jika ada kelainan, lapor."]];
+document.getElementById("vocab").innerHTML=V.map(v=>`<div class="card"><div class="kj">${F(v[0])}</div><b>${v[1]}</b><div class="ex">${F(v[2])}<br>${v[3]}</div></div>`).join("");
+/* [soal, pilihan, indeks jawaban, penjelasan] */
+const OX=["○","×"];
+const Q=[
+["点呼[てんこ]は、仕事[しごと]の前[まえ]と後[あと]に受[う]けます。",OX,0,"Sebelum dan sesudah bertugas."],
+["少[すこ]しのお酒[さけ]なら、運転[うんてん]してもいいです。",OX,1,"Sedikit pun dilarang."],
+["雨[あめ]の日[ひ]は、停止距離[ていしきょり]が長[なが]くなります。",OX,0,"Jalan licin memperpanjang jarak."],
+["日常点検[にちじょうてんけん]はいつしますか。",["運転[うんてん]の前[まえ]","事故[じこ]の後[あと]だけ","月[つき]に一回[いっかい]"],0,"Dilakukan sebelum jalan."],
+["左[ひだり]に曲[ま]がるとき、死角[しかく]をどうしますか。",["気[き]にしない","ミラーと目[め]で確認[かくにん]する","速[はや]く曲[ま]がる"],1,"Cek spion dan lihat langsung."],
+["連続[れんぞく]で運転[うんてん]できる時間[じかん]は最大[さいだい]どのくらいですか。",["6時間[じかん]","8時間[じかん]","4時間[じかん]"],2,"Maksimal 4 jam."]
+];
+/* arti soal, lalu arti pilihan */
+const T=[
+["Tenko dilakukan sebelum dan sesudah bekerja."],
+["Kalau hanya minum sedikit, boleh mengemudi."],
+["Saat hujan, jarak berhenti menjadi lebih panjang."],
+["Kapan pemeriksaan harian dilakukan?",["Sebelum mengemudi","Hanya setelah kecelakaan","Sebulan sekali"]],
+["Saat belok kiri, apa yang dilakukan terhadap titik buta?",["Diabaikan","Periksa dengan spion dan mata","Belok dengan cepat"]],
+["Berapa lama maksimal mengemudi terus-menerus?",["6 jam","8 jam","4 jam"]]
+];
+let done=0,score=0;
+const show=()=>document.getElementById("score").textContent=`Benar ${score} dari ${done} dijawab (total ${Q.length} soal)`;
+function build(){
+  done=score=0;const box=document.getElementById("quiz");box.innerHTML="";
+  Q.forEach(([t,opts,a,why],i)=>{
+    const d=document.createElement("div");d.className="q";d.innerHTML=`<div>${i+1}. ${F(t)}</div>`;
+    const info=document.createElement("p");let locked=false;
+    const btns=opts.map((o,j)=>{
+      const b=document.createElement("button");b.innerHTML=F(o);
+      b.onclick=()=>{if(locked)return;locked=true;done++;if(j===a)score++;else b.className="no";btns[a].className="ok";info.textContent=why;show()};
+      d.appendChild(b);return b;
+    });
+    d.appendChild(info);
+    const tr=document.createElement("div");tr.className="tr";
+    tr.textContent="Arti: "+T[i][0]+(T[i][1]?" Pilihan: "+T[i][1].map((x,n)=>(n+1)+") "+x).join("; "):"");
+    d.insertBefore(tr,d.children[1]);box.appendChild(d);
+  });
+  show();
+}
+document.getElementById("reset").onclick=build;
+document.getElementById("arti").onclick=e=>{
+  const on=document.body.classList.toggle("show");
+  e.target.textContent=on?"Sembunyikan arti":"Tampilkan arti";
+  e.target.setAttribute("aria-pressed",on);
+};
+build();
+</script>
+</body>
+</html>
