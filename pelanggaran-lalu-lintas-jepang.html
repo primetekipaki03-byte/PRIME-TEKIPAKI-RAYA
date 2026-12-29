@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelanggaran Lalu Lintas Jepang 交通違反 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{background:#fff;color:var(--navy);line-height:1.5}
+nav{position:sticky;top:0;z-index:9;background:#001530;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 20px}
+nav a{text-decoration:none;font-weight:700;border:2px solid var(--gold);border-radius:8px;padding:6px 14px;color:var(--gold);font-size:14px}
+header{text-align:center;padding:44px 20px 56px;background:var(--navy);color:#fff}
+header h1{font-size:34px}header h1 span{display:block;color:var(--gold);font-size:22px}
+main{max-width:1200px;margin:auto;padding:0 20px}
+#q{display:block;width:100%;max-width:600px;margin:-26px auto 0;padding:16px 22px;border-radius:16px;border:2px solid var(--navy);font-size:16px}
+h2{margin:36px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button,select{padding:9px 15px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;font-weight:700;cursor:pointer}
+button.on{background:var(--navy);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card,.box{border:2px solid var(--navy);border-radius:15px;padding:16px;background:#fff}
+.card{border-top:12px solid var(--c)}
+.lv{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.kj{font-size:20px;font-weight:700;margin-top:8px}.ro{font-size:13px;color:#667085}
+.num{display:flex;gap:10px;margin:10px 0}
+.num div{flex:1;background:#f3f7fc;border-radius:8px;padding:8px;font-size:12px}.num b{display:block;font-size:19px}
+.ex{border-left:4px solid var(--gold);background:#f5f8fc;padding:8px 10px;font-size:13px;line-height:2}
+rt{font-size:9px;color:#b45309}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:var(--navy);color:var(--gold)}
+.quiz{max-width:700px;margin:40px auto;text-align:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.opts .ok{background:#e6f7ec}.opts .no{background:#fdeaea}
+footer{text-align:center;padding:30px 20px;color:#666;font-size:13px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}header h1{font-size:27px}}
+</style>
+</head>
+<body>
+<nav><a href="index.html">HOME</a><a href="kosakata-driver_homepage.html">Kosakata Driver</a></nav>
+<header>
+<h1>交通違反 <span>Pelanggaran Lalu Lintas di Jepang</span></h1>
+<p>Level pelanggaran, poin SIM, jenis denda, dan kosakatanya.</p>
+</header>
+<main>
+<input id="q" placeholder="🔍 Cari... (contoh: parkir, 信号, mabuk)">
+<div class="bar"><select id="car" aria-label="Jenis kendaraan"><option value="0">普通車 Mobil biasa</option><option value="1">大型車 Truk (termasuk 中型・準中型)</option><option value="2">二輪車 Motor</option></select></div>
+<div class="bar" id="filters"></div>
+<div class="grid" id="grid"></div>
+
+<h2>Jenis denda dan sanksi</h2>
+<div class="grid">
+<div class="box"><b>反則金 (hansokukin)</b><p>Denda administratif untuk pelanggaran ringan (青切符, tiket biru). Jika dibayar, tidak diproses pidana dan tidak ada catatan kriminal.</p></div>
+<div class="box"><b>罰金 (bakkin)</b><p>Denda pidana untuk pelanggaran berat (赤切符, tiket merah). Tercatat sebagai 前科 (catatan kriminal).</p></div>
+<div class="box"><b>拘禁刑 (koukinkei)</b><p>Hukuman kurungan penjara, untuk pelanggaran seperti mengemudi mabuk atau tanpa SIM.</p></div>
+<div class="box"><b>放置違反金 (houchi ihankin)</b><p>Denda parkir liar yang dibebankan kepada pemilik kendaraan jika pengemudi tidak membayar.</p></div>
+<div class="box"><b>違反点数 (ihan tensuu)</b><p>Poin pelanggaran. Poin ditambahkan (bukan dikurangi) dan menentukan penangguhan atau pencabutan SIM.</p></div>
+</div>
+
+<h2>Batas poin SIM (tanpa riwayat sanksi sebelumnya)</h2>
+<div class="scroll"><table>
+<tr><th>Total poin (3 tahun)</th><th>Sanksi</th></tr>
+<tr><td>6–8</td><td>免許停止 (SIM ditangguhkan) 30 hari</td></tr>
+<tr><td>9–11</td><td>Ditangguhkan 60 hari</td></tr>
+<tr><td>12–14</td><td>Ditangguhkan 90 hari</td></tr>
+<tr><td>15–24</td><td>免許取消し (SIM dicabut), tidak bisa ambil lagi 1 tahun</td></tr>
+<tr><td>25–34</td><td>Dicabut, 2 tahun</td></tr>
+<tr><td>35–39</td><td>Dicabut, 3 tahun</td></tr>
+<tr><td>40–44</td><td>Dicabut, 4 tahun</td></tr>
+<tr><td>45 ke atas</td><td>Dicabut, 5 tahun</td></tr>
+</table></div>
+<p>Jika pernah kena sanksi sebelumnya (前歴), batasnya lebih rendah. Pelanggaran khusus seperti tabrak lari punya masa larangan lebih panjang.</p>
+
+<div class="box quiz"><h2 style="margin-top:0">Berapa poinnya?</h2><p id="ask"></p><div class="opts" id="opts"></div><p id="score">Skor: 0 / 0</p><button id="next">Soal berikutnya</button></div>
+</main>
+<footer>© Tekipaki Japanese Learning · Data per Desember 2026, bisa berubah. Level 1–5 adalah pengelompokan untuk belajar, bukan istilah resmi. Tabrakan menambah poin. Cek situs resmi kepolisian (警察庁 / 警視庁).</footer>
+<script>
+const LV=[["Ringan","#15803d"],["Sedang","#a16207"],["Cukup berat","#c2410c"],["Berat","#b91c1c"],["Sangat berat","#581c87"]];
+/* [level, Jepang, romaji, arti, poin, denda[普通,大型,二輪] atau teks, contoh, arti contoh] */
+const P="Pidana (赤切符)";
+const S=[
+[1,"駐車違反","chuusha ihan","Parkir di tempat terlarang (pengemudi ada)","1",[10000,12000,6000],"ここに駐車[ちゅうしゃ]してはいけません。","Tidak boleh parkir di sini."],
+[1,"速度超過（15km/h未満）","sokudo chouka","Ngebut kurang dari 15 km/jam","1",[9000,12000,7000],"制限速度[せいげんそくど]を守[まも]ります。","Mematuhi batas kecepatan."],
+[1,"シートベルト違反","shiito beruto ihan","Tidak pakai sabuk pengaman","1","Poin saja","出発[しゅっぱつ]の前[まえ]にベルトを締[し]めます。","Pasang sabuk sebelum berangkat."],
+[2,"信号無視（赤）","shingou mushi","Menerobos lampu merah","2",[9000,12000,7000],"赤信号[あかしんごう]では止[と]まります。","Berhenti saat lampu merah."],
+[2,"一時不停止","ichiji futeishi","Tidak berhenti di tanda STOP","2",[7000,9000,6000],"停止線[ていしせん]で止[と]まります。","Berhenti di garis henti."],
+[2,"横断歩行者妨害","oudan hokousha bougai","Tidak memberi jalan pejalan kaki","2",[9000,12000,7000],"歩行者[ほこうしゃ]に道[みち]を譲[ゆず]ります。","Memberi jalan kepada pejalan kaki."],
+[2,"放置駐車違反（駐車禁止場所）","houchi chuusha ihan","Parkir ditinggal di zona dilarang parkir","2",[15000,21000,9000],"車[くるま]を放置[ほうち]しません。","Tidak meninggalkan kendaraan."],
+[2,"速度超過（20〜25km/h）","sokudo chouka","Ngebut 20 sampai di bawah 25 km/jam","2",[15000,20000,12000],"速度[そくど]を落[お]とします。","Mengurangi kecepatan."],
+[3,"携帯電話使用（保持）","keitai denwa shiyou","Memegang HP sambil menyetir","3",[18000,25000,15000],"運転中[うんてんちゅう]はスマホを持[も]ちません。","Tidak memegang HP saat menyetir."],
+[3,"速度超過（25〜30km/h）","sokudo chouka","Ngebut 25 sampai di bawah 30 km/jam","3",[18000,25000,15000],"急[いそ]いでも安全運転[あんぜんうんてん]します。","Tetap aman walau terburu-buru."],
+[4,"速度超過（一般道30〜50km/h）","sokudo chouka","Ngebut 30 sampai di bawah 50 km/jam (jalan biasa)","6",P,"大幅[おおはば]な速度超過[そくどちょうか]は危険[きけん]です。","Ngebut jauh di atas batas itu berbahaya."],
+[4,"携帯電話使用（交通の危険）","keitai (koutsuu no kiken)","Pakai HP hingga membahayakan lalu lintas","6",P,"ながら運転[うんてん]は事故[じこ]の原因[げんいん]です。","Menyetir sambil main HP penyebab kecelakaan."],
+[4,"速度超過（50km/h以上）","sokudo chouka","Ngebut 50 km/jam atau lebih","12",P,"免許[めんきょ]が停止[ていし]されます。","SIM akan ditangguhkan."],
+[5,"酒気帯び運転（0.15〜0.25mg未満）","shukiobi unten","Alkohol napas 0,15 sampai di bawah 0,25 mg/L","13",P,"飲[の]んだら運転[うんてん]しません。","Kalau sudah minum, jangan menyetir."],
+[5,"酒気帯び運転（0.25mg以上）","shukiobi unten","Alkohol napas 0,25 mg/L atau lebih (0,5 ke atas dihitung 酒酔い)","25",P,"運転[うんてん]の前[まえ]にアルコールを検査[けんさ]します。","Tes alkohol sebelum menyetir."],
+[5,"無免許運転","mumenkyo unten","Menyetir tanpa SIM","25",P,"免許証[めんきょしょう]を確認[かくにん]します。","Memeriksa SIM."],
+[5,"酒酔い運転","sakeyoi unten","Menyetir dalam keadaan mabuk","35",P,"飲酒運転[いんしゅうんてん]は絶対[ぜったい]にだめです。","Menyetir setelah minum sama sekali tidak boleh."],
+[5,"救護義務違反（ひき逃げ）","kyuugo gimu ihan","Tabrak lari, tidak menolong korban","35",P,"事故[じこ]のときは負傷者[ふしょうしゃ]を助[たす]けます。","Saat kecelakaan, tolong korban."]
+];
+const $=i=>document.getElementById(i);
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+let lv=0,score=0,total=0;
+const fine=s=>Array.isArray(s[5])?"¥"+s[5][$("car").value].toLocaleString("ja-JP"):s[5];
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=S.filter(s=>(!lv||s[0]===lv)&&(s[1]+s[2]+s[3]).toLowerCase().includes(q));
+  $("grid").innerHTML=list.map(s=>`<div class="card" style="--c:${LV[s[0]-1][1]}"><span class="lv">Level ${s[0]}: ${LV[s[0]-1][0]}</span><div class="kj">${s[1]}</div><div class="ro">${s[2]}</div><b>${s[3]}</b><div class="num"><div>点数 Poin<b>${s[4]}</b></div><div>反則金 Denda<b>${fine(s)}</b></div></div><div class="ex">${F(s[6])}<br>${s[7]}</div></div>`).join("")||"<p>Tidak ditemukan. Coba kata lain.</p>";
+}
+["Semua",...LV.map((l,i)=>`Level ${i+1} ${l[0]}`)].forEach((n,i)=>{
+  const b=document.createElement("button");b.textContent=n;if(!i)b.className="on";
+  b.onclick=()=>{lv=i;[...$("filters").children].forEach(x=>x.className="");b.className="on";render()};
+  $("filters").appendChild(b);
+});
+$("q").oninput=$("car").onchange=render;
+function quiz(){
+  const a=S[Math.floor(Math.random()*S.length)];let done=false;
+  const set=new Set([a[4]]),all=["1","2","3","6","12","13","25","35"];
+  while(set.size<4)set.add(all[Math.floor(Math.random()*all.length)]);
+  $("ask").textContent=`${a[1]} (${a[3]})`;$("opts").innerHTML="";
+  [...set].sort((x,y)=>x-y).forEach(p=>{
+    const b=document.createElement("button");b.textContent=p+" poin";
+    b.onclick=()=>{
+      if(done)return;done=true;total++;
+      if(p===a[4]){score++;b.className="ok"}else{b.className="no";[...$("opts").children].find(x=>x.textContent===a[4]+" poin").className="ok"}
+      $("score").textContent=`Skor: ${score} / ${total}`;
+    };
+    $("opts").appendChild(b);
+  });
+}
+$("next").onclick=quiz;
+render();quiz();
+</script>
+</body>
+</html>
