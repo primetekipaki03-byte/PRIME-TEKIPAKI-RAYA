@@ -22,12 +22,17 @@ button.sel{background:#001f3f;color:#fff}button.ok{background:#dcfce7;color:#001
 .c button{padding:14px 16px 8px;line-height:2.4;margin-top:10px}
 button ruby rt{line-height:1.2}
 .c svg+div{line-height:2.4;padding-top:4px}
+nav{background:#001530;display:flex;justify-content:space-between;padding:10px 20px}
+nav a{color:#facc15;border:2px solid #facc15;border-radius:8px;padding:4px 14px;text-decoration:none;font-weight:700}
+#top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:#facc15;border:2px solid #001f3f;font-size:22px;padding:0;margin:0;z-index:3}
 </style>
 </head>
 <body>
-<header><h1>Simulasi Ujian SSW Truk</h1><p>30 soal ○× dan 20 soal tiga pilihan, 80 menit. Lulus: minimal 60% di tiap bagian. Soal buatan untuk latihan, bukan soal resmi.</p><a href="kelas_driver.html">Kelas Driver</a></header>
+<nav><a href="index.html">HOME</a><a href="kelas_driver.html">Kelas Driver</a></nav>
+<header><h1>Simulasi Ujian SSW Truk</h1><p>30 soal ○× dan 20 soal tiga pilihan, 80 menit. Lulus: minimal 60% di tiap bagian. Soal buatan untuk latihan, bukan soal resmi.</p></header>
 <div id="bar"><span id="time">80:00</span><span id="prog"></span><button id="go">Mulai ujian</button><button id="arti">Tampilkan arti</button></div>
 <main><div id="hasil"></div><div id="list"></div></main>
+<button id="top" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <script>
 /* [soal, jawaban (1=○, 0=×), arti] */
 const A=[
@@ -129,6 +134,7 @@ $("go").onclick=()=>{
   sure=false;finish();
 };
 $("arti").onclick=e=>e.target.textContent=document.body.classList.toggle("show")?"Sembunyikan arti":"Tampilkan arti";
+document.getElementById("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 build();
 </script>
 </body>
