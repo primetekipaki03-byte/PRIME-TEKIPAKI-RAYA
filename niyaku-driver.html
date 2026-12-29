@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bongkar Muat 荷役作業 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{color:var(--navy);background:#fff;line-height:1.6}
+nav{background:#001530;padding:10px 20px}nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+header{background:var(--navy);color:#fff;text-align:center;padding:40px 20px}header h1 span{display:block;color:var(--gold);font-size:22px}
+main{max-width:1000px;margin:auto;padding:20px}h2{margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card,.q{border:2px solid var(--navy);border-radius:15px;padding:16px}
+.kj{font-size:21px;font-weight:700;line-height:2}rt{font-size:10px;color:#b45309}
+.ex{background:#f5f8fc;border-left:4px solid var(--gold);padding:8px 10px;font-size:14px;margin-top:8px;line-height:2}
+.q{margin-bottom:14px}
+button{display:inline-block;margin:8px 8px 0 0;padding:10px 16px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+button.ok{background:#dcfce7}button.no{background:#fee2e2}
+#score{position:sticky;bottom:0;background:var(--navy);color:var(--gold);text-align:center;padding:10px;font-weight:700}
+</style>
+</head>
+<body>
+<nav><a href="kelas_driver.html">Kelas Driver</a></nav>
+<header><h1>荷役作業 <span>Bongkar Muat untuk Driver</span></h1></header>
+<main>
+<h2>Kosakata penting</h2>
+<div class="grid" id="vocab"></div>
+<h2>Latihan format ujian</h2>
+<p>Soal buatan untuk latihan, bukan soal resmi.</p>
+<div id="quiz"></div>
+<button id="reset">Ulangi latihan</button>
+</main>
+<div id="score"></div>
+<script>
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+/* [Jepang, arti, contoh, arti contoh] */
+const V=[
+["荷役[にやく]","Bongkar muat","荷役作業[にやくさぎょう]を始[はじ]めます。","Memulai bongkar muat."],
+["積[つ]み込[こ]み","Pemuatan","積[つ]み込[こ]みを確認[かくにん]します。","Memeriksa pemuatan."],
+["荷下[にお]ろし","Pembongkaran","荷下[にお]ろしを手伝[てつだ]います。","Membantu membongkar."],
+["荷崩[にくず]れ","Muatan roboh","荷崩[にくず]れを防[ふせ]ぎます。","Mencegah muatan roboh."],
+["固定[こてい]","Pengikatan / penahanan","荷物[にもつ]をベルトで固定[こてい]します。","Mengikat barang dengan sabuk."],
+["台車[だいしゃ]","Troli","台車[だいしゃ]で運[はこ]びます。","Mengangkut dengan troli."],
+["パレット","Palet","パレットに積[つ]みます。","Menumpuk di palet."],
+["フォークリフト","Forklift","フォークリフトに近[ちか]づきません。","Tidak mendekati forklift."],
+["天地無用[てんちむよう]","Jangan dibalik","天地無用[てんちむよう]の荷物[にもつ]です。","Ini barang yang tidak boleh dibalik."],
+["割[わ]れ物[もの]","Barang pecah belah","割[わ]れ物[もの]は丁寧[ていねい]に扱[あつか]います。","Barang pecah belah ditangani hati-hati."],
+["水濡[みずぬ]れ注意[ちゅうい]","Jaga agar tidak basah","水濡[みずぬ]れ注意[ちゅうい]の表示[ひょうじ]があります。","Ada label jaga agar tidak basah."],
+["腰痛[ようつう]","Sakit pinggang","腰痛[ようつう]を予防[よぼう]します。","Mencegah sakit pinggang."]
+];
+document.getElementById("vocab").innerHTML=V.map(v=>`<div class="card"><div class="kj">${F(v[0])}</div><b>${v[1]}</b><div class="ex">${F(v[2])}<br>${v[3]}</div></div>`).join("");
+/* [soal, pilihan, indeks jawaban, penjelasan] */
+const OX=["○","×"];
+const Q=[
+["重[おも]い荷物[にもつ]は下[した]に、軽[かる]い荷物[にもつ]は上[うえ]に積[つ]みます。",OX,0,"Barang berat di bawah agar stabil."],
+["荷物[にもつ]は片側[かたがわ]に寄[よ]せて積[つ]むほうが安全[あんぜん]です。",OX,1,"Beban harus merata kiri dan kanan."],
+["荷物[にもつ]を持[も]つときは、膝[ひざ]を曲[ま]げて腰[こし]を落[お]とします。",OX,0,"Tekuk lutut, jangan hanya membungkuk."],
+["急[いそ]いでいるときは、荷物[にもつ]を固定[こてい]しなくてもいいです。",OX,1,"Muatan harus selalu diikat."],
+["「天地無用[てんちむよう]」の荷物[にもつ]はどうしますか。",["上下[じょうげ]を逆[ぎゃく]にしない","どの向[む]きに置[お]いてもよい","一番下[いちばんした]に積[つ]む"],0,"天地無用 artinya jangan dibalik."],
+["フォークリフトが作業中[さぎょうちゅう]です。どうしますか。",["すぐ後[うし]ろを通[とお]る","離[はな]れて待[ま]つ","フォークの下[した]に入[はい]る"],1,"Jaga jarak sampai aman."],
+["荷台[にだい]から降[お]りるとき、安全[あんぜん]なのはどれですか。",["飛[と]び降[お]りる","荷物[にもつ]を持[も]ったまま降[お]りる","昇降設備[しょうこうせつび]を使[つか]う"],2,"Gunakan tangga atau pijakan."]
+];
+let done=0,score=0;
+const show=()=>document.getElementById("score").textContent=`Benar ${score} dari ${done} dijawab (total ${Q.length} soal)`;
+function build(){
+  done=score=0;const box=document.getElementById("quiz");box.innerHTML="";
+  Q.forEach(([t,opts,a,why],i)=>{
+    const d=document.createElement("div");d.className="q";d.innerHTML=`<div>${i+1}. ${F(t)}</div>`;
+    const info=document.createElement("p");let locked=false;
+    const btns=opts.map((o,j)=>{
+      const b=document.createElement("button");b.innerHTML=F(o);
+      b.onclick=()=>{if(locked)return;locked=true;done++;if(j===a)score++;else b.className="no";btns[a].className="ok";info.textContent=why;show()};
+      d.appendChild(b);return b;
+    });
+    d.appendChild(info);box.appendChild(d);
+  });
+  show();
+}
+document.getElementById("reset").onclick=build;
+build();
+</script>
+</body>
+</html>
