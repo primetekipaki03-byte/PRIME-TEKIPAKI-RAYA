@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi Ujian SSW Truk | Tekipaki</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
+body{color:#001f3f;line-height:2}
+header{background:#001f3f;color:#fff;text-align:center;padding:24px}header a{color:#facc15}
+#bar{position:sticky;top:0;background:#001530;color:#facc15;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px;font-weight:700;z-index:2}
+main{max-width:760px;margin:auto;padding:16px}
+.q{border:2px solid #001f3f;border-radius:14px;padding:14px;margin-bottom:14px}
+.q svg{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:10px}
+button{padding:8px 16px;border:2px solid #001f3f;border-radius:10px;background:#fff;color:#001f3f;font-weight:700;cursor:pointer;margin:4px 6px 0 0}
+.c button{display:block;width:100%;text-align:left}
+button.sel{background:#001f3f;color:#fff}button.ok{background:#dcfce7;color:#001f3f}button.no{background:#fee2e2;color:#001f3f}
+#bar button{background:#facc15;border-color:#facc15;margin:0}
+.tr{display:none;background:#fef9c3;border-left:5px solid #facc15;padding:6px 10px;margin-top:8px;font-size:14px}.show .tr{display:block}
+#hasil{background:#fef9c3;border-radius:14px;padding:16px;margin-bottom:14px;text-align:center;font-weight:700}
+#hasil:empty{display:none}rt{font-size:10px;color:#b45309}
+</style>
+</head>
+<body>
+<header><h1>Simulasi Ujian SSW Truk</h1><p>30 soal ○× dan 20 soal tiga pilihan, 80 menit. Lulus: minimal 60% di tiap bagian. Soal buatan untuk latihan, bukan soal resmi.</p><a href="kelas_driver.html">Kelas Driver</a></header>
+<div id="bar"><span id="time">80:00</span><span id="prog"></span><button id="go">Mulai ujian</button><button id="arti">Tampilkan arti</button></div>
+<main><div id="hasil"></div><div id="list"></div></main>
+<script>
+/* [soal, jawaban (1=○, 0=×), arti] */
+const A=[
+["運転[うんてん]の前[まえ]に、点呼[てんこ]を受[う]けます。",1,"Sebelum mengemudi, ikut tenko."],
+["お酒[さけ]が残[のこ]っていても、近[ちか]い所[ところ]なら運転[うんてん]できます。",0,"Masih ada sisa alkohol boleh menyetir jika dekat."],
+["日常点検[にちじょうてんけん]では、タイヤの状態[じょうたい]を確認[かくにん]します。",1,"Pemeriksaan harian mencakup kondisi ban."],
+["ブレーキに異常[いじょう]があっても、仕事[しごと]の後[あと]で報告[ほうこく]すればいいです。",0,"Rem bermasalah cukup dilaporkan setelah kerja."],
+["雨[あめ]の日[ひ]は、車間距離[しゃかんきょり]を長[なが]くします。",1,"Saat hujan, perpanjang jarak antar kendaraan."],
+["速度[そくど]が速[はや]くなると、停止距離[ていしきょり]は短[みじか]くなります。",0,"Makin cepat, jarak berhenti makin pendek."],
+["大型車[おおがたしゃ]は死角[しかく]が多[おお]いです。",1,"Kendaraan besar punya banyak titik buta."],
+["運転中[うんてんちゅう]にスマホを手[て]に持[も]って見[み]てもいいです。",0,"Boleh memegang dan melihat HP saat menyetir."],
+["眠[ねむ]くなったら、安全[あんぜん]な場所[ばしょ]で休[やす]みます。",1,"Jika mengantuk, istirahat di tempat aman."],
+["連続[れんぞく]して8時間[じかん]、休[やす]まないで運転[うんてん]できます。",0,"Boleh mengemudi 8 jam tanpa jeda."],
+["踏切[ふみきり]の前[まえ]では、一時停止[いちじていし]します。",1,"Berhenti sebelum perlintasan kereta."],
+["黄色[きいろ]の信号[しんごう]は「急[いそ]いで進[すす]め」という意味[いみ]です。",0,"Lampu kuning berarti cepat maju."],
+["日報[にっぽう]には、休憩[きゅうけい]した時間[じかん]も書[か]きます。",1,"Waktu istirahat ditulis di laporan harian."],
+["事故[じこ]を起[お]こしても、けががなければ警察[けいさつ]に連絡[れんらく]しなくていいです。",0,"Tanpa luka, tidak perlu lapor polisi."],
+["重[おも]い荷物[にもつ]は下[した]に積[つ]みます。",1,"Barang berat di bawah."],
+["荷物[にもつ]は後[うし]ろだけに集[あつ]めて積[つ]みます。",0,"Muatan dikumpulkan di belakang saja."],
+["走[はし]る前[まえ]に、荷物[にもつ]が固定[こてい]されているか確認[かくにん]します。",1,"Cek ikatan muatan sebelum jalan."],
+["決[き]められた重[おも]さより多[おお]く積[つ]んでもいいです。",0,"Boleh melebihi batas berat."],
+["「天地無用[てんちむよう]」は、逆[ぎゃく]さまにしてはいけないという意味[いみ]です。",1,"Tenchi muyou: jangan dibalik."],
+["フォークリフトは、資格[しかく]がなくても運転[うんてん]できます。",0,"Forklift boleh dijalankan tanpa kualifikasi."],
+["荷物[にもつ]を持[も]ち上[あ]げるときは、体[からだ]を荷物[にもつ]に近[ちか]づけます。",1,"Dekatkan badan ke barang saat mengangkat."],
+["荷台[にだい]から飛[と]び降[お]りてもいいです。",0,"Boleh melompat dari bak."],
+["作業[さぎょう]のとき、安全靴[あんぜんぐつ]をはきます。",1,"Pakai sepatu safety saat bekerja."],
+["暑[あつ]い日[ひ]は、のどが渇[かわ]くまで水[みず]を飲[の]まないほうがいいです。",0,"Saat panas, jangan minum sampai haus."],
+["ヒヤリハットは、会社[かいしゃ]で共有[きょうゆう]します。",1,"Kejadian nyaris celaka dibagikan di perusahaan."],
+["整頓[せいとん]とは、要[い]らない物[もの]を捨[す]てることです。",0,"Seiton berarti membuang barang tak perlu."],
+["体調[たいちょう]が悪[わる]いときは、点呼[てんこ]で伝[つた]えます。",1,"Sampaikan saat tenko jika kurang sehat."],
+["エンジンをかけたまま、燃料[ねんりょう]を入[い]れます。",0,"Isi bahan bakar dengan mesin menyala."],
+["車[くるま]から離[はな]れるときは、エンジンを止[と]めてブレーキをかけます。",1,"Matikan mesin dan pasang rem saat meninggalkan truk."],
+["腰痛[ようつう]を防[ふせ]ぐために、腰[こし]だけを曲[ま]げて持[も]ちます。",0,"Cegah sakit pinggang dengan membungkuk saja."]
+];
+/* [gambar, soal, pilihan, jawaban, arti soal, arti pilihan] */
+const B=[
+["🚛25 🚲70","左[ひだり]に曲[ま]がります。横[よこ]に自転車[じてんしゃ]がいます。",["先[さき]に急[いそ]いで曲[ま]がる","止[と]まって自転車[じてんしゃ]を先[さき]に行[い]かせる","クラクションを鳴[な]らして曲[ま]がる"],1,"Belok kiri, ada sepeda di samping.","Cepat belok / Berhenti, dahulukan sepeda / Klakson lalu belok"],
+["🚛22 🚶72","横断歩道[おうだんほどう]を人[ひと]が渡[わた]っています。",["手前[てまえ]で止[と]まる","人[ひと]の後[うし]ろをすぐ通[とお]る","ライトで合図[あいず]して進[すす]む"],0,"Orang menyeberang di zebra cross.","Berhenti sebelum garis / Langsung lewat / Beri lampu lalu maju"],
+["🚛20 🌧️50 🚗80","雨[あめ]の道[みち]で、前[まえ]に車[くるま]がいます。",["車間距離[しゃかんきょり]をつめる","車間距離[しゃかんきょり]を広[ひろ]くする","急[きゅう]ブレーキを試[ため]す"],1,"Hujan, ada mobil di depan.","Rapatkan jarak / Lebarkan jarak / Coba rem mendadak"],
+["🚛25 🚦60 🚃80","踏切[ふみきり]の先[さき]が渋滞[じゅうたい]しています。",["踏切[ふみきり]の中[なか]で待[ま]つ","前[まえ]の車[くるま]に続[つづ]いて入[はい]る","手前[てまえ]で待[ま]つ"],2,"Di seberang perlintasan macet.","Tunggu di rel / Ikut masuk / Tunggu sebelum rel"],
+["🚛50 🧒82","バックします。後[うし]ろが見[み]えません。",["降[お]りて後[うし]ろを確認[かくにん]する","ゆっくりならそのまま下[さ]がる","窓[まど]を閉[し]めて下[さ]がる"],0,"Akan mundur, belakang tak terlihat.","Turun dan cek / Mundur pelan saja / Tutup jendela lalu mundur"],
+["📦45 📦55 🚛80","荷物[にもつ]がゆるんでいるのを見[み]つけました。",["目的地[もくてきち]まで走[はし]る","固定[こてい]し直[なお]してから出発[しゅっぱつ]する","速[はや]く走[はし]って早[はや]く着[つ]く"],1,"Ikatan muatan longgar.","Jalan terus / Ikat ulang dulu / Ngebut agar cepat sampai"],
+["🧍25 🚜70","近[ちか]くでフォークリフトが動[うご]いています。",["後[うし]ろを走[はし]って通[とお]る","荷物[にもつ]の下[した]で待[ま]つ","離[はな]れて運転者[うんてんしゃ]に合図[あいず]する"],2,"Forklift bergerak di dekat Anda.","Lari di belakangnya / Tunggu di bawah muatan / Menjauh, beri isyarat"],
+["📦40 🧍65","重[おも]い箱[はこ]を持[も]ち上[あ]げます。",["膝[ひざ]を曲[ま]げて腰[こし]を落[お]とす","膝[ひざ]を伸[の]ばして持[も]つ","体[からだ]をひねって持[も]つ"],0,"Mengangkat kotak berat.","Tekuk lutut / Lutut lurus / Putar badan"],
+["☀️20 🥵50 🧍78","同僚[どうりょう]がふらふらして、返事[へんじ]がおかしいです。",["水[みず]を置[お]いて仕事[しごと]に戻[もど]る","119番[ばん]に電話[でんわ]して体[からだ]を冷[ひ]やす","一人[ひとり]で家[いえ]に帰[かえ]らせる"],1,"Rekan sempoyongan, jawabannya kacau.","Taruh air lalu kerja / Telepon 119 dan dinginkan / Suruh pulang sendiri"],
+["🚗30 💥50 🚛70","事故[じこ]が起[お]きて、人[ひと]が倒[たお]れています。",["会社[かいしゃ]へ戻[もど]る","相手[あいて]とお金[かね]の話[はなし]をする","車[くるま]を止[と]めて救護[きゅうご]する"],2,"Kecelakaan, ada orang tergeletak.","Kembali ke kantor / Bicara uang / Berhenti dan tolong"],
+["🌙15 😪50 🚛80","夜[よる]の運転中[うんてんちゅう]、とても眠[ねむ]いです。",["安全[あんぜん]な場所[ばしょ]で休[やす]んで連絡[れんらく]する","音楽[おんがく]を大[おお]きくして走[はし]る","速度[そくど]を上[あ]げる"],0,"Sangat mengantuk di malam hari.","Istirahat dan lapor / Keraskan musik / Tambah kecepatan"],
+["🚛30 🛞65","出発前[しゅっぱつまえ]、タイヤに深[ふか]い傷[きず]がありました。",["帰[かえ]ってから報告[ほうこく]する","運行管理者[うんこうかんりしゃ]に報告[ほうこく]する","そのまま出発[しゅっぱつ]する"],1,"Ban ada sobekan dalam.","Lapor setelah pulang / Lapor pengelola operasi / Tetap berangkat"],
+["🚛25 🌉70","前[まえ]に低[ひく]いガードがあります。",["ゆっくり入[はい]ってみる","前[まえ]の車[くるま]についていく","手前[てまえ]で高[たか]さを確認[かくにん]する"],2,"Di depan ada jembatan rendah.","Coba masuk pelan / Ikuti mobil depan / Cek tinggi dulu"],
+["🚛30 ❄️55 ❄️75","道[みち]が凍[こお]っています。",["速度[そくど]を落[お]とし、急[きゅう]な操作[そうさ]をしない","急[きゅう]ブレーキで止[と]まる","いつもと同[おな]じ速度[そくど]で走[はし]る"],0,"Jalan membeku.","Pelan, hindari gerakan mendadak / Rem mendadak / Kecepatan biasa"],
+["🚛30 🚑75","後[うし]ろから救急車[きゅうきゅうしゃ]が来[き]ました。",["速度[そくど]を上[あ]げて逃[に]げる","左[ひだり]に寄[よ]って道[みち]を譲[ゆず]る","道[みち]の中央[ちゅうおう]で止[と]まる"],1,"Ambulans datang dari belakang.","Ngebut / Menepi ke kiri / Berhenti di tengah"],
+["🚛40 🚪60 🚲82","車[くるま]を止[と]めて、ドアを開[あ]けます。",["すぐに大[おお]きく開[あ]ける","窓[まど]を見[み]ないで開[あ]ける","後[うし]ろを確認[かくにん]して少[すこ]しずつ開[あ]ける"],2,"Akan membuka pintu.","Buka lebar / Buka tanpa melihat / Cek belakang, buka perlahan"],
+["📦40 📦50 🏠80","配達先[はいたつさき]で、箱[はこ]がつぶれていました。",["正直[しょうじき]に伝[つた]えて会社[かいしゃ]に連絡[れんらく]する","黙[だま]って渡[わた]す","箱[はこ]を隠[かく]す"],0,"Kotak penyok saat pengantaran.","Sampaikan jujur dan lapor / Serahkan diam-diam / Sembunyikan"],
+["🚛30 ⛰️70","長[なが]い下[くだ]り坂[ざか]を走[はし]ります。",["足[あし]のブレーキだけを使[つか]い続[つづ]ける","エンジンブレーキを使[つか]う","ギアをニュートラルにする"],1,"Turunan panjang.","Rem kaki terus / Pakai rem mesin / Gigi netral"],
+["🚛25 🅿️60 🚒82","消火栓[しょうかせん]の前[まえ]で荷下[にお]ろししたいです。",["短[みじか]い時間[じかん]なら止[と]める","ハザードをつけて止[と]める","止[と]められる別[べつ]の場所[ばしょ]を探[さが]す"],2,"Ingin bongkar di depan hidran.","Berhenti sebentar / Pakai lampu hazard / Cari tempat lain"],
+["🛢️30 🧹55 🧍78","倉庫[そうこ]の床[ゆか]に油[あぶら]がこぼれています。",["すぐに拭[ふ]いて報告[ほうこく]する","またいで通[とお]る","だれかが拭[ふ]くまで待[ま]つ"],0,"Oli tumpah di lantai gudang.","Lap dan lapor / Langkahi / Tunggu orang lain"]
+];
+const $=i=>document.getElementById(i);
+const F=s=>s.replace(/([0-9]*[\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+const pic=s=>`<svg viewBox="0 0 100 40" role="img" aria-label="Gambar situasi"><rect width="100" height="40" fill="#e0f2fe"/><rect y="30" width="100" height="10" fill="#64748b"/>${s.split(" ").map(t=>{const[,e,x]=t.match(/^(\D+)(\d+)$/);return`<text x="${x}" y="30" font-size="14" text-anchor="middle">${e}</text>`}).join("")}</svg>`;
+let ans=[],end=0,timer=0,done=false;
+function build(){
+  ans=[];done=false;$("hasil").textContent="";
+  const all=[...A.map(q=>({t:q[0],o:["○","×"],a:q[1]?0:1,id:q[2]})),...B.map(q=>({img:q[0],t:q[1],o:q[2],a:q[3],id:q[4]+" Pilihan: "+q[5]}))];
+  $("list").innerHTML="";
+  all.forEach((q,i)=>{
+    const d=document.createElement("div");d.className="q"+(q.img?" c":"");
+    d.innerHTML=`<b>${i<30?"学科":"実技"} ${i+1}</b>${q.img?pic(q.img):""}<div>${F(q.t)}</div>`;
+    q.btn=q.o.map((o,j)=>{
+      const b=document.createElement("button");b.innerHTML=F(o);
+      b.onclick=()=>{if(done||!end)return;ans[i]=j;q.btn.forEach((x,n)=>x.className=n===j?"sel":"");count()};
+      d.appendChild(b);return b;
+    });
+    d.insertAdjacentHTML("beforeend",`<div class="tr">${q.id}</div>`);
+    $("list").appendChild(d);
+  });
+  build.all=all;count();
+}
+const count=()=>$("prog").textContent=`Dijawab ${ans.filter(x=>x!==undefined).length}/50`;
+function finish(){
+  done=true;end=0;clearInterval(timer);
+  let x=0,y=0;
+  build.all.forEach((q,i)=>{
+    if(ans[i]===q.a)i<30?x++:y++;else if(ans[i]!==undefined)q.btn[ans[i]].className="no";
+    q.btn[q.a].className="ok";
+  });
+  $("hasil").textContent=`${x>=18&&y>=12?"合格 LULUS":"不合格 BELUM LULUS"}. 学科 ${x}/30 (minimal 18), 実技 ${y}/20 (minimal 12).`;
+  $("go").textContent="Ulangi ujian";scrollTo(0,0);
+}
+function tick(){
+  const s=Math.max(0,Math.round((end-Date.now())/1000));
+  $("time").textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+  if(!s)finish();
+}
+let sure=false;
+$("go").onclick=()=>{
+  if(!end){build();end=Date.now()+80*60000;timer=setInterval(tick,500);tick();$("go").textContent="Selesai";return}
+  if(!sure){sure=true;$("go").textContent="Tekan lagi untuk selesai";setTimeout(()=>{sure=false;if(end)$("go").textContent="Selesai"},3000);return}
+  sure=false;finish();
+};
+$("arti").onclick=e=>e.target.textContent=document.body.classList.toggle("show")?"Sembunyikan arti":"Tampilkan arti";
+build();
+</script>
+</body>
+</html>
