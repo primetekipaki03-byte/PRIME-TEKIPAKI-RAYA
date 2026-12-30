@@ -49,6 +49,33 @@ nav .burger{display:block}
 .atas{display:flex;justify-content:flex-end;margin-bottom:8px}
 .atas .arti{margin:0;padding:6px 12px;font-size:14px}
 .arti[aria-pressed="true"]{background:var(--navy);color:var(--gold)}
+/* huruf lebih besar, pinggiran lebih sempit */
+main{max-width:900px;width:100%;margin:0 auto;padding:16px 12px}
+header p{font-size:16px}
+rt{font-size:11px}
+.jp{font-size:20px}
+.tr{font-size:15px}
+.blok{padding:18px}
+.blok h2{font-size:20px}
+.tanya>b{font-size:17px}
+.opsi{font-size:17px;padding:10px 12px}
+.opsi .tr{font-size:15px}
+.atas .arti,#reset{font-size:16px}
+#vocab{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.kotak b{font-size:23px}
+.kotak b rt{font-size:12px}
+.kotak span{font-size:14px}
+@media(max-width:640px){
+main{max-width:100%;padding:12px 6px}
+.blok{padding:12px 10px}
+.jp{font-size:19px}
+#vocab{grid-template-columns:1fr 1fr;gap:8px}
+.kotak b{font-size:21px}
+.kotak span{font-size:14px}
+}
+.kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:4px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+.blok .kepala h2{margin:0;border:0;padding:0}
+.kepala .arti{flex-shrink:0;margin:0;padding:6px 14px;font-size:16px}
 </style>
 </head>
 <body>
@@ -73,7 +100,7 @@ function build(){
   $("materi").innerHTML="";
   B.forEach(([judul,isi,q,opsi,kunci],i)=>{
     const d=document.createElement("section");d.className="sub";
-    d.innerHTML=`<div class="blok"><div class="atas"><button class="arti">Arti</button></div><h2>${judul}</h2>`+isi.map(t=>P(...t)).join("")+`</div><div class="tanya"><b>Pertanyaan ${judul.split(" ")[0]}</b>${P(...q)}</div>`;
+    d.innerHTML=`<div class="blok"><div class="kepala"><h2>${judul}</h2><button class="arti">Arti</button></div>`+isi.map(t=>P(...t)).join("")+`</div><div class="tanya"><b>Pertanyaan ${judul.split(" ")[0]}</b>${P(...q)}</div>`;
     const m=d.querySelector(".arti"),no=judul.split(" ")[0];
     m.onclick=()=>{const on=d.classList.toggle("show");m.setAttribute("aria-pressed",on)};
     const t=d.querySelector(".tanya"),r=document.createElement("b");r.setAttribute("aria-live","polite");
