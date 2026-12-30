@@ -76,6 +76,13 @@ main{max-width:100%;padding:12px 6px}
 .kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:4px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
 .blok .kepala h2{margin:0;border:0;padding:0}
 .kepala .arti{flex-shrink:0;margin:0;padding:6px 14px;font-size:16px}
+/* kosakata kartu */
+#vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.kotak{display:flex;flex-direction:row;align-items:stretch;border:2px solid var(--navy);border-radius:12px;overflow:hidden;box-shadow:3px 3px 0 var(--gold)}
+.kotak b{flex:0 0 46%;display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px;background:var(--navy);color:#fff;font-size:20px;border:0;text-align:center}
+.kotak b rt{color:var(--gold)}
+.kotak span{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;background:#fffbea;text-align:center;font-size:15px;font-weight:600}
+@media(max-width:560px){#vocab{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -113,6 +120,12 @@ function build(){
 }
 $("reset").onclick=build;
 build();
+</script>
+<button id="keatas" aria-label="Kembali ke atas" style="position:fixed;right:16px;bottom:16px;width:48px;height:48px;margin:0;padding:0;border-radius:50%;background:#001f3f;color:#facc15;border:2px solid #facc15;font-size:24px;display:none;z-index:10">↑</button>
+<script>
+(()=>{const b=document.getElementById('keatas');
+addEventListener('scroll',()=>b.style.display=scrollY>400?'block':'none',{passive:true});
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});})();
 </script>
 </body>
 </html>
