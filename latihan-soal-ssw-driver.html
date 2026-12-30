@@ -25,6 +25,7 @@ button ruby rt{line-height:1.2}
 nav{background:#001530;display:flex;justify-content:space-between;padding:10px 20px}
 nav a{color:#facc15;border:2px solid #facc15;border-radius:8px;padding:4px 14px;text-decoration:none;font-weight:700}
 #top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:#facc15;border:2px solid #001f3f;font-size:22px;padding:0;margin:0;z-index:3}
+.q button.lihat{display:block;width:auto;margin:10px 0 0;padding:4px 12px;line-height:1.6;font-size:13px;background:#facc15;border-color:#facc15}
 </style>
 </head>
 <body>
@@ -108,6 +109,9 @@ function build(){
       d.appendChild(b);return b;
     });
     d.insertAdjacentHTML("beforeend",`<div class="tr">${q.id}</div>`);
+    const t=document.createElement("button");t.className="lihat";t.textContent="Tampilkan arti";
+    t.onclick=()=>t.textContent=d.classList.toggle("show")?"Sembunyikan arti":"Tampilkan arti";
+    d.insertBefore(t,d.lastElementChild);
     $("list").appendChild(d);
   });
   build.all=all;count();
