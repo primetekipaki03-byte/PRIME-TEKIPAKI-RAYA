@@ -30,13 +30,13 @@ nav a{color:#facc15;border:2px solid #facc15;border-radius:8px;padding:4px 14px;
 <body>
 <nav><a href="index.html">HOME</a><a href="kelas_driver.html">Kelas Driver</a></nav>
 <header><h1>Simulasi Ujian SSW Truk</h1><p>30 soal ○× dan 20 soal tiga pilihan, 80 menit. Lulus: minimal 60% di tiap bagian. Soal buatan untuk latihan, bukan soal resmi.</p></header>
-<div id="bar"><span id="time">80:00</span><span id="prog"></span><button id="go">Mulai ujian</button><button id="arti">Tampilkan arti</button></div>
+<div id="bar"><span id="time">80:00</span><span id="prog"></span><button id="go">Mulai ujian</button></div>
 <main><div id="hasil"></div><div id="list"></div></main>
 <button id="top" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <script>
 /* [soal, jawaban (1=○, 0=×), arti] */
 const A=[
-["運転[うんてん]の前[まえ]に、点呼[てんこ]を受[う]けます。",1,"Sebelum mengemudi, ikut tenko."],
+["運転[うんてん]の前[まえ]に、点呼[てんこ]を受[う]けます。",1,"Sebelum mengemudi, ikut apel pengecekan (kesehatan, alkohol, dll.)."],
 ["お酒[さけ]が残[のこ]っていても、近[ちか]い所[ところ]なら運転[うんてん]できます。",0,"Masih ada sisa alkohol boleh menyetir jika dekat."],
 ["日常点検[にちじょうてんけん]では、タイヤの状態[じょうたい]を確認[かくにん]します。",1,"Pemeriksaan harian mencakup kondisi ban."],
 ["ブレーキに異常[いじょう]があっても、仕事[しごと]の後[あと]で報告[ほうこく]すればいいです。",0,"Rem bermasalah cukup dilaporkan setelah kerja."],
@@ -54,7 +54,7 @@ const A=[
 ["荷物[にもつ]は後[うし]ろだけに集[あつ]めて積[つ]みます。",0,"Muatan dikumpulkan di belakang saja."],
 ["走[はし]る前[まえ]に、荷物[にもつ]が固定[こてい]されているか確認[かくにん]します。",1,"Cek ikatan muatan sebelum jalan."],
 ["決[き]められた重[おも]さより多[おお]く積[つ]んでもいいです。",0,"Boleh melebihi batas berat."],
-["「天地無用[てんちむよう]」は、逆[ぎゃく]さまにしてはいけないという意味[いみ]です。",1,"Tenchi muyou: jangan dibalik."],
+["「天地無用[てんちむよう]」は、逆[さか]さまにしてはいけないという意味[いみ]です。",1,"Tenchi muyou: jangan dibalik."],
 ["フォークリフトは、資格[しかく]がなくても運転[うんてん]できます。",0,"Forklift boleh dijalankan tanpa kualifikasi."],
 ["荷物[にもつ]を持[も]ち上[あ]げるときは、体[からだ]を荷物[にもつ]に近[ちか]づけます。",1,"Dekatkan badan ke barang saat mengangkat."],
 ["荷台[にだい]から飛[と]び降[お]りてもいいです。",0,"Boleh melompat dari bak."],
@@ -62,7 +62,7 @@ const A=[
 ["暑[あつ]い日[ひ]は、のどが渇[かわ]くまで水[みず]を飲[の]まないほうがいいです。",0,"Saat panas, jangan minum sampai haus."],
 ["ヒヤリハットは、会社[かいしゃ]で共有[きょうゆう]します。",1,"Kejadian nyaris celaka dibagikan di perusahaan."],
 ["整頓[せいとん]とは、要[い]らない物[もの]を捨[す]てることです。",0,"Seiton berarti membuang barang tak perlu."],
-["体調[たいちょう]が悪[わる]いときは、点呼[てんこ]で伝[つた]えます。",1,"Sampaikan saat tenko jika kurang sehat."],
+["体調[たいちょう]が悪[わる]いときは、点呼[てんこ]で伝[つた]えます。",1,"Jika kurang sehat, sampaikan saat apel pengecekan."],
 ["エンジンをかけたまま、燃料[ねんりょう]を入[い]れます。",0,"Isi bahan bakar dengan mesin menyala."],
 ["車[くるま]から離[はな]れるときは、エンジンを止[と]めてブレーキをかけます。",1,"Matikan mesin dan pasang rem saat meninggalkan truk."],
 ["腰痛[ようつう]を防[ふせ]ぐために、腰[こし]だけを曲[ま]げて持[も]ちます。",0,"Cegah sakit pinggang dengan membungkuk saja."]
@@ -96,6 +96,7 @@ const pic=s=>`<svg viewBox="0 0 100 40" role="img" aria-label="Gambar situasi"><
 let ans=[],end=0,timer=0,done=false;
 function build(){
   ans=[];done=false;$("hasil").textContent="";
+  document.body.classList.remove("show");
   const all=[...A.map(q=>({t:q[0],o:["○","×"],a:q[1]?0:1,id:q[2]})),...B.map(q=>({img:q[0],t:q[1],o:q[2],a:q[3],id:q[4]+" Pilihan: "+q[5]}))];
   $("list").innerHTML="";
   all.forEach((q,i)=>{
@@ -119,6 +120,7 @@ function finish(){
     if(ans[i]===q.a)i<30?x++:y++;else if(ans[i]!==undefined)q.btn[ans[i]].className="no";
     q.btn[q.a].className="ok";
   });
+  document.body.classList.add("show");
   $("hasil").textContent=`${x>=18&&y>=12?"合格 LULUS":"不合格 BELUM LULUS"}. 学科 ${x}/30 (minimal 18), 実技 ${y}/20 (minimal 12).`;
   $("go").textContent="Ulangi ujian";scrollTo(0,0);
 }
@@ -133,7 +135,6 @@ $("go").onclick=()=>{
   if(!sure){sure=true;$("go").textContent="Tekan lagi untuk selesai";setTimeout(()=>{sure=false;if(end)$("go").textContent="Selesai"},3000);return}
   sure=false;finish();
 };
-$("arti").onclick=e=>e.target.textContent=document.body.classList.toggle("show")?"Sembunyikan arti":"Tampilkan arti";
 document.getElementById("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 build();
 </script>
