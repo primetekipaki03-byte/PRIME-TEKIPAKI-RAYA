@@ -26,14 +26,26 @@ button.ok{background:#dcfce7}button.no{background:#fee2e2}
 @keyframes drift{to{transform:translateX(80px)}}
 @keyframes blow{to{stroke-dashoffset:-100}}
 @media(prefers-reduced-motion:reduce){svg *{animation:none!important}}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 26px}
+.vocab div{border:2px solid var(--navy);border-top:8px solid var(--gold);border-radius:12px;padding:10px;text-align:center}
+.vocab b{display:block;font-size:19px;line-height:2}.vocab small{display:block;color:#475569}
+#burger{display:none}
+@media(max-width:600px){
+nav{flex-wrap:wrap;align-items:center;gap:8px}
+#burger{display:block;order:1;margin:0;background:none;border-color:var(--gold);color:var(--gold);font-size:20px;padding:4px 12px}
+nav a:not(.home){display:none;order:2;width:100%;text-align:center}
+nav.open a:not(.home){display:block}
+}
 </style>
 </head>
 <body>
-<nav><a href="index.html">Home</a><a href="kelas_driver.html">Kelas Driver</a></nav>
+<nav><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><a class="home" href="index.html">Home</a><a href="kelas_driver.html">Kelas Driver</a></nav>
 <header><h1><ruby>悪天候<rt>あくてんこう</rt></ruby>の<ruby>運転<rt>うんてん</rt></ruby></h1><p>Mengemudi saat cuaca buruk</p></header>
 <main>
 <button id="arti" aria-pressed="false">Tampilkan arti</button>
 <div id="list"></div>
+<h2>Kosakata baru</h2>
+<div class="vocab" id="vocab"></div>
 <h2>Latihan ○×</h2>
 <p>Soal buatan untuk latihan, bukan soal resmi.</p>
 <div id="quiz"></div>
@@ -59,6 +71,11 @@ const D=[
 ["タイヤチェーン","Pemasangan rantai ban",tire,[["1. 平[たい]らで安全[あんぜん]な場所[ばしょ]に止[と]めます。","Berhenti di tempat rata dan aman."],["2. ハザードランプをつけ、サイドブレーキをかけ、エンジンを切[き]ります。","Nyalakan hazard, tarik rem tangan, matikan mesin."],["3. 輪止[わど]めをします。","Pasang ganjal ban."],["4. 駆動輪[くどうりん]にチェーンを付[つ]けます。","Pasang rantai pada roda penggerak."],["5. 少[すこ]し走[はし]ってから、緩[ゆる]みを確認[かくにん]します。","Jalan sebentar, lalu cek apakah rantai kendur."]]]
 ];
 $("list").innerHTML=D.map(([j,a,img,pts])=>`<section>${img}<div class="body"><h2>${F(j)}: ${a}</h2>${pts.map(p=>P(...p)).join("")}</div></section>`).join("");
+$("vocab").innerHTML=[
+["悪天候[あくてんこう]","akutenkou","Cuaca buruk"],["大雨[おおあめ]","ooame","Hujan lebat"],["水[みず]たまり","mizutamari","Genangan air"],["車間距離[しゃかんきょり]","shakan kyori","Jarak antar kendaraan"],
+["積雪[せきせつ]","sekisetsu","Salju menumpuk"],["凍結[とうけつ]","touketsu","Membeku"],["濃霧[のうむ]","noumu","Kabut tebal"],["視界[しかい]","shikai","Jarak pandang"],
+["強風[きょうふう]","kyoufuu","Angin kencang"],["横転[おうてん]","outen","Terguling"],["平[たい]ら","taira","Rata, datar"],["輪止[わど]め","wadome","Ganjal ban"],["駆動輪[くどうりん]","kudourin","Roda penggerak"]
+].map(([j,r,a])=>`<div><b>${F(j)}</b><small>${r}</small>${a}</div>`).join("");
 const Q=[["雨[あめ]の日[ひ]は、車間距離[しゃかんきょり]を短[みじか]くします。","Saat hujan, jarak dipendekkan.",false],["霧[きり]の中[なか]では、ハイビームを使[つか]います。","Dalam kabut, pakai lampu jauh.",false],["空[から]のトラックは、風[かぜ]の影響[えいきょう]を受[う]けやすいです。","Truk kosong mudah terpengaruh angin.",true],["チェーンを付[つ]けた後[あと]、緩[ゆる]みを確認[かくにん]します。","Setelah pasang rantai, cek kekencangannya.",true]];
 function build(){
   $("quiz").innerHTML="";
@@ -73,6 +90,7 @@ function build(){
 $("reset").onclick=build;
 $("arti").onclick=e=>{const on=document.body.classList.toggle("show");e.target.textContent=on?"Sembunyikan arti":"Tampilkan arti";e.target.setAttribute("aria-pressed",on)};
 build();
+$("burger").onclick=e=>{const o=document.querySelector("nav").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o);e.currentTarget.textContent=o?"✕":"☰"};
 </script>
 </body>
 </html>
