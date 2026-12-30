@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keadaan Darurat 緊急時対応 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15;--red:#b91c1c}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{color:var(--navy);background:#fff;line-height:1.6}
+nav{background:#001530;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+header{background:var(--navy);color:#fff;padding:28px 20px;border-bottom:12px solid transparent;border-image:repeating-linear-gradient(45deg,var(--gold) 0 16px,var(--navy) 16px 32px) 12}
+.wrap{max-width:900px;margin:auto}
+header h1{font-size:30px;line-height:2}header rt{color:#fde68a}
+.tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tel a{background:var(--gold);color:var(--navy);border-radius:10px;padding:10px;text-decoration:none;text-align:center;font-size:13px}
+.tel b{display:block;font-size:30px;line-height:1.2}
+main{max-width:900px;margin:auto;padding:20px}h2{margin:28px 0 12px}
+button{padding:10px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#tabs{display:flex;flex-wrap:wrap;gap:8px}
+#tabs button[aria-pressed=true]{background:var(--navy);color:var(--gold)}
+#steps{list-style:none;margin-top:18px}
+#steps li{position:relative;padding:0 0 18px 52px}
+#steps li:before{content:attr(data-n);position:absolute;left:0;width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:700}
+#steps li:not(:last-child):after{content:"";position:absolute;left:16px;top:34px;bottom:0;border-left:2px dashed var(--navy)}
+.jp{font-size:19px;font-weight:700;line-height:2}rt{font-size:10px;color:#b45309}
+.tr{display:none;background:#fef9c3;border-left:5px solid var(--gold);padding:6px 10px;font-size:14px;margin:4px 0}
+.show .tr{display:block}
+table{width:100%;border-collapse:collapse}
+td{border-bottom:1px solid #dbe3ee;padding:10px 8px;vertical-align:top}
+.talk{background:#f5f8fc;border-radius:12px;padding:14px;margin-bottom:10px}
+.q{border-left:5px solid var(--navy);padding:4px 14px;margin-bottom:18px}
+.q button{margin:6px 6px 0 0}
+button.ok{background:#dcfce7}button.no{background:#fee2e2}
+#score{position:sticky;bottom:0;background:var(--navy);color:var(--gold);text-align:center;padding:10px;font-weight:700}
+#arti{background:var(--gold);border-color:var(--gold);margin-top:14px}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="kelas_driver.html">Kelas Driver</a></nav>
+<header><div class="wrap">
+<h1><ruby>緊急時対応<rt>きんきゅうじたいおう</rt></ruby></h1>
+<p>Keadaan darurat driver truk di Jepang</p>
+<div class="tel">
+<a href="tel:110"><b>110</b>Polisi (kecelakaan)</a>
+<a href="tel:119"><b>119</b>Ambulans dan pemadam</a>
+<a href="tel:%239910"><b>#9910</b>Kerusakan atau bahaya di jalan</a>
+</div>
+</div></header>
+<main>
+<button id="arti" aria-pressed="false">Tampilkan arti</button>
+<h2>Apa yang terjadi?</h2>
+<div id="tabs"></div>
+<ol id="steps"></ol>
+
+<h2>Cara melapor ke perusahaan</h2>
+<div id="talk"></div>
+
+<h2>Kosakata penting</h2>
+<table id="vocab"></table>
+
+<h2>Latihan</h2>
+<p>Soal buatan untuk latihan, bukan soal resmi.</p>
+<div id="quiz"></div>
+<button id="reset">Ulangi latihan</button>
+</main>
+<div id="score" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+const P=(j,a)=>`<div class="jp">${F(j)}</div><div class="tr">${a}</div>`;
+const S={
+"Kecelakaan":[["車[くるま]を安全[あんぜん]な場所[ばしょ]に止[と]めます。","Hentikan kendaraan di tempat aman."],["けが人[にん]を助[たす]けて、119に電話[でんわ]します。","Tolong korban luka dan telepon 119."],["次[つぎ]の事故[じこ]を防[ふせ]ぎます。","Cegah kecelakaan susulan."],["110に電話[でんわ]します。","Telepon polisi."],["会社[かいしゃ]に報告[ほうこく]します。","Lapor ke perusahaan."]],
+"Mogok di tol":[["路肩[ろかた]に止[と]めて、ハザードランプをつけます。","Berhenti di bahu jalan, nyalakan lampu hazard."],["発炎筒[はつえんとう]と停止表示器材[ていしひょうじきざい]を置[お]きます。","Pasang suar dan segitiga pengaman. Jangan pakai suar jika ada bahan bakar bocor."],["ガードレールの外[そと]に避難[ひなん]します。","Berlindung di luar pagar pembatas."],["非常電話[ひじょうでんわ]か#9910で通報[つうほう]し、会社[かいしゃ]にも連絡[れんらく]します。","Lapor lewat telepon darurat atau #9910, lalu hubungi perusahaan."]],
+"Gempa":[["急[きゅう]ブレーキをかけず、ゆっくり左側[ひだりがわ]に止[と]めます。","Jangan rem mendadak, pelan-pelan berhenti di sisi kiri."],["エンジンを切[き]り、ラジオで情報[じょうほう]を聞[き]きます。","Matikan mesin, dengarkan info dari radio."],["車[くるま]を離[はな]れるときは、キーを残[のこ]し、ドアをロックしません。","Jika meninggalkan truk, tinggalkan kunci di dalam dan jangan kunci pintu."],["海[うみ]の近[ちか]くでは、すぐ高[たか]い所[ところ]へ避難[ひなん]します。","Di dekat laut, segera ke tempat tinggi (tsunami)."]],
+"Kebakaran":[["安全[あんぜん]な場所[ばしょ]に止[と]めて、エンジンを切[き]ります。","Berhenti di tempat aman, matikan mesin."],["大声[おおごえ]で周[まわ]りに知[し]らせ、119に電話[でんわ]します。","Peringatkan sekitar, telepon 119."],["火[ひ]が小[ちい]さいときだけ、消火器[しょうかき]を使[つか]います。","Pakai APAR hanya jika api masih kecil."],["危[あぶ]ないときは、すぐ避難[ひなん]します。","Jika berbahaya, segera menjauh."]],
+"Macet di rel":[["非常[ひじょう]ボタンを押[お]します。","Tekan tombol darurat di perlintasan."],["遮断機[しゃだんき]を車[くるま]で押[お]して外[そと]に出[で]ます。","Jika terkurung palang, dorong palang dengan truk untuk keluar."],["動[うご]けないときは、車[くるま]から離[はな]れます。","Jika truk tidak bisa bergerak, segera menjauh."]]
+};
+function pick(k){
+  $("steps").innerHTML=S[k].map((s,i)=>`<li data-n="${i+1}">${P(...s)}</li>`).join("");
+  [...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===k));
+}
+Object.keys(S).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>pick(k);$("tabs").appendChild(b)});
+pick("Kecelakaan");
+$("talk").innerHTML=[["お疲[つか]れ様[さま]です。ドライバーの○○です。事故[じこ]がありました。","Halo, saya pengemudi ○○. Ada kecelakaan."],["場所[ばしょ]は○○の交差点[こうさてん]です。","Lokasinya di persimpangan ○○."],["けが人[にん]はいません。／います。","Tidak ada korban luka. / Ada."],["警察[けいさつ]に連絡[れんらく]しました。どうすればいいですか。","Sudah lapor polisi. Apa yang harus saya lakukan?"]].map(x=>`<div class="talk">${P(...x)}</div>`).join("");
+$("vocab").innerHTML=[["故障[こしょう]","Kerusakan, mogok"],["追突[ついとつ]","Tabrakan dari belakang"],["通報[つうほう]","Melapor ke polisi atau petugas"],["避難[ひなん]","Evakuasi"],["渋滞[じゅうたい]","Macet"],["通行止[つうこうど]め","Jalan ditutup"]].map(v=>`<tr><td class="jp">${F(v[0])}</td><td>${v[1]}</td></tr>`).join("");
+/* [soal, arti, pilihan, arti pilihan, indeks benar] */
+const Q=[
+["事故[じこ]のとき、最初[さいしょ]に何[なに]をしますか。","Saat kecelakaan, apa yang pertama dilakukan?",["車[くるま]を止[と]める","会社[かいしゃ]に帰[かえ]る","写真[しゃしん]を送[おく]る"],["Menghentikan kendaraan","Pulang ke perusahaan","Mengirim foto"],0],
+["救急車[きゅうきゅうしゃ]の番号[ばんごう]はどれですか。","Nomor ambulans yang mana?",["110","119","171"],["110","119","171"],1],
+["高速道路[こうそくどうろ]で故障[こしょう]したら、どこで待[ま]ちますか。","Jika mogok di tol, menunggu di mana?",["運転席[うんてんせき]","車[くるま]の後[うし]ろ","ガードレールの外[そと]"],["Kursi pengemudi","Belakang truk","Di luar pagar pembatas"],2],
+["地震[じしん]で車[くるま]を離[はな]れるとき、キーはどうしますか。","Saat gempa dan meninggalkan truk, kuncinya bagaimana?",["残[のこ]す","持[も]って行[い]く","捨[す]てる"],["Ditinggalkan","Dibawa","Dibuang"],0]
+];
+function build(){
+  let done=0,score=0;const box=$("quiz");box.innerHTML="";
+  const show=()=>$("score").textContent=`Benar ${score} dari ${done} dijawab (total ${Q.length} soal)`;
+  Q.forEach(([q,arti,opts,artiOpts,a],i)=>{
+    const d=document.createElement("div");d.className="q";d.innerHTML=P(`${i+1}. ${q}`,arti+" Pilihan: "+artiOpts.map((x,n)=>`${n+1}) ${x}`).join("; "));
+    let locked=false;
+    const btns=opts.map((o,j)=>{
+      const b=document.createElement("button");b.innerHTML=F(o);
+      b.onclick=()=>{if(locked)return;locked=true;done++;if(j===a)score++;else b.className="no";btns[a].className="ok";show()};
+      d.appendChild(b);return b;
+    });
+    box.appendChild(d);
+  });
+  show();
+}
+$("reset").onclick=build;
+$("arti").onclick=e=>{
+  const on=document.body.classList.toggle("show");
+  e.target.textContent=on?"Sembunyikan arti":"Tampilkan arti";
+  e.target.setAttribute("aria-pressed",on);
+};
+build();
+</script>
+</body>
+</html>
