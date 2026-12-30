@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 2 Operasional | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{color:var(--navy);background:#fff;line-height:1.6}
+nav{background:#001530;padding:10px 20px;display:flex;justify-content:space-between}
+nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+header{background:var(--navy);color:#fff;text-align:center;padding:30px 20px}
+h1,h2,.jp{line-height:2.1}
+rt{font-size:10px;color:#b45309}header rt{color:#fde68a}
+main{max-width:800px;margin:auto;padding:20px}
+h2{margin-top:30px}
+.jp{font-size:18px;font-weight:700}
+.tr{display:none;background:#fef9c3;border-left:5px solid var(--gold);padding:6px 10px;font-size:14px}
+.show .tr{display:block}
+button{padding:10px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+button.ok{background:#dcfce7}button.no{background:#fee2e2}
+#arti{background:var(--gold);border-color:var(--gold)}
+svg{display:block;width:100%;max-width:420px;margin:12px auto;border-radius:12px}
+#vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.kotak{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,31,63,.18)}
+.kotak b{display:flex;align-items:center;justify-content:center;min-height:86px;padding:10px 6px;background:var(--navy);color:#fff;font-size:22px;line-height:1.9;text-align:center;border-bottom:5px solid var(--gold)}
+.kotak b rt{color:var(--gold);font-size:11px}
+.kotak span{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 8px;text-align:center;font-size:14px;font-weight:600;line-height:1.4;background:#fffbea}
+nav{flex-wrap:wrap;align-items:center;gap:8px}
+.menu{display:flex;flex-wrap:wrap;gap:8px}
+nav .burger{display:none;margin:0;background:transparent;color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:4px 12px;font-size:20px;cursor:pointer}
+@media(max-width:640px){
+nav .burger{display:block}
+.menu{display:none;width:100%;flex-direction:column}
+.menu.buka{display:flex}
+.menu a{text-align:center}
+}
+.blok{border:2px solid var(--navy);border-radius:14px;box-shadow:4px 4px 0 var(--gold);padding:14px;margin:18px 0}
+.blok h2{margin:0 0 8px;font-size:18px;line-height:1.5;border-bottom:4px solid var(--gold);padding-bottom:6px}
+.tanya{background:#fffbea;border-radius:10px;padding:10px;margin-top:12px}
+.tanya{margin-top:32px}
+.opsi{display:block;width:100%;text-align:left;margin:8px 0;line-height:2}
+.opsi .tr{background:none;border:0;padding:0;font-weight:400}
+.sub{margin-bottom:56px}
+.blok{margin:0}
+.arti{margin-top:14px;background:var(--gold);border-color:var(--gold)}
+.tanya{background:none;border:0;padding:0;margin-top:24px}
+.atas{display:flex;justify-content:flex-end;margin-bottom:8px}
+.atas .arti{margin:0;padding:6px 12px;font-size:14px}
+.arti[aria-pressed="true"]{background:var(--navy);color:var(--gold)}
+/* huruf lebih besar, pinggiran lebih sempit */
+main{max-width:900px;width:100%;margin:0 auto;padding:16px 12px}
+header p{font-size:16px}
+rt{font-size:11px}
+.jp{font-size:20px}
+.tr{font-size:15px}
+.blok{padding:18px}
+.blok h2{font-size:20px}
+.tanya>b{font-size:17px}
+.opsi{font-size:17px;padding:10px 12px}
+.opsi .tr{font-size:15px}
+.atas .arti,#reset{font-size:16px}
+#vocab{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.kotak b{font-size:23px}
+.kotak b rt{font-size:12px}
+.kotak span{font-size:14px}
+@media(max-width:640px){
+main{max-width:100%;padding:12px 6px}
+.blok{padding:12px 10px}
+.jp{font-size:19px}
+#vocab{grid-template-columns:1fr 1fr;gap:8px}
+.kotak b{font-size:21px}
+.kotak span{font-size:14px}
+}
+.kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:4px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+.blok .kepala h2{margin:0;border:0;padding:0}
+.kepala .arti{flex-shrink:0;margin:0;padding:6px 14px;font-size:16px}
+/* kosakata kartu */
+#vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.kotak{display:flex;flex-direction:row;align-items:stretch;border:2px solid var(--navy);border-radius:12px;overflow:hidden;box-shadow:3px 3px 0 var(--gold)}
+.kotak b{flex:0 0 46%;display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px;background:var(--navy);color:#fff;font-size:20px;border:0;text-align:center}
+.kotak b rt{color:var(--gold)}
+.kotak span{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;background:#fffbea;text-align:center;font-size:15px;font-weight:600}
+@media(max-width:560px){#vocab{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Home</a>
+<button class="burger" aria-label="Buka menu" aria-expanded="false" onclick="const o=this.nextElementSibling.classList.toggle('buka');this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
+<div class="menu"><a href="daftar_isi.html">Daftar isi</a><a href="bab1.html">Bab 1</a><a href="bab2_operasional.html">Bab 2</a><a href="bab3_bongkar_muat.html">Bab 3</a><a href="bab4_kyt.html">Bab 4</a><a href="kelas_driver.html">Kelas Driver</a></div></nav>
+<header><h1>Bab 2: <ruby>運行業務<rt>うんこうぎょうむ</rt></ruby></h1><p>Rangkuman modul halaman 63–114</p></header>
+<main>
+<div id="materi"></div>
+<button id="reset">Ulangi pertanyaan</button>
+<h2>Kosakata baru</h2>
+<div id="vocab"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+const P=(j,a)=>`<div class="jp">${F(j)}</div><div class="tr">${a}</div>`;
+const fill=(id,a)=>$(id).innerHTML=a.map(t=>P(...t)).join("");
+$("vocab").innerHTML=[["日常点検[にちじょうてんけん]", "Cek harian"], ["点呼[てんこ]", "Pengecekan kerja"], ["過積載[かせきさい]", "Muatan berlebih"], ["負傷者[ふしょうしゃ]", "Korban luka"], ["救護[きゅうご]", "Pertolongan"], ["示談[じだん]", "Damai di luar hukum"], ["発炎筒[はつえんとう]", "Suar darurat"], ["消火器[しょうかき]", "APAR"], ["内輪差[ないりんさ]", "Selisih jejak roda dalam"], ["死角[しかく]", "Titik buta"], ["衝撃力[しょうげきりょく]", "Gaya tumbuk"], ["制動距離[せいどうきょり]", "Jarak pengereman"]].map(([j,a])=>`<div class="kotak"><b>${F(j)}</b><span>${a}</span></div>`).join("");
+const B=[["1 Alur kerja", [["仕事[しごと]は、出勤[しゅっきん]、準備[じゅんび]、日常点検[にちじょうてんけん]、点呼[てんこ]の順[じゅん]に始[はじ]めます。", "Kerja dimulai berurutan: datang, bersiap, cek harian, tenko."], ["異常[いじょう]があれば、運行管理者[うんこうかんりしゃ]に連絡[れんらく]します。", "Kalau ada masalah, hubungi pengelola operasional."], ["運行後[うんこうご]は、業務後点呼[ぎょうむごてんこ]を受[う]けて帰宅[きたく]します。", "Setelah jalan, ikut tenko akhir lalu pulang."]], ["日常点検[にちじょうてんけん]はいつしますか。", "Kapan cek harian dilakukan?"], [["運転[うんてん]の前[まえ]", "sebelum menyetir"], ["運転中[うんてんちゅう]", "saat menyetir"], ["帰宅[きたく]の後[あと]", "setelah pulang"]], 0], ["2 Tanggung jawab", [["運転者[うんてんしゃ]は、運送[うんそう]のプロです。", "Pengemudi adalah profesional pengangkutan."], ["酒気[しゅき]を帯[お]びて運転[うんてん]してはいけません。", "Dilarang menyetir dalam pengaruh alkohol."], ["過積載[かせきさい]の運転[うんてん]もしてはいけません。", "Dilarang menyetir dengan muatan berlebih."]], ["過積載[かせきさい]とは？", "Apa itu kasekisai?"], [["荷物[にもつ]の積[つ]み過[す]ぎ", "muatan berlebih"], ["速度[そくど]の出[だ]し過[す]ぎ", "kecepatan berlebih"], ["働[はたら]き過[す]ぎ", "kerja berlebih"]], 0], ["3 Cek harian", [["平[たい]らな場所[ばしょ]で点検[てんけん]します。", "Periksa di tempat datar."], ["タイヤに輪止[わど]めをします。", "Pasang ganjal roda."], ["エンジンを止[と]め、キーを抜[ぬ]きます。", "Matikan mesin dan cabut kunci."]], ["点検[てんけん]する場所[ばしょ]は？", "Di mana pengecekan dilakukan?"], [["坂道[さかみち]", "tanjakan"], ["平[たい]らな場所[ばしょ]", "tempat datar"], ["交差点[こうさてん]", "persimpangan"]], 1], ["4–5 Tenko dan manajemen", [["業務前点呼[ぎょうむまえてんこ]は、対面[たいめん]で受[う]けます。", "Tenko sebelum kerja dilakukan tatap muka."], ["アルコール検知器[けんちき]で確認[かくにん]します。", "Dicek dengan alat deteksi alkohol."], ["指示[じし]の要点[ようてん]は復唱[ふくしょう]します。", "Ulangi poin penting instruksi."]], ["復唱[ふくしょう]とは？", "Apa arti fukushou?"], [["繰[く]り返[かえ]して言[い]う", "mengucapkan ulang"], ["黙[だま]って聞[き]く", "diam mendengarkan"], ["後[あと]で忘[わす]れる", "lupa nanti"]], 0], ["6.1–6.2 Saat kecelakaan", [["まず運転[うんてん]を停止[ていし]し、負傷者[ふしょうしゃ]を救護[きゅうご]して119番[ばん]に電話[でんわ]します。", "Berhenti dulu, tolong korban, telepon 119."], ["次[つぎ]に続発事故[ぞくはつじこ]を防止[ぼうし]し、安全[あんぜん]な場所[ばしょ]へ逃[に]げます。", "Cegah kecelakaan susulan, lalu menyelamatkan diri."], ["警察[けいさつ]と会社[かいしゃ]へ知[し]らせます。", "Lapor polisi dan perusahaan."], ["現場[げんば]で勝手[かって]に示談[じだん]してはいけません。", "Jangan berdamai sendiri di lokasi."]], ["事故[じこ]で最初[さいしょ]にすることは？", "Yang pertama dilakukan?"], [["示談[じだん]する", "berdamai"], ["帰宅[きたく]する", "pulang"], ["停止[ていし]して救護[きゅうご]する", "berhenti dan menolong korban"]], 2], ["6.3 Kendaraan rusak", [["ハザードランプで後続車[こうぞくしゃ]に知[し]らせます。", "Beri tahu kendaraan belakang dengan lampu hazard."], ["車[くるま]が止[と]まるまで、エンジンを止[と]めません。", "Jangan matikan mesin sebelum kendaraan berhenti."], ["高速道路[こうそくどうろ]では、非常電話[ひじょうでんわ]か#9910で通報[つうほう]します。", "Di tol, lapor lewat telepon darurat atau #9910."]], ["道路緊急[どうろきんきゅう]ダイヤルは？", "Nomor darurat jalan?"], [["119", "119"], ["#9910", "#9910"], ["110", "110"]], 1], ["7 Kalau terlambat", [["遅[おく]れそうな時[とき]は、会社[かいしゃ]に報告[ほうこく]して指示[しじ]を受[う]けます。", "Kalau akan terlambat, lapor perusahaan dan minta instruksi."], ["自分[じぶん]の判断[はんだん]で、お客様[きゃくさま]に連絡[れんらく]してはいけません。", "Jangan menghubungi pelanggan atas keputusan sendiri."], ["速度[そくど]を上[あ]げて取[と]り戻[もど]してはいけません。", "Jangan ngebut untuk mengejar waktu."]], ["遅[おく]れる時[とき]はどうしますか。", "Kalau terlambat?"], [["急[いそ]いで走[はし]る", "ngebut"], ["会社[かいしゃ]に報告[ほうこく]する", "lapor perusahaan"], ["何[なに]もしない", "diam saja"]], 1], ["8 Alat darurat", [["非常信号用具[ひじょうしんごうようぐ]は、赤色懐中電灯[あかいろかいちゅうでんとう]か発炎筒[はつえんとう]です。", "Alat sinyal darurat: senter merah atau suar."], ["発炎筒[はつえんとう]の有効期限[ゆうこうきげん]は4年[ねん]です。", "Masa berlaku suar 4 tahun."], ["消火器[しょうかき]の有効期限[ゆうこうきげん]は10年[ねん]です。", "Masa berlaku APAR 10 tahun."]], ["発炎筒[はつえんとう]の有効期限[ゆうこうきげん]は？", "Masa berlaku suar?"], [["4年[ねん]", "4 tahun"], ["10年[ねん]", "10 tahun"], ["1年[ねん]", "1 tahun"]], 0], ["9.1–9.2 Cuaca ekstrem", [["雨[あめ]が1時間[じかん]50ミリ以上[いじょう]、風[かぜ]が秒速[びょうそく]30メートル以上[いじょう]の時[とき]、輸送[ゆそう]は適切[てきせつ]ではありません。", "Hujan 50 mm/jam ke atas atau angin 30 m/detik ke atas: pengangkutan tidak layak."], ["視界[しかい]が20メートル以下[いか]なら、中止[ちゅうし]を検討[けんとう]します。", "Jarak pandang 20 m ke bawah: pertimbangkan berhenti."], ["アンダーパスの通行[つうこう]は避[さ]けます。", "Hindari underpass."]], ["大雨[おおあめ]の時[とき]に避[さ]ける所[ところ]は？", "Saat hujan lebat hindari?"], [["高台[たかだい]", "dataran tinggi"], ["広[ひろ]い道[みち]", "jalan lebar"], ["アンダーパス", "underpass"]], 2], ["9.3–9.4 Gempa", [["急[きゅう]ハンドルや急[きゅう]ブレーキを避[さ]けて、左側[ひだりがわ]に止[と]めます。", "Hindari banting setir dan rem mendadak, berhenti di kiri."], ["車[くるま]を置[お]いて逃[に]げる時[とき]は、キーを付[つ]けたまま、ドアはロックしません。", "Kalau meninggalkan kendaraan, biarkan kunci terpasang dan pintu tidak dikunci."]], ["車[くるま]を置[お]いて逃[に]げる時[とき]のキーは？", "Kuncinya bagaimana?"], [["持[も]って行[い]く", "dibawa"], ["付[つ]けたまま", "dibiarkan terpasang"], ["捨[す]てる", "dibuang"]], 1], ["10 Sifat truk", [["左折[させつ]では、内輪差[ないりんさ]による巻[ま]き込[こ]みに注意[ちゅうい]します。", "Saat belok kiri, waspadai tergilas akibat selisih jejak roda dalam."], ["左側[ひだりがわ]と左後方[ひだりこうほう]には死角[しかく]があります。", "Ada titik buta di kiri dan kiri belakang."], ["後退[こうたい]する時[とき]は、一度[いちど]降[お]りて確認[かくにん]します。", "Sebelum mundur, turun dulu dan periksa."]], ["死角[しかく]とは？", "Apa itu shikaku?"], [["よく見[み]える所[ところ]", "area terlihat jelas"], ["四角[しかく]い窓[まど]", "jendela persegi"], ["運転席[うんてんせき]から見[み]えない所[ところ]", "area tak terlihat dari kursi"]], 2], ["11 Kecepatan", [["衝撃力[しょうげきりょく]は、速度[そくど]の2乗[じょう]に比例[ひれい]します。", "Gaya tumbuk sebanding dengan kuadrat kecepatan."], ["空走距離[くうそうきょり]と制動距離[せいどうきょり]を合[あ]わせて停止距離[ていしきょり]です。", "Jarak reaksi + jarak pengereman = jarak berhenti."], ["雨[あめ]の高速走行[こうそくそうこう]は、ハイドロプレーニング現象[げんしょう]に注意[ちゅうい]します。", "Saat hujan di tol, waspadai aquaplaning."]], ["速度[そくど]が3倍[ばい]なら衝撃力[しょうげきりょく]は？", "Kecepatan 3x, gaya tumbuk?"], [["3倍[ばい]", "3 kali"], ["6倍[ばい]", "6 kali"], ["9倍[ばい]", "9 kali"]], 2], ["12–13 Setelah operasi", [["2泊[はく]3日[みっか]以上[いじょう]で対面点呼[たいめんてんこ]ができない時[とき]は、中間点呼[ちゅうかんてんこ]を受[う]けます。", "Perjalanan 3 hari 2 malam atau lebih tanpa tenko tatap muka: wajib tenko tengah."], ["運転中[うんてんちゅう]に点呼[てんこ]を受[う]けてはいけません。", "Dilarang tenko sambil menyetir."], ["運転室[うんてんしつ]を整理整頓[せいりせいとん]し、業務[ぎょうむ]の記録[きろく]を作[つく]ります。", "Rapikan kabin dan buat catatan kerja."]], ["中間点呼[ちゅうかんてんこ]を受[う]けてはいけない時[とき]は？", "Kapan tidak boleh tenko tengah?"], [["休憩中[きゅうけいちゅう]", "saat istirahat"], ["運転中[うんてんちゅう]", "saat menyetir"], ["停車中[ていしゃちゅう]", "saat berhenti"]], 1]];
+function build(){
+  $("materi").innerHTML="";
+  B.forEach(([judul,isi,q,opsi,kunci],i)=>{
+    const d=document.createElement("section");d.className="sub";
+    d.innerHTML=`<div class="blok"><div class="kepala"><h2>${judul}</h2><button class="arti">Arti</button></div>`+isi.map(t=>P(...t)).join("")+`</div><div class="tanya"><b>Pertanyaan ${judul.split(" ")[0]}</b>${P(...q)}</div>`;
+    const m=d.querySelector(".arti"),no=judul.split(" ")[0];
+    m.onclick=()=>{const on=d.classList.toggle("show");m.setAttribute("aria-pressed",on)};
+    const t=d.querySelector(".tanya"),r=document.createElement("b");r.setAttribute("aria-live","polite");
+    let locked=false;
+    // acak posisi jawaban
+    const benar=opsi[kunci],acak=[...opsi].sort(()=>Math.random()-.5),k=acak.indexOf(benar);
+    acak.forEach(([j,a],n)=>{const b=document.createElement("button");b.className="opsi";b.innerHTML=`${"ABC"[n]}. ${F(j)}<span class="tr">${a}</span>`;b.onclick=()=>{if(locked)return;locked=true;const ok=n===k;b.classList.add(ok?"ok":"no");r.textContent=ok?"Benar":"Salah, jawabannya "+"ABC"[k]};t.appendChild(b)});
+    t.appendChild(r);$("materi").appendChild(d);
+  });
+}
+$("reset").onclick=build;
+build();
+</script>
+<button id="keatas" aria-label="Kembali ke atas" style="position:fixed;right:16px;bottom:16px;width:48px;height:48px;margin:0;padding:0;border-radius:50%;background:#001f3f;color:#facc15;border:2px solid #facc15;font-size:24px;display:none;z-index:10">↑</button>
+<script>
+(()=>{const b=document.getElementById('keatas');
+addEventListener('scroll',()=>b.style.display=scrollY>400?'block':'none',{passive:true});
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});})();
+</script>
+</body>
+</html>
