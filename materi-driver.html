@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Isi Modul SSW Driver | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{color:var(--navy);background:#f5f5f4;line-height:1.6}
+nav{background:#001530;padding:10px 20px;display:flex;justify-content:space-between}
+nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+header{background:var(--navy);color:#fff;text-align:center;padding:36px 20px 64px;position:relative}
+header h1{font-size:28px;line-height:1.3}
+header::before{content:"🚚";display:block;font-size:48px;transform:scaleX(-1)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(90deg,var(--gold) 50%,transparent 0) 0 50%/48px 5px repeat-x #44403c}
+main{max-width:800px;margin:auto;padding:20px}
+details{--c:#166534;background:#fff;border-radius:16px;margin-bottom:18px;overflow:hidden;border:2px solid var(--c)}
+details:nth-child(2){--c:#b45309}details:nth-child(3){--c:#b91c1c}details:nth-child(4){--c:#44403c}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:18px;font-weight:700;background:var(--c);color:#fff;padding:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-size:24px}
+details[open] summary::after{content:"－"}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+ul{padding:10px}
+li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-bottom:1px solid #e7e5e4}
+li>b{flex:0 0 42px;text-align:center;border:2px solid var(--c);color:var(--c);border-radius:8px;font-size:13px}
+li small{display:block;color:#57534e}
+li.main{font-weight:700;background:#f5f5f4;border-radius:10px;margin-top:8px;border:0}
+li.main>b{background:var(--c);color:#fff}
+li.main small{font-weight:400}
+li.sub{margin-left:18px}
+li a{display:inline-block;background:var(--gold);color:var(--navy);border-radius:20px;padding:2px 12px;font-size:13px;font-weight:700;text-decoration:none;margin-top:4px}
+.tombol{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:800px;margin:auto;padding:16px 20px 0}
+.tombol a{background:var(--gold);color:var(--navy);border:2px solid var(--navy);border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none}
+.tombol button{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;cursor:pointer}
+details,details:nth-child(n){--c:var(--navy);border:2px solid var(--navy);box-shadow:4px 4px 0 var(--gold)}
+summary{border-bottom:5px solid var(--gold)}
+summary::after{color:var(--gold)}
+li>b,li.main>b{background:var(--navy);border-color:var(--navy);color:var(--gold)}
+li.sub>b{background:#fef9c3;color:var(--navy);border-color:var(--gold)}
+li.main{background:#fef9c3;border-left:5px solid var(--gold)}
+header h1{color:var(--gold)}
+.tombol button{background:var(--navy);color:var(--gold)}
+body{background:#fffdf2}
+.materi{display:block;margin:12px 16px 0;padding:10px;text-align:center;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none}
+.materi.belum{background:#f5f5f4;color:#57534e}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="kelas_driver.html">Kelas Driver</a></nav>
+<header><h1>Daftar isi modul SSW Driver</h1><p>Ketuk judul bab untuk membuka atau menutup</p></header>
+<div class="tombol">
+<button data-bab="0">Bab 1</button><button data-bab="1">Bab 2</button><button data-bab="2">Bab 3</button><button data-bab="3">Bab 4</button>
+</div>
+<main id="isi"></main>
+<script>
+// format: nomor|judul Jepang|arti
+const BAB=[
+["BAB 1. トラック運転者の基本 — Dasar pengemudi truk (hal. 1)",`
+1|人々の生活や仕事を支えるトラック|Truk yang menopang hidup dan kerja masyarakat
+1.1|トラックの役割|Peran truk
+1.2|もしもトラック輸送が止まったら|Jika angkutan truk berhenti
+1.3|運転免許のしくみと事業用トラックと自家用トラックの違い|Sistem SIM; beda truk usaha dan pribadi
+2|トラック事故の社会的影響|Dampak sosial kecelakaan truk
+2.1|社会的に影響の大きいトラック事故|Kecelakaan truk berdampak besar
+2.2|追突事故の発生状況|Kondisi tabrakan dari belakang
+2.3|交差点事故の発生状況|Kondisi kecelakaan di persimpangan
+2.4|健康起因事故の防止|Mencegah kecelakaan akibat kesehatan
+2.5|安全管理機器（デジタコとドラレコ）の活用|Pemakaian takograf digital dan dashcam
+3|トラック運転者としての心構え|Sikap sebagai pengemudi truk
+3.1|社内でのあいさつ|Salam di dalam perusahaan
+3.2|社外でのあいさつ|Salam di luar perusahaan
+3.3|身だしなみ|Kerapian penampilan
+3.4|職場での心構え|Sikap di tempat kerja
+3.5|言葉づかいの基本|Dasar pemakaian bahasa
+3.6|車の整理整頓|Merapikan kendaraan
+3.7|トラックを運転する運転者のみなさんへ|Pesan untuk pengemudi truk
+4|安全運転の基本|Dasar mengemudi aman
+4.1|日常・休日の健康管理|Jaga kesehatan harian dan hari libur
+4.2|飲酒運転をなくす|Hapus menyetir setelah minum
+4.3|最高速度（制限速度）を守る|Patuhi batas kecepatan
+4.4|交差点の通行|Melewati persimpangan
+4.5|車間距離の保持|Menjaga jarak
+4.6|スマートフォンなどの使用運転の禁止|Larangan memakai ponsel saat menyetir
+4.7|歩行者などの保護|Melindungi pejalan kaki
+4.8|緊急自動車の優先|Prioritas kendaraan darurat
+4.9|踏切の通行|Melewati perlintasan kereta
+4.10|高速道路の走行|Berkendara di jalan tol
+4.11|坂道・カーブ・トンネルの走行|Tanjakan, tikungan, terowongan
+4.12|信号の遵守|Patuhi lampu lalu lintas
+4.13|道路標識・道路標示の遵守|Patuhi rambu dan marka
+4.14|駐車・停車|Parkir dan berhenti
+4.15|夜間の運転|Mengemudi malam
+5|運転マナーの基本|Dasar etika mengemudi
+5.1|他の車のお手本となる安全でマナーの良い運転|Jadi contoh yang aman dan sopan
+5.2|トラックは走る「広告塔」|Truk adalah iklan berjalan
+5.3|「思いやり」と「譲りあい」|Peduli dan saling mengalah
+5.4|相手を思いやる運転を|Menyetir dengan memikirkan orang lain
+5.5|狭い道路ですれ違うときは相手に進路を譲る|Di jalan sempit, beri jalan
+5.6|車の外へ物を投げ捨てない|Jangan buang barang dari kendaraan
+6|エコドライブの実践|Praktik eco-driving
+7|適切な運行経路|Rute yang tepat
+7.1|安全性に配慮した選択|Memilih dengan memperhatikan keamanan
+7.2|経路情報の事前把握|Cek info rute lebih dulu`],
+["BAB 2. 運行業務 — Operasional pengangkutan (hal. 63)",`
+1|トラック運転者の仕事の流れとルール|Alur kerja dan aturan
+2|運転者が守ること|Yang harus dipatuhi
+2.1|トラック運転者としての責任|Tanggung jawab pengemudi
+2.2|運転者が守らなければいけない項目|Hal yang wajib dipatuhi
+3|日常点検の方法と内容|Cara dan isi cek harian
+4|点呼を受ける|Menjalani tenko
+4.1|業務前点呼を受けるときの心構え|Sikap saat tenko sebelum kerja
+4.2|業務前点呼を円滑に受けるための要点|Poin agar tenko lancar
+4.3|業務前点呼で報告する主な項目|Yang dilaporkan saat tenko
+5|運行管理とは|Apa itu manajemen operasi
+6|運行中業務|Tugas selama perjalanan
+6.1|交通事故を起こしたときの対応|Tindakan saat kecelakaan
+6.2|その他に運転者が注意すること|Hal lain yang perlu diperhatikan
+6.3|車が故障したときの対応|Tindakan saat kendaraan rusak
+7|運行が遅れたときの対応|Tindakan saat terlambat
+7.1|遅れの原因に応じた対応|Sesuai penyebab keterlambatan
+7.2|会社への報告と指示受け|Lapor dan terima instruksi
+8|非常信号用具、消火器の取り扱い|Alat sinyal darurat dan APAR
+8.1|非常信号用具|Alat sinyal darurat
+8.2|消火器|Alat pemadam
+9|異常気象時の措置|Tindakan saat cuaca ekstrem
+9.1|異常気象とは|Apa itu cuaca ekstrem
+9.2|大雨の対応|Hujan lebat
+9.3|地震発生時の対応|Saat terjadi gempa
+9.4|大地震が発生したとき|Saat gempa besar
+10|トラックの特性に合わせた運転|Mengemudi sesuai sifat truk
+10.1|車の高さと運転|Tinggi kendaraan
+10.2|車の長さと運転|Panjang kendaraan
+10.3|車の幅と運転|Lebar kendaraan
+10.4|死角と運転|Titik buta
+11|速度と運転|Kecepatan dan mengemudi
+11.1|速度が運転に与える影響|Pengaruh kecepatan
+11.2|速度をコントロール（調節）する|Mengatur kecepatan
+12|業務途中の点呼（中間点呼）|Tenko di tengah tugas
+13|運行後業務|Tugas setelah perjalanan
+13.1|清掃、洗車|Bersih-bersih dan cuci kendaraan
+13.2|業務後点呼|Tenko setelah kerja
+13.3|業務の記録|Catatan kerja`],
+["BAB 3. 荷役業務 — Bongkar muat (hal. 115)",`
+1|どうして荷物を正しく積む必要があるのか|Mengapa muatan harus benar
+2|荷物の形や大きさ|Bentuk dan ukuran barang
+2.1|荷物の種類と形|Jenis dan bentuk
+2.2|袋物|Barang karung
+2.3|ダンボール|Kardus
+2.4|缶類|Kaleng
+2.5|バラ積み荷物|Muatan curah
+2.6|荷扱い指示マークに従った荷物の扱い|Ikuti tanda penanganan
+3|パレットの種類と利用|Jenis dan pemakaian palet
+3.1|パレットの役割|Peran palet
+3.2|パレットへの荷物の積み付け方法|Cara menyusun di palet
+4|トラックへの積込みと荷崩れ防止|Memuat dan mencegah muatan runtuh
+4.1|荷崩れはなぜ起きるのか|Penyebab muatan runtuh
+4.2|荷崩れを防ぐためには|Cara mencegah
+4.3|荷崩れしにくい積み付け方法|Susunan yang stabil
+4.4|荷崩れしないための資材や機材|Bahan dan alat pengaman
+4.5|荷崩れしない固縛の方法|Cara mengikat
+5|偏荷重の危険性|Bahaya beban tidak seimbang
+5.1|偏荷重の発生要因と危険性|Penyebab dan bahayanya
+5.2|偏荷重にならないように積み込むためには|Cara memuat seimbang
+5.3|過積載運転をしない|Jangan menyetir kelebihan muatan
+5.4|運行記録計・ドライブレコーダの活用方法と効果|Takograf dan dashcam
+6|過積載|Kelebihan muatan
+6.1|過積載による事故の要因と社会的影響|Penyebab kecelakaan dan dampaknya
+6.2|道路などへ与える影響|Dampak pada jalan
+6.3|過積載を防ぐために求められること|Tuntutan bagi pengemudi
+7|労働災害の防止策|Pencegahan kecelakaan kerja
+7.1|積卸し作業時の注意点|Hati-hati saat bongkar muat
+7.2|ロープ掛け・ロープ解き作業|Memasang dan melepas tali
+7.3|シート掛け・シート外し作業|Memasang dan melepas terpal
+7.4|バンボデー車の積卸し作業|Bongkar muat truk boks
+7.5|ロールボックスパレットの取り扱い|Palet beroda
+8|フォークリフトの取り扱い|Penanganan forklift`],
+["BAB 4. 危険予知トレーニング (KYT) — Prediksi bahaya (hal. 174)",`
+1|信号機のある交差点の左折|Belok kiri di simpang berlampu
+2|黄信号の交差点への接近|Mendekati lampu kuning
+3|見通しの悪い交差点への接近|Simpang berpandangan buruk
+4|センターラインのない道路の走行|Jalan tanpa garis tengah
+5|下り坂のカーブの走行|Tikungan menurun
+6|前方に横断歩道のある道路の走行|Ada zebra cross di depan
+7|駐車場から右折して車道へ進入|Keluar parkiran belok kanan
+8|踏切の通行|Perlintasan kereta
+9|雨の高速道路の走行|Tol saat hujan
+10|渋滞している高速道路の走行|Tol macet
+11|雪の降る道路の走行|Jalan bersalju
+12|自転車レーンのある道路の走行|Jalan berlajur sepeda
+13|貨物車専用路上駐車帯からの発進|Berangkat dari area parkir truk
+14|信号機のある交差点の右折|Belok kanan di simpang berlampu
+15|信号機のある交差点の左折|Belok kiri di simpang berlampu
+16|住宅街の道路の走行|Jalan perumahan
+17|夜間の高速道路の走行|Tol malam hari
+18|バスの停留所のある道路の走行|Jalan dengan halte bus
+19|片側2車線の道路の走行|Jalan dua lajur per arah`]
+];
+// Satu link per bab.
+const LINK=["jarak_dan_kesehatan.html","bab2_operasional.html","bab3_bongkar_muat.html","bab4_kyt.html"];
+document.getElementById("isi").innerHTML=BAB.map(([j,t],i)=>`<details${i?"":" open"}><summary>${j}</summary>${LINK[i]?`<a class="materi" href="${LINK[i]}">Buka materi Bab ${i+1}</a>`:`<span class="materi belum">Materi Bab ${i+1} belum ada</span>`}<ul>${t.trim().split("\n").map(r=>{
+  const [n,jp,id]=r.split("|");
+  return `<li class="${i==3?"":n.includes(".")?"sub":"main"}"><b>${n}</b><div>${jp}<small>${id}</small></div></li>`;
+}).join("")}</ul></details>`).join("");
+document.querySelectorAll("[data-bab]").forEach(b=>b.onclick=()=>{
+  const d=document.querySelectorAll("details")[b.dataset.bab];
+  d.open=true;d.scrollIntoView();
+});
+</script>
+</body>
+</html>
