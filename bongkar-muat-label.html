@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bongkar Muat 荷役業務 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{color:var(--navy);background:#fff;line-height:1.6}
+nav{background:#001530;padding:10px 20px;display:flex;justify-content:space-between}
+nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+header{background:var(--navy);color:#fff;text-align:center;padding:30px 20px}header h1{line-height:2}header rt{color:#fde68a}
+main{max-width:900px;margin:auto;padding:20px}h2{margin:28px 0 12px}
+rt{font-size:10px;color:#b45309}
+.jp{font-size:19px;font-weight:700;line-height:2}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tag{background:#e7c993;border:3px dashed var(--navy);border-radius:6px;padding:16px;text-align:center}
+.tag .big{background:#fff;border:3px solid #b91c1c;color:#b91c1c;font-size:24px;font-weight:700;line-height:2;margin-bottom:8px}
+.tr{display:none;background:#fef9c3;border-left:5px solid var(--gold);padding:6px 10px;font-size:14px;margin-top:6px;text-align:left}
+.show .tr{display:block}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #dbe3ee;padding:10px 8px;vertical-align:top}
+button{padding:10px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+button.ok{background:#dcfce7}button.no{background:#fee2e2}
+#arti{background:var(--gold);border-color:var(--gold)}
+.q{border-left:5px solid var(--navy);padding:4px 14px;margin-bottom:18px}
+#score{position:sticky;bottom:0;background:var(--navy);color:var(--gold);text-align:center;padding:10px;font-weight:700}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="kelas_driver.html">Kelas Driver</a></nav>
+<header><h1><ruby>荷役業務<rt>にやくぎょうむ</rt></ruby></h1><p>Bongkar muat dan label barang</p></header>
+<main>
+<button id="arti" aria-pressed="false">Tampilkan arti</button>
+<h2>Label barang</h2>
+<div class="tags" id="tags"></div>
+<h2>Alat dan istilah</h2>
+<table id="vocab"></table>
+<h2>Latihan</h2>
+<p>Soal buatan untuk latihan, bukan soal resmi.</p>
+<div id="quiz"></div>
+<button id="reset">Ulangi latihan</button>
+</main>
+<div id="score" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+/* [label, arti, contoh, arti contoh] */
+$("tags").innerHTML=[
+["天地無用[てんちむよう]","Jangan dibalik","この箱[はこ]は逆[さか]さまにしないでください。","Kotak ini jangan dibalik."],
+["割[わ]れ物[もの]注意[ちゅうい]","Awas pecah belah","ゆっくり置[お]いてください。","Tolong letakkan pelan-pelan."],
+["水濡[みずぬ]れ注意[ちゅうい]","Jangan kena air","雨[あめ]の日[ひ]はシートをかけます。","Saat hujan, tutup dengan terpal."],
+["下積[したづ]み厳禁[げんきん]","Dilarang ditindih","上[うえ]に積[つ]んでください。","Tolong taruh di atas."],
+["取扱[とりあつかい]注意[ちゅうい]","Tangani dengan hati-hati","丁寧[ていねい]に運[はこ]びます。","Membawa dengan hati-hati."],
+["火気[かき]厳禁[げんきん]","Dilarang ada api","ここでたばこを吸[す]ってはいけません。","Dilarang merokok di sini."]
+].map(x=>`<div class="tag"><div class="big">${F(x[0])}</div><b>${x[1]}</b><div class="jp">${F(x[2])}</div><div class="tr">${x[3]}</div></div>`).join("");
+$("vocab").innerHTML=[
+["台車[だいしゃ]","Troli"],["パレット","Palet"],["フォークリフト","Forklift"],["テールゲートリフター","Lift di pintu belakang truk"],["荷崩[にくず]れ","Muatan roboh"],["過積載[かせきさい]","Kelebihan muatan"],["検品[けんぴん]","Memeriksa barang"],["伝票[でんぴょう]","Slip pengiriman"]
+].map(v=>`<tr><td class="jp">${F(v[0])}</td><td>${v[1]}</td></tr>`).join("");
+/* [soal, arti, pilihan, indeks benar] */
+const Q=[
+["「天地無用[てんちむよう]」の荷物[にもつ]はどうしますか。","Barang berlabel ini diapakan?",["逆[さか]さまにしない","逆[さか]さまにしてもいい","投[な]げてもいい"],0],
+["下[した]に置[お]いてはいけないラベルはどれですか。","Label mana yang tidak boleh ditaruh di bawah?",["水濡[みずぬ]れ注意[ちゅうい]","下積[したづ]み厳禁[げんきん]","火気[かき]厳禁[げんきん]"],1],
+["重[おも]い荷物[にもつ]はどこに積[つ]みますか。","Barang berat dimuat di mana?",["軽[かる]い荷物[にもつ]の上[うえ]","片側[かたがわ]だけ","下[した]"],2],
+["荷崩[にくず]れを防[ふせ]ぐために何[なに]を使[つか]いますか。","Apa yang dipakai untuk mencegah muatan roboh?",["ラッシングベルト","ワイパー","発炎筒[はつえんとう]"],0]
+];
+function build(){
+  let done=0,score=0;const box=$("quiz");box.innerHTML="";
+  const show=()=>$("score").textContent=`Benar ${score} dari ${done} dijawab (total ${Q.length} soal)`;
+  Q.forEach(([q,arti,opts,a],i)=>{
+    const d=document.createElement("div");d.className="q";d.innerHTML=`<div class="jp">${i+1}. ${F(q)}</div><div class="tr">${arti}</div>`;
+    let locked=false;
+    const btns=opts.map((o,j)=>{
+      const b=document.createElement("button");b.innerHTML=F(o);
+      b.onclick=()=>{if(locked)return;locked=true;done++;if(j===a)score++;else b.className="no";btns[a].className="ok";show()};
+      d.appendChild(b);return b;
+    });
+    box.appendChild(d);
+  });
+  show();
+}
+$("reset").onclick=build;
+$("arti").onclick=e=>{
+  const on=document.body.classList.toggle("show");
+  e.target.textContent=on?"Sembunyikan arti":"Tampilkan arti";
+  e.target.setAttribute("aria-pressed",on);
+};
+build();
+</script>
+</body>
+</html>
