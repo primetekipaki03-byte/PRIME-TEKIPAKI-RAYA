@@ -204,7 +204,7 @@ document.getElementById("isi").innerHTML=BAB.map(([j,t],i)=>`<details${i?"":" op
   const [n,jp,id]=r.split("|");
   return `<li class="${i==3?"":n.includes(".")?"sub":"main"}"><b>${n}</b><div>${jp}<small>${id}</small></div></li>`;
 }).join("")}</ul></details>`).join("");
-document.querySelectorAll("[data-bab]").forEach(b=>b.onclick=()=>
+document.querySelectorAll("[data-bab]").forEach(b=>b.onclick=()=>{
   const d=document.querySelectorAll("details")[b.dataset.bab];
   d.open=true;d.scrollIntoView();
 });
