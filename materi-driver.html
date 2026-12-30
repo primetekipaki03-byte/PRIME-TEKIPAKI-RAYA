@@ -199,12 +199,12 @@ const BAB=[
 19|片側2車線の道路の走行|Jalan dua lajur per arah`]
 ];
 // Satu link per bab.
-const LINK=["materi_bab1-driver.html","materi_bab2-operasional.html","materi_bab3-bongkar-muat.html","materi_bab4-kyt.html"];
+const LINK=["materi_bab1-driver.html","materi_bab2-driver.html","materi_bab3-driver.html","materi_bab4-driver.html"];
 document.getElementById("isi").innerHTML=BAB.map(([j,t],i)=>`<details${i?"":" open"}><summary>${j}</summary>${LINK[i]?`<a class="materi" href="${LINK[i]}">Buka materi Bab ${i+1}</a>`:`<span class="materi belum">Materi Bab ${i+1} belum ada</span>`}<ul>${t.trim().split("\n").map(r=>{
   const [n,jp,id]=r.split("|");
   return `<li class="${i==3?"":n.includes(".")?"sub":"main"}"><b>${n}</b><div>${jp}<small>${id}</small></div></li>`;
 }).join("")}</ul></details>`).join("");
-document.querySelectorAll("[data-bab]").forEach(b=>b.onclick=()=>{
+document.querySelectorAll("[data-bab]").forEach(b=>b.onclick=()=>
   const d=document.querySelectorAll("details")[b.dataset.bab];
   d.open=true;d.scrollIntoView();
 });
