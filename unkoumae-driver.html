@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sebelum Mengemudi 運行前 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{color:var(--navy);background:#fff;line-height:1.6}
+nav{background:#001530;padding:10px 20px;display:flex;justify-content:space-between}
+nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+header{background:var(--navy);color:#fff;text-align:center;padding:30px 20px;border-bottom:10px dashed var(--gold)}
+h1,h2,.jp{line-height:2.1}
+rt{font-size:10px;color:#b45309}header rt{color:#fde68a}
+main{max-width:800px;margin:auto;padding:20px}
+h2{margin-top:30px}
+.jp{font-size:18px;font-weight:700}
+.tr{display:none;background:#fef9c3;border-left:5px solid var(--gold);padding:6px 10px;font-size:14px}
+.show .tr{display:block}
+button{padding:10px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+button.ok{background:#dcfce7}button.no{background:#fee2e2}
+#arti{background:var(--gold);border-color:var(--gold)}
+.road{border-left:8px solid var(--navy);margin-left:12px;padding-left:24px}
+.step{position:relative;padding:8px 0 18px}
+.step>i{position:absolute;left:-44px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--gold);border:3px solid var(--navy);text-align:center;line-height:26px;font-style:normal;font-weight:700}
+label{display:flex;gap:12px;border-bottom:1px solid #cbd5e1;padding:10px 0;cursor:pointer}
+input{width:22px;height:22px;flex:none;margin-top:8px;accent-color:var(--navy)}
+#status{position:sticky;bottom:0;background:var(--navy);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{border:1px solid var(--navy);padding:8px;text-align:left;vertical-align:top}th{background:var(--gold)}
+#check .tr{display:block}#check.sembunyi .tr{display:none}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="kelas_driver.html">Kelas Driver</a></nav>
+<header><h1><ruby>運行前<rt>うんこうまえ</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby></h1><p>Yang harus dilakukan sebelum mengemudi</p></header>
+<main>
+<button id="arti" aria-pressed="false">Tampilkan arti</button>
+
+<h2>Alur sebelum berangkat</h2>
+<div class="road" id="steps"></div>
+
+<h2>Aturan penting (truk usaha)</h2>
+<div class="wrap"><table>
+<tr><th>Hal</th><th>Aturan</th></tr>
+<tr><td>Alkohol</td><td>Dicek dengan alat dan pengamatan. Berapa pun angkanya, jika ada alkohol dilarang mengemudi.</td></tr>
+<tr><td>Waktu istirahat antar hari kerja</td><td>Diusahakan 11 jam atau lebih, minimal 9 jam (ada pengecualian, misalnya jarak jauh).</td></tr>
+<tr><td>Jam terikat kerja per hari (<ruby>拘束時間<rt>こうそくじかん</rt></ruby>)</td><td>Dasarnya 13 jam, maksimal 15 jam.</td></tr>
+<tr><td>Mengemudi terus-menerus</td><td>Maksimal 4 jam, lalu jeda total 30 menit (umumnya tiap jeda 10 menit atau lebih).</td></tr>
+<tr><td>Alur ban</td><td>Batas hukum 1,6 mm. Jika tanda aus (スリップサイン) muncul, ganti ban.</td></tr>
+<tr><td>Catatan <ruby>点呼<rt>てんこ</rt></ruby></td><td>Hasil apel dicatat dan disimpan perusahaan.</td></tr>
+</table></div>
+
+<h2>Checklist cek harian <ruby>日常点検<rt>にちじょうてんけん</rt></ruby></h2>
+<button id="arti2" aria-pressed="false">Sembunyikan arti cek harian</button>
+<div id="check"></div>
+<p id="status" aria-live="polite"></p>
+<button id="clear">Kosongkan checklist</button>
+
+<h2><ruby>点呼<rt>てんこ</rt></ruby>の<ruby>会話<rt>かいわ</rt></ruby></h2>
+<div id="talk"></div>
+
+<h2>Latihan ○×</h2>
+<p>Soal buatan untuk latihan, bukan soal resmi.</p>
+<div id="quiz"></div>
+<button id="reset">Ulangi latihan</button>
+<p><small>Rujukan: MLIT dan Asosiasi Truk Jepang. Aturan bisa berubah, ikuti juga aturan perusahaan.</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+const P=(j,a)=>`<div class="jp">${F(j)}</div><div class="tr">${a}</div>`;
+
+$("steps").innerHTML=[
+["体調[たいちょう]を確認[かくにん]します。","Cek badan: kurang tidur, demam, lelah, efek obat. Laporkan dengan jujur."],
+["日常点検[にちじょうてんけん]をします。","Cek kendaraan sebelum dipakai. Kalau ada kelainan, lapor dan jangan berangkat dulu."],
+["アルコール検知器[けんちき]で検査[けんさ]します。","Tes alkohol dengan alat detektor."],
+["業務前点呼[ぎょうむまえてんこ]を受[う]けます。","Apel sebelum kerja: laporkan kondisi badan, alkohol, dan hasil cek kendaraan."],
+["運行経路[うんこうけいろ]と天気[てんき]を確認[かくにん]します。","Pastikan rute, cuaca, dan kondisi jalan."],
+["積荷[つみに]を確認[かくにん]します。","Pastikan muatan sesuai, tidak berlebih, dan terikat kuat."]
+].map((s,i)=>`<div class="step"><i>${i+1}</i>${P(...s)}</div>`).join("");
+
+$("check").innerHTML=[
+["ブレーキの効[き]き","Rem pakem, pedal normal"],
+["タイヤの空気圧[くうきあつ]・溝[みぞ]・傷[きず]","Tekanan, alur, dan kerusakan ban"],
+["ホイールナットの緩[ゆる]み","Mur roda tidak kendur"],
+["灯火類[とうかるい]","Semua lampu menyala"],
+["エンジンオイル","Jumlah oli mesin cukup"],
+["冷却水[れいきゃくすい]","Air pendingin cukup"],
+["バッテリー液[えき]","Air aki cukup"],
+["ワイパーとウォッシャー液[えき]","Wiper dan air pembersih kaca"],
+["ミラー","Spion bersih dan posisinya pas"]
+].map(c=>`<label><input type="checkbox"><span>${P(...c)}</span></label>`).join("");
+const boxes=[...$("check").querySelectorAll("input")];
+const count=()=>{const n=boxes.filter(b=>b.checked).length;$("status").innerHTML=n===boxes.length?F("Semua sudah dicek. Lanjut ke 点呼[てんこ]."):`Sudah dicek ${n} dari ${boxes.length}`};
+$("check").onchange=count;
+$("clear").onclick=()=>{boxes.forEach(b=>b.checked=false);count()};
+count();
+
+$("talk").innerHTML=[
+["管理者[かんりしゃ]：体調[たいちょう]はどうですか。","Pengawas: Bagaimana kondisi badanmu?"],
+["運転者[うんてんしゃ]：問題[もんだい]ありません。","Pengemudi: Tidak ada masalah."],
+["管理者[かんりしゃ]：日常点検[にちじょうてんけん]はしましたか。","Pengawas: Sudah cek kendaraan?"],
+["運転者[うんてんしゃ]：はい、異常[いじょう]ありません。","Pengemudi: Sudah, tidak ada kelainan."],
+["管理者[かんりしゃ]：安全運転[あんぜんうんてん]でお願[ねが]いします。","Pengawas: Mengemudilah dengan aman."],
+["運転者[うんてんしゃ]：はい、行[い]ってきます。","Pengemudi: Ya, saya berangkat."]
+].map(t=>P(...t)).join("");
+
+const Q=[
+["お酒[さけ]の数値[すうち]が低[ひく]ければ、運転[うんてん]してもいいです。","Kalau angka alkohol rendah, boleh mengemudi.",false],
+["日常点検[にちじょうてんけん]は、運転[うんてん]の前[まえ]にします。","Cek harian dilakukan sebelum mengemudi.",true],
+["体調[たいちょう]が悪[わる]くても、言[い]わなくていいです。","Kalau tidak enak badan, tidak perlu bilang.",false],
+["スリップサインが出[で]たタイヤは、交換[こうかん]します。","Ban yang tanda ausnya muncul harus diganti.",true]
+];
+function build(){
+  $("quiz").innerHTML="";
+  Q.forEach(([q,a,v],i)=>{
+    const d=document.createElement("div");d.innerHTML=P(`${i+1}. ${q}`,a);
+    const r=document.createElement("b");r.setAttribute("aria-live","polite");
+    let locked=false;
+    ["○","×"].forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{if(locked)return;locked=true;const ok=(j===0)===v;b.className=ok?"ok":"no";r.textContent=ok?" Benar":" Salah, jawabannya "+(v?"○":"×")};d.appendChild(b)});
+    d.appendChild(r);$("quiz").appendChild(d);
+  });
+}
+$("reset").onclick=build;
+$("arti").onclick=e=>{const on=document.body.classList.toggle("show");e.target.textContent=on?"Sembunyikan arti":"Tampilkan arti";e.target.setAttribute("aria-pressed",on)};
+build();
+$("arti2").onclick=e=>{const h=$("check").classList.toggle("sembunyi");e.target.textContent=h?"Tampilkan arti cek harian":"Sembunyikan arti cek harian";e.target.setAttribute("aria-pressed",h)};
+</script>
+</body>
+</html>
