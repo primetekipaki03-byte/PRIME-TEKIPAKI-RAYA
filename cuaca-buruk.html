@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaca Buruk 悪天候 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f;--gold:#facc15}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{color:var(--navy);background:#fff;line-height:1.6}
+nav{background:#001530;padding:10px 20px;display:flex;justify-content:space-between}
+nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+header{background:var(--navy);color:#fff;text-align:center;padding:30px 20px}header h1{line-height:2}header rt{color:#fde68a}
+main{max-width:900px;margin:auto;padding:20px}h2{line-height:2}rt{font-size:10px;color:#b45309}
+section{border:2px solid var(--navy);border-radius:18px;overflow:hidden;margin:22px 0}
+section svg{display:block;width:calc(100% - 28px);max-width:320px;height:auto;margin:14px auto 0;border-radius:12px}
+.body{padding:14px 18px}
+.jp{font-size:18px;font-weight:700;line-height:2;margin-top:8px}
+.tr{display:none;background:#fef9c3;border-left:5px solid var(--gold);padding:6px 10px;font-size:14px}
+.show .tr{display:block}
+button{padding:10px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+button.ok{background:#dcfce7}button.no{background:#fee2e2}
+#arti{background:var(--gold);border-color:var(--gold)}
+.drop{animation:fall .8s linear infinite}.flake{animation:fall 3s linear infinite}.fog{animation:drift 6s ease-in-out infinite alternate}.wind{stroke-dasharray:60 40;animation:blow 1s linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
+@keyframes drift{to{transform:translateX(80px)}}
+@keyframes blow{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){svg *{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="kelas_driver.html">Kelas Driver</a></nav>
+<header><h1><ruby>悪天候<rt>あくてんこう</rt></ruby>の<ruby>運転<rt>うんてん</rt></ruby></h1><p>Mengemudi saat cuaca buruk</p></header>
+<main>
+<button id="arti" aria-pressed="false">Tampilkan arti</button>
+<div id="list"></div>
+<h2>Latihan ○×</h2>
+<p>Soal buatan untuk latihan, bukan soal resmi.</p>
+<div id="quiz"></div>
+<button id="reset">Ulangi latihan</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
+const P=(j,a)=>`<div class="jp">${F(j)}</div><div class="tr">${a}</div>`;
+const truck=(tilt=0)=>`<g transform="translate(130 80) rotate(${tilt} 70 90)"><rect width="110" height="65" rx="6" fill="#fff" stroke="#001f3f" stroke-width="4"/><path d="M115 20h30l20 25v22h-50z" fill="#facc15" stroke="#001f3f" stroke-width="4"/><path d="M123 27h18l11 16h-29z" fill="#bae6fd"/><circle cx="28" cy="74" r="15" fill="#001530"/><circle cx="138" cy="74" r="15" fill="#001530"/><circle cx="28" cy="74" r="5" fill="#cbd5e1"/><circle cx="138" cy="74" r="5" fill="#cbd5e1"/></g>`;
+const scene=(sky,road,extra,tilt,label)=>`<svg viewBox="0 0 440 210" role="img" aria-label="${label}"><rect width="440" height="210" fill="${sky}"/><rect y="168" width="440" height="42" fill="${road}"/>${truck(tilt)}${extra}</svg>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f((i*67)%440,(i*43)%160,i)).join("");
+const rain=many(36,(x,y,i)=>`<path class="drop" style="animation-delay:-${i%8/10}s" d="M${x} ${y}l-6 18" stroke="#e0f2fe" stroke-width="2"/>`);
+const snow=many(36,(x,y,i)=>`<circle class="flake" style="animation-delay:-${i%9/3}s" cx="${x}" cy="${y}" r="${2+i%3}" fill="#fff"/>`);
+const fog=[60,105,145].map(y=>`<rect class="fog" x="-100" y="${y}" width="480" height="26" rx="13" fill="#fff" opacity=".7"/>`).join("");
+const wind=[40,65,130].map(y=>`<path class="wind" d="M10 ${y}q100-20 200 0t220 0" fill="none" stroke="#fff" stroke-width="5"/>`).join("");
+const tire=`<svg viewBox="0 0 440 210" role="img" aria-label="Ban dengan rantai"><rect width="440" height="210" fill="#dbeafe"/><rect y="180" width="440" height="30" fill="#fff"/><circle cx="220" cy="105" r="80" fill="#001530"/><circle cx="220" cy="105" r="38" fill="#cbd5e1"/><circle cx="220" cy="105" r="12" fill="#001f3f"/><circle cx="220" cy="105" r="76" fill="none" stroke="#facc15" stroke-width="6" stroke-dasharray="10 6"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M220 25v40" transform="rotate(${a} 220 105)" stroke="#facc15" stroke-width="7" stroke-dasharray="9 4"/>`).join("")}</svg>`;
+const D=[
+["雨[あめ]","Hujan",scene("#64748b","#334155",rain,0,"Truk saat hujan"),[["スピードを落[お]として、車間距離[しゃかんきょり]を長[なが]くします。","Kurangi kecepatan dan perpanjang jarak antar kendaraan."],["水[みず]たまりではハイドロプレーニングに注意[ちゅうい]します。","Di genangan, waspada ban mengambang (hydroplaning)."]]],
+["雪[ゆき]","Salju",scene("#475569","#e2e8f0",snow,0,"Truk saat salju"),[["急[きゅう]ハンドルと急[きゅう]ブレーキをしません。","Jangan membanting setir atau mengerem mendadak."],["橋[はし]の上[うえ]やトンネルの出口[でぐち]は凍[こお]りやすいです。","Jembatan dan mulut terowongan mudah membeku."]]],
+["霧[きり]","Kabut",scene("#94a3b8","#475569",fog,0,"Truk dalam kabut"),[["フォグランプとロービームを使[つか]います。","Gunakan lampu kabut dan lampu dekat."],["ハイビームは光[ひかり]が反射[はんしゃ]して、見[み]えにくくなります。","Lampu jauh memantul sehingga pandangan makin buruk."]]],
+["強風[きょうふう]","Angin kencang",scene("#0ea5e9","#334155",wind,-7,"Truk miring diterpa angin"),[["空[から]のトラックは横転[おうてん]しやすいです。","Truk kosong mudah terguling."],["スピードを落[お]として、ハンドルをしっかり持[も]ちます。","Pelankan dan pegang setir dengan kuat."]]],
+["タイヤチェーン","Pemasangan rantai ban",tire,[["1. 平[たい]らで安全[あんぜん]な場所[ばしょ]に止[と]めます。","Berhenti di tempat rata dan aman."],["2. ハザードランプをつけ、サイドブレーキをかけ、エンジンを切[き]ります。","Nyalakan hazard, tarik rem tangan, matikan mesin."],["3. 輪止[わど]めをします。","Pasang ganjal ban."],["4. 駆動輪[くどうりん]にチェーンを付[つ]けます。","Pasang rantai pada roda penggerak."],["5. 少[すこ]し走[はし]ってから、緩[ゆる]みを確認[かくにん]します。","Jalan sebentar, lalu cek apakah rantai kendur."]]]
+];
+$("list").innerHTML=D.map(([j,a,img,pts])=>`<section>${img}<div class="body"><h2>${F(j)}: ${a}</h2>${pts.map(p=>P(...p)).join("")}</div></section>`).join("");
+const Q=[["雨[あめ]の日[ひ]は、車間距離[しゃかんきょり]を短[みじか]くします。","Saat hujan, jarak dipendekkan.",false],["霧[きり]の中[なか]では、ハイビームを使[つか]います。","Dalam kabut, pakai lampu jauh.",false],["空[から]のトラックは、風[かぜ]の影響[えいきょう]を受[う]けやすいです。","Truk kosong mudah terpengaruh angin.",true],["チェーンを付[つ]けた後[あと]、緩[ゆる]みを確認[かくにん]します。","Setelah pasang rantai, cek kekencangannya.",true]];
+function build(){
+  $("quiz").innerHTML="";
+  Q.forEach(([q,a,v],i)=>{
+    const d=document.createElement("div");d.innerHTML=P(`${i+1}. ${q}`,a);
+    const r=document.createElement("b");r.setAttribute("aria-live","polite");
+    let locked=false;
+    ["○","×"].forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{if(locked)return;locked=true;const ok=(j===0)===v;b.className=ok?"ok":"no";r.textContent=ok?" Benar":" Salah, jawabannya "+(v?"○":"×")};d.appendChild(b)});
+    d.appendChild(r);$("quiz").appendChild(d);
+  });
+}
+$("reset").onclick=build;
+$("arti").onclick=e=>{const on=document.body.classList.toggle("show");e.target.textContent=on?"Sembunyikan arti":"Tampilkan arti";e.target.setAttribute("aria-pressed",on)};
+build();
+</script>
+</body>
+</html>
