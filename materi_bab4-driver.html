@@ -43,6 +43,7 @@ h2.vk{margin-top:30px}
 .burger{display:block}.menu{display:none;width:100%;flex-direction:column}.menu.buka{display:flex}.menu a{text-align:center}
 main{padding:12px 6px}.blok{padding:12px 10px}.jp{font-size:19px}}
 @media(max-width:560px){#vocab{grid-template-columns:1fr}}
+.kotak{position:relative}.kotak i{position:absolute;top:4px;left:8px;color:var(--gold);font-style:normal;font-size:11px;font-weight:700;opacity:.8}
 </style>
 </head>
 <body>
@@ -179,7 +180,7 @@ const B=[
 [["進路[しんろ]を変[か]えない","tidak pindah lajur"],["急[いそ]いで変[か]える","cepat-cepat pindah"],["合図[あいず]なしで変[か]える","pindah tanpa sein"]]]
 ];
 const V=[["危険予知[きけんよち]","Prediksi bahaya"],["左折[させつ]","Belok kiri"],["右折[うせつ]","Belok kanan"],["巻[ま]き込[こ]む","Menyeret, menggilas saat belok"],["追突[ついとつ]","Tabrak dari belakang"],["衝突[しょうとつ]","Tabrakan"],["死角[しかく]","Titik buta"],["徐行[じょこう]","Jalan pelan"],["対向車[たいこうしゃ]","Kendaraan lawan arah"],["後続車[こうぞくしゃ]","Kendaraan di belakang"],["二輪車[にりんしゃ]","Kendaraan roda dua"],["横断歩道[おうだんほどう]","Zebra cross"],["踏切[ふみきり]","Perlintasan kereta"],["一時停止[いちじていし]","Berhenti sejenak"],["車間距離[しゃかんきょり]","Jarak antarkendaraan"],["進路[しんろ]","Lajur, arah jalan"],["渋滞[じゅうたい]","Kemacetan"],["下[くだ]り坂[ざか]","Jalan menurun"],["横転[おうてん]","Terguling"],["内輪差[ないりんさ]","Selisih jalur roda dalam"],["路肩[ろかた]","Bahu jalan"],["停留所[ていりゅうじょ]","Halte"],["脇見[わきみ]","Melirik ke samping, tidak fokus"],["発進[はっしん]","Mulai jalan"]];
-$("vocab").innerHTML=V.map(([j,a])=>`<div class="kotak"><b>${F(j)}</b><span>${a}</span></div>`).join("");
+$("vocab").innerHTML=V.map(([j,a],n)=>`<div class="kotak"><i>${n+1}</i><b>${F(j)}</b><span>${a}</span></div>`).join("");
 function build(){
   $("materi").innerHTML="";
   B.forEach(([judul,situasi,bahaya,aman,q,opsi],i)=>{
