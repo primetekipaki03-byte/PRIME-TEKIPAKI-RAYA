@@ -8,81 +8,40 @@
 :root{--navy:#001f3f;--gold:#facc15}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
 body{color:var(--navy);background:#fff;line-height:1.6}
-nav{background:#001530;padding:10px 20px;display:flex;justify-content:space-between}
+nav{background:#001530;padding:10px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
-header{background:var(--navy);color:#fff;text-align:center;padding:30px 20px}
-h1,h2,.jp{line-height:2.1}
-rt{font-size:10px;color:#b45309}header rt{color:#fde68a}
-main{max-width:800px;margin:auto;padding:20px}
-h2{margin-top:30px}
-.jp{font-size:18px;font-weight:700}
-.tr{display:none;background:#fef9c3;border-left:5px solid var(--gold);padding:6px 10px;font-size:14px}
-.show .tr{display:block}
-button{padding:10px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer;margin:6px 6px 0 0}
-button.ok{background:#dcfce7}button.no{background:#fee2e2}
-#arti{background:var(--gold);border-color:var(--gold)}
-svg{display:block;width:100%;max-width:420px;margin:12px auto;border-radius:12px}
-#vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.kotak{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,31,63,.18)}
-.kotak b{display:flex;align-items:center;justify-content:center;min-height:86px;padding:10px 6px;background:var(--navy);color:#fff;font-size:22px;line-height:1.9;text-align:center;border-bottom:5px solid var(--gold)}
-.kotak b rt{color:var(--gold);font-size:11px}
-.kotak span{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 8px;text-align:center;font-size:14px;font-weight:600;line-height:1.4;background:#fffbea}
-nav{flex-wrap:wrap;align-items:center;gap:8px}
 .menu{display:flex;flex-wrap:wrap;gap:8px}
-nav .burger{display:none;margin:0;background:transparent;color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:4px 12px;font-size:20px;cursor:pointer}
-@media(max-width:640px){
-nav .burger{display:block}
-.menu{display:none;width:100%;flex-direction:column}
-.menu.buka{display:flex}
-.menu a{text-align:center}
-}
-.blok{border:2px solid var(--navy);border-radius:14px;box-shadow:4px 4px 0 var(--gold);padding:14px;margin:18px 0}
-.blok h2{margin:0 0 8px;font-size:18px;line-height:1.5;border-bottom:4px solid var(--gold);padding-bottom:6px}
-.tanya{background:#fffbea;border-radius:10px;padding:10px;margin-top:12px}
-.tanya{margin-top:32px}
-.opsi{display:block;width:100%;text-align:left;margin:8px 0;line-height:2}
-.opsi .tr{background:none;border:0;padding:0;font-weight:400}
+.burger{display:none;background:transparent;color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:4px 12px;font-size:20px;cursor:pointer}
+header{background:var(--navy);color:#fff;text-align:center;padding:30px 20px}
+h1,.jp{line-height:2.1}
+rt{font-size:11px;color:#b45309}header rt{color:#fde68a}
+main{max-width:900px;margin:0 auto;padding:16px 12px}
+.jp{font-size:20px;font-weight:700}
+.tr{display:none;background:#fef9c3;border-left:5px solid var(--gold);padding:6px 10px;font-size:15px}
+.show .tr{display:block}
+button{font-weight:700;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:10px;padding:10px 14px;cursor:pointer}
 .sub{margin-bottom:56px}
-.blok{margin:0}
-.arti{margin-top:14px;background:var(--gold);border-color:var(--gold)}
-.tanya{background:none;border:0;padding:0;margin-top:24px}
-.atas{display:flex;justify-content:flex-end;margin-bottom:8px}
-.atas .arti{margin:0;padding:6px 12px;font-size:14px}
-.arti[aria-pressed="true"]{background:var(--navy);color:var(--gold)}
-/* huruf lebih besar, pinggiran lebih sempit */
-main{max-width:900px;width:100%;margin:0 auto;padding:16px 12px}
-header p{font-size:16px}
-rt{font-size:11px}
-.jp{font-size:20px}
-.tr{font-size:15px}
-.blok{padding:18px}
-.blok h2{font-size:20px}
-.tanya>b{font-size:17px}
-.opsi{font-size:17px;padding:10px 12px}
-.opsi .tr{font-size:15px}
-.atas .arti,#reset{font-size:16px}
-#vocab{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-.kotak b{font-size:23px}
-.kotak b rt{font-size:12px}
-.kotak span{font-size:14px}
-@media(max-width:640px){
-main{max-width:100%;padding:12px 6px}
-.blok{padding:12px 10px}
-.jp{font-size:19px}
-#vocab{grid-template-columns:1fr 1fr;gap:8px}
-.kotak b{font-size:21px}
-.kotak span{font-size:14px}
-}
+.blok{border:2px solid var(--navy);border-radius:14px;box-shadow:4px 4px 0 var(--gold);padding:18px}
 .kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:4px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
-.blok .kepala h2{margin:0;border:0;padding:0}
-.kepala .arti{flex-shrink:0;margin:0;padding:6px 14px;font-size:16px}
-/* kosakata kartu */
+.kepala h2{font-size:20px;line-height:1.5}
+.arti{flex-shrink:0;background:var(--gold);border-color:var(--gold);padding:6px 14px;font-size:16px}
+.arti[aria-pressed="true"]{background:var(--navy);color:var(--gold)}
+.tanya{margin-top:24px}
+.opsi{display:block;width:100%;text-align:left;margin:8px 0;line-height:2;font-size:17px}
+.opsi .tr{background:none;border:0;padding:0;font-weight:400}
+button.ok{background:#dcfce7}button.no{background:#fee2e2}
+#reset{font-size:16px}
+h2.vk{margin-top:30px}
 #vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.kotak{display:flex;flex-direction:row;align-items:stretch;border:2px solid var(--navy);border-radius:12px;overflow:hidden;box-shadow:3px 3px 0 var(--gold)}
-.kotak b{flex:0 0 46%;display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px;background:var(--navy);color:#fff;font-size:20px;border:0;text-align:center}
+.kotak{display:flex;border:2px solid var(--navy);border-radius:12px;overflow:hidden;box-shadow:3px 3px 0 var(--gold)}
+.kotak b{flex:0 0 46%;display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px;background:var(--navy);color:#fff;font-size:20px;text-align:center;line-height:1.9}
 .kotak b rt{color:var(--gold)}
 .kotak span{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;background:#fffbea;text-align:center;font-size:15px;font-weight:600}
+@media(max-width:640px){
+.burger{display:block}.menu{display:none;width:100%;flex-direction:column}.menu.buka{display:flex}.menu a{text-align:center}
+main{padding:12px 6px}.blok{padding:12px 10px}.jp{font-size:19px}}
 @media(max-width:560px){#vocab{grid-template-columns:1fr}}
+.kotak{position:relative}.kotak i{position:absolute;top:4px;left:8px;color:var(--gold);font-style:normal;font-size:11px;font-weight:700;opacity:.8}
 </style>
 </head>
 <body>
@@ -93,23 +52,22 @@ main{max-width:100%;padding:12px 6px}
 <main>
 <div id="materi"></div>
 <button id="reset">Ulangi pertanyaan</button>
-<h2>Kosakata baru</h2>
+<h2 class="vk">Kosakata baru</h2>
 <div id="vocab"></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
 const P=(j,a)=>`<div class="jp">${F(j)}</div><div class="tr">${a}</div>`;
-const fill=(id,a)=>$(id).innerHTML=a.map(t=>P(...t)).join("");
-$("vocab").innerHTML=[["積[つ]み付[つ]け", "Penyusunan muatan"], ["固縛[こばく]", "Pengikatan muatan"], ["荷崩[にくず]れ", "Muatan runtuh"], ["梱包[こんぽう]", "Pengemasan"], ["偏荷重[へんかじゅう]", "Beban berat sebelah"], ["重心[じゅうしん]", "Titik berat"], ["過積載[かせきさい]", "Kelebihan muatan"], ["制動距離[せいどうきょり]", "Jarak pengereman"], ["遠心力[えんしんりょく]", "Gaya sentrifugal"], ["昇降設備[しょうこうせつび]", "Sarana naik-turun"], ["保護帽[ほごぼう]", "Helm pelindung"], ["輪止[わど]め", "Ganjal roda"], ["支[ささ]える", "Menopang, menyangga"], ["結[むす]ぶ", "Mengikat, menghubungkan"], ["飛[と]び降[お]り", "Melompat turun"], ["飛[と]び乗[の]り", "Melompat naik"], ["指導[しどう]", "Bimbingan, pembinaan"], ["映像[えいぞう]", "Rekaman video"], ["操作[そうさ]", "Pengoperasian"], ["義務[ぎむ]", "Kewajiban"], ["丁寧[ていねい]", "Hati-hati, teliti"], ["防[ふせ]ぐ", "Mencegah"], ["知識[ちしき]", "Pengetahuan"], ["技術[ぎじゅつ]", "Keterampilan, teknik"], ["破[やぶ]れる", "Robek"], ["傷[きず]", "Goresan, luka"], ["判断[はんだん]", "Penilaian, keputusan"], ["扱[あつか]う", "Menangani"], ["保管[ほかん]", "Penyimpanan"], ["資産[しさん]", "Aset"], ["段差[だんさ]", "Beda tinggi permukaan"], ["対策[たいさく]", "Langkah pencegahan"], ["隙間[すきま]", "Celah"], ["埋[う]める", "Mengisi, menimbun"], ["滑[すべ]る", "Licin, tergelincir"], ["挟[はさ]む", "Menyisipkan, menjepit"], ["固定[こてい]", "Mengencangkan di tempat"], ["影響[えいきょう]", "Pengaruh"], ["比例[ひれい]", "Sebanding"], ["損傷[そんしょう]", "Kerusakan"], ["処分[しょぶん]", "Sanksi, tindakan"], ["断[ことわ]る", "Menolak"], ["降[お]ろす", "Menurunkan"], ["締[し]める", "Mengencangkan"]].map(([j,a])=>`<div class="kotak"><b>${F(j)}</b><span>${a}</span></div>`).join("");
 const B=[["1 Memuat dengan benar", [["荷物[にもつ]が落[お]ちないように、しっかり積[つ]むことは運転者[うんてんしゃ]の義務[ぎむ]です。", "Memuat dengan kuat agar tidak jatuh adalah kewajiban pengemudi."], ["荷物[にもつ]を早[はや]く丁寧[ていねい]に運[はこ]ぶことが仕事[しごと]です。", "Tugasnya mengangkut barang dengan cepat dan hati-hati."], ["一番[いちばん]大切[たいせつ]なのは、荷物[にもつ]が落[お]ちて事故[じこ]が起[お]きないことです。", "Yang terpenting, muatan tidak jatuh dan menimbulkan kecelakaan."], ["会社[かいしゃ]にも落下[らっか]を防[ふせ]ぐ義務[ぎむ]があります。", "Perusahaan juga wajib mencegah muatan jatuh."], ["積[つ]み方[かた]の知識[ちしき]と技術[ぎじゅつ]が必要[ひつよう]です。", "Diperlukan pengetahuan dan keterampilan memuat."]], ["運転者[うんてんしゃ]の義務[ぎむ]は？", "Apa kewajiban pengemudi?"], [["荷物[にもつ]の落下[らっか]を防[ふせ]ぐ", "mencegah muatan jatuh"], ["速[はや]さだけを考[かんが]える", "hanya mementingkan cepat"], ["荷物[にもつ]を固定[こてい]しない", "tidak mengikat muatan"]], 0], ["2 Jenis dan bentuk muatan", [["代表的[だいひょうてき]な梱包資材[こんぽうしざい]は、袋物[ふくろもの]、ダンボール、缶類[かんるい]です。", "Kemasan umum: karung, kardus, kaleng."], ["缶[かん]は摩擦[まさつ]が小[ちい]さく、荷崩[にくず]れしやすいです。", "Gesekan kaleng kecil, sehingga mudah runtuh."], ["バラ積[づ]みは、過積載[かせきさい]に注意[ちゅうい]します。", "Muatan curah: waspadai kelebihan muatan."], ["袋物[ふくろもの]は、米[こめ]や小麦粉[こむぎこ]などの粉[こな]や粒[つぶ]に使[つか]います。", "Karung dipakai untuk bubuk dan butiran seperti beras dan terigu."], ["袋[ふくろ]が破[やぶ]れたり、臭[にお]いが移[うつ]ったりしないように注意[ちゅうい]します。", "Waspadai karung robek atau bau berpindah."], ["ダンボールは安[やす]くて、積[つ]み込[こ]みの効率[こうりつ]がいいです。", "Kardus murah dan efisien dimuat."], ["ダンボールの傷[きず]は、荷物事故[にもつじこ]と判断[はんだん]されることがあります。", "Goresan pada kardus bisa dianggap kerusakan barang."], ["荷扱[にあつか]い指示[しじ]マークに従[したが]って扱[あつか]います。", "Tangani sesuai tanda penanganan barang."]], ["缶[かん]が崩[くず]れやすい理由[りゆう]は？", "Mengapa kaleng mudah runtuh?"], [["軽[かる]すぎる", "terlalu ringan"], ["摩擦[まさつ]が小[ちい]さい", "gesekannya kecil"], ["四角[しかく]いから", "karena kotak"]], 1], ["3 Palet", [["一番[いちばん]多[おお]く使[つか]われるのは平[ひら]パレットです。", "Yang paling banyak dipakai adalah palet datar."], ["積[つ]み方[かた]は、棒積[ぼうづ]み、交互積[こうごづ]み、煉瓦積[れんがづ]み、ピンホイール積[づ]みです。", "Pola susun: balok, selang-seling, bata, pinwheel."], ["「急[きゅう]」のつく運転[うんてん]は厳禁[げんきん]です。", "Dilarang keras mengemudi mendadak."], ["パレットは、荷物[にもつ]をまとめて運[はこ]んだり保管[ほかん]したりします。", "Palet untuk mengangkut dan menyimpan barang sekaligus."], ["木製[もくせい]パレットは、30キロ以上[いじょう]になることもあります。", "Palet kayu bisa mencapai 30 kg lebih."], ["パレットはお客様[きゃくさま]の資産[しさん]なので、大切[たいせつ]に扱[あつか]います。", "Palet adalah aset pelanggan, tangani dengan baik."], ["二方差[にほうざ]しと四方差[しほうざ]しがあります。", "Ada tipe masuk garpu dua arah dan empat arah."]], ["平[ひら]パレットの積[つ]み卸[おろ]しに使[つか]う機械[きかい]は？", "Alat bongkar muat palet datar?"], [["消火器[しょうかき]", "APAR"], ["発炎筒[はつえんとう]", "suar"], ["フォークリフト", "forklift"]], 2], ["4.1–4.2 Mencegah muatan runtuh", [["発進[はっしん]、ブレーキ、カーブで、荷物[にもつ]に力[ちから]がかかります。", "Saat start, rem, dan tikungan, muatan menerima gaya."], ["3要素[ようそ]は、積[つ]み付[つ]け、固縛[こばく]、運転方法[うんてんほうほう]です。", "Tiga unsur: penyusunan, pengikatan, cara mengemudi."], ["発進[はっしん]の時[とき]、荷物[にもつ]は後[うし]ろ向[む]きの力[ちから]を受[う]けます。", "Saat start, muatan terdorong ke belakang."], ["止[と]まる時[とき]は前向[まえむ]き、カーブでは左右[さゆう]の力[ちから]を受[う]けます。", "Saat berhenti ke depan, di tikungan ke samping."], ["段差[だんさ]では、上下[じょうげ]の力[ちから]を受[う]けます。", "Di jalan tidak rata, gaya naik-turun."], ["一番[いちばん]大[おお]きな力[ちから]を考[かんが]えて対策[たいさく]します。", "Siapkan pencegahan untuk gaya terbesar."]], ["荷崩[にくず]れ防止[ぼうし]の3要素[ようそ]にないものは？", "Mana yang bukan 3 unsur?"], [["固縛[こばく]", "pengikatan"], ["洗車[せんしゃ]", "cuci kendaraan"], ["運転方法[うんてんほうほう]", "cara mengemudi"]], 1], ["4.3 Cara menyusun", [["隙間[すきま]を小[ちい]さくして、前[まえ]から積[つ]みます。", "Susun dari depan dengan celah sekecil mungkin."], ["軽[かる]い荷物[にもつ]の上[うえ]に重[おも]い荷物[にもつ]を積[つ]みません。", "Jangan taruh muatan berat di atas yang ringan."], ["ブロック積[づ]みの強度[きょうど]は80%、交互列積[こうごれつづ]みは50%、ピンホール積[づ]みは40%です。", "Kekuatan kardus: balok 80%, selang-seling 50%, pinwheel 40%."], ["重[おも]い荷物[にもつ]は、重[おも]さのバランスに気[き]をつけます。", "Untuk muatan berat, perhatikan keseimbangan."], ["形[かたち]が違[ちが]う荷物[にもつ]は、木材[もくざい]などで隙間[すきま]を埋[う]めます。", "Isi celah dengan kayu untuk muatan beda bentuk."], ["円形[えんけい]の荷物[にもつ]には歯止[はど]めをします。", "Muatan bulat diberi ganjal."], ["滑[すべ]りにくいシートを挟[はさ]むと、荷崩[にくず]れしにくくなります。", "Sisipkan lembaran antislip agar tidak mudah runtuh."]], ["強度[きょうど]が一番[いちばん]高[たか]いのは？", "Mana yang paling kuat?"], [["ブロック積[づ]み", "susun balok"], ["交互列積[こうごれつづ]み", "selang-seling"], ["ピンホール積[づ]み", "pinwheel"]], 0], ["4.4–4.5 Alat dan pengikatan", [["ラッシングベルトやワイヤーロープで固定[こてい]します。", "Ikat dengan lashing belt atau tali kawat."], ["一般道路[いっぱんどうろ]では4時間[じかん]ごと、高速道路[こうそくどうろ]では2時間[じかん]ごとに点検[てんけん]します。", "Periksa tiap 4 jam di jalan biasa, tiap 2 jam di tol."], ["エアバッグや発泡[はっぽう]スチロールで隙間[すきま]を埋[う]めます。", "Isi celah dengan airbag atau styrofoam."], ["角[かど]あてや当[あ]て布[ぬの]で荷物[にもつ]を守[まも]ります。", "Lindungi muatan dengan pelindung sudut atau kain."], ["劣化[れっか]した資材[しざい]は事故[じこ]の原因[げんいん]になるので、日常点検[にちじょうてんけん]します。", "Alat yang aus bisa memicu kecelakaan, periksa tiap hari."], ["雨水[あまみず]に濡[ぬ]れないように、シートをかけます。", "Tutup terpal agar tidak basah."]], ["高速道路[こうそくどうろ]では何時間[なんじかん]ごとに点検[てんけん]しますか。", "Di tol, diperiksa tiap berapa jam?"], [["4時間[じかん]", "4 jam"], ["6時間[じかん]", "6 jam"], ["2時間[じかん]", "2 jam"]], 2], ["5.1–5.2 Muatan berat sebelah", [["偏荷重[へんかじゅう]は、トラックの転倒[てんとう]につながります。", "Beban berat sebelah bisa membuat truk terguling."], ["重心[じゅうしん]は、トラックの中心[ちゅうしん]に近[ちか]づけます。", "Dekatkan titik berat ke tengah truk."], ["自分[じぶん]だけで判断[はんだん]せず、指示[しじ]を受[う]けます。", "Jangan memutuskan sendiri, minta instruksi."], ["偏積[へんせき]は、主[おも]に積[つ]み方[かた]が原因[げんいん]です。", "Muatan tak seimbang terutama karena cara memuat."], ["重心[じゅうしん]が左右[さゆう]にずれると、ハンドル操作[そうさ]に影響[えいきょう]します。", "Titik berat bergeser ke samping memengaruhi kemudi."], ["重心[じゅうしん]が前[まえ]にあると、停止[ていし]までの距離[きょり]が長[なが]くなります。", "Titik berat di depan memperpanjang jarak berhenti."]], ["重心[じゅうしん]はどこがいいですか。", "Titik berat sebaiknya di mana?"], [["右側[みぎがわ]", "sisi kanan"], ["中心[ちゅうしん]", "tengah"], ["後[うし]ろの端[はし]", "ujung belakang"]], 1], ["5.4 Tachograph dan dashcam", [["運行記録計[うんこうきろくけい]で、速度[そくど]や運転時間[うんてんじかん]がわかります。", "Tachograph menunjukkan kecepatan dan waktu menyetir."], ["ドライブレコーダは、安全[あんぜん]の指導[しどう]に役立[やくだ]ちます。", "Dashcam berguna untuk pembinaan keselamatan."], ["急[きゅう]な加速[かそく]や減速[げんそく]がないか、確認[かくにん]できます。", "Bisa dicek ada tidaknya akselerasi dan deselerasi mendadak."], ["4時間[じかん]を超[こ]える連続運転[れんぞくうんてん]がないかもわかります。", "Juga terlihat apakah menyetir terus lebih dari 4 jam."], ["事故[じこ]の映像[えいぞう]は、事故処理[じこしょり]に役立[やくだ]ちます。", "Rekaman membantu penanganan kecelakaan."]], ["ドライブレコーダの目的[もくてき]は？", "Tujuan dashcam?"], [["運転者[うんてんしゃ]を守[まも]る", "melindungi pengemudi"], ["燃料[ねんりょう]を入[い]れる", "mengisi bahan bakar"], ["荷物[にもつ]を固定[こてい]する", "mengikat muatan"]], 0], ["5.3, 6 Kelebihan muatan", [["過積載[かせきさい]は、制動距離[せいどうきょり]が長[なが]くなります。", "Kelebihan muatan memperpanjang jarak pengereman."], ["遠心力[えんしんりょく]が大[おお]きくなり、横転[おうてん]しやすくなります。", "Gaya sentrifugal membesar, mudah terguling."], ["お客様[きゃくさま]に頼[たの]まれても、はっきり断[ことわ]ります。", "Walau diminta pelanggan, tolak dengan tegas."], ["過積載[かせきさい]は、車[くるま]のバランスを崩[くず]します。", "Kelebihan muatan merusak keseimbangan kendaraan."], ["衝撃力[しょうげきりょく]は、重[おも]さに比例[ひれい]し、速[はや]さの2乗[じょう]に比例[ひれい]します。", "Gaya tumbuk sebanding dengan berat dan kuadrat kecepatan."], ["道路[どうろ]や橋[はし]にも大[おお]きな損傷[そんしょう]を与[あた]えます。", "Jalan dan jembatan juga rusak parah."], ["会社[かいしゃ]は、車[くるま]の使用停止[しようていし]などの処分[しょぶん]を受[う]けます。", "Perusahaan bisa dihukum larangan pakai kendaraan."]], ["過積載[かせきさい]を頼[たの]まれたら？", "Kalau diminta kelebihan muatan?"], [["少[すこ]しだけ積[つ]む", "muat sedikit lebih"], ["黙[だま]って運[はこ]ぶ", "angkut diam-diam"], ["断[ことわ]って報告[ほうこく]する", "tolak dan lapor"]], 2], ["7 Keselamatan kerja", [["飛[と]び乗[の]りや飛[と]び降[お]りをしてはいけません。", "Jangan melompat naik atau turun."], ["3点支持[てんしじ]で昇降[しょうこう]します。", "Naik turun dengan tiga titik tumpu."], ["最大積載量[さいだいせきさいりょう]2トン以上[いじょう]は、昇降設備[しょうこうせつび]が必要[ひつよう]です。", "Muatan maksimum 2 ton ke atas wajib ada sarana naik-turun."], ["ロールボックスパレットは、1人[ひとり]なら約[やく]300キロまでです。", "Roll box pallet: satu orang maksimal sekitar 300 kg."], ["作業[さぎょう]の前[まえ]に、準備運動[じゅんびうんどう]をします。", "Lakukan pemanasan sebelum bekerja."], ["安全靴[あんぜんぐつ]と保護帽[ほごぼう]を正[ただ]しく使[つか]います。", "Pakai sepatu dan helm keselamatan dengan benar."], ["背中[せなか]を荷台[にだい]の外側[そとがわ]に向[む]けないようにします。", "Jangan membelakangi tepi luar bak."], ["テールゲートリフターの作業[さぎょう]には、特別教育[とくべつきょういく]が必要[ひつよう]です。", "Kerja dengan tail gate lifter wajib pelatihan khusus."]], ["3点支持[てんしじ]とは？", "Apa itu tiga titik tumpu?"], [["手足[てあし]の3つで体[からだ]を支[ささ]える", "menopang tubuh dengan 3 dari 4 tangan-kaki"], ["3人[にん]で支[ささ]える", "ditopang 3 orang"], ["3本[ぼん]のロープで結[むす]ぶ", "diikat 3 tali"]], 0], ["8 Forklift", [["技能講習修了証[ぎのうこうしゅうしゅうりょうしょう]がある人[ひと]だけが運転[うんてん]できます。", "Hanya pemegang sertifikat pelatihan yang boleh mengoperasikan."], ["上[のぼ]り坂[ざか]は前進[ぜんしん]、下[くだ]り坂[ざか]は後退[こうたい]で運転[うんてん]します。", "Tanjakan maju, turunan mundur."], ["フォークの下[した]に人[ひと]を入[い]れてはいけません。", "Jangan ada orang di bawah garpu."], ["乗[の]り降[お]りには、手[て]すりや階段[かいだん]を使[つか]います。", "Naik turun pakai pegangan atau tangga."], ["シートベルトを必[かなら]ず締[し]めます。", "Wajib pakai sabuk pengaman."], ["荷物[にもつ]を高[たか]く上[あ]げたまま運転[うんてん]してはいけません。", "Jangan berjalan dengan muatan terangkat tinggi."], ["駐車[ちゅうしゃ]する時[とき]は、フォークを一番下[いちばんした]まで降[お]ろします。", "Saat parkir, turunkan garpu sampai paling bawah."]], ["下[くだ]り坂[ざか]ではどう運転[うんてん]しますか。", "Di turunan?"], [["前進[ぜんしん]", "maju"], ["後退[こうたい]", "mundur"], ["横向[よこむ]き", "menyamping"]], 1]];
+$("vocab").innerHTML=[["積[つ]み付[つ]け", "Penyusunan muatan"], ["固縛[こばく]", "Pengikatan muatan"], ["荷崩[にくず]れ", "Muatan runtuh"], ["梱包[こんぽう]", "Pengemasan"], ["偏荷重[へんかじゅう]", "Beban berat sebelah"], ["重心[じゅうしん]", "Titik berat"], ["過積載[かせきさい]", "Kelebihan muatan"], ["制動距離[せいどうきょり]", "Jarak pengereman"], ["遠心力[えんしんりょく]", "Gaya sentrifugal"], ["昇降設備[しょうこうせつび]", "Sarana naik-turun"], ["保護帽[ほごぼう]", "Helm pelindung"], ["輪止[わど]め", "Ganjal roda"], ["支[ささ]える", "Menopang, menyangga"], ["結[むす]ぶ", "Mengikat, menghubungkan"], ["飛[と]び降[お]り", "Melompat turun"], ["飛[と]び乗[の]り", "Melompat naik"], ["指導[しどう]", "Bimbingan, pembinaan"], ["映像[えいぞう]", "Rekaman video"], ["操作[そうさ]", "Pengoperasian"], ["義務[ぎむ]", "Kewajiban"], ["丁寧[ていねい]", "Hati-hati, teliti"], ["防[ふせ]ぐ", "Mencegah"], ["知識[ちしき]", "Pengetahuan"], ["技術[ぎじゅつ]", "Keterampilan, teknik"], ["破[やぶ]れる", "Robek"], ["傷[きず]", "Goresan, luka"], ["判断[はんだん]", "Penilaian, keputusan"], ["扱[あつか]う", "Menangani"], ["保管[ほかん]", "Penyimpanan"], ["資産[しさん]", "Aset"], ["段差[だんさ]", "Beda tinggi permukaan"], ["対策[たいさく]", "Langkah pencegahan"], ["隙間[すきま]", "Celah"], ["埋[う]める", "Mengisi, menimbun"], ["滑[すべ]る", "Licin, tergelincir"], ["挟[はさ]む", "Menyisipkan, menjepit"], ["固定[こてい]", "Mengencangkan di tempat"], ["影響[えいきょう]", "Pengaruh"], ["比例[ひれい]", "Sebanding"], ["損傷[そんしょう]", "Kerusakan"], ["処分[しょぶん]", "Sanksi, tindakan"], ["断[ことわ]る", "Menolak"], ["降[お]ろす", "Menurunkan"], ["締[し]める", "Mengencangkan"]].map(([j,a],n)=>`<div class="kotak"><i>${n+1}</i><b>${F(j)}</b><span>${a}</span></div>`).join("");
 function build(){
   $("materi").innerHTML="";
-  B.forEach(([judul,isi,q,opsi,kunci],i)=>{
+  B.forEach(([judul,isi,q,opsi,kunci])=>{
     const d=document.createElement("section");d.className="sub";
     d.innerHTML=`<div class="blok"><div class="kepala"><h2>${judul}</h2><button class="arti">Arti</button></div>`+isi.map(t=>P(...t)).join("")+`</div><div class="tanya"><b>Pertanyaan ${judul.split(" ")[0]}</b>${P(...q)}</div>`;
-    const m=d.querySelector(".arti"),no=judul.split(" ")[0];
-    m.onclick=()=>{const on=d.classList.toggle("show");m.setAttribute("aria-pressed",on)};
+    const m=d.querySelector(".arti");
+    m.onclick=()=>m.setAttribute("aria-pressed",d.classList.toggle("show"));
     const t=d.querySelector(".tanya"),r=document.createElement("b");r.setAttribute("aria-live","polite");
     let locked=false;
     // acak posisi jawaban
@@ -121,7 +79,7 @@ function build(){
 $("reset").onclick=build;
 build();
 </script>
-<button id="keatas" aria-label="Kembali ke atas" style="position:fixed;right:16px;bottom:16px;width:48px;height:48px;margin:0;padding:0;border-radius:50%;background:#001f3f;color:#facc15;border:2px solid #facc15;font-size:24px;display:none;z-index:10">↑</button>
+<button id="keatas" aria-label="Kembali ke atas" style="position:fixed;right:16px;bottom:16px;width:48px;height:48px;padding:0;border-radius:50%;background:#001f3f;color:#facc15;border:2px solid #facc15;font-size:24px;display:none;z-index:10">↑</button>
 <script>
 (()=>{const b=document.getElementById('keatas');
 addEventListener('scroll',()=>b.style.display=scrollY>400?'block':'none',{passive:true});
