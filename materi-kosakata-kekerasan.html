@@ -55,6 +55,7 @@ button{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px
 #navbar a:active,#navbar button:active{background:var(--alt);color:var(--ink)}
 #navbar .home-btn:active{background:var(--gold-d);color:#fff}
 ruby rt{font-size:11px;color:#92620a}header rt{color:#fde68a}.jp{line-height:2}
+.kata{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.kata .jp{display:block}.contoh{border-left:1px dashed var(--line);padding-left:10px;line-height:2}
 </style>
 </head>
 <body>
@@ -122,11 +123,31 @@ ruby rt{font-size:11px;color:#92620a}header rt{color:#fde68a}.jp{line-height:2}
 </main>
 <script>
 const F=(j,r)=>{const p=j.split(/([\u4e00-\u9fff々]+)/),m=r.match(new RegExp("^"+p.map((x,i)=>i%2?"(.+?)":x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("")+"$"));if(!m)return j;let n=1;return p.map((x,i)=>i%2?`<ruby>${x}<rt>${m[n++]}</rt></ruby>`:x).join("")};
-const K=[["押す","おす","Mendorong"],["突き飛ばす","つきとばす","Mendorong dengan keras"],["引っ張る","ひっぱる","Menarik"],["殴る","なぐる","Memukul"],["叩く","たたく","Menampar / menepuk keras"],["蹴る","ける","Menendang"],["つねる","つねる","Mencubit"],["噛む","かむ","Menggigit"],["掴む","つかむ","Mencengkeram"],["投げる","なげる","Melempar"],["脅す","おどす","Mengancam"],["怒鳴る","どなる","Membentak"],["悪口を言う","わるくちをいう","Menjelek-jelekkan"],["いじめる","いじめる","Merundung"],["暴力","ぼうりょく","Kekerasan"],["けが","けが","Luka / cedera"],["被害者","ひがいしゃ","Korban"],["相談する","そうだんする","Berkonsultasi"],["通報する","つうほうする","Melapor ke pihak berwenang"]];
+const K=[
+["押す","おす","Mendorong","後ろから押さないでください。","うしろからおさないでください。","Tolong jangan dorong dari belakang."],
+["突き飛ばす","つきとばす","Mendorong dengan keras","先輩に突き飛ばされました。","せんぱいにつきとばされました。","Saya didorong dengan keras oleh senior."],
+["引っ張る","ひっぱる","Menarik","服を引っ張らないでください。","ふくをひっぱらないでください。","Tolong jangan tarik baju saya."],
+["殴る","なぐる","Memukul","知らない人に殴られました。","しらないひとになぐられました。","Saya dipukul oleh orang tak dikenal."],
+["叩く","たたく","Menampar / menepuk keras","人を叩いてはいけません。","ひとをたたいてはいけません。","Tidak boleh memukul orang."],
+["蹴る","ける","Menendang","足を蹴られました。","あしをけられました。","Kaki saya ditendang."],
+["つねる","つねる","Mencubit","腕をつねられました。","うでをつねられました。","Lengan saya dicubit."],
+["噛む","かむ","Menggigit","犬に噛まれました。","いぬにかまれました。","Saya digigit anjing."],
+["掴む","つかむ","Mencengkeram","急に腕を掴まれました。","きゅうにうでをつかまれました。","Lengan saya tiba-tiba dicengkeram."],
+["投げる","なげる","Melempar","物を投げないでください。","ものをなげないでください。","Tolong jangan melempar barang."],
+["脅す","おどす","Mengancam","男の人に脅されました。","おとこのひとにおどされました。","Saya diancam oleh seorang pria."],
+["怒鳴る","どなる","Membentak","大きい声で怒鳴らないでください。","おおきいこえでどならないでください。","Tolong jangan membentak dengan suara keras."],
+["悪口を言う","わるくちをいう","Menjelek-jelekkan","友達の悪口を言ってはいけません。","ともだちのわるくちをいってはいけません。","Tidak boleh menjelek-jelekkan teman."],
+["いじめる","いじめる","Merundung","学校でいじめられています。","がっこうでいじめられています。","Saya dirundung di sekolah."],
+["暴力","ぼうりょく","Kekerasan","暴力はいけません。","ぼうりょくはいけません。","Kekerasan itu tidak boleh."],
+["けが","けが","Luka / cedera","腕にけがをしました。","うでにけがをしました。","Lengan saya terluka."],
+["被害者","ひがいしゃ","Korban","私は被害者です。","わたしはひがいしゃです。","Saya korban."],
+["相談する","そうだんする","Berkonsultasi","困ったら、会社の人に相談してください。","こまったら、かいしゃのひとにそうだんしてください。","Kalau ada masalah, konsultasikan dengan orang di kantor."],
+["通報する","つうほうする","Melapor ke pihak berwenang","すぐに警察に通報してください。","すぐにけいさつにつうほうしてください。","Tolong segera lapor ke polisi."]
+];
 const S=[["やめてください。","やめてください。","Tolong hentikan."],["助けてください。","たすけてください。","Tolong saya."],["同僚に叩かれました。","どうりょうにたたかれました。","Saya dipukul oleh rekan kerja."],["上司に怒鳴られました。","じょうしにどなられました。","Saya dibentak atasan."],["警察を呼んでください。","けいさつをよんでください。","Tolong panggilkan polisi."],["先生に相談します。","せんせいにそうだんします。","Saya akan berkonsultasi dengan guru."]];
 const $=id=>document.getElementById(id);
 const baris=([j,r,a])=>`<div class="baris"><div><span class="jp">${F(j,r)}</span></div><div>${a}</div></div>`;
-$("kosakata").innerHTML=K.map(baris).join("");
+$("kosakata").innerHTML=K.map(([j,r,a,cj,cr,ca])=>`<div class="baris kata"><div><span class="jp">${F(j,r)}</span><div>${a}</div></div><div class="contoh">${F(cj,cr)}<small>${ca}</small></div></div>`).join("");
 $("kalimat").innerHTML=S.map(baris).join("");
 const acak=a=>[...a].sort(()=>Math.random()-.5);
 function soal(){
