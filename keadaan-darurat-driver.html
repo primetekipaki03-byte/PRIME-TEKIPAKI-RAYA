@@ -33,8 +33,8 @@ td{border-bottom:1px solid #dbe3ee;padding:10px 8px;vertical-align:top}
 .q{border-left:5px solid var(--navy);padding:4px 14px;margin-bottom:18px}
 .q button{margin:6px 6px 0 0}
 button.ok{background:#dcfce7}button.no{background:#fee2e2}
-#score{position:sticky;bottom:0;background:var(--navy);color:var(--gold);text-align:center;padding:10px;font-weight:700}
 #arti{background:var(--gold);border-color:var(--gold);margin-top:14px}
+footer{background:var(--navy);color:#fff;text-align:center;padding:18px 16px;border-top:5px solid var(--gold);margin-top:24px}
 </style>
 </head>
 <body>
@@ -65,7 +65,9 @@ button.ok{background:#dcfce7}button.no{background:#fee2e2}
 <div id="quiz"></div>
 <button id="reset">Ulangi latihan</button>
 </main>
-<div id="score" aria-live="polite"></div>
+<footer>
+© Prime Tekipaki Raya Japanese Learning
+</footer>
 <script>
 const $=id=>document.getElementById(id);
 const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
@@ -93,19 +95,17 @@ const Q=[
 ["地震[じしん]で車[くるま]を離[はな]れるとき、キーはどうしますか。","Saat gempa dan meninggalkan truk, kuncinya bagaimana?",["残[のこ]す","持[も]って行[い]く","捨[す]てる"],["Ditinggalkan","Dibawa","Dibuang"],0]
 ];
 function build(){
-  let done=0,score=0;const box=$("quiz");box.innerHTML="";
-  const show=()=>$("score").textContent=`Benar ${score} dari ${done} dijawab (total ${Q.length} soal)`;
+  const box=$("quiz");box.innerHTML="";
   Q.forEach(([q,arti,opts,artiOpts,a],i)=>{
     const d=document.createElement("div");d.className="q";d.innerHTML=P(`${i+1}. ${q}`,arti+" Pilihan: "+artiOpts.map((x,n)=>`${n+1}) ${x}`).join("; "));
     let locked=false;
     const btns=opts.map((o,j)=>{
       const b=document.createElement("button");b.innerHTML=F(o);
-      b.onclick=()=>{if(locked)return;locked=true;done++;if(j===a)score++;else b.className="no";btns[a].className="ok";show()};
+      b.onclick=()=>{if(locked)return;locked=true;if(j!==a)b.className="no";btns[a].className="ok"};
       d.appendChild(b);return b;
     });
     box.appendChild(d);
   });
-  show();
 }
 $("reset").onclick=build;
 $("arti").onclick=e=>{
