@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bagian Mobil 車の部品 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif}
+body{background:#f6f5f1;color:var(--navy);line-height:1.6}
+header{background:var(--navy);color:#fff;text-align:center;padding:24px 16px;border-bottom:5px solid #facc15}
+header a{color:#facc15;font-weight:700;text-decoration:none;display:block;text-align:left}
+main{max-width:720px;margin:auto;padding:16px}
+h2{margin:28px 0 12px;border-bottom:4px solid #facc15;font-size:20px}
+.baris{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.jp{font-size:20px;font-weight:700}
+small{display:block;color:#92620a}
+button{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:10px;padding:10px 14px;cursor:pointer}
+#opsi button{display:block;width:100%;text-align:left;margin-top:8px}
+#opsi button.ok{background:#dcfce7}#opsi button.no{background:#fee2e2}
+#lanjut{margin-top:12px;background:#facc15}
+#gambar{display:block;width:100%;max-width:520px;margin:auto}
+.t{cursor:pointer}.t line{stroke:#001f3f;stroke-width:1.5}.t circle{fill:#facc15;stroke:#001f3f;stroke-width:2}.t text{font-size:12px;font-weight:700;fill:#001f3f;text-anchor:middle}
+.t.on circle{fill:#dc2626}.t.on text{fill:#fff}.t.on line{stroke:#dc2626;stroke-width:3}
+#bagian{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:12px}
+#bagian button{text-align:left;line-height:1.5}#bagian button.on{background:#dbeafe}
+:root{--bg:#f6f5f1;--line:#cfd6e0;--menu:#fff;--alt:#e8eef7;--ink:#001f3f;--on:#fff;--gold:#001f3f;--gold-d:#0b3a6b}
+#navbar{position:sticky;top:0;z-index:9999;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.home-btn{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.home-btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.home-icon{width:16px;height:16px;flex:none}
+.dropdown{position:relative}
+.dropdown-btn:hover,.dropdown.open .dropdown-btn{border-color:var(--gold)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--menu);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.dropdown-menu a:hover{background:var(--alt)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--menu);border-top:1px solid var(--line);padding:0 16px 12px}
+.mobile-menu.show{display:flex}
+.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:inherit;font-size:.93rem;font-weight:600;padding:14px 8px;cursor:pointer}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:var(--alt)}
+.mobile-acc-panel.show{display:flex}
+.mobile-acc-panel a{padding:12px 20px;color:var(--ink);text-decoration:none;font-size:.9rem;border-bottom:1px solid var(--line)}
+#navbar a:focus-visible,#navbar button:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
+@media(max-width:760px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}}
+@media(min-width:761px){.mobile-menu{display:none!important}}
+#navbar a:active,#navbar button:active{background:var(--alt);color:var(--ink)}
+#navbar .home-btn:active{background:var(--gold-d);color:#fff}
+ruby rt{font-size:11px;color:#92620a}header rt{color:#fde68a}.jp{line-height:2}
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+</nav>
+<header><h1><ruby>車<rt>くるま</rt></ruby>の<ruby>部品<rt>ぶひん</rt></ruby></h1><p>Bagian mobil dan perawatannya</p></header>
+<main>
+<h2>Bagian-bagian mobil <ruby>各部<rt>かくぶ</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby></h2>
+<p>Tekan nomor atau namanya.</p>
+<svg id="gambar" viewBox="0 0 380 240" role="img" aria-label="Mobil tampak samping">
+<path d="M20 172V140Q22 124 60 120L105 115 145 70Q150 64 162 64H258Q270 64 278 72L316 115 348 122Q364 126 364 142V172Z" fill="#3b82f6" stroke="#001f3f" stroke-width="3"/>
+<g fill="#dbeafe" stroke="#001f3f" stroke-width="2"><path d="M117 115L152 74H200V115Z"/><path d="M209 74H262L302 115H209Z"/><rect x="21" y="134" width="16" height="12" rx="4" fill="#fef08a"/><path d="M112 102h14v13h-10Z" fill="#3b82f6"/><circle cx="330" cy="138" r="7" fill="#93c5fd"/><rect x="346" y="150" width="18" height="11" fill="#fff"/></g>
+<path d="M205 118V168M120 120V168M122 112L146 88M180 126h16" fill="none" stroke="#001f3f" stroke-width="2.5"/>
+<g fill="#111" stroke="#fff" stroke-width="3"><circle cx="90" cy="172" r="30"/><circle cx="295" cy="172" r="30"/></g>
+<g fill="#cbd5e1" stroke="#475569" stroke-width="4"><circle cx="90" cy="172" r="15"/><circle cx="295" cy="172" r="15"/></g>
+</svg>
+<p id="ket"></p>
+<div id="bagian"></div>
+<h2>Kosakata</h2>
+<div id="kosakata"></div>
+<h2>Contoh kalimat</h2>
+<div id="kalimat"></div>
+<h2>Kuis</h2>
+<p class="jp" id="soal"></p>
+<div id="opsi"></div>
+<button id="lanjut">Soal berikutnya</button>
+</main>
+<script>
+const F=(j,r)=>{const p=j.split(/([\u4e00-\u9fff々]+)/),m=r.match(new RegExp("^"+p.map((x,i)=>i%2?"(.+?)":x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("")+"$"));if(!m)return j;let n=1;return p.map((x,i)=>i%2?`<ruby>${x}<rt>${m[n++]}</rt></ruby>`:x).join("")};
+const K=[["ボンネット","ボンネット","Kap mesin"],["エンジン","エンジン","Mesin"],["ワイパー","ワイパー","Wiper"],["フロントガラス","フロントガラス","Kaca depan"],["サイドミラー","サイドミラー","Spion samping"],["エアコン","エアコン","AC mobil"],["ドア","ドア","Pintu"],["タイヤ","タイヤ","Ban"],["ホイール","ホイール","Pelek"],["給油口","きゅうゆぐち","Tutup bensin"],["トランク","トランク","Bagasi"],["ヘッドライト","ヘッドライト","Lampu depan"],["ナンバープレート","ナンバープレート","Pelat nomor"],["ハンドル","ハンドル","Setir"],["アクセル","アクセル","Pedal gas"],["ブレーキ","ブレーキ","Rem"],["クラッチ","クラッチ","Kopling"],["ウインカー","ウインカー","Lampu sein"],["バックミラー","バックミラー","Spion tengah"],["シートベルト","シートベルト","Sabuk pengaman"],["オイル","オイル","Oli"],["エンジンオイル","エンジンオイル","Oli mesin"],["オイル交換","オイルこうかん","Ganti oli"],["毎月の点検","まいつきのてんけん","Servis/cek bulanan"],["定期点検","ていきてんけん","Servis berkala"],["車検","しゃけん","Inspeksi resmi kendaraan di Jepang"],["整備","せいび","Perawatan / servis"],["修理","しゅうり","Perbaikan"],["交換する","こうかんする","Mengganti"],["エアコンの修理","エアコンのしゅうり","Perbaikan AC"],["タイヤ交換","タイヤこうかん","Ganti ban"],["ガソリンスタンド","ガソリンスタンド","SPBU / pom bensin"],["ガソリン","ガソリン","Bensin"],["軽油","けいゆ","Solar"],["給油する","きゅうゆする","Mengisi bahan bakar"],["満タン","まんタン","Tangki penuh"],["パンク","パンク","Ban bocor"],["空気が抜ける","くうきがぬける","Kempes (angin keluar)"],["空気を入れる","くうきをいれる","Mengisi angin"],["空気圧","くうきあつ","Tekanan angin"]];
+const S=[["シートベルトを締めます。","シートベルトをしめます。","Saya memasang sabuk pengaman."],["ブレーキを踏みます。","ブレーキをふみます。","Saya menginjak rem."],["エンジンオイルを交換します。","エンジンオイルをこうかんします。","Saya mengganti oli mesin."],["毎月、車を点検します。","まいつき、くるまをてんけんします。","Setiap bulan saya memeriksa mobil."],["エアコンを修理します。","エアコンをしゅうりします。","Saya memperbaiki AC."],["ホイールを交換します。","ホイールをこうかんします。","Saya mengganti pelek."],["ガソリンスタンドで給油します。","ガソリンスタンドできゅうゆします。","Saya mengisi bahan bakar di SPBU."],["満タンでお願いします。","まんタンでおねがいします。","Tolong isi penuh."],["タイヤの空気が抜けています。","タイヤのくうきがぬけています。","Ban mobilnya kempes."],["タイヤに空気を入れます。","タイヤにくうきをいれます。","Saya mengisi angin ban."]];
+const $=id=>document.getElementById(id);
+const baris=([j,r,a])=>`<div class="baris"><div><span class="jp">${F(j,r)}</span></div><div>${a}</div></div>`;
+$("kosakata").innerHTML=K.map(baris).join("");
+$("kalimat").innerHTML=S.map(baris).join("");
+const acak=a=>[...a].sort(()=>Math.random()-.5);
+function soal(){
+  const [benar,...lain]=acak(K);
+  $("soal").innerHTML="Apa arti "+F(benar[0],benar[1])+"?";
+  $("opsi").innerHTML="";
+  let dijawab=false;
+  acak([benar,lain[0],lain[1]]).forEach(x=>{
+    const b=document.createElement("button");
+    b.textContent=x[2];
+    b.onclick=()=>{
+      if(dijawab)return;
+      dijawab=true;
+      b.className=x===benar?"ok":"no";
+      b.textContent+=x===benar?" ✓ Benar":" ✗ Jawabannya: "+benar[2];
+    };
+    $("opsi").appendChild(b);
+  });
+}
+$("lanjut").onclick=soal;
+soal();
+const B=[["ボンネット","ボンネット","Kap mesin",55,75,80,118],["エンジン","エンジン","Mesin",16,100,60,135],["ワイパー","ワイパー","Wiper",80,45,132,101],["フロントガラス","フロントガラス","Kaca depan",135,30,148,88],["サイドミラー","サイドミラー","Spion samping",40,40,116,106],["エアコン","エアコン","AC mobil",160,145,140,118],["ドア","ドア","Pintu",242,145],["タイヤ","タイヤ","Ban",40,220,68,190],["ホイール","ホイール","Pelek",140,220,94,176],["給油口","きゅうゆぐち","Tutup bensin",345,85,330,138],["トランク","トランク","Bagasi",305,40,336,120],["ヘッドライト","ヘッドライト","Lampu depan",14,195,26,143],["ナンバープレート","ナンバープレート","Pelat nomor",355,205,355,156]];
+function pilih(i){
+  document.querySelectorAll("[data-i]").forEach(e=>e.classList.toggle("on",+e.dataset.i===i));
+  const [j,r,a]=B[i];
+  $("ket").innerHTML=`<span class="jp">${i+1}. ${F(j,r)}</span><br>${a}`;
+}
+B.forEach(([j,r,a,x,y,tx=x,ty=y],i)=>{
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","t");g.dataset.i=i;
+  g.innerHTML=`<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+4}">${i+1}</text>`;
+  g.onclick=()=>pilih(i);$("gambar").appendChild(g);
+  const b=document.createElement("button");b.dataset.i=i;
+  b.innerHTML=`${i+1}. ${F(j,r)}<br>${a}`;
+  b.onclick=()=>pilih(i);$("bagian").appendChild(b);
+});
+pilih(0);
+</script>
+<script>
+function closeAllDropdowns(){document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show"));document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"))}
+function toggleDropdown(id){const m=document.getElementById(id),buka=!m.classList.contains("show");closeAllDropdowns();if(buka){m.classList.add("show");m.parentElement.classList.add("open")}}
+function toggleMobileMenu(){document.getElementById("mobileMenu").classList.toggle("show")}
+function toggleMobileAccordion(b){const buka=!b.classList.contains("open");b.classList.toggle("open",buka);b.nextElementSibling.classList.toggle("show",buka)}
+document.addEventListener("click",e=>{if(!e.target.closest(".dropdown"))closeAllDropdowns()});
+</script>
+</body>
+</html>
