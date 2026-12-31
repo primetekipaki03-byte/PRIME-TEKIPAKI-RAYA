@@ -30,43 +30,43 @@ nav a{color:#facc15;border:2px solid #facc15;border-radius:8px;padding:4px 14px;
 </head>
 <body>
 <nav><a href="index.html">HOME</a><a href="kelas_driver.html">Kelas Driver</a></nav>
-<header><h1>Simulasi Ujian SSW Truk</h1><p>30 soal ○× dan 20 soal tiga pilihan, 80 menit. Lulus: minimal 60% di tiap bagian. Soal buatan untuk latihan, bukan soal resmi.</p></header>
+<header><h1>Simulasi Ujian SSW Truk</h1><p>50 soal tiga pilihan, 80 menit. Lulus: minimal 60% di tiap bagian. Soal buatan untuk latihan, bukan soal resmi.</p></header>
 <div id="bar"><span id="time">80:00</span><span id="prog"></span><button id="go">Mulai ujian</button></div>
 <main><div id="hasil"></div><div id="list"></div></main>
 <button id="top" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <script>
-/* [soal, jawaban (1=○, 0=×), arti] */
+/* [soal, pilihan, jawaban, arti soal, arti pilihan] */
 const A=[
-["運転[うんてん]の前[まえ]に、点呼[てんこ]を受[う]けます。",1,"Sebelum mengemudi, ikut apel pengecekan (kesehatan, alkohol, dll.)."],
-["お酒[さけ]が残[のこ]っていても、近[ちか]い所[ところ]なら運転[うんてん]できます。",0,"Masih ada sisa alkohol boleh menyetir jika dekat."],
-["日常点検[にちじょうてんけん]では、タイヤの状態[じょうたい]を確認[かくにん]します。",1,"Pemeriksaan harian mencakup kondisi ban."],
-["ブレーキに異常[いじょう]があっても、仕事[しごと]の後[あと]で報告[ほうこく]すればいいです。",0,"Rem bermasalah cukup dilaporkan setelah kerja."],
-["雨[あめ]の日[ひ]は、車間距離[しゃかんきょり]を長[なが]くします。",1,"Saat hujan, perpanjang jarak antar kendaraan."],
-["速度[そくど]が速[はや]くなると、停止距離[ていしきょり]は短[みじか]くなります。",0,"Makin cepat, jarak berhenti makin pendek."],
-["大型車[おおがたしゃ]は死角[しかく]が多[おお]いです。",1,"Kendaraan besar punya banyak titik buta."],
-["運転中[うんてんちゅう]にスマホを手[て]に持[も]って見[み]てもいいです。",0,"Boleh memegang dan melihat HP saat menyetir."],
-["眠[ねむ]くなったら、安全[あんぜん]な場所[ばしょ]で休[やす]みます。",1,"Jika mengantuk, istirahat di tempat aman."],
-["連続[れんぞく]して8時間[じかん]、休[やす]まないで運転[うんてん]できます。",0,"Boleh mengemudi 8 jam tanpa jeda."],
-["踏切[ふみきり]の前[まえ]では、一時停止[いちじていし]します。",1,"Berhenti sebelum perlintasan kereta."],
-["黄色[きいろ]の信号[しんごう]は「急[いそ]いで進[すす]め」という意味[いみ]です。",0,"Lampu kuning berarti cepat maju."],
-["日報[にっぽう]には、休憩[きゅうけい]した時間[じかん]も書[か]きます。",1,"Waktu istirahat ditulis di laporan harian."],
-["事故[じこ]を起[お]こしても、けががなければ警察[けいさつ]に連絡[れんらく]しなくていいです。",0,"Tanpa luka, tidak perlu lapor polisi."],
-["重[おも]い荷物[にもつ]は下[した]に積[つ]みます。",1,"Barang berat di bawah."],
-["荷物[にもつ]は後[うし]ろだけに集[あつ]めて積[つ]みます。",0,"Muatan dikumpulkan di belakang saja."],
-["走[はし]る前[まえ]に、荷物[にもつ]が固定[こてい]されているか確認[かくにん]します。",1,"Cek ikatan muatan sebelum jalan."],
-["決[き]められた重[おも]さより多[おお]く積[つ]んでもいいです。",0,"Boleh melebihi batas berat."],
-["「天地無用[てんちむよう]」は、逆[さか]さまにしてはいけないという意味[いみ]です。",1,"Tenchi muyou: jangan dibalik."],
-["フォークリフトは、資格[しかく]がなくても運転[うんてん]できます。",0,"Forklift boleh dijalankan tanpa kualifikasi."],
-["荷物[にもつ]を持[も]ち上[あ]げるときは、体[からだ]を荷物[にもつ]に近[ちか]づけます。",1,"Dekatkan badan ke barang saat mengangkat."],
-["荷台[にだい]から飛[と]び降[お]りてもいいです。",0,"Boleh melompat dari bak."],
-["作業[さぎょう]のとき、安全靴[あんぜんぐつ]をはきます。",1,"Pakai sepatu safety saat bekerja."],
-["暑[あつ]い日[ひ]は、のどが渇[かわ]くまで水[みず]を飲[の]まないほうがいいです。",0,"Saat panas, jangan minum sampai haus."],
-["ヒヤリハットは、会社[かいしゃ]で共有[きょうゆう]します。",1,"Kejadian nyaris celaka dibagikan di perusahaan."],
-["整頓[せいとん]とは、要[い]らない物[もの]を捨[す]てることです。",0,"Seiton berarti membuang barang tak perlu."],
-["体調[たいちょう]が悪[わる]いときは、点呼[てんこ]で伝[つた]えます。",1,"Jika kurang sehat, sampaikan saat apel pengecekan."],
-["エンジンをかけたまま、燃料[ねんりょう]を入[い]れます。",0,"Isi bahan bakar dengan mesin menyala."],
-["車[くるま]から離[はな]れるときは、エンジンを止[と]めてブレーキをかけます。",1,"Matikan mesin dan pasang rem saat meninggalkan truk."],
-["腰痛[ようつう]を防[ふせ]ぐために、腰[こし]だけを曲[ま]げて持[も]ちます。",0,"Cegah sakit pinggang dengan membungkuk saja."]
+["運転[うんてん]の前[まえ]にすることは何[なに]ですか。",["点呼[てんこ]を受[う]ける","洗車[せんしゃ]だけする","すぐ出発[しゅっぱつ]する"],0,"Apa yang dilakukan sebelum mengemudi?","Ikut apel pengecekan / Cuci truk saja / Langsung berangkat"],
+["お酒[さけ]が残[のこ]っているときは、どうしますか。",["近[ちか]い所[ところ]だけ運転[うんてん]する","運転[うんてん]しない","ゆっくり運転[うんてん]する"],1,"Jika masih ada sisa alkohol?","Menyetir jarak dekat / Tidak menyetir / Menyetir pelan"],
+["日常点検[にちじょうてんけん]で確認[かくにん]するものはどれですか。",["車[くるま]の値段[ねだん]","会社[かいしゃ]の住所[じゅうしょ]","タイヤの状態[じょうたい]"],2,"Apa yang dicek saat pemeriksaan harian?","Harga truk / Alamat kantor / Kondisi ban"],
+["ブレーキに異常[いじょう]があるときは、どうしますか。",["仕事[しごと]の後[あと]で報告[ほうこく]する","すぐに報告[ほうこく]する","そのまま運転[うんてん]する"],1,"Jika rem bermasalah?","Lapor setelah kerja / Segera lapor / Tetap menyetir"],
+["雨[あめ]の日[ひ]の車間距離[しゃかんきょり]は、どうしますか。",["長[なが]くする","短[みじか]くする","同[おな]じにする"],0,"Jarak antar kendaraan saat hujan?","Perpanjang / Perpendek / Sama saja"],
+["速度[そくど]が速[はや]くなると、停止距離[ていしきょり]はどうなりますか。",["短[みじか]くなる","変[か]わらない","長[なが]くなる"],2,"Jika makin cepat, jarak berhenti?","Makin pendek / Tetap / Makin panjang"],
+["大型車[おおがたしゃ]の特徴[とくちょう]はどれですか。",["死角[しかく]がない","死角[しかく]が多[おお]い","すぐに止[と]まれる"],1,"Ciri kendaraan besar?","Tanpa titik buta / Banyak titik buta / Cepat berhenti"],
+["運転中[うんてんちゅう]のスマホは、どうしますか。",["手[て]に持[も]って見[み]る","短[みじか]い時間[じかん]なら見[み]る","手[て]に持[も]たない"],2,"HP saat menyetir?","Dipegang dan dilihat / Dilihat sebentar / Tidak dipegang"],
+["運転中[うんてんちゅう]に眠[ねむ]くなったら、どうしますか。",["安全[あんぜん]な場所[ばしょ]で休[やす]む","我慢[がまん]して走[はし]る","速[はや]く走[はし]る"],0,"Jika mengantuk?","Istirahat di tempat aman / Ditahan / Ngebut"],
+["長[なが]い時間[じかん]運転[うんてん]するときは、どうしますか。",["休[やす]まないで走[はし]る","途中[とちゅう]で休憩[きゅうけい]する","着[つ]いてから休[やす]めばいい"],1,"Saat mengemudi lama?","Tanpa jeda / Istirahat di tengah jalan / Istirahat setelah sampai"],
+["踏切[ふみきり]の前[まえ]では、どうしますか。",["そのまま通[とお]る","速[はや]く通[とお]る","一時停止[いちじていし]する"],2,"Di depan perlintasan kereta?","Langsung lewat / Lewat cepat / Berhenti dulu"],
+["黄色[きいろ]の信号[しんごう]では、原則[げんそく]どうしますか。",["停止位置[ていしいち]で止[と]まる","急[いそ]いで進[すす]む","クラクションを鳴[な]らす"],0,"Lampu kuning, pada prinsipnya?","Berhenti di garis / Cepat maju / Bunyikan klakson"],
+["日報[にっぽう]に書[か]くことはどれですか。",["好[す]きな食[た]べ物[もの]","休憩[きゅうけい]した時間[じかん]","家族[かぞく]の名前[なまえ]"],1,"Apa yang ditulis di laporan harian?","Makanan favorit / Waktu istirahat / Nama keluarga"],
+["事故[じこ]を起[お]こして、けががないときは、どうしますか。",["そのまま帰[かえ]る","相手[あいて]と話[はなし]をして終[お]わる","警察[けいさつ]に連絡[れんらく]する"],2,"Kecelakaan tanpa luka?","Langsung pulang / Selesaikan berdua / Lapor polisi"],
+["重[おも]い荷物[にもつ]は、どこに積[つ]みますか。",["下[した]","上[うえ]","どこでもいい"],0,"Barang berat ditaruh di mana?","Bawah / Atas / Di mana saja"],
+["荷物[にもつ]の積[つ]み方[かた]で正[ただ]しいものはどれですか。",["後[うし]ろに集[あつ]める","片側[かたがわ]に集[あつ]める","重[おも]さが偏[かたよ]らないように積[つ]む"],2,"Cara memuat yang benar?","Kumpulkan di belakang / Di satu sisi / Berat merata"],
+["走[はし]る前[まえ]に、荷物[にもつ]の何[なに]を確認[かくにん]しますか。",["色[いろ]","固定[こてい]","値段[ねだん]"],1,"Apa yang dicek pada muatan sebelum jalan?","Warna / Ikatan / Harga"],
+["積[つ]める重[おも]さについて、正[ただ]しいものはどれですか。",["決[き]められた重[おも]さを守[まも]る","少[すこ]しなら超[こ]えてもいい","近[ちか]ければ超[こ]えてもいい"],0,"Soal batas berat muatan?","Patuhi batas / Boleh lebih sedikit / Boleh jika dekat"],
+["「天地無用[てんちむよう]」の意味[いみ]はどれですか。",["上下[じょうげ]を気[き]にしない","投[な]げてもいい","逆[さか]さまにしてはいけない"],2,"Arti tenchi muyou?","Atas-bawah bebas / Boleh dilempar / Jangan dibalik"],
+["フォークリフトを運転[うんてん]できる人[ひと]はだれですか。",["だれでもいい","資格[しかく]がある人[ひと]","車[くるま]が好[す]きな人[ひと]"],1,"Siapa yang boleh menjalankan forklift?","Siapa saja / Yang berkualifikasi / Yang suka mobil"],
+["荷物[にもつ]を持[も]ち上[あ]げるとき、体[からだ]はどうしますか。",["荷物[にもつ]に近[ちか]づける","荷物[にもつ]から離[はな]す","横[よこ]にひねる"],0,"Posisi badan saat mengangkat?","Dekatkan / Jauhkan / Putar"],
+["荷台[にだい]から降[お]りるときは、どうしますか。",["飛[と]び降[お]りる","後[うし]ろ向[む]きで飛[と]ぶ","足場[あしば]を使[つか]ってゆっくり降[お]りる"],2,"Cara turun dari bak?","Melompat / Lompat mundur / Turun pelan pakai pijakan"],
+["作業[さぎょう]のときにはく靴[くつ]はどれですか。",["サンダル","安全靴[あんぜんぐつ]","スリッパ"],1,"Sepatu saat bekerja?","Sandal / Sepatu safety / Selop"],
+["暑[あつ]い日[ひ]の水分[すいぶん]補給[ほきゅう]は、どうしますか。",["のどが渇[かわ]く前[まえ]に飲[の]む","のどが渇[かわ]くまで飲[の]まない","仕事[しごと]の後[あと]だけ飲[の]む"],0,"Minum saat hari panas?","Sebelum haus / Tunggu haus / Hanya setelah kerja"],
+["ヒヤリハットがあったら、どうしますか。",["だれにも言[い]わない","自分[じぶん]だけ覚[おぼ]える","会社[かいしゃ]で共有[きょうゆう]する"],2,"Jika hampir celaka?","Diam saja / Ingat sendiri / Bagikan di perusahaan"],
+["「整頓[せいとん]」の意味[いみ]はどれですか。",["要[い]らない物[もの]を捨[す]てる","使[つか]いやすいように置[お]く","床[ゆか]を掃除[そうじ]する"],1,"Arti seiton?","Buang barang / Tata agar mudah dipakai / Menyapu lantai"],
+["体調[たいちょう]が悪[わる]いときは、どうしますか。",["点呼[てんこ]で伝[つた]える","黙[だま]って運転[うんてん]する","帰[かえ]ってから言[い]う"],0,"Jika kurang sehat?","Sampaikan saat apel / Diam dan menyetir / Bilang setelah pulang"],
+["燃料[ねんりょう]を入[い]れるときは、エンジンをどうしますか。",["かけたままにする","ふかす","止[と]める"],2,"Mesin saat isi bahan bakar?","Tetap menyala / Digeber / Dimatikan"],
+["車[くるま]から離[はな]れるときは、どうしますか。",["エンジンをかけておく","エンジンを止[と]めてブレーキをかける","ドアを開[あ]けておく"],1,"Saat meninggalkan truk?","Mesin menyala / Matikan mesin dan pasang rem / Pintu dibuka"],
+["腰痛[ようつう]を防[ふせ]ぐ持[も]ち方[かた]はどれですか。",["腰[こし]だけを曲[ま]げる","膝[ひざ]を曲[ま]げて持[も]つ","片手[かたて]で急[きゅう]に持[も]つ"],1,"Cara angkat agar pinggang tidak sakit?","Bungkuk saja / Tekuk lutut / Satu tangan mendadak"]
 ];
 /* [gambar, soal, pilihan, jawaban, arti soal, arti pilihan] */
 const B=[
@@ -98,10 +98,10 @@ let ans=[],end=0,timer=0,done=false;
 function build(){
   ans=[];done=false;$("hasil").textContent="";
   document.body.classList.remove("show");
-  const all=[...A.map(q=>({t:q[0],o:["○","×"],a:q[1]?0:1,id:q[2]})),...B.map(q=>({img:q[0],t:q[1],o:q[2],a:q[3],id:q[4]+" Pilihan: "+q[5]}))];
+  const all=[...A.map(q=>({t:q[0],o:q[1],a:q[2],id:q[3]+" Pilihan: "+q[4]})),...B.map(q=>({img:q[0],t:q[1],o:q[2],a:q[3],id:q[4]+" Pilihan: "+q[5]}))];
   $("list").innerHTML="";
   all.forEach((q,i)=>{
-    const d=document.createElement("div");d.className="q"+(q.img?" c":"");
+    const d=document.createElement("div");d.className="q c";
     d.innerHTML=`<b>${i<30?"学科":"実技"} ${i+1}</b>${q.img?pic(q.img):""}<div>${F(q.t)}</div>`;
     q.btn=q.o.map((o,j)=>{
       const b=document.createElement("button");b.innerHTML=F(o);
