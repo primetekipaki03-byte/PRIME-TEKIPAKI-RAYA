@@ -8,22 +8,24 @@
 :root{--navy:#001f3f;--gold:#facc15}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
 body{color:var(--navy);background:#fff;line-height:1.6}
-nav{background:#001530;padding:10px 20px}nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
+nav{background:#001530;padding:10px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}nav a{color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:6px 14px;text-decoration:none;font-weight:700}
 header{background:var(--navy);color:#fff;text-align:center;padding:40px 20px}header h1 span{display:block;color:var(--gold);font-size:22px}
 main{max-width:1000px;margin:auto;padding:20px}h2{margin:28px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card,.q{border:2px solid var(--navy);border-radius:15px;padding:16px}
+.card,.q,.saku{border:2px solid var(--navy);border-radius:15px;padding:16px}
+.foto{font-size:64px;line-height:1.5;text-align:center;background:#fef3c7;border-radius:10px;margin-bottom:8px}
 .kj{font-size:21px;font-weight:700;line-height:2}rt{font-size:10px;color:#b45309}
 .ex{background:#f5f8fc;border-left:4px solid var(--gold);padding:8px 10px;font-size:14px;margin-top:8px;line-height:2}
+.saku{line-height:2.4}.saku .tr{display:block;line-height:1.7}
+mark{background:#fde047;color:inherit;border-radius:4px;padding:0 2px}
 .q{margin-bottom:14px}
 button{display:inline-block;margin:8px 8px 0 0;padding:10px 16px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
 button.ok{background:#dcfce7}button.no{background:#fee2e2}
-#score{position:sticky;bottom:0;background:var(--navy);color:var(--gold);text-align:center;padding:10px;font-weight:700}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 header rt{color:#fde68a;font-size:13px}
-#arti{margin:4px 0 18px;background:#facc15;border-color:#facc15}
-.tr{display:none;background:#fef9c3;border-left:5px solid #facc15;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px;font-weight:600}
+#arti{margin:4px 0 18px;background:var(--gold);border-color:var(--gold)}
+.tr{display:none;background:#fef9c3;border-left:5px solid var(--gold);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px;font-weight:600}
 .show .tr{display:block}
+footer{background:var(--navy);color:#fff;text-align:center;padding:18px 16px;border-top:5px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -32,31 +34,37 @@ header rt{color:#fde68a;font-size:13px}
 <main>
 <h2>Kosakata penting</h2>
 <div class="grid" id="vocab"></div>
+<h2>作文: トラックドライバーの一日</h2>
+<div class="saku" id="saku"></div>
 <h2>Latihan format ujian</h2>
 <p>Soal buatan untuk latihan, bukan soal resmi.</p>
 <button id="arti">Tampilkan arti</button>
 <div id="quiz"></div>
 <button id="reset">Ulangi latihan</button>
 </main>
-<div id="score"></div>
+<footer>
+© Prime Tekipaki Raya Japanese Learning
+</footer>
 <script>
 const F=s=>s.replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>");
-/* [Jepang, arti, contoh, arti contoh] */
+/* [gambar, Jepang, arti, contoh, arti contoh] */
 const V=[
-["荷役[にやく]","Bongkar muat","荷役作業[にやくさぎょう]を始[はじ]めます。","Memulai bongkar muat."],
-["積[つ]み込[こ]み","Pemuatan","積[つ]み込[こ]みを確認[かくにん]します。","Memeriksa pemuatan."],
-["荷下[にお]ろし","Pembongkaran","荷下[にお]ろしを手伝[てつだ]います。","Membantu membongkar."],
-["荷崩[にくず]れ","Muatan roboh","荷崩[にくず]れを防[ふせ]ぎます。","Mencegah muatan roboh."],
-["固定[こてい]","Pengikatan / penahanan","荷物[にもつ]をベルトで固定[こてい]します。","Mengikat barang dengan sabuk."],
-["台車[だいしゃ]","Troli","台車[だいしゃ]で運[はこ]びます。","Mengangkut dengan troli."],
-["パレット","Palet","パレットに積[つ]みます。","Menumpuk di palet."],
-["フォークリフト","Forklift","フォークリフトに近[ちか]づきません。","Tidak mendekati forklift."],
-["天地無用[てんちむよう]","Jangan dibalik","天地無用[てんちむよう]の荷物[にもつ]です。","Ini barang yang tidak boleh dibalik."],
-["割[わ]れ物[もの]","Barang pecah belah","割[わ]れ物[もの]は丁寧[ていねい]に扱[あつか]います。","Barang pecah belah ditangani hati-hati."],
-["水濡[みずぬ]れ注意[ちゅうい]","Jaga agar tidak basah","水濡[みずぬ]れ注意[ちゅうい]の表示[ひょうじ]があります。","Ada label jaga agar tidak basah."],
-["腰痛[ようつう]","Sakit pinggang","腰痛[ようつう]を予防[よぼう]します。","Mencegah sakit pinggang."]
+["🚚","荷役[にやく]","Bongkar muat","荷役作業[にやくさぎょう]を始[はじ]めます。","Memulai bongkar muat."],
+["📥","積[つ]み込[こ]み","Pemuatan","積[つ]み込[こ]みを確認[かくにん]します。","Memeriksa pemuatan."],
+["📤","荷下[にお]ろし","Pembongkaran","荷下[にお]ろしを手伝[てつだ]います。","Membantu membongkar."],
+["⚠️","荷崩[にくず]れ","Muatan roboh","荷崩[にくず]れを防[ふせ]ぎます。","Mencegah muatan roboh."],
+["🔗","固定[こてい]","Pengikatan / penahanan","荷物[にもつ]をベルトで固定[こてい]します。","Mengikat barang dengan sabuk."],
+["🛒","台車[だいしゃ]","Troli","台車[だいしゃ]で運[はこ]びます。","Mengangkut dengan troli."],
+["🪵","パレット","Palet","パレットに積[つ]みます。","Menumpuk di palet."],
+["🚜","フォークリフト","Forklift","フォークリフトに近[ちか]づきません。","Tidak mendekati forklift."],
+["⬆️","天地無用[てんちむよう]","Jangan dibalik","天地無用[てんちむよう]の荷物[にもつ]です。","Ini barang yang tidak boleh dibalik."],
+["🍷","割[わ]れ物[もの]","Barang pecah belah","割[わ]れ物[もの]は丁寧[ていねい]に扱[あつか]います。","Barang pecah belah ditangani hati-hati."],
+["☔","水濡[みずぬ]れ注意[ちゅうい]","Jaga agar tidak basah","水濡[みずぬ]れ注意[ちゅうい]の表示[ひょうじ]があります。","Ada label jaga agar tidak basah."],
+["🧍","腰痛[ようつう]","Sakit pinggang","腰痛[ようつう]を予防[よぼう]します。","Mencegah sakit pinggang."]
 ];
-document.getElementById("vocab").innerHTML=V.map(v=>`<div class="card"><div class="kj">${F(v[0])}</div><b>${v[1]}</b><div class="ex">${F(v[2])}<br>${v[3]}</div></div>`).join("");
+document.getElementById("vocab").innerHTML=V.map(v=>`<div class="card"><div class="foto" aria-hidden="true">${v[0]}</div><div class="kj">${F(v[1])}</div><b>${v[2]}</b><div class="ex">${F(v[3])}<br>${v[4]}</div></div>`).join("");
+const saku="私[わたし]はトラックドライバーです。朝[あさ]、倉庫[そうこ]で{積[つ]み込[こ]み}をします。重[おも]い荷物[にもつ]は{台車[だいしゃ]}で運[はこ]びます。{パレット}の荷物[にもつ]は{フォークリフト}で積[つ]みます。{荷崩[にくず]れ}しないように、ベルトで{固定[こてい]}します。{割[わ]れ物[もの]}は丁寧[ていねい]に扱[あつか]います。午後[ごご]、お客[きゃく]さんの所[ところ]で{荷下[にお]ろし}をします。{腰痛[ようつう]}にならないように、膝[ひざ]を曲[ま]げて持[も]ちます。";
+document.getElementById("saku").innerHTML=F(saku).replace(/\{/g,"<mark>").replace(/\}/g,"</mark>")+'<div class="tr">Saya sopir truk. Pagi hari saya memuat barang di gudang. Barang berat diangkut dengan troli. Barang di palet dimuat dengan forklift. Agar muatan tidak roboh, saya mengikatnya dengan sabuk. Barang pecah belah ditangani dengan hati-hati. Siang atau sore hari saya membongkar muatan di tempat pelanggan. Agar tidak sakit pinggang, saya menekuk lutut saat mengangkat.</div>';
 /* [soal, pilihan, indeks jawaban, penjelasan] */
 const OX=["○","×"];
 const Q=[
@@ -77,23 +85,20 @@ const T=[
 "Forklift sedang bekerja. Apa yang dilakukan? Pilihan: 1) Segera lewat di belakangnya; 2) Menjauh dan menunggu; 3) Masuk ke bawah garpu",
 "Mana cara yang aman untuk turun dari bak truk? Pilihan: 1) Melompat; 2) Turun sambil membawa barang; 3) Memakai tangga atau pijakan"
 ];
-let done=0,score=0;
-const show=()=>document.getElementById("score").textContent=`Benar ${score} dari ${done} dijawab (total ${Q.length} soal)`;
 function build(){
-  done=score=0;const box=document.getElementById("quiz");box.innerHTML="";
+  const box=document.getElementById("quiz");box.innerHTML="";
   Q.forEach(([t,opts,a,why],i)=>{
     const d=document.createElement("div");d.className="q";d.innerHTML=`<div>${i+1}. ${F(t)}</div>`;
     const info=document.createElement("p");let locked=false;
     const btns=opts.map((o,j)=>{
       const b=document.createElement("button");b.innerHTML=F(o);
-      b.onclick=()=>{if(locked)return;locked=true;done++;if(j===a)score++;else b.className="no";btns[a].className="ok";info.textContent=why;show()};
+      b.onclick=()=>{if(locked)return;locked=true;if(j!==a)b.className="no";btns[a].className="ok";info.textContent=why};
       d.appendChild(b);return b;
     });
     d.appendChild(info);
     const tr=document.createElement("div");tr.className="tr";tr.textContent="Arti: "+T[i];
     d.insertBefore(tr,d.children[1]);box.appendChild(d);
   });
-  show();
 }
 document.getElementById("reset").onclick=build;
 document.getElementById("arti").onclick=e=>e.target.textContent=document.body.classList.toggle("show")?"Sembunyikan arti":"Tampilkan arti";
