@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cara Memasak 料理の言葉 | Tekipaki</title>
+<style>
+:root{--navy:#001f3f}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans JP","Segoe UI",Arial,sans-serif}
+body{background:#f6f5f1;color:var(--navy);line-height:1.6}
+header{background:var(--navy);color:#fff;text-align:center;padding:24px 16px;border-bottom:5px solid #facc15}
+header a{color:#facc15;font-weight:700;text-decoration:none;display:block;text-align:left}
+main{max-width:720px;margin:auto;padding:16px}
+h2{margin:28px 0 12px;border-bottom:4px solid #facc15;font-size:20px}
+.baris{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.jp{font-size:20px;font-weight:700}
+small{display:block;color:#92620a}
+button{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:10px;padding:10px 14px;cursor:pointer}
+#opsi button{display:block;width:100%;text-align:left;margin-top:8px}
+#opsi button.ok{background:#dcfce7}#opsi button.no{background:#fee2e2}
+#lanjut{margin-top:12px;background:#facc15}
+#gambar{display:block;width:100%;max-width:520px;margin:auto}
+.t{cursor:pointer}.t line{stroke:#001f3f;stroke-width:1.5}.t circle{fill:#facc15;stroke:#001f3f;stroke-width:2}.t text{font-size:12px;font-weight:700;fill:#001f3f;text-anchor:middle}
+.t.on circle{fill:#dc2626}.t.on text{fill:#fff}.t.on line{stroke:#dc2626;stroke-width:3}
+#bagian{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:12px}
+#bagian button{text-align:left;line-height:1.5}#bagian button.on{background:#dbeafe}
+:root{--bg:#f6f5f1;--line:#cfd6e0;--menu:#fff;--alt:#e8eef7;--ink:#001f3f;--on:#fff;--gold:#001f3f;--gold-d:#0b3a6b}
+#navbar{position:sticky;top:0;z-index:9999;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.home-btn,.dropdown-btn,.burger-btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.home-btn{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.home-btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.home-icon{width:16px;height:16px;flex:none}
+.dropdown{position:relative}
+.dropdown-btn:hover,.dropdown.open .dropdown-btn{border-color:var(--gold)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;max-width:calc(100vw - 20px);background:var(--menu);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 16px 40px rgba(22,33,62,.15)}
+.dropdown-menu.show{display:block}
+.dropdown-menu.align-right{left:auto;right:0}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.dropdown-menu a:hover{background:var(--alt)}
+.burger-btn{display:none;padding:0 12px}
+.burger-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;flex-direction:column;background:var(--menu);border-top:1px solid var(--line);padding:0 16px 12px}
+.mobile-menu.show{display:flex}
+.mobile-link,.mobile-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:inherit;font-size:.93rem;font-weight:600;padding:14px 8px;cursor:pointer}
+.mobile-acc-btn::after{content:'+';font-size:1.1rem}
+.mobile-acc-btn.open::after{content:'\2212'}
+.mobile-acc-panel{display:none;flex-direction:column;background:var(--alt)}
+.mobile-acc-panel.show{display:flex}
+.mobile-acc-panel a{padding:12px 20px;color:var(--ink);text-decoration:none;font-size:.9rem;border-bottom:1px solid var(--line)}
+#navbar a:focus-visible,#navbar button:focus-visible{outline:3px solid var(--gold-d);outline-offset:2px}
+@media(max-width:960px){.nav-right{display:none}.burger-btn{display:inline-flex}.navbar-inner{padding:10px 16px}}
+@media(min-width:961px){.mobile-menu{display:none!important}}
+#navbar a:active,#navbar button:active{background:var(--alt);color:var(--ink)}
+#navbar .home-btn:active{background:var(--gold-d);color:#fff}
+ruby rt{font-size:11px;color:#92620a}header rt{color:#fde68a}.jp{line-height:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.kartu{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:12px;text-align:center}.foto{font-size:72px;line-height:1.5;border-radius:12px;background:#fef3c7}.w1 .foto{background:#dbeafe}.w2 .foto{background:#dcfce7}.contoh{border-top:1px dashed var(--line);margin-top:6px;line-height:2}
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="home-btn">
+      <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2v10h6v-6h2v6h6V10h2L12 3Z"/></svg>HOME
+    </a>
+    <div class="nav-right">
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('learningDropdown')">TEKIPAKI LEARNING ▼</button>
+        <div class="dropdown-menu" id="learningDropdown">
+          <a href="guru.html">GURU</a>
+          <a href="elearning.html">SISWA</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('materiDropdown')">MATERI ▼</button>
+        <div class="dropdown-menu" id="materiDropdown">
+          <a href="daftarkosakata.html">Kosakata JFT</a>
+          <a href="materikosakata.html">Materi Kosakata JLPT</a>
+          <a href="materidokkai.html">Dokkai JLPT</a>
+          <a href="kaiwa.html">Kaiwa JLPT</a>
+          <a href="materitatabahasa.html">Tata Bahasa JLPT</a>
+          <a href="materikanji.html">Materi Kanji JLPT</a>
+          <a href="materisakubun.html">Sakubun Kanji JLPT</a>
+          <a href="kanjidasar.html">Kanji Flash Card</a>
+        </div>
+      </div>
+      <div class="dropdown"><a href="kelas_driver.html" class="dropdown-btn">KELAS DRIVER</a></div>
+      <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
+      <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
+    </div>
+    <button class="burger-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" href="index.html">HOME</a>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">TEKIPAKI LEARNING</button>
+    <div class="mobile-acc-panel"><a href="guru.html">GURU</a><a href="elearning.html">SISWA</a></div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">MATERI</button>
+    <div class="mobile-acc-panel">
+      <a href="daftarkosakata.html">Kosakata JFT</a>
+      <a href="materitatabahasa.html">Tata Bahasa</a>
+      <a href="materikanji.html">Materi Kanji JLPT</a>
+      <a href="kanjidasar.html">Kanji Flash Card</a>
+      <a href="materikosakata.html">Materi Kosakata JLPT</a>
+    </div>
+    <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
+    <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
+    <a class="mobile-link" href="kelas_driver.html">KELAS DRIVER</a>
+    <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
+    <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
+  </div>
+</nav>
+<header><h1><ruby>料理<rt>りょうり</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby></h1><p>Cara memasak dan persiapannya</p></header>
+<main><div id="kosakata"></div></main>
+<script>
+const F=(j,r)=>{const p=j.split(/([\u4e00-\u9fff々]+)/),m=r.match(new RegExp("^"+p.map((x,i)=>i%2?"(.+?)":x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("")+"$"));if(!m)return j;let n=1;return p.map((x,i)=>i%2?`<ruby>${x}<rt>${m[n++]}</rt></ruby>`:x).join("")};
+const K=[
+["🥚","茹でる","ゆでる","Merebus","卵を茹でます。","たまごをゆでます。","Saya merebus telur."],
+["🍲","煮る","にる","Merebus dengan bumbu","魚を煮ます。","さかなをにます。","Saya memasak ikan dengan kuah berbumbu."],
+["🥬","炒める","いためる","Menumis","野菜を炒めます。","やさいをいためます。","Saya menumis sayur."],
+["♨️","蒸す","むす","Mengukus","芋を蒸します。","いもをむします。","Saya mengukus ubi."],
+["🍤","揚げる","あげる","Menggoreng (minyak banyak)","鶏肉を揚げます。","とりにくをあげます。","Saya menggoreng ayam."],
+["🔥","焼く","やく","Membakar / memanggang","肉を焼きます。","にくをやきます。","Saya memanggang daging."],
+["⏲️","圧力鍋で煮る","あつりょくなべでにる","Memasak dengan presto","牛肉を圧力鍋で煮ます。","ぎゅうにくをあつりょくなべでにます。","Saya memasak daging sapi dengan presto."],
+["🥕","切る","きる","Memotong","人参を切ります。","にんじんをきります。","Saya memotong wortel."],
+["🧅","刻む","きざむ","Mencincang","玉ねぎを刻みます。","たまねぎをきざみます。","Saya mencincang bawang bombai."],
+["🥔","皮をむく","かわをむく","Mengupas kulit","芋の皮をむきます。","いものかわをむきます。","Saya mengupas kulit kentang."],
+["🚿","洗う","あらう","Mencuci","野菜を洗います。","やさいをあらいます。","Saya mencuci sayur."],
+["🥣","混ぜる","まぜる","Mengaduk / mencampur","卵を混ぜます。","たまごをまぜます。","Saya mengocok telur."],
+["😋","味を付ける","あじをつける","Membumbui","塩で味を付けます。","しおであじをつけます。","Saya membumbui dengan garam."],
+["🍗","漬ける","つける","Merendam / memarinasi","肉をたれに漬けます。","にくをたれにつけます。","Saya memarinasi daging dengan saus."],
+["🫖","沸かす","わかす","Mendidihkan air","お湯を沸かします。","おゆをわかします。","Saya mendidihkan air."],
+["🍚","炊く","たく","Menanak nasi","ご飯を炊きます。","ごはんをたきます。","Saya menanak nasi."],
+["🧊","解凍する","かいとうする","Mencairkan makanan beku","肉を解凍します。","にくをかいとうします。","Saya mencairkan daging beku."],
+["🍱","温める","あたためる","Menghangatkan","弁当を温めます。","べんとうをあたためます。","Saya menghangatkan bekal."],
+["❄️","冷やす","ひやす","Mendinginkan","果物を冷やします。","くだものをひやします。","Saya mendinginkan buah."],
+["🍽️","盛り付ける","もりつける","Menata di piring","料理を盛り付けます。","りょうりをもりつけます。","Saya menata masakan di piring."]
+,
+["🥘","鍋","なべ","Panci","鍋を使います。","なべをつかいます。","Saya memakai panci."],
+["🍳","フライパン","フライパン","Wajan","フライパンを洗います。","フライパンをあらいます。","Saya mencuci wajan."],
+["🔪","包丁","ほうちょう","Pisau dapur","包丁を研ぎます。","ほうちょうをとぎます。","Saya mengasah pisau."],
+["🥄","スプーン","スプーン","Sendok","スプーンを並べます。","スプーンをならべます。","Saya menata sendok."],
+["🥢","箸","はし","Sumpit","箸を使います。","はしをつかいます。","Saya memakai sumpit."],
+["🥛","コップ","コップ","Gelas","コップを洗います。","コップをあらいます。","Saya mencuci gelas."],
+["🧂","塩","しお","Garam","塩を入れます。","しおをいれます。","Saya memasukkan garam."],
+["🍬","砂糖","さとう","Gula","砂糖を入れます。","さとうをいれます。","Saya memasukkan gula."],
+["🍶","醤油","しょうゆ","Kecap asin","醤油をかけます。","しょうゆをかけます。","Saya menuangkan kecap asin."],
+["🛢️","油","あぶら","Minyak","油を引きます。","あぶらをひきます。","Saya melapisi wajan dengan minyak."],
+["🌶️","唐辛子","とうがらし","Cabai","唐辛子を刻みます。","とうがらしをきざみます。","Saya mencincang cabai."],
+["🧄","にんにく","にんにく","Bawang putih","にんにくを炒めます。","にんにくをいためます。","Saya menumis bawang putih."],
+["🥩","肉","にく","Daging","肉を切ります。","にくをきります。","Saya memotong daging."],
+["🐟","魚","さかな","Ikan","魚を焼きます。","さかなをやきます。","Saya membakar ikan."],
+["🥦","野菜","やさい","Sayur","野菜を茹でます。","やさいをゆでます。","Saya merebus sayur."],
+["🌾","米","こめ","Beras","米を研ぎます。","こめをとぎます。","Saya mencuci beras."]];
+const kartu=([g,j,r,a,cj,cr,ca])=>`<div class="kartu"><div class="foto" aria-hidden="true">${g}</div><span class="jp">${F(j,r)}</span><div>${a}</div><div class="contoh">${F(cj,cr)}<small>${ca}</small></div></div>`;
+document.getElementById("kosakata").innerHTML=[["Cara memasak",0,20],["Alat masak",20,26],["Bumbu dan bahan",26]].map(([n,x,y],i)=>`<h2>${n}</h2><div class="grid w${i}">${K.slice(x,y).map(kartu).join("")}</div>`).join("");
+</script>
+<script>
+function closeAllDropdowns(){document.querySelectorAll(".dropdown-menu").forEach(m=>m.classList.remove("show"));document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"))}
+function toggleDropdown(id){const m=document.getElementById(id),buka=!m.classList.contains("show");closeAllDropdowns();if(buka){m.classList.add("show");m.parentElement.classList.add("open")}}
+function toggleMobileMenu(){document.getElementById("mobileMenu").classList.toggle("show")}
+function toggleMobileAccordion(b){const buka=!b.classList.contains("open");b.classList.toggle("open",buka);b.nextElementSibling.classList.toggle("show",buka)}
+document.addEventListener("click",e=>{if(!e.target.closest(".dropdown"))closeAllDropdowns()});
+</script>
+</body>
+</html>
