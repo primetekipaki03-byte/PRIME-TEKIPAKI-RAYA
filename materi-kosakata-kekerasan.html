@@ -56,6 +56,7 @@ button{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px
 #navbar .home-btn:active{background:var(--gold-d);color:#fff}
 ruby rt{font-size:11px;color:#92620a}header rt{color:#fde68a}.jp{line-height:2}
 .kata{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.kata .jp{display:block}.contoh{border-left:1px dashed var(--line);padding-left:10px;line-height:2}
+footer{background:var(--navy);color:#fff;text-align:center;padding:18px 16px;border-top:5px solid #facc15;margin-top:24px}
 </style>
 </head>
 <body>
@@ -85,7 +86,7 @@ ruby rt{font-size:11px;color:#92620a}header rt{color:#fde68a}.jp{line-height:2}
           <a href="kanjidasar.html">Kanji Flash Card</a>
         </div>
       </div>
-      <div class="dropdown"><a href="kelasdriver.html" class="dropdown-btn">KELAS DRIVER</a></div>
+      <div class="dropdown"><a href="kelas_driver.html" class="dropdown-btn">KELAS DRIVER</a></div>
       <div class="dropdown"><a href="soaljft.html" class="dropdown-btn">QUIZ JFT</a></div>
       <div class="dropdown"><a href="soaljlpt.html" class="dropdown-btn">QUIZ JLPT</a></div>
     </div>
@@ -107,7 +108,7 @@ ruby rt{font-size:11px;color:#92620a}header rt{color:#fde68a}.jp{line-height:2}
     </div>
     <button class="mobile-acc-btn" onclick="toggleMobileAccordion(this)">FORMULIR</button>
     <div class="mobile-acc-panel"><a href="formulir.html">Formulir Pendaftaran</a></div>
-    <a class="mobile-link" href="kelasdriver.html">KELAS DRIVER</a>
+    <a class="mobile-link" href="kelas_driver.html">KELAS DRIVER</a>
     <a class="mobile-link" href="soaljft.html">QUIZ JFT</a>
     <a class="mobile-link" href="soalkanji.html">QUIZ KANJI</a>
   </div>
@@ -123,6 +124,9 @@ ruby rt{font-size:11px;color:#92620a}header rt{color:#fde68a}.jp{line-height:2}
 <div id="opsi"></div>
 <button id="lanjut">Soal berikutnya</button>
 </main>
+<footer>
+© Prime Tekipaki Raya Japanese Learning
+</footer>
 <script>
 const F=(j,r)=>{const p=j.split(/([\u4e00-\u9fff々]+)/),m=r.match(new RegExp("^"+p.map((x,i)=>i%2?"(.+?)":x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("")+"$"));if(!m)return j;let n=1;return p.map((x,i)=>i%2?`<ruby>${x}<rt>${m[n++]}</rt></ruby>`:x).join("")};
 const K=[
